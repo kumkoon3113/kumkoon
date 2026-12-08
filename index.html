@@ -109,8 +109,8 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
 </style>
 <nav class="mbar" id="mbar" aria-label="주요 메뉴">
   <div class="wrap">
-    <a class="logo" href="#top"><span id="lav" aria-hidden="true"></span><span class="lgt">KUMKOON</span></a>
-    <div class="links" id="links"><a href="#save">Save</a><a href="#arena" data-room="arena">Arena</a><a href="#map" data-room="map">Map</a><a href="#bgm" data-room="bgm">BGM</a><a href="#party" data-room="party">Party</a></div>
+    <a class="logo" href="#top" aria-label="KUMKOON 홈" title="홈"><span id="lav" aria-hidden="true"></span><span class="lgt">KUMKOON</span></a>
+    <div class="links" id="links"><a href="#saves" data-room="saves">Save</a><a href="#arena" data-room="arena">Arena</a><a href="#map" data-room="map">Map</a><a href="#bgm" data-room="bgm">BGM</a><a href="#party" data-room="party">Party</a></div>
   </div>
 </nav>
 <header class="hero ttl" id="top">
@@ -272,18 +272,42 @@ a.stach::after{content:"";position:absolute;inset:0;background:linear-gradient(1
  #svgrid .svc:not(.first) .cph{width:100%;aspect-ratio:auto}
  #svgrid .svc:not(.first) .cart{overflow:hidden}
 }
-/* Save Point room: every save by month */
-.svmo{display:flex;align-items:baseline;gap:12px;margin:clamp(24px,4vw,40px) 0 14px;font:800 clamp(22px,2.4vw,28px)/1 var(--disp);font-stretch:80%}
-.svmo:first-child{margin-top:0}
-.svmo span{font:400 10px/1 var(--pix);color:var(--mut)}
-@media(max-width:600px){
- .svall{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
- .svall .svcov{aspect-ratio:1}
- .svall .svt{padding:10px 12px 12px;gap:5px}
- .svall .svh h3{font-size:15px}
- .svall :is(.svx,.cnav,.cdots,.svno,.svsc,.spp,.cb){display:none}
- .svall .smeta{gap:4px 8px}
+/* Save Point room: an RPG load screen, one page of slots per screen */
+.slw{padding:14px clamp(12px,2vw,18px) 14px}
+.slhd{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:2px 4px 12px;font:400 12px/1 var(--pix);color:var(--ball)}
+.slhd b{font-weight:400}.slhd span{font-size:10px;color:#a9a7a1}
+.slots{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+@media(hover:hover){.slots{padding-left:14px}}
+@media(hover:none){.slcur{display:none}}
+.slot{min-width:0}
+.slb{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:14px;height:96px;padding:10px 14px 10px 10px;border-radius:4px;background:#1d1d20;color:#f2f1ee;text-decoration:none;box-shadow:inset 0 0 0 1px #34353a}
+a.slb:hover,a.slb:focus-visible{background:#26272b;box-shadow:inset 0 0 0 2px var(--ball);outline:none}
+.slcur{position:absolute;left:-14px;top:50%;width:8px;height:12px;margin-top:-6px;opacity:0}
+.slcur svg{width:8px;height:12px;display:block}
+a.slb:hover .slcur,a.slb:focus-visible .slcur{opacity:1}
+.slth{position:relative;width:76px;height:76px;border-radius:3px;overflow:hidden;background:#2e2f33}
+.slth img,.slth svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.sltx{display:grid;gap:6px;min-width:0}
+.slno{display:flex;align-items:baseline;gap:10px;font:400 10px/1 var(--pix);color:var(--ball)}
+.slno time{margin-left:auto;color:#a9a7a1}
+.slt{font:800 19px/1.1 var(--disp);font-stretch:80%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.slm{display:flex;align-items:center;gap:8px;min-width:0;font-size:13px;color:#c9c7c2;white-space:nowrap;overflow:hidden}
+.slm>span:last-child{overflow:hidden;text-overflow:ellipsis}
+.slm .spp>span{width:22px;height:22px}.slm .spp svg{width:17px;height:17px}
+.slot.nodata .slb{display:grid;place-items:center;grid-template-columns:1fr;background:none;box-shadow:none;outline:1px dashed #3a3b40;outline-offset:-1px;font:400 11px/1 var(--pix);color:#55565b}
+.slpg{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:14px;font:400 11px/1 var(--pix);color:#c9c7c2}
+.slpg[hidden]{display:none}
+.slpg button{display:grid;place-items:center;width:48px;height:38px;border:0;border-radius:4px;background:#2e2f33;color:#f2f1ee;cursor:pointer}
+.slpg button svg{width:18px;height:18px}
+.slpg button:disabled{opacity:.3;cursor:default}
+.slpg button:focus-visible{outline:2px solid var(--ball);outline-offset:2px}
+@media(min-width:760px){
+ .slots{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 30px}
+ .slb{height:116px;gap:18px}
+ .slth{width:96px;height:96px}
+ .slt{font-size:22px}
 }
+#saves .shead{margin-bottom:16px}
 /* BGM wall on the home: album covers (YouTube thumbnails cropped to the square art) */
 .wallb{background:var(--field)}
 .wallg{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr);gap:clamp(24px,4vw,56px);align-items:start}
@@ -526,9 +550,13 @@ body.inroom #bgm.room.on{visibility:visible;position:static;height:auto;overflow
     <div class="rbar"><button class="rexit" type="button" data-exit><span class="rcur"></span>돌아가기</button></div>
     <div class="shead">
       <h2>Save Point</h2>
-      <p class="sub">지금까지 남긴 세이브 전부예요. 최근 것부터 달별로 쌓여요.</p>
+      <p class="sub">슬롯을 누르면 그날의 세이브를 불러와요.</p>
     </div>
-    <div id="svarch"></div>
+    <div class="rw slw">
+      <div class="slhd"><b>Load game</b><span id="slcount"></span></div>
+      <ol class="slots" id="slots"></ol>
+      <div class="slpg" id="slpg"><button type="button" id="slprev" aria-label="이전 페이지"></button><span id="slpn" aria-live="polite"></span><button type="button" id="slnext" aria-label="다음 페이지"></button></div>
+    </div>
   </div>
 </section>
 <section class="band mapb room" id="map" data-room="map">
@@ -1122,7 +1150,19 @@ const wireStrips=()=>{document.querySelectorAll('.car[data-n]').forEach(c=>{if(c
 /* every daily log and tennis entry is a save; numbered from the oldest */
 const saveItems=()=>{const S=[...(D.logs||[]).map(o=>({t:'log',d:d10(o.date),o})),...(D.places||[]).filter(o=>(o.photos||[]).some(Boolean)).map(o=>({t:'place',d:d10(o.date)||d10(o.id),o}))];
  S.sort((a,b)=>a.d.localeCompare(b.d)||(a.t===b.t?0:a.t==='log'?-1:1));S.forEach((x,i)=>{x.n=i+1});return S.reverse()};
-const SVHOME=3;let qshow=3,bxshow=4;
+const SVHOME=3;
+let slpage=0,slper=0;
+const slotPer=()=>{const wide=innerWidth>=760,L=$('slots'),t=L&&L.getBoundingClientRect().top,top=t>0?t+scrollY:(wide?330:300),avail=innerHeight-top-(wide?92:84),
+ h=wide?126:104;return wide?2*Math.max(3,Math.min(4,Math.floor(avail/h))):Math.max(3,Math.min(5,Math.floor(avail/h)))};
+const slKind=x=>(x.t==='place'?[pkd(x.o.kind)[0],x.o.area]:[tl(tof(x.o)),x.o.area]).filter(Boolean).join(', ');
+const slot=x=>{const o=x.o,ph=sPhotos(x)[0];
+ return '<li class="slot"><a class="slb" href="'+sHref(x)+'"><span class="slcur" aria-hidden="true">'+pxc(CUR,'','')+'</span><span class="slth">'+(ph?'<img src="'+esc(ph)+'" alt="" loading="lazy" decoding="async">':scene(scat(x),o.id))+'</span>'
+  +'<span class="sltx"><span class="slno">SAVE '+sno(x.n)+(x.d?'<time datetime="'+x.d+'">'+fmt(x.d)+'</time>':'')+'</span><b class="slt">'+esc(o.title||'')+'</b><span class="slm">'+party(o.with_enee)+sPin(x)+'<span>'+esc(slKind(x))+'</span></span></span></a></li>'};
+const renderSlots=keep=>{const S=saveItems(),first=slpage*(slper||1);slper=slotPer();if(keep)slpage=Math.floor(first/slper);
+ const pages=Math.max(1,Math.ceil(S.length/slper));slpage=Math.min(Math.max(0,slpage),pages-1);const P=S.slice(slpage*slper,slpage*slper+slper);
+ $('slots').innerHTML=P.map(slot).join('')+Array(slper-P.length).fill('<li class="slot nodata" aria-hidden="true"><span class="slb">No data</span></li>').join('');
+ $('slcount').textContent=sno(S.length)+' saves';$('slpn').textContent='Page '+(slpage+1)+' / '+pages;$('slpg').hidden=pages<2;$('slprev').disabled=!slpage;$('slnext').disabled=slpage>=pages-1};
+const slGo=d=>{const n=slpage+d;if(n<0||n*slper>=saveItems().length)return;slpage=n;renderSlots()};let qshow=3,bxshow=4;
 const party=w=>'<span class="spp" role="img" aria-label="'+(w?'KUMKOON과 ENEE':'KUMKOON')+'"><span>'+px('P1','')+'</span>'+(w?'<span class="e">'+px('P2','')+'</span>':'')+'</span>';
 const sHref=x=>'#'+x.t+'-'+esc(x.o.id);
 const sCid=x=>x.t==='tennis'?pid('log','tennis-'+x.o.id):x.t==='place'?pid('place',x.o.id):pid('log',x.o.id);
@@ -1203,9 +1243,8 @@ const renderSave=()=>{const S=saveItems();
  $('svcount').textContent=S.length?sno(S.length)+' saves':'';
  $('svgrid').innerHTML=S.slice(0,SVHOME).map((x,i)=>svCard(x,i===0)).join('');
  $('svmore').textContent='모든 세이브 보기 ('+S.length+')';
- const M=[];S.forEach(x=>{const k=(x.d||'').slice(0,7)||'날짜 없음';let g=M.find(m=>m.k===k);if(!g)M.push(g={k,a:[]});g.a.push(x)});
- $('svarch').innerHTML=M.map(g=>'<h3 class="svmo">'+esc(g.k.replace('-','.'))+'<span>'+sno(g.a.length)+' saves</span></h3><ol class="svgrid svall">'+g.a.map(x=>svCard(x,false)).join('')+'</ol>').join('')||'<p class="empty">첫 세이브를 기다리는 중이에요.</p>';
- $('svgrid').hidden=!S.length;$('svmore').hidden=S.length<=SVHOME;$('svempty').hidden=!!S.length;
+ renderSlots();
+ $('svgrid').hidden=!S.length;$('svmore').hidden=!S.length;$('svempty').hidden=!!S.length;
  wireStrips()};
 const latestAch=()=>[...(D.achievements||[])].map((a,i)=>({...a,i})).sort((p,q)=>d10(q.date).localeCompare(d10(p.date))||q.i-p.i)[0];
 const renderStatus=()=>{const S=saveItems(),Q=D.quests||[],A=D.achievements||[],a=latestAch();
@@ -1370,6 +1409,11 @@ $('kplay').addEventListener('click',()=>{if(!on)toggle()});$('kpause').addEventL
 const mmss=t=>{t=Math.max(0,t|0);return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
 setInterval(()=>{if(!ytReady||!yt||!yt.getDuration)return;const d=yt.getDuration()||0,c=yt.getCurrentTime()||0;$('tcur').textContent=mmss(c);$('tdur').textContent=mmss(d)},500);
 $('npn').addEventListener('click',next);
+$('slprev').innerHTML=CHL;$('slnext').innerHTML=CHR;
+$('slprev').addEventListener('click',()=>slGo(-1));$('slnext').addEventListener('click',()=>slGo(1));
+addEventListener('keydown',e=>{if(room!=='saves'||dlg.open||e.altKey||e.metaKey||e.ctrlKey||(e.target.closest&&e.target.closest('input,textarea,select')))return;if(e.key==='ArrowLeft'){slGo(-1)}else if(e.key==='ArrowRight'){slGo(1)}});
+{let sx=0,sy=0;const L=$('slots');L.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});L.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5)slGo(dx<0?1:-1)},{passive:true})}
+{let rt=0;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(room==='saves'&&slotPer()!==slper)renderSlots(true)},150)})}
 document.addEventListener('click',e=>{
  const b=e.target.closest('[data-song]');
  if(b){if(b.dataset.song==='pl'){const i=+b.dataset.i;playSong(D.playlist[i],{src:'pl',i})}else{const L=D.logs.find(l=>String(l.id)===b.dataset.id);if(L){const s={title:L.song_title,artist:'',link:L.song_link};playSong(s,{src:'log',song:s})}}return}
@@ -1497,7 +1541,7 @@ const openPlace=id=>{
 if('IntersectionObserver'in window)new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();initMap()}},{rootMargin:'400px'}).observe($('map'));else initMap();
 
 /* Rooms: Save Point (all saves), Map, Rally and Party open as their own screens behind the dungeon transition. The home is the title, the log feed and the BGM deck. */
-const ROOMS={saves:['All saves','Save Point'],arena:['Tennis court','Arena'],map:['World map','Map'],bgm:['Sound room','BGM'],party:['Status','Party']},RA={about:'party',rally:'arena',tennis:'arena',playlist:'bgm'};
+const ROOMS={saves:['Load game','Save Point'],arena:['Tennis court','Arena'],map:['World map','Map'],bgm:['Sound room','BGM'],party:['Status','Party']},RA={about:'party',rally:'arena',tennis:'arena',playlist:'bgm'};
 const DLGH=/^#(log|quest|place|tennis)-/;
 const roomOf=h=>{h=String(h||'').replace(/^#/,'');return ROOMS[h]?h:RA[h]||''};
 let room='',homeY=0,routed=false,pendSub='',onRoom=()=>{};
@@ -1505,7 +1549,7 @@ const applyRoom=r=>{
  document.body.classList.toggle('inroom',!!r);
  document.querySelectorAll('.room').forEach(x=>x.classList.toggle('on',x.dataset.room===r));
  document.querySelectorAll('.car[data-n]').forEach(c=>c._upd&&c._upd());
- if(r){scrollTo(0,0);if(r==='map'){initMap();if(LM)LM.invalidateSize()}const h=document.querySelector('#'+r+' h2');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}
+ if(r){scrollTo(0,0);if(r==='saves')renderSlots(true);if(r==='map'){initMap();if(LM)LM.invalidateSize()}const h=document.querySelector('#'+r+' h2');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}
   const sub=location.hash.slice(1);pendSub=sub&&sub!==r&&RA[sub]===r&&$(sub)?sub:'';if(pendSub)$(pendSub).scrollIntoView({block:'start'})}
  else{pendSub='';renderWorld();badges();scrollTo(0,homeY)}
 };
@@ -1683,7 +1727,7 @@ const mark=id=>{A.forEach(a=>{const on=a.getAttribute('href')==='#'+id;if(on)a.s
 A.forEach(a=>a.addEventListener('click',()=>{hold=Date.now()+1200;hud.classList.remove('up')}));
 const secs=A.map(a=>document.getElementById(a.getAttribute('href').slice(1))).filter(Boolean),vis=new Set();let now='';
 const io='IntersectionObserver'in window?new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?vis.add(e.target.id):vis.delete(e.target.id));const id=(secs.find(x=>vis.has(x.id))||{}).id||'';if(id!==now){now=id;if(!room)mark(id)}},{rootMargin:'-40% 0px -55% 0px'}):null;
-onRoom=()=>mark(room==='saves'?'save':room||now);onRoom();
+onRoom=()=>mark(room||now);onRoom();
 io&&secs.forEach(x=>io.observe(x));
 let ly=scrollY;
 addEventListener('scroll',()=>{const y=scrollY,d=y-ly;if(Math.abs(d)<8)return;ly=y;
