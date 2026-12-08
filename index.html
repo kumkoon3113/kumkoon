@@ -16,7 +16,7 @@
    PICTURE the seasonal rooftop title scene; photos lead each log card
    COLOUR Seongsu concrete greys, charcoal ink, red-brick accent, a small optic-yellow ball
    TYPE Archivo condensed with Black Han Sans for titles, IBM Plex Sans KR for text, Silkscreen for pixel bits
-   LAYOUT menu bar; title screen; status window; save point (logs and tennis entries as save slots); quest board; mystery boxes; world entrances; BGM deck; rooms (Tennis, Map, Party) open behind the dungeon wipe; fixed BGM bar */
+   LAYOUT menu bar; title screen; status window; save point (logs and tennis entries as save slots); quest board; mystery boxes; world entrances; BGM deck; rooms (Arena, Map, Party) open behind the dungeon wipe; fixed BGM bar */
 :root{color-scheme:light dark;--bg:light-dark(#ecebe8,#1b1b1a);--ink:light-dark(#26272b,#e8e6e1);--mut:light-dark(#62615c,#a3a19b);--line:light-dark(#d5d3ce,#34332f);--field:light-dark(#c9c7c2,#2a2a28);--card:light-dark(#f5f4f1,#242422);--brick:light-dark(#a8533c,#c97a62);--deep:light-dark(#2e2f33,#111112);--ball:#dde86b;--disp:'Archivo','Black Han Sans',sans-serif;--pix:'Silkscreen',monospace;--hud:56px;--npb:68px}
 @media(max-width:960px){:root{--hud:52px}}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -110,7 +110,7 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
 <nav class="mbar" id="mbar" aria-label="주요 메뉴">
   <div class="wrap">
     <a class="logo" href="#top"><span id="lav" aria-hidden="true"></span><span class="lgt">KUMKOON</span></a>
-    <div class="links" id="links"><a href="#save">Save</a><a href="#tennis" data-room="tennis">Tennis</a><a href="#map" data-room="map">Map</a><a href="#playlist">BGM</a><a href="#party" data-room="party">Party</a></div>
+    <div class="links" id="links"><a href="#save">Save</a><a href="#arena" data-room="arena">Arena</a><a href="#map" data-room="map">Map</a><a href="#playlist">BGM</a><a href="#party" data-room="party">Party</a></div>
   </div>
 </nav>
 <header class="hero ttl" id="top">
@@ -611,7 +611,8 @@ a.stach::after{content:"";position:absolute;inset:0;background:linear-gradient(1
 .tnotes{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px}
 .tnotes span{display:inline-flex;gap:6px}
 .tnotes b{font:400 10px/1.6 var(--pix);color:var(--brick)}
-.tnotes span.fx b{color:var(--mut)}
+.tnotes span.tw b{color:var(--mut)}
+.aico{display:inline-block;width:.72em;height:.72em;margin-right:.16em;vertical-align:-.02em}.aico svg{width:100%;height:100%;display:block}
 .sb{display:grid;background:#1d1d20;color:#f2f1ee;border-radius:6px;overflow:hidden;max-width:520px}
 .sbr{display:grid;grid-template-columns:16px minmax(0,1fr) repeat(var(--n),34px);align-items:center;gap:0;min-height:36px;border-bottom:1px solid #2e2f33}
 .sbr:last-child{border-bottom:0}
@@ -649,13 +650,13 @@ a.stach::after{content:"";position:absolute;inset:0;background:linear-gradient(1
 @keyframes pop{to{opacity:0;transform:translate(-50%,-190%)}}
 @media(max-width:860px){.rg{grid-template-columns:minmax(0,1fr);grid-template-areas:"t" "g" "x";grid-template-rows:auto}.rgw{margin-top:24px}.rly .sub,.tips{max-width:56ch}}
 </style>
-<div class="room" id="tennis" data-room="tennis">
+<div class="room" id="arena" data-room="arena">
 <section class="band tns">
   <div class="wrap">
     <div class="rbar"><button class="rexit" type="button" data-exit><span class="rcur"></span>돌아가기</button></div>
     <div class="shead">
-      <h2>Tennis</h2>
-      <p class="sub">코트 위의 일기장. 경기 스코어, 레슨에서 배운 것, 연습하며 느낀 걸 남겨요. 아래에서 ENEE와 랠리도 할 수 있어요.</p>
+      <h2><span class="aico" aria-hidden="true"></span>Arena</h2>
+      <p class="sub">테니스 코트. 경기와 대회 전적, 레슨에서 익힌 스킬, 연습 기록이 쌓여요. 아래에서 ENEE와 랠리도 할 수 있어요.</p>
     </div>
     <div class="tstats" id="tstats" hidden></div>
     <div class="tfil" id="tfil" role="group" aria-label="테니스 일지 종류" hidden></div>
@@ -856,6 +857,7 @@ const PX={
  cup:['..b.b...','.b.b....','kkkkkk..','kyyyykkk','kyyyyk.k','kyyyykkk','.kkkk...','kkkkkkk.'],
  pin:['..kkkk..','.kbbbbk.','kbbyybbk','kbbyybbk','.kbbbbk.','..kbbk..','...kk...','........'],
  pad:['........','.kkkkkk.','kkbkkkyk','kbbbkykk','kkbkkkyk','kkkkkkkk','kk....kk','........'],
+ racket:['.kkk..yy','kwowk.yy','kowok...','kwowk...','.kkkk...','....bb..','.....bb.','......kk'],
  ball:['..yyyy..','.ykyyyy.','yykyyyyy','ykyyyyky','yyyyyyky','yyyyykyy','.yyyyyy.','..yyyy..'],
  disc:['..kkkk..','.kkkkkk.','kkkyykkk','kkybbykk','kkybbykk','kkkyykkk','.kkkkkk.','..kkkk..'],
  film:['.kbkbkbk','kbkbkbk.','kkkkkkkk','kwwwwwwk','kwwwwwwk','kwwwwwwk','kkkkkkkk','........'],
@@ -942,7 +944,7 @@ const scoreboard=T=>{const S=sets(T.score);if(!S.length)return T.score?'<p class
  const us=['KUMKOON',T.partner].filter(Boolean).join(' / '),them=T.opponent||'상대';
  const row=(nm,me,w)=>'<div class="sbr"><span class="sw" aria-hidden="true">'+(w?'▶':'')+'</span><span class="nm">'+esc(nm)+'</span>'+S.map(s=>{const a=me?s[0]:s[1],b=me?s[1]:s[0];return '<span class="st2'+(a>b?' w':'')+'">'+a+(s[2]&&a<b?'<sup>'+esc(s[2])+'</sup>':'')+'</span>'}).join('')+'</div>';
  return '<div class="sb" style="--n:'+S.length+'" role="img" aria-label="'+esc(us+' 대 '+them+', '+T.score)+'">'+row(us,1,T.result==='win')+row(them,0,T.result==='loss')+'</div>'};
-const tnotes=t=>(t.good||t.fix)?'<div class="tnotes">'+(t.good?'<span><b>Good</b>'+esc(t.good)+'</span>':'')+(t.fix?'<span class="fx"><b>Next</b>'+esc(t.fix)+'</span>':'')+'</div>':'';
+const tnotes=t=>(t.good||t.fix)?'<div class="tnotes">'+(t.good?'<span><b>Skill Up</b>'+esc(t.good)+'</span>':'')+(t.fix?'<span class="tw"><b>Weak Point</b>'+esc(t.fix)+'</span>':'')+'</div>':'';
 const tmetaH=t=>{const k=t.kind||'match';return '<span class="tk2 '+k+'">'+tkd(k)[0]+'</span>'+(TR[t.result]?'<span class="tres r-'+t.result+'">'+TR[t.result]+'</span>':'')};
 const renderTStats=show=>{
  const T=D.tennis||[],el=$('tstats');el.hidden=!(show&&T.length);if(el.hidden)return;
@@ -1012,7 +1014,7 @@ const renderBoxes=()=>{const B=[...(D.mystery||[])].map((b,i)=>({...b,i})).sort(
  $('boxmore').hidden=B.length<=bxshow};
 const renderWorld=()=>{let best=0;try{best=+localStorage.getItem('kk-rally-best')||0}catch(e){}
  const T=D.tennis||[],P=(D.places||[]).slice().sort((a,b)=>(d10(b.id)||d10(b.date)).localeCompare(d10(a.id)||d10(a.date))),A=D.achievements||[];
- const W=[['tennis','ball','Tennis','코트 위의 일기장과 Rally','일지 '+T.length+'개'+(T[0]?', 최근 '+T[0].title:'')+'. Rally 최고 '+sno(best)+'.'],
+ const W=[['arena','racket','Arena','테니스 코트: 전적, 스킬, Rally','일지 '+T.length+'개'+(T[0]?', 최근 '+T[0].title:'')+'. Rally 최고 '+sno(best)+'.'],
   ['map','pin','Map','다녀온 곳으로 워프','장소 '+P.length+'곳'+(P[0]?', 최근 '+P[0].title:'')+'.'],
   ['party','P1','Party','주인공과 파티원, 업적 진열장','파티원 2명, 업적 '+A.length+'개.']];
  $('wtiles').innerHTML=W.map(w=>'<a class="wt" href="#'+w[0]+'" data-room="'+w[0]+'"><span class="wti">'+pxc(PX[w[1]],'','')+'</span><span class="wtk">'+w[2]+'</span><b>'+w[3]+'</b><small>'+esc(w[4])+'</small><span class="wgo">'+pxc(CUR,'','')+'입장</span></a>').join('')};
@@ -1252,7 +1254,7 @@ const openPlace=id=>{
 if('IntersectionObserver'in window)new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();initMap()}},{rootMargin:'400px'}).observe($('map'));else initMap();
 
 /* Rooms: Map, Rally and Party open as their own screens behind the dungeon transition. The home is the title, the log feed and the BGM deck. */
-const ROOMS={tennis:['Court','Tennis'],map:['World map','Map'],party:['Status','Party']},RA={about:'party',rally:'tennis'};
+const ROOMS={arena:['Tennis court','Arena'],map:['World map','Map'],party:['Status','Party']},RA={about:'party',rally:'arena',tennis:'arena'};
 const DLGH=/^#(log|quest|place|tennis)-/;
 const roomOf=h=>{h=String(h||'').replace(/^#/,'');return ROOMS[h]?h:RA[h]||''};
 let room='',homeY=0,routed=false,pendSub='',onRoom=()=>{};
@@ -1285,6 +1287,7 @@ document.addEventListener('click',e=>{
  if(room&&!DLGH.test(h)){e.preventDefault();const id=h.slice(1);leaveRoom(()=>{const t=id&&id!=='top'?$(id):null;if(t)t.scrollIntoView({block:'start'});else scrollTo(0,0)})}
 });
 document.querySelectorAll('.rcur').forEach(x=>x.innerHTML=pxc(CUR,'',''));
+document.querySelectorAll('.aico').forEach(x=>x.innerHTML=pxc(PX.racket,'',''));
 
 /* Players and comments: a Google Sheet ledger behind an Apps Script web app (address set in About) */
 const LG=()=>String((D.about||{}).ledger||'').trim();
