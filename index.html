@@ -111,6 +111,33 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
 @media(max-width:600px){.shead{flex-direction:column;align-items:flex-start}.shead .sub{flex:none}.albums{gap:12px 10px}.alc{margin:6px 6px 0 0;box-shadow:3px -3px 0 -1px var(--bg),3px -3px 0 0 var(--line),6px -6px 0 -1px var(--bg),6px -6px 0 0 var(--line)}.alb{gap:8px}.alb b{font-size:14px;line-height:1.25}.alb small{font-size:12px}}
 @media(max-width:480px){.ci b{font-size:15px}.meta{font-size:13px}}
 </style>
+<style>
+.ach{background:var(--deep);color:#f2f1ee;padding:clamp(24px,3vw,36px) max(5vw,16px) clamp(18px,2.4vw,28px)}
+.achh{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin-bottom:16px}
+.achh h2{font-size:clamp(28px,3.4vw,40px);color:#f2f1ee}
+.achh span{font:400 12px/1 var(--pix);color:var(--ball)}
+.achh p{margin:0;font-size:14px;color:#a9a7a1}
+.wins{list-style:none;margin:0 calc(-1 * max(5vw,16px));padding:6px max(5vw,16px) 12px;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:#45464b transparent}
+.wins li{position:relative;flex:0 0 clamp(250px,25vw,300px);scroll-snap-align:start;display:grid;grid-template-columns:56px minmax(0,1fr);gap:4px 14px;align-content:center;background:#26272b;border-radius:10px;padding:16px;box-shadow:inset 0 0 0 1px #45464b;overflow:hidden}
+.wb{grid-row:1/5;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:#f4f3f0;box-shadow:0 0 0 3px var(--ball),0 0 16px rgba(221,232,107,.35)}
+.wb svg{width:30px;height:30px}.wb .pk{fill:#26272b}
+.wu{font:400 10px/1 var(--pix);color:var(--ball)}
+.wins b{font-size:15px;line-height:1.35;color:#f2f1ee}
+.wins .wn{font-size:13px;color:#a9a7a1;line-height:1.4}
+.nt{position:absolute;right:10px;top:10px;font:400 10px/1 var(--pix);background:#e5484d;color:#fff;padding:4px 6px;border-radius:3px}
+.wins li.new::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.14) 50%,transparent 65%);transform:translateX(-100%);animation:shine 1.6s .5s ease-out 1;pointer-events:none}
+@keyframes shine{to{transform:translateX(100%)}}
+.wempty{margin:0;color:#a9a7a1;font-size:14px}
+.wins li.new b{padding-right:34px}
+</style>
+<section class="ach" id="wins" aria-labelledby="wh">
+  <div class="wrap">
+    <div class="achh"><h2 id="wh">Achievements</h2><span id="wcount"></span><p>대단하진 않지만 기억하고 싶은 사소한 업적들.</p></div>
+    <ul class="wins" id="winlist"></ul>
+    <p class="wempty" id="wempty" hidden>첫 업적을 기다리는 중이에요.</p>
+  </div>
+</section>
+
 <section class="band" id="log">
   <div class="wrap">
     <p class="demo" id="demo" hidden>미리보기라 예시 내용이 들어 있어요. kumkoon.com에는 직접 올린 내용만 보여요.</p>
@@ -467,9 +494,6 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
 .pc.p2{background:var(--deep);color:#f2f1ee;outline:3px solid var(--ball);outline-offset:-3px}
 .pc.p2 .por{background:var(--ball)}
 .pc.p2 .pl1{color:var(--ball)}.pc.p2 .cls{color:#b5b3ad}
-.hearts{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:12px;font-size:13px;color:#d2d0ca}
-.hearts svg{width:18px;height:18px}
-.hearts span{margin-left:6px}
 .npcs{margin-top:12px;border:2px dashed color-mix(in srgb,var(--ink) 35%,transparent);border-radius:6px;padding:18px 20px;display:flex;align-items:center;flex-wrap:wrap;gap:12px 24px}
 .sil{display:flex;gap:10px}.sil svg{width:40px;height:40px}
 .npcs b{display:block}.npcs span{font-size:13px;color:var(--mut)}
@@ -477,12 +501,7 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
 @media(max-width:440px){.pc{padding:16px;gap:12px 16px;align-items:start}.por{width:84px;height:84px}.por svg{width:64px;height:64px}.pc b{font-size:20px;margin-top:6px}.pc p{font-size:14px}}
 </style>
 <style>
-.wins{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.wins li{background:var(--card);border-radius:6px;padding:16px;display:grid;grid-template-columns:40px minmax(0,1fr);gap:2px 14px;align-content:start}
-.wins svg{width:40px;height:40px;grid-row:1/4}
-.wins b{font-size:16px;line-height:1.35}
-.wins .wd{font:400 13px/1.4 var(--pix);color:var(--brick)}
-.wins .wn{font-size:14px;color:var(--mut)}
+
 .pk{fill:var(--ink)}.py{fill:#dde86b}.pb{fill:var(--brick)}.pr{fill:#e5484d}.pg{fill:var(--mut)}.ps{fill:#f1c9a5}.ph{fill:#2b2320}.pm{fill:#c0605a}.pw{fill:#f4f3f0}.po{fill:#6b6a65}.pc0{fill:#26272b}.pe{fill:#26272b}.pq{fill:#f2a0a0}.pn{fill:#5a3a2e}.pv{fill:#ec7c96}.pz{fill:#cfdbe6}
 @media(max-width:700px){.wins{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -493,17 +512,25 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
 .ab{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:20px 64px;align-items:start}
 .ab h3{margin:0 0 12px;font-size:clamp(20px,2.4vw,26px);line-height:1.35}
 .ab p{margin:0;font-size:17px;max-width:58ch;white-space:pre-line}
-.ig{display:inline-block;margin-top:16px;font-weight:500}
+.sns{display:flex;flex-wrap:wrap;gap:10px}
+.ab .sns{margin-top:18px}
+.snsl{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:5px 16px 5px 5px;border-radius:999px;background:#3a3b40;color:#f2f1ee;text-decoration:none}
+.ab .snsl{background:var(--deep)}
+.snsl:hover{background:#45464b}
+.sic{width:38px;height:38px;border-radius:50%;background:#26272b;display:grid;place-items:center}
+.sic svg{width:20px;height:20px}.sic .pk{fill:#26272b}
+.snsl small{display:block;font:400 10px/1 var(--pix);color:var(--ball);margin-bottom:3px}
+.snsl b{display:block;font-size:14px;line-height:1.2}
 @media(max-width:760px){.ab{grid-template-columns:minmax(0,1fr)}}
 .foot{background:var(--deep);color:#d2d0ca;font-size:14px;padding-block:28px}
-.fw{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
+.fw{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px}
 .fw a{color:#f2f1ee}
 </style>
 <section class="band about" id="about">
   <div class="wrap">
     <div class="ab">
       <h2>About</h2>
-      <div><h3 id="ahead"></h3><p id="abody"></p><a class="ig" id="aig" hidden></a></div>
+      <div><h3 id="ahead"></h3><p id="abody"></p><div class="sns" id="aig" hidden></div></div>
     </div>
     <div class="blk" id="party">
       <div class="shead">
@@ -513,18 +540,10 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
       <div class="pt" id="pt"></div>
       <div class="npcs"><div class="sil" id="sil"></div><div><b>동료 자리</b><span>아직 비어 있어요. 새로운 사람이 등장하면 도트 초상화와 함께 여기에 합류해요.</span></div></div>
     </div>
-    <div class="blk" id="wins">
-      <div class="shead">
-        <h3 class="h3">Achievements</h3>
-        <p class="sub">대단하진 않지만 기억하고 싶은 사소한 업적들.</p>
-      </div>
-      <ul class="wins" id="winlist"></ul>
-      <p class="empty" id="wempty" hidden>첫 업적을 기다리는 중이에요.</p>
-    </div>
   </div>
 </section>
 <footer class="foot band">
-  <div class="wrap fw"><span>© 2026 KUMKOON</span><span class="ctr" id="ctr" hidden></span><span id="fig"></span></div>
+  <div class="wrap fw"><span>© 2026 KUMKOON</span><span class="ctr" id="ctr" hidden></span><span class="sns" id="fig"></span></div>
 </footer>
 
 <style>
@@ -631,6 +650,7 @@ const PX={
  film:['.kbkbkbk','kbkbkbk.','kkkkkkkk','kwwwwwwk','kwwwwwwk','kwwwwwwk','kkkkkkkk','........'],
  book:['.kkkkkk.','kbbbbbwk','kbbbbbwk','kbyybbwk','kbbbbbwk','kbbbbbwk','kkkkkkkk','........'],
  tv:['..k..k..','...kk...','kkkkkkkk','kllllllk','kllllllk','kllllllk','kkkkkkkk','.k....k.'],
+cam:['.ww.....','wwwwwwww','wwwkkwww','wwkyykww','wwkyykww','wwwkkwww','wwwwwwww','........'],
  box:['....y..y....','.....yy.....','kkkkkyykkkkk','kkkkkyykkkkk','.oooooooooo.','.oooowwoooo.','.ooowoowooo.','.oooooowooo.','.ooooowoooo.','.oooooooooo.','.ooooowoooo.','.oooooooooo.'],
  star:['...yy...','...yy...','yyyyyyyy','.yyyyyy.','..yyyy..','.yyyyyy.','.yy..yy.','yy....yy'],
  coin:['..yyyy..','.yyyyyy.','yyyycyyy','yyyycyyy','yyyycyyy','yyyycyyy','.yyyyyy.','..yyyy..'],
@@ -729,20 +749,22 @@ const renderSongs=()=>{
  markOn();
 };
 const renderParty=()=>{
- const n=D.logs.filter(l=>l.with_enee).length,t=D.logs.length;
- const hearts=t?D.logs.slice(0,12).map(l=>px(l.with_enee?'heart':'heartg','')).join('')+'<span>함께한 기록 '+n+' / '+t+'</span>':px('heart','')+'<span>첫 기록부터 함께해요</span>';
  $('pt').innerHTML='<div class="pc p1"><div class="por">'+px('P1','KUMKOON 도트 초상화')+'</div><div><span class="pl1">Player 1</span><b>KUMKOON</b><span class="cls">Lv.313 (ISTP)</span><p>이곳의 주인공. 테니스, 음악, 게임, 영화를 두루 좋아하는 40대. 레벨업보다 경험치 쌓는 재미로 플레이 중이다.</p></div></div>'
-  +'<div class="pc p2"><div class="por">'+px('P2','ENEE 도트 초상화')+'</div><div><span class="pl1">Player 2</span><b>ENEE</b><span class="cls">Lv.?? (ESFJ)</span><p>주인공의 짝꿍. 따뜻하고 착한 마음씨의 플레이어지만, 주인공에게만은 매우 엄격하다. 버그가 아니라 원래 그런 설정이다. 테니스를 매우 사랑한다.</p><div class="hearts">'+hearts+'</div></div></div>';
+  +'<div class="pc p2"><div class="por">'+px('P2','ENEE 도트 초상화')+'</div><div><span class="pl1">Player 2</span><b>ENEE</b><span class="cls">Lv.?? (ESFJ)</span><p>주인공의 짝꿍. 따뜻하고 착한 마음씨의 플레이어지만, 주인공에게만은 매우 엄격하다. 버그가 아니라 원래 그런 설정이다. 테니스를 매우 사랑한다.</p></div></div>';
 };
 const renderWins=()=>{
- const W=D.achievements||[];
- $('winlist').innerHTML=W.map(w=>'<li>'+px(PX[w.icon]?w.icon:'trophy','')+'<b>'+esc(w.title)+'</b>'+(w.date?'<span class="wd">'+esc(fmt(w.date))+'</span>':'')+(w.note?'<span class="wn">'+esc(w.note)+'</span>':'')+'</li>').join('');
+ const W=[...(D.achievements||[])].reverse();
+ $('winlist').innerHTML=W.map((w,i)=>'<li'+(i===0?' class="new"':'')+'><span class="wb">'+px(PX[w.icon]?w.icon:'trophy','')+'</span><span class="wu">Unlocked'+(w.date?' '+esc(fmt(w.date)):'')+'</span><b>'+esc(w.title)+'</b>'+(w.note?'<span class="wn">'+esc(w.note)+'</span>':'')+(i===0?'<span class="nt">New</span>':'')+'</li>').join('');
+ $('wcount').textContent=W.length?String(W.length).padStart(2,'0')+' unlocked':'';
  $('winlist').hidden=!W.length;$('wempty').hidden=!!W.length;
 };
 const renderAbout=()=>{
- const a=D.about||{},ig=String(a.instagram||'').replace(/^@/,'').trim();
+ const a=D.about||{},clean_=v=>String(v||'').replace(/^@/,'').trim();
+ const ig=clean_(a.instagram),tn=a.tennis!==undefined?clean_(a.tennis):'life.in.the.court';
  $('ahead').textContent=a.headline||'';$('abody').textContent=a.body||'';
- if(ig){const url='https://www.instagram.com/'+encodeURIComponent(ig)+'/';$('aig').hidden=false;$('aig').href=url;$('aig').textContent='Instagram @'+ig;$('fig').innerHTML='<a href="'+esc(url)+'">@'+esc(ig)+'</a>'}else{$('aig').hidden=true;$('fig').textContent=''}
+ const L=[ig&&['Instagram',ig,'cam'],tn&&['Tennis',tn,'ball']].filter(Boolean);
+ const h=L.map(x=>'<a class="snsl" href="https://www.instagram.com/'+encodeURIComponent(x[1])+'/" target="_blank" rel="noopener"><span class="sic">'+px(x[2],'')+'</span><span><small>'+x[0]+'</small><b>@'+esc(x[1])+'</b></span></a>').join('');
+ $('aig').innerHTML=h;$('aig').hidden=!L.length;$('fig').innerHTML=h;
 };
 const dlg=$('dlg');
 const openLog=id=>{
