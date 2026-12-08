@@ -93,6 +93,13 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
 .tmenu button:hover .tc,.tmenu button:focus-visible .tc{opacity:1}
 .tmenu button:hover,.tmenu button:focus-visible{outline:none;background:rgba(255,255,255,.08)}
 .tmenu b{font:400 13px/1 var(--pix);color:var(--ball)}
+/* close key on the menu window's corner */
+.tmenu{position:relative}
+.tmxl{position:absolute;top:-16px;right:-16px}
+.tmenu .tmx{display:grid;grid-template-columns:1fr;gap:0;place-items:center;width:44px;height:44px;min-height:0;padding:0;border-radius:50%;background:#26272b;color:var(--ball);box-shadow:0 0 0 3px #d2d0ca,0 4px 0 3px #0b0b0c;cursor:pointer}
+.tmenu .tmx svg{width:18px;height:18px}
+.tmenu .tmx:hover,.tmenu .tmx:focus-visible{background:#111112}
+.tmenu .tmx:focus-visible{outline:3px solid var(--ball);outline-offset:3px}
 .tmenu small{font-size:14px;color:#d2d0ca}
 .tskip{position:absolute;right:max(5vw,16px);bottom:20px;z-index:3;background:rgba(12,12,14,.6);border:1px solid #55565b;color:#d2d0ca;border-radius:999px;font:400 12px/1 var(--pix);padding:0 18px;min-height:44px}
 @media(prefers-reduced-motion:reduce){.tttl{animation:none}}
@@ -134,6 +141,7 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
         <li id="tmq" hidden><button type="button" data-go="quest"><span class="tc"></span><b>Quest</b><small>진행 중인 퀘스트</small></button></li>
         <li><button type="button" data-go="bgm"><span class="tc"></span><b>BGM</b><small>붐박스로 가기</small></button></li>
         <li><button type="button" data-go="pro"><span class="tc"></span><b>Prologue</b><small>오프닝 다시 보기</small></button></li>
+        <li class="tmxl"><button class="tmx" id="tmx" type="button" aria-label="메뉴 닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="square"/></svg></button></li>
       </ul>
     </div>
   </div>
@@ -1785,6 +1793,10 @@ addEventListener('keydown',e=>{if(phase==='pro'&&!(e.target.closest&&e.target.cl
 const menu=$('tmenu'),ps=$('pstart');
 menu.querySelectorAll('.tc').forEach(e=>e.innerHTML=pxc(CUR,'',''));
 ps.addEventListener('click',()=>{ps.hidden=true;menu.hidden=false;const f=menu.querySelector('button');f&&f.focus()});
+const closeMenu=()=>{if(menu.hidden)return false;menu.hidden=true;ps.hidden=false;return true};
+$('tmx').addEventListener('click',()=>{closeMenu();ps.focus({preventScroll:true})});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden&&!dlg.open){closeMenu();ps.focus({preventScroll:true})}});
+document.querySelector('a.logo').addEventListener('click',e=>{const was=closeMenu();if(!room){e.preventDefault();if(location.hash&&location.hash!=='#top')history.pushState(null,'',location.pathname+location.search);scrollTo({top:0,behavior:was||RMq()?'auto':'smooth'})}});
 menu.addEventListener('keydown',e=>{const b=[...menu.querySelectorAll('button')].filter(x=>x.offsetParent),i=b.indexOf(document.activeElement);if(e.key==='ArrowDown'){e.preventDefault();b[(i+1)%b.length].focus()}else if(e.key==='ArrowUp'){e.preventDefault();b[(i-1+b.length)%b.length].focus()}});
 menu.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;const go=b.dataset.go,sm={behavior:RMq()?'auto':'smooth'};
  if(go==='new')enterRoom('party');
