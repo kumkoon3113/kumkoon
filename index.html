@@ -223,14 +223,7 @@ a.stach::after{content:"";position:absolute;inset:0;background:linear-gradient(1
 @media(max-width:1000px){.stw{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.stach{grid-column:1/-1}}
 @media(max-width:600px){.stw{grid-template-columns:minmax(0,1fr);padding:14px 10px 10px}.stp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.stp h3{grid-column:1/-1}.pm{padding:6px 4px;gap:10px;grid-template-columns:38px minmax(0,1fr)}.pp{width:38px;height:38px}.pp svg{width:28px;height:28px}}
 /* save point */
-.svg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:14px;align-items:start}
-.svg.solo{grid-template-columns:minmax(0,760px)}
-.lsave{background:var(--card);border-radius:10px;outline:1px solid var(--line);outline-offset:-1px;overflow:hidden}
-.lsh{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:14px 18px 0;font-size:13px;color:var(--mut)}
 .lsl{font:400 10px/1 var(--pix);background:var(--ball);color:#26272b;padding:5px 7px;border-radius:3px}
-.sv{font:400 11px/1 var(--pix);color:var(--ink)}
-.lsh time{margin-left:auto;font:400 11px/1 var(--pix)}
-.lsf{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:14px 18px 16px}
 .load{margin-left:auto;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border-radius:4px;background:var(--deep);color:#f2f1ee;font:400 12px/1 var(--pix);text-decoration:none}
 .load svg{width:6px;height:9px}
 .load:hover{background:#3a3b40}
@@ -239,19 +232,38 @@ a.stach::after{content:"";position:absolute;inset:0;background:linear-gradient(1
 .spp svg{width:20px;height:20px}.spp .e{background:var(--ball)}
 .smeta{display:flex;flex-wrap:wrap;align-items:center;gap:5px 10px;font-size:13px;color:var(--mut)}
 .smeta time{font:400 11px/1 var(--pix)}
-.slots{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.slot{display:grid;grid-template-columns:62px minmax(0,1fr) auto;background:var(--card);border-radius:8px;overflow:hidden;outline:1px solid var(--line);outline-offset:-1px;text-decoration:none;min-height:96px}
-.slot:hover{outline:2px solid var(--ink);outline-offset:-2px}
-.sno{background:var(--deep);color:#f2f1ee;display:grid;align-content:center;justify-items:center;gap:6px;padding:10px 4px}
-.sno span{font:400 9px/1 var(--pix);color:#a9a7a1}
-.sno b{font:800 24px/1 var(--disp);font-stretch:80%}
-.sin{display:grid;align-content:center;gap:7px;padding:12px 14px;min-width:0}
-.sin>b{font-size:17px;line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.sth{position:relative;width:76px;margin:10px 10px 10px 0;border-radius:6px;overflow:hidden;background:var(--field)}
-.sth img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.sth i{position:absolute;right:4px;bottom:4px;font:400 10px/1 var(--pix);font-style:normal;background:rgba(17,17,18,.8);color:#f2f1ee;padding:3px 5px;border-radius:3px}
-@media(max-width:900px){.svg{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:560px){.lsh{padding:12px 14px 0}.fb{padding:10px 14px 0}.lsf{padding:12px 14px 14px}.cart{padding:0 14px;scroll-padding:0 14px}.cph,.car.two .cph{flex-basis:84%}.car.one .cph{aspect-ratio:4/5}.cnt{right:22px}.slot{grid-template-columns:52px minmax(0,1fr) auto}.sno b{font-size:20px}.sin{padding:10px 12px}.sin>b{font-size:16px;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.sth{width:64px}}
+@media(max-width:560px){.fb{padding:10px 14px 0}.cart{padding:0 14px;scroll-padding:0 14px}.cph,.car.two .cph{flex-basis:84%}.car.one .cph{aspect-ratio:4/5}.cnt{right:22px}}
+/* save cards: category tabs, photos scroll on the card, 8-bit covers when there are no photos */
+.svtab button{display:inline-flex;align-items:center;background:var(--card)}
+.svtab small{font:400 10px/1 var(--pix);color:var(--mut);margin-left:7px}
+.svtab button[aria-pressed=true] small{color:var(--ball)}
+.svgrid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;grid-auto-flow:dense}
+.svc{display:flex;flex-direction:column;background:var(--card);border-radius:10px;overflow:hidden;outline:1px solid var(--line);outline-offset:-1px}
+.svc.first{grid-column:span 2;grid-row:span 2}
+.svcov{position:relative;aspect-ratio:4/3;background:var(--field);overflow:hidden;flex:none}
+.svc.first .svcov{aspect-ratio:auto;flex:1 1 auto;min-height:320px}
+.svpx{position:absolute;inset:0;display:block}.svpx svg{width:100%;height:100%;display:block}
+.svno{position:absolute;left:10px;top:10px;font:400 10px/1 var(--pix);background:rgba(17,17,18,.82);color:#f2f1ee;padding:5px 7px;border-radius:3px;pointer-events:none}
+.svsc{position:absolute;left:10px;bottom:10px;display:inline-flex;align-items:center;gap:8px;font:700 14px/1 'Archivo',sans-serif;letter-spacing:.02em;background:rgba(17,17,18,.85);color:#f2f1ee;padding:6px 9px;border-radius:4px;pointer-events:none}
+.svsc b{font:400 11px/1 var(--pix);color:var(--ball)}.svsc b.r-loss{color:#f2a0a0}.svsc b.r-draw{color:#c4c2bc}
+.svcov .car{position:absolute;inset:0;margin:0}
+.svcov .cart{height:100%;padding:0;scroll-padding:0;gap:3px}
+.svcov .cart::after{display:none}
+.svcov .car .cph{flex:0 0 auto;height:100%;width:auto;aspect-ratio:4/5;border-radius:0}
+.svcov .car.one .cph{width:100%;aspect-ratio:auto}
+.svcov .car.two .cph{flex-basis:auto}
+.svcov .cnt{right:10px;top:10px}
+.svcov .cprev{left:10px}.svcov .cnext{right:10px}
+.svt{display:grid;gap:8px;padding:14px 16px 16px;align-content:start}
+.svh{text-decoration:none}
+.svh h3{margin:0;font:800 clamp(19px,1.8vw,22px)/1.25 var(--disp);font-stretch:80%}
+.svh:hover h3{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+.svc.first .svh h3{font-size:clamp(23px,2.6vw,30px)}
+.svx{margin:0;font-size:15px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.svc.first .svx{-webkit-line-clamp:3;font-size:16px}
+.svf{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:4px}
+@media(max-width:1000px){.svgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.svc.first{grid-row:auto}.svc.first .svcov{flex:none;aspect-ratio:16/10;min-height:0}}
+@media(max-width:600px){.tfil.svtab{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1*max(5vw,16px));padding-inline:max(5vw,16px)}.svtab::-webkit-scrollbar{display:none}.svtab button{flex:none}.svgrid{grid-template-columns:minmax(0,1fr)}.svc.first{grid-column:auto}.svc.first .svcov{aspect-ratio:4/3}}
 /* quest board */
 .qst{background:var(--field)}
 .qcols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px clamp(20px,3vw,40px);align-items:start}
@@ -321,7 +333,9 @@ a.stach::after{content:"";position:absolute;inset:0;background:linear-gradient(1
 <section class="band hsec homeonly" id="save">
   <div class="wrap">
     <div class="hhead"><h2>Save Point</h2><span class="hk" id="svcount"></span><p class="sub">그날그날의 기록을 세이브해 두는 곳이에요. 일상, 맛집, 여행, 테니스 일지가 최근 세이브부터 쌓여요.</p></div>
-    <div class="svg" id="svg"><div id="lsave"></div><div><ol class="slots" id="slots"></ol><button class="fmore" id="svmore" type="button" hidden>이전 세이브 더 보기</button></div></div>
+    <div class="tfil svtab" id="svtab" role="group" aria-label="세이브 종류" hidden></div>
+    <ol class="svgrid" id="svgrid"></ol>
+    <button class="fmore" id="svmore" type="button" hidden>이전 세이브 더 보기</button>
     <p class="empty" id="svempty" hidden>첫 세이브를 기다리는 중이에요.</p>
   </div>
 </section>
@@ -977,29 +991,87 @@ const wireStrips=()=>{document.querySelectorAll('.car[data-n]').forEach(c=>{if(c
 /* every daily log and tennis entry is a save; numbered from the oldest */
 const saveItems=()=>{const S=[...(D.logs||[]).map(o=>({t:'log',d:d10(o.date),o})),...(D.tennis||[]).map(o=>({t:'tennis',d:d10(o.date),o}))];
  S.sort((a,b)=>a.d.localeCompare(b.d)||(a.t===b.t?0:a.t==='log'?-1:1));S.forEach((x,i)=>{x.n=i+1});return S.reverse()};
-let svshow=4,qshow=3,bxshow=4;
+let svshow=6,qshow=3,bxshow=4;
 const party=w=>'<span class="spp" role="img" aria-label="'+(w?'KUMKOON과 ENEE':'KUMKOON')+'"><span>'+px('P1','')+'</span>'+(w?'<span class="e">'+px('P2','')+'</span>':'')+'</span>';
 const sHref=x=>'#'+x.t+'-'+esc(x.o.id);
 const sCid=x=>x.t==='tennis'?pid('log','tennis-'+x.o.id):pid('log',x.o.id);
 const sPhotos=x=>{const ph=(x.o.photos||[]).filter(Boolean);return ph.length?ph:(x.o.cover?[x.o.cover]:[])};
 const sKind=x=>x.t==='log'?'<span>'+esc(tl(tof(x.o)))+'</span>':tmetaH(x.o);
-const latestSave=x=>{const o=x.o,href=sHref(x),tx=textOf(o.body),isT=x.t==='tennis',k=o.kind||'match';
- const where=isT?[k==='lesson'&&o.partner?'코치 '+o.partner:'',o.place].filter(Boolean).join(', '):'';
- return '<article class="lsave"><div class="lsh"><span class="lsl">Latest save</span><span class="sv">SAVE '+sno(x.n)+'</span>'+(x.d?'<time datetime="'+x.d+'">'+fmt(x.d)+'</time>':'')+'</div>'
-  +strip(sPhotos(x),href,o.title)
-  +'<a class="fb" href="'+href+'"><h3>'+esc(o.title)+'</h3>'+(isT&&isMatch(o)?scoreboard(o):'')+(tx?'<p class="fx">'+esc(tx)+'</p>':'')+(isT?tnotes(o):'')+'</a>'
-  +'<div class="lsf">'+party(o.with_enee)+'<span class="smeta">'+sKind(x)+(where?'<span>'+esc(where)+'</span>':'')+(isT?hearts(o.hp):'')+'<span class="cb" data-cid="'+sCid(x)+'"></span></span>'
-  +(!isT&&o.song_link?'<button class="fact song" type="button" data-song="log" data-id="'+esc(o.id)+'"><span class="pi">'+PLAYI+'</span>'+esc(o.song_title||'그날의 곡')+'</button>':'')
-  +'<a class="load" href="'+href+'">'+pxc(CUR,'','')+'불러오기</a></div></article>'};
-const slot=x=>{const o=x.o,ph=sPhotos(x),isT=x.t==='tennis';
- return '<li><a class="slot" href="'+sHref(x)+'"><span class="sno"><span>SAVE</span><b>'+sno(x.n)+'</b></span><span class="sin"><span class="smeta">'+party(o.with_enee)+(x.d?'<time datetime="'+x.d+'">'+fmt(x.d)+'</time>':'')+sKind(x)+(isT&&o.score?'<span>'+esc(o.score)+'</span>':'')+'<span class="cb" data-cid="'+sCid(x)+'"></span></span><b>'+esc(o.title)+'</b></span>'
-  +(ph.length?'<span class="sth"><img src="'+esc(ph[0])+'" alt="" loading="lazy" decoding="async">'+(ph.length>1?'<i>'+ph.length+'</i>':'')+'</span>':'<span></span>')+'</a></li>'};
-const renderSave=()=>{const S=saveItems(),rest=S.slice(1);
+/* 8-bit covers for saves without photos: one small scene per category, varied by the entry id */
+const hsh=s=>{let h=2166136261;for(const c of String(s))h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0};
+const SCN={};
+const scene=(cat,id)=>{const key=cat+'|'+id;if(SCN[key])return SCN[key];
+ const W=32,H=24,G=new Array(W*H).fill(''),h=hsh(id);let r=h||1;
+ const rnd=()=>{r^=r<<13;r^=r>>>17;r^=r<<5;return (r>>>0)/4294967296};
+ const f=(x,y,w,hh,c)=>{for(let j=Math.max(0,y);j<Math.min(H,y+hh);j++)for(let i=Math.max(0,x);i<Math.min(W,x+w);i++)G[j*W+i]=c};
+ const v=h%3,WH='#f4f3f0',INK='#26272b';
+ const stars=n=>{for(let i=0;i<n;i++)f(rnd()*W|0,rnd()*9|0,1,1,WH)};
+ if(cat==='tennis'){
+  const P=[['#3d6fa8','#2c4f78'],['#c46a3c','#9b4f2c'],['#4f8a3c','#3b6a2c']][v];
+  f(0,0,W,H,P[1]);f(2,2,28,20,P[0]);
+  f(2,2,28,1,WH);f(2,21,28,1,WH);f(2,2,1,20,WH);f(29,2,1,20,WH);
+  f(2,5,28,1,WH);f(2,18,28,1,WH);f(9,5,1,14,WH);f(22,5,1,14,WH);f(9,11,14,1,WH);
+  f(15,1,2,22,INK);f(15,0,2,1,'#6b6a65');f(15,23,2,1,'#6b6a65');
+  const bx=(h>>>3)%2?19+(h>>>5)%7:5+(h>>>5)%7,by=4+(h>>>9)%13;f(bx+1,by+1,2,2,'rgba(0,0,0,.28)');f(bx,by,2,2,'#dde86b');
+ }else if(cat==='food'){
+  const wall=['#e8d9c4','#cfe0d6','#f1d6d0'][v];
+  f(0,0,W,H,wall);f(3,3,9,7,WH);f(4,4,7,5,'#9cc3d9');f(7,4,1,5,WH);f(4,6,7,1,WH);
+  f(0,17,W,7,'#8a5a3b');f(0,17,W,1,'#6e4630');f(0,20,W,1,'#7a4e33');
+  if(h%2){
+   f(9,10,14,1,INK);f(10,11,12,1,'#e8b04f');f(12,11,2,1,'#f6e7b0');f(16,11,3,1,'#f6e7b0');f(9,11,1,1,INK);f(22,11,1,1,INK);
+   f(10,12,12,1,'#a8533c');f(11,13,10,1,'#a8533c');f(12,14,8,1,'#8a3f2c');f(13,15,6,1,'#8a3f2c');f(12,16,8,1,INK);
+   for(let i=0;i<7;i++){f(19+i,3+i,1,1,'#c99a5b');f(21+i,3+i,1,1,'#c99a5b')}
+   [[12,7],[13,6],[12,5],[16,8],[17,7],[16,6],[17,5]].forEach(p=>f(p[0],p[1],1,1,WH));
+  }else{
+   f(10,17,14,1,WH);f(11,16,12,1,'#e3e1dc');
+   f(12,9,9,1,INK);f(12,10,1,6,INK);f(20,10,1,6,INK);f(13,15,7,1,INK);f(13,10,7,5,WH);f(13,10,7,1,'#6b3f2a');
+   f(21,11,2,1,INK);f(22,12,1,2,INK);f(21,14,2,1,INK);
+   [[14,7],[15,6],[14,5],[17,7],[18,6],[17,5]].forEach(p=>f(p[0],p[1],1,1,WH));
+  }
+ }else if(cat==='trip'){
+  const S=[['#8fc1e3','#bfe0f2','#6b8fb0','#3f6b52','#5d8f4a'],['#f0a868','#f6d29a','#b0705a','#7a4a3a','#8a6a3b'],['#1d2540','#2c3660','#3a4566','#232b45','#1f2a1f']][v];
+  f(0,0,W,9,S[0]);f(0,9,W,8,S[1]);
+  if(v===2){stars(12);f(24,3,3,3,WH);f(26,3,1,1,S[0])}else{f(24,3,4,4,v?'#f6e27a':'#fff2a8');f(24,3,1,1,S[0]);f(27,3,1,1,S[0]);f(24,6,1,1,S[0]);f(27,6,1,1,S[0])}
+  const p1=4+(h>>>4)%8,p2=p1+12+(h>>>8)%6;
+  for(let x=0;x<W;x++){const a=Math.max(0,8-Math.abs(x-p1)),b=Math.max(0,7-Math.abs(x-p2));if(a)f(x,17-a,1,a,S[2]);if(b)f(x,17-b,1,b,S[2])}
+  for(let x=0;x<W;x++){const c=Math.max(0,5-Math.abs(x-(p1+7))*.8|0);if(c)f(x,17-c,1,c,S[3])}
+  f(0,17,W,7,S[4]);
+  for(let y=17;y<H;y++){const w=2+(y-17)*2;f(16-(w>>1),y,w,1,'#45444a')}
+  f(16,19,1,1,'#dde86b');f(16,22,1,1,'#dde86b');
+ }else{
+  const sky=['#9cc9e8','#f2b07a','#141a2e'][v],lit=v===2?'#f6e27a':v===1?'#f2d08a':'#cfdbe6';
+  f(0,0,W,H,sky);if(v===2)stars(10);
+  let x=-1;while(x<W){const bw=4+(rnd()*5|0),bh=7+(rnd()*10|0),c=['#a8533c','#8a4632','#5a3a2e','#6b6a65'][rnd()*4|0];f(x,20-bh,bw,bh,c);
+   if(rnd()<.35){for(let i=0;i<bw;i+=2)f(x+i,19-bh,1,1,c)}
+   for(let wy=22-bh;wy<19;wy+=3)for(let wx=x+1;wx<x+bw-1;wx+=2)if(rnd()<.6)f(wx,wy,1,1,v===2&&rnd()<.4?'#3a2a24':lit);
+   x+=bw+(rnd()*2|0)}
+  f(0,20,W,4,'#45444a');f(0,20,W,1,'#6b6a65');
+ }
+ let out='';for(let y=0;y<H;y++){let x=0;while(x<W){const c=G[y*W+x];let k=x+1;while(k<W&&G[y*W+k]===c)k++;if(c)out+='<rect x="'+x+'" y="'+y+'" width="'+(k-x)+'" height="1" fill="'+c+'"/>';x=k}}
+ return SCN[key]='<svg viewBox="0 0 32 24" preserveAspectRatio="xMidYMid slice" shape-rendering="crispEdges" aria-hidden="true">'+out+'</svg>'};
+/* Save Point: category tabs and visual save cards; photos scroll on the card, saves without photos get an 8-bit cover */
+let svcat='all';
+const SVCAT={tennis:'테니스',food:'맛집·카페',trip:'여행',daily:'일상'};
+const scat=x=>x.t==='tennis'?'tennis':tof(x.o);
+const svCover=x=>{const o=x.o,href=sHref(x),ph=sPhotos(x),isT=x.t==='tennis';
+ const badge='<span class="svno">SAVE '+sno(x.n)+'</span>';
+ const sc=isT&&isMatch(o)&&(o.score||TR[o.result])?'<span class="svsc">'+(TR[o.result]?'<b class="r-'+o.result+'">'+TR[o.result]+'</b>':'')+esc(o.score||'')+'</span>':'';
+ return '<div class="svcov">'+(ph.length?strip(ph,href,o.title):'<a class="svpx" href="'+href+'" tabindex="-1" aria-hidden="true">'+scene(scat(x),o.id)+'</a>')+badge+sc+'</div>'};
+const svCard=(x,first)=>{const o=x.o,href=sHref(x),tx=textOf(o.body),isT=x.t==='tennis';
+ return '<li class="svc'+(first?' first':'')+'">'+svCover(x)+'<div class="svt">'
+  +'<span class="smeta">'+(first?'<span class="lsl">Latest save</span>':'')+party(o.with_enee)+(x.d?'<time datetime="'+x.d+'">'+fmt(x.d)+'</time>':'')+sKind(x)+'<span class="cb" data-cid="'+sCid(x)+'"></span></span>'
+  +'<a class="svh" href="'+href+'"><h3>'+esc(o.title)+'</h3></a>'+(tx?'<p class="svx">'+esc(tx)+'</p>':'')
+  +(first&&isT?tnotes(o):'')
+  +(first?'<div class="svf">'+(!isT&&o.song_link?'<button class="fact song" type="button" data-song="log" data-id="'+esc(o.id)+'"><span class="pi">'+PLAYI+'</span>'+esc(o.song_title||'그날의 곡')+'</button>':'')+'<a class="load" href="'+href+'">'+pxc(CUR,'','')+'불러오기</a></div>':'')
+  +'</div></li>'};
+const renderSave=()=>{const S=saveItems(),cnt={};S.forEach(x=>{const c=scat(x);cnt[c]=(cnt[c]||0)+1});
  $('svcount').textContent=S.length?sno(S.length)+' saves':'';
- $('lsave').innerHTML=S[0]?latestSave(S[0]):'';
- $('slots').innerHTML=rest.slice(0,svshow).map(slot).join('');
- $('svg').classList.toggle('solo',!rest.length);$('svg').hidden=!S.length;
- $('svmore').hidden=rest.length<=svshow;$('svempty').hidden=!!S.length;
+ $('svtab').hidden=!S.length;
+ $('svtab').innerHTML=['all',...Object.keys(SVCAT)].map(c=>'<button type="button" data-sv="'+c+'" aria-pressed="'+(svcat===c)+'">'+(c==='all'?'전체':SVCAT[c])+'<small>'+(c==='all'?S.length:cnt[c]||0)+'</small></button>').join('');
+ const L=S.filter(x=>svcat==='all'||scat(x)===svcat);
+ $('svgrid').innerHTML=L.slice(0,svshow).map((x,i)=>svCard(x,i===0)).join('');
+ $('svgrid').hidden=!L.length;$('svmore').hidden=L.length<=svshow;
+ $('svempty').hidden=!!L.length;$('svempty').textContent=S.length?'이 종류의 세이브는 아직 없어요.':'첫 세이브를 기다리는 중이에요.';
  wireStrips()};
 const latestAch=()=>[...(D.achievements||[])].map((a,i)=>({...a,i})).sort((p,q)=>d10(q.date).localeCompare(d10(p.date))||q.i-p.i)[0];
 const renderStatus=()=>{const S=saveItems(),Q=D.quests||[],A=D.achievements||[],a=latestAch();
@@ -1143,7 +1215,8 @@ document.addEventListener('click',e=>{
  const ab=e.target.closest('.appb');if(ab){const box=$(ab.getAttribute('aria-controls')),open=ab.getAttribute('aria-expanded')!=='true';if(open){const li=ab.closest('.js');box.innerHTML=appLinks(D.playlist[+li.dataset.i]||{})}ab.setAttribute('aria-expanded',open);box.hidden=!open;return}
  const ap=e.target.closest('.apps a,.lapps a');if(ap){myApp=ap.dataset.app;try{localStorage.setItem('kk-app',myApp)}catch(err){}setTimeout(()=>listenBar(lsong),0);return}
  const tf=e.target.closest('[data-tf]');if(tf){tfilter=tf.dataset.tf;renderTennis();badges();return}
- if(e.target.closest('#svmore')){svshow+=4;renderSave();badges();return}
+ const sv=e.target.closest('[data-sv]');if(sv){svcat=sv.dataset.sv;svshow=6;renderSave();badges();return}
+ if(e.target.closest('#svmore')){svshow+=6;renderSave();badges();return}
  if(e.target.closest('#qmore')){qshow+=3;renderQuests();badges();return}
  if(e.target.closest('#boxmore')){bxshow+=4;renderBoxes();badges();return}
  const pl=e.target.closest('[data-place]');if(pl&&!PL().find(p=>p.id===pl.dataset.place)){const P=(D.places||[]).find(p=>p.id===pl.dataset.place);if(P)dungeon(P.title,(PKE[P.kind]||PKE.etc)+' / Enter',()=>{location.hash='place-'+P.id});return}
