@@ -221,6 +221,15 @@ a.fmore{display:grid;place-items:center;color:inherit;text-decoration:none}
 .sts dt{font:400 11px/1 var(--pix);color:#a9a7a1}
 .sts dd{margin:0;font:800 24px/1 var(--disp);font-stretch:80%;color:#f2f1ee}
 .sts dd small{font-size:.6em;color:#a9a7a1;margin-left:2px}
+/* status intro: who is playing, one line, with a way into the Party room */
+.sti{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;padding:2px 10px 14px;border-bottom:1px dashed #3a3b40}
+.stl{font:400 11px/1 var(--pix);color:var(--ball)}
+.sti p{margin:0;flex:1 1 22em;font-size:16px;line-height:1.55;color:#f2f1ee}
+.stgo{display:inline-flex;align-items:center;gap:2px;min-height:44px;padding:0 10px 0 14px;border-radius:999px;background:#26272b;color:var(--ball);font:700 13px/1 'IBM Plex Sans KR',system-ui,sans-serif;text-decoration:none;white-space:nowrap}
+.stgo svg{width:18px;height:18px}
+.stgo:hover{background:#34353a}
+.stgo:focus-visible{outline:3px solid var(--ball);outline-offset:2px}
+@media(max-width:600px){.sti{padding:0 4px 12px;gap:8px 12px}.stl{flex-basis:100%}.sti p{font-size:15px}}
 .stach{position:relative;display:grid;grid-template-columns:56px minmax(0,1fr);gap:5px 14px;align-items:center;padding:14px 16px;border-radius:6px;background:#26272b;box-shadow:inset 0 0 0 1px #45464b;color:#f2f1ee;text-decoration:none;overflow:hidden}
 a.stach{padding:18px 18px 16px;background:var(--ball);color:#26272b;box-shadow:0 4px 0 #9aa13a}
 a.stach .wu{color:#4d5020}
@@ -1151,7 +1160,7 @@ const DEMO={
   {link:'https://www.youtube.com/shorts/',note:'ENEE가 10번 돌려본 쇼츠',title:'',date:'2026-12-05'}
  ],
  achievements:[{title:'처음으로 ENEE한테 한 세트 따냄',date:'2026-11-30',note:'타이브레이크 끝에',icon:'trophy'},{title:'성수 카페 도장 깨기 시작',date:'',note:'',icon:'cup'}],
- about:{headline:'매일 조금씩 레벨업하는 일상 RPG',body:'KUMKOON은 제 닉네임이에요.\n성수로 출근하는 40대 마케터가 사소한 하루를 남기는 곳이에요.',instagram:''}
+ about:{headline:'매일 조금씩 레벨업하는 일상 RPG',intro:'테니스 치고 힙합 듣는 40대 플레이어, 그리고 Player 2 ENEE의 일상 기록.',body:'KUMKOON은 제 닉네임이에요.\n성수로 출근하는 40대 마케터가 사소한 하루를 남기는 곳이에요.',instagram:''}
 };
 
 let D={logs:[],tennis:[],places:[],quests:[],mystery:[],playlist:[],achievements:[],about:{}};
@@ -1323,7 +1332,8 @@ const renderSave=()=>{const S=saveItems();
 const latestAch=()=>[...(D.achievements||[])].map((a,i)=>({...a,i})).sort((p,q)=>d10(q.date).localeCompare(d10(p.date))||q.i-p.i)[0];
 const renderStatus=()=>{const S=saveItems(),Q=D.quests||[],A=D.achievements||[],a=latestAch();
  const st=[['Saves',S.length],['Quests',Q.length?Q.filter(q=>q.status!=='clear').length+'<small>/'+Q.length+'</small>':'-'],['Trophies',A.length],['Travelers',ST.total?num(ST.total,4):'-']];
- $('stw').innerHTML='<div class="stp"><h3>Party</h3><div class="pm"><span class="pp">'+px('P1','')+'</span><span><b>KUMKOON</b><small>Lv.313, ISTP</small></span></div><div class="pm"><span class="pp p2">'+px('P2','')+'</span><span><b>ENEE</b><small>Lv.??, ESFJ</small></span></div></div>'
+ const it=String((D.about||{}).intro||'').trim();
+ $('stw').innerHTML=(it?'<div class="sti"><span class="stl">About</span><p>'+esc(it)+'</p><a class="stgo" href="#party">캐릭터 정보'+CHR+'</a></div>':'')+'<div class="stp"><h3>Party</h3><div class="pm"><span class="pp">'+px('P1','')+'</span><span><b>KUMKOON</b><small>Lv.313, ISTP</small></span></div><div class="pm"><span class="pp p2">'+px('P2','')+'</span><span><b>ENEE</b><small>Lv.??, ESFJ</small></span></div></div>'
   +'<dl class="sts">'+st.map(s=>'<div><dt>'+s[0]+'</dt><dd>'+s[1]+'</dd></div>').join('')+'</dl>'
   +(a?'<a class="stach" href="#wins"><span class="wb">'+px(PX[a.icon]?a.icon:'trophy','')+'</span><span class="wu">Achievement unlocked'+(a.date?' '+esc(fmt(a.date)):'')+'</span><b>'+esc(a.title)+'</b><small><span class="stk">칭호 '+rankOf(A.length).name+'</span><span class="stg">업적 '+A.length+'개 모두 보기'+CHR+'</span></small>'+(achNew(a)?'<span class="nt">New</span>':'')+'</a>'
      :'<div class="stach none"><span class="wb">'+px('trophy','')+'</span><span class="wu">Achievement</span><b>첫 업적을 기다리는 중이에요</b></div>')};
@@ -1369,7 +1379,7 @@ const renderWorld=()=>{let best=0;try{best=+localStorage.getItem('kk-rally-best'
  const T=D.tennis||[],MP=MPall().sort((a,b)=>(b.d||'').localeCompare(a.d||'')),A=D.achievements||[];
  const W=[['arena','racket','Arena','테니스 코트: 전적, 스킬, Rally','일지 '+T.length+'개'+(T[0]?', 최근 '+T[0].title:'')+'. Rally 최고 '+sno(best)+'.'],
   ['map','pin','Map','다녀온 곳으로 워프','장소 '+MP.length+'곳'+(MP[0]?', 최근 '+MP[0].title:'')+'.'],
-  ['party','P1','Party','주인공과 파티원, 업적 진열장','파티원 2명, 업적 '+A.length+'개.'],
+  ['party','P1','Party','주인공과 파티원, 업적 진열장','주인공 소개, 파티원 2명, 업적 '+A.length+'개.'],
   ['bgm','disc','BGM','사운드 룸의 붐박스','트랙 '+(D.playlist||[]).length+'곡'+(wallList()[0]?', 최근 '+wallList()[0].s.title:'')+'.']];
  $('wtiles').innerHTML=W.map(w=>'<a class="wt" href="#'+w[0]+'" data-room="'+w[0]+'"><span class="wti">'+pxc(PX[w[1]],'','')+'</span><span class="wtk">'+w[2]+'</span><b>'+w[3]+'</b><small>'+esc(w[4])+'</small><span class="wgo">'+pxc(CUR,'','')+'입장</span></a>').join('')};
 const tcard=t=>{const d=new Date(String(t.date).slice(0,10)+'T00:00:00'),ok=!isNaN(d),k=t.kind||'match',tx=textOf(t.body),ph=(t.photos||[]).filter(Boolean);

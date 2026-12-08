@@ -397,6 +397,11 @@ content:
     fields:
       - name: headline
         label: 한 줄 소개
+        description: 타이틀 화면 KUMKOON 로고 아래에 보여요.
+        type: string
+      - name: intro
+        label: 상태창 소개
+        description: 첫 화면 상태창 맨 위에 'About'으로 보여요. 누구의 사이트인지 한 줄로 적어주세요. 비워두면 숨겨요.
         type: string
       - name: body
         label: 소개글
