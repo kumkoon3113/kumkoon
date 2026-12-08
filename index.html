@@ -612,7 +612,7 @@ body.inroom #bgm.room.on{visibility:visible;position:static;height:auto;overflow
 .apps a:hover{border-color:var(--ink)}
 .apps a.mine{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .apps p{flex:1 1 100%;margin:0 0 2px;font-size:13px;color:var(--mut)}
-@media(max-width:860px){.bgrid{grid-template-columns:minmax(0,1fr)}.spk{display:none}.bb::after{content:"";display:block;height:14px;margin-top:16px;border-radius:7px;background:radial-gradient(#3a3b40 1.3px,transparent 1.8px) 0 0/7px 7px,#1d1d20}.bbx::before{width:60%}}
+@media(max-width:860px){.bgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"m m" "l r";gap:12px}.bgrid>.spk:first-child{grid-area:l}.bgrid>.mid{grid-area:m}.bgrid>.spk:last-child{grid-area:r;flex-direction:row-reverse}.spk{flex-direction:row;justify-content:center;gap:9%;padding:14px 10px}.spk::before{width:24%}.spk::after{width:54%}.bbx::before{width:60%}}
 @media(max-width:560px){.ltxt span{display:none}.listen{padding-left:12px}.lapps{gap:4px}.bb{padding:12px 10px 14px;border-radius:16px}.tv{padding:6px;border-radius:10px}.pbox{aspect-ratio:auto;height:max(210px,56vw)}}
 @media(max-width:560px){.jt b{font-size:20px}}
 @media(prefers-reduced-motion:reduce){.tape.on .reel,.bb.on .spk::after,.bb.on .vu i{animation:none}}
