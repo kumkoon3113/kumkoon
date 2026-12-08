@@ -47,42 +47,92 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
 .cic svg{width:18px;height:18px;display:block}
 .coin.in .cic{animation:drop .45s ease-in forwards}
 @keyframes drop{to{transform:translateY(12px) scale(.5);opacity:0}}
-.hero{background:var(--field);padding-top:20px}
-.nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px 24px;margin-bottom:clamp(24px,4vw,48px)}
+.nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px 24px}
+.hero.ttl{position:relative;min-height:calc(100svh - 44px);background:#0c0c0e;color:#f2f1ee;padding-top:20px;overflow:hidden;display:flex;flex-direction:column}
+#tsc{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;image-rendering:pixelated;opacity:.16;transition:opacity 1.8s}
+.titled #tsc{opacity:1}
+.tshade{position:absolute;inset:0;background:radial-gradient(ellipse 60% 45% at 50% 44%,rgba(12,12,14,.6),rgba(12,12,14,0));opacity:0;transition:opacity 1.8s;pointer-events:none}
+.titled .tshade{opacity:1}
+.tin{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;padding-inline:max(5vw,16px)}
+.tin>.wrap{width:100%}
+.ttl .logo,.ttl .links a{color:#f2f1ee}
+.tstage{flex:1;display:grid;place-items:center;text-align:center;padding:4vh 0 16vh}
+.prologue{grid-area:1/1;display:grid;gap:18px;max-width:34em;transition:opacity .8s}
+.prologue p{margin:0;font-size:clamp(17px,2vw,22px);line-height:1.6;color:#e6e4df;opacity:0;transform:translateY(6px);transition:opacity 1.2s,transform 1.2s}
+.prologue p.on{opacity:1;transform:none}
+.titled .prologue{opacity:0;pointer-events:none}
+.tlogo{grid-area:1/1;display:grid;justify-items:center;gap:14px;opacity:0;transform:scale(.96);transition:opacity 1.4s .3s,transform 1.4s .3s;pointer-events:none}
+.titled .tlogo{opacity:1;transform:none;pointer-events:auto}
+.instant #tsc,.instant .tshade,.instant .prologue,.instant .tlogo,.instant .ticker{transition:none}
+.tttl{margin:0;font:900 clamp(64px,15vw,190px)/.9 var(--disp);font-stretch:75%;letter-spacing:.01em;background:linear-gradient(100deg,#bdbbb5 0 42%,#ffffff 48%,#bdbbb5 54% 100%) 0 0/300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 0 #a8533c) drop-shadow(0 8px 0 #1d1d20);animation:gleam 5s ease-in-out 1.5s infinite}
+@keyframes gleam{0%,60%{background-position:100% 0}100%{background-position:0 0}}
+.tsub{margin:0;max-width:30em;font-size:clamp(15px,1.8vw,19px);color:#d2d0ca;text-wrap:balance}
+.pstart{margin-top:16px;background:none;border:0;color:var(--ball);font:400 clamp(14px,1.6vw,18px)/1 var(--pix);padding:14px 22px;min-height:48px}
+.pstart:focus-visible{outline:3px solid var(--ball)}
+.tmenu{list-style:none;margin:12px 0 0;padding:12px 10px;display:grid;gap:2px;background:rgba(17,17,18,.88);border-radius:6px;box-shadow:inset 0 0 0 2px #111112,inset 0 0 0 4px #d2d0ca;text-align:left;width:min(340px,88vw)}
+.tmenu button{width:100%;display:grid;grid-template-columns:10px 7.5em minmax(0,1fr);align-items:center;gap:10px;background:none;border:0;color:#f2f1ee;padding:10px 12px;border-radius:4px;min-height:46px;text-align:left}
+.tmenu .tc{opacity:0}.tmenu .tc svg{width:8px;height:12px;display:block}
+.tmenu button:hover .tc,.tmenu button:focus-visible .tc{opacity:1}
+.tmenu button:hover,.tmenu button:focus-visible{outline:none;background:rgba(255,255,255,.08)}
+.tmenu b{font:400 13px/1 var(--pix);color:var(--ball)}
+.tmenu small{font-size:14px;color:#d2d0ca}
+.tskip{position:absolute;right:max(5vw,16px);bottom:20px;z-index:3;background:rgba(12,12,14,.6);border:1px solid #55565b;color:#d2d0ca;border-radius:999px;font:400 12px/1 var(--pix);padding:0 18px;min-height:44px}
+.ticker{position:absolute;left:0;right:0;bottom:0;z-index:2;background:rgba(12,12,14,.8);border-top:1px solid #2e2f33;overflow:hidden;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity 1s 1.2s}
+.titled .ticker{opacity:1;pointer-events:auto}
+.tk{display:inline-flex;padding:13px 0;animation:tick 45s linear infinite}
+.tk a{display:inline-flex;align-items:baseline;gap:10px;margin-right:44px;color:#e6e4df;text-decoration:none;font-size:14px}
+.tk a span{font:400 11px/1 var(--pix);color:var(--ball)}
+.tk a:hover b{text-decoration:underline}
+.tk b{font-weight:500}
+.ticker:hover .tk{animation-play-state:paused}
+@keyframes tick{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.tk,.tttl{animation:none}}
 .logo{display:inline-flex;align-items:center;gap:10px;font:800 32px/1 var(--disp);font-stretch:75%;text-decoration:none}
 #lav svg{width:38px;height:38px;display:block}
 .links{display:flex;flex-wrap:wrap;gap:0 22px}
 .links a{font:600 15px/1 'Archivo',sans-serif;text-decoration:none;padding:14px 0}
 .links a:hover{text-decoration:underline;text-underline-offset:6px}
-.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);grid-template-areas:"c t" "c r";grid-template-rows:auto 1fr;gap:20px clamp(24px,4vw,56px)}
-.hcov{grid-area:c;align-self:start}
-.htop{grid-area:t}.tno{margin:0 0 12px;font-size:15px;color:var(--mut)}
-.hero h1{font-size:clamp(36px,5vw,64px)}
-.hrest{grid-area:r;display:flex;flex-direction:column;align-items:flex-start;gap:16px}
-.hmeta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;font-size:14px;color:var(--mut)}
-.hex{margin:0;max-width:56ch;font-size:17px;white-space:pre-line}
-.hact{display:flex;flex-wrap:wrap;gap:10px}
 .sq{position:relative;aspect-ratio:1;overflow:hidden;border-radius:2px;background:#b4b0a8}
 .sq img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .sq .pk{fill:#26272b}
 .pxph{position:absolute;inset:0;display:grid;place-items:center;container-type:inline-size}
 .pxph svg{width:34cqw;height:34cqw}
-.duo{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:5%;container-type:inline-size}
-.duo svg{width:32cqw;height:32cqw}
 .p2b{display:inline-flex;align-items:center;gap:5px;background:var(--ball);color:#26272b;border-radius:999px;padding:2px 10px 2px 2px;font:400 12px/1 var(--pix);white-space:nowrap}
 .p2b .av{width:24px;height:24px;border-radius:50%;background:#f4f3f0;display:inline-grid;place-items:center}
 .p2b svg{width:18px;height:18px}
-@media(max-width:760px){.hgrid{grid-template-columns:minmax(0,1fr);grid-template-areas:"t" "c" "r";grid-template-rows:auto}}
 </style>
 <button class="coin" id="coin" type="button" aria-label="Insert coin. Press play."><span class="cic" id="cic" aria-hidden="true"></span><span id="ct" aria-live="polite"><b class="blink">Insert coin.</b> Press play.</span></button>
-<header class="hero band" id="top">
+<header class="hero ttl" id="top">
+  <canvas id="tsc" aria-hidden="true"></canvas>
+  <div class="tshade" aria-hidden="true"></div>
+  <div class="tin">
   <div class="wrap">
     <nav class="nav" aria-label="주요 메뉴">
       <a class="logo" href="#top"><span id="lav" aria-hidden="true"></span>KUMKOON</a>
       <div class="links"><a href="#log">Log</a><a href="#quest">Quest</a><a href="#box">Mystery Box</a><a href="#map">Map</a><a href="#playlist">Playlist</a><a href="#rally">Rally</a><a href="#about">About</a></div>
     </nav>
-    <div class="hgrid" id="hero"></div>
   </div>
+  <div class="tstage">
+    <div class="prologue" id="prologue" aria-hidden="true">
+      <p>서기 2026년 겨울.</p>
+      <p>출근길은 길고, 테니스 코트는 언제나 멀었다.</p>
+      <p>그래도 한 플레이어는 매일 작은 경험치를 모으기로 했다.</p>
+      <p>곁에는 교체할 수 없는 Player 2와 함께.</p>
+    </div>
+    <div class="tlogo" id="tlogo">
+      <h1 class="tttl">KUMKOON</h1>
+      <p class="tsub" id="tsub"></p>
+      <button class="pstart" id="pstart" type="button"><span class="blink">Press start</span></button>
+      <ul class="tmenu" id="tmenu" hidden>
+        <li><button type="button" data-go="new"><span class="tc" id="tc1"></span><b>New game</b><small>처음부터 둘러보기</small></button></li>
+        <li><button type="button" data-go="cont"><span class="tc"></span><b>Continue</b><small>최근 기록 보기</small></button></li>
+        <li><button type="button" data-go="coin"><span class="tc"></span><b>Insert coin</b><small>음악과 함께 시작</small></button></li>
+      </ul>
+    </div>
+  </div>
+  </div>
+  <button class="tskip" id="tskip" type="button">Skip</button>
+  <div class="ticker" id="ticker" hidden><div class="tk" id="tk"></div></div>
 </header>
 
 <style>
@@ -698,13 +748,16 @@ let D={logs:[],places:[],quests:[],mystery:[],playlist:[],achievements:[],about:
 let album='';
 
 const renderHero=()=>{
- const L=D.logs[0],ab=D.about||{};
- if(L){
-  const tx=textOf(L.body);
-  $('hero').innerHTML='<div class="hcov">'+media(L,L.title)+'</div><div class="htop"><p class="tno">최근 기록, '+esc(tl(L.topic))+'</p><h1>'+esc(L.title)+'</h1></div><div class="hrest"><div class="hmeta">'+(L.with_enee?p2b:'')+'<span>'+esc(fmt(L.date))+'</span></div><p class="hex">'+esc(tx.slice(0,140))+(tx.length>140?'…':'')+'</p><div class="hact"><a class="btn" href="#log-'+esc(L.id)+'"><span class="pi">+</span><span><b>기록 보기</b></span></a>'+(L.song_link?'<button class="btn" type="button" data-song="log" data-id="'+esc(L.id)+'">'+play+'<span><b>'+esc(L.song_title||'그날의 곡')+'</b><small>그날의 곡</small></span></button>':'')+'</div></div>';
- }else{
-  $('hero').innerHTML='<div class="hcov"><div class="sq"><div class="duo">'+px('P1','KUMKOON')+px('P2','ENEE')+'</div></div></div><div class="htop"><p class="tno">KUMKOON</p><h1>'+esc(ab.headline||'KUMKOON')+'</h1></div><div class="hrest"><div class="hmeta">'+p2b+'</div><p class="hex">'+esc(ab.body||'')+'</p><div class="hact"><a class="btn" href="#playlist">'+play+'<span><b>플레이리스트 듣기</b></span></a></div></div>';
- }
+ const ab=D.about||{},it=[];$('tsub').textContent=ab.headline||'';
+ const L=D.logs[0];if(L)it.push(['New log',L.title,'#log-'+L.id]);
+ const Q=(D.quests||[])[0];if(Q)it.push([Q.status==='clear'?'Quest clear':'Quest',Q.title,'#quest-'+Q.id]);
+ const P=(D.places||[])[0];if(P)it.push(['Map',P.title,'#place-'+P.id]);
+ const X=(D.mystery||[]).slice(-1)[0];if(X)it.push(['Mystery box',X.note||X.title||'새 상자','#box']);
+ const S=(D.playlist||[]).slice(-1)[0];if(S)it.push(['On tape',[S.title,S.artist].filter(Boolean).join(' - '),'#playlist']);
+ const A=(D.achievements||[]).slice(-1)[0];if(A)it.push(['Achievement',A.title,'#wins']);
+ const h=(t)=>it.map(x=>'<a href="'+esc(x[2])+'"'+(t?' tabindex="-1"':'')+'><span>'+x[0]+'</span><b>'+esc(x[1])+'</b></a>').join('');
+ $('tk').innerHTML=h(0)+'<span aria-hidden="true" style="display:contents">'+h(1)+'</span>';
+ $('ticker').hidden=!it.length;
 };
 const renderLogs=()=>{
  $('albums').innerHTML=ALB.map(t=>{const L=D.logs.filter(l=>tof(l)===t),c=L.find(l=>l.cover||(l.photos&&l.photos[0]))||{topic:t};
@@ -1004,6 +1057,64 @@ document.addEventListener('submit',e=>{const f=e.target.closest('#cform');if(!f)
   me.name=name;ls('kk-name',name);f.msg.value='';
   cList(r.list||[]);ST.cc[f.dataset.post]=(r.list||[]).length;badges();renderCounter();
  }).catch(()=>{err.textContent='지금은 남길 수 없어요. 잠시 후 다시 시도해 주세요.'}).finally(()=>{btn.disabled=false;btn.textContent='남기기'})});
+
+/* Title screen: a prologue crawl, then a snowy night skyline with the party on a rooftop, then Press start */
+{
+const cv=$('tsc'),g=cv.getContext('2d'),hero=$('top'),H=180;
+let W=320,seed=7,B=[],stars=[],snow=[],wins=[];
+const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const build=()=>{
+ const r=hero.getBoundingClientRect();W=Math.max(80,Math.min(520,Math.round(H*r.width/Math.max(1,r.height))));cv.width=W;cv.height=H;seed=7;
+ stars=Array.from({length:Math.round(W*.28)},()=>({x:rnd()*W|0,y:rnd()*95|0,p:rnd()*6.28,s:rnd()<.15}));
+ snow=Array.from({length:Math.round(W*.3)},()=>({x:rnd()*W,y:rnd()*H,v:6+rnd()*10,a:rnd()*6.28}));
+ B=[];wins=[];
+ for(let x=-4;x<W;){const w=8+rnd()*16|0,h=22+rnd()*40|0;B.push({l:0,x,w,h,ant:rnd()<.12});x+=w+(rnd()*3|0)}
+ for(let x=-6;x<W;){const w=16+rnd()*26|0,h=12+rnd()*24|0,saw=rnd()<.45,ch=rnd()<.3;B.push({l:1,x,w,h,saw,ch});
+  for(let wy=136-h+4;wy<132;wy+=5)for(let wx=x+3;wx<x+w-3;wx+=4)if(rnd()<.38)wins.push({x:wx,y:wy,on:rnd()<.7});x+=w+2+(rnd()*6|0)}
+};
+const SPRITE={K:SPR.K,E:SPR.E};
+const spr=(p,x,y)=>{p.forEach((r,j)=>{for(let i=0;i<r.length;i++){const c=HEXC[r[i]];if(c){g.fillStyle=c;g.fillRect(x+i,y+j,1,1)}}})};
+const draw=t=>{
+ let gr=g.createLinearGradient(0,0,0,140);gr.addColorStop(0,'#0c0c0e');gr.addColorStop(.55,'#17181c');gr.addColorStop(1,'#3a2f30');g.fillStyle=gr;g.fillRect(0,0,W,H);
+ stars.forEach(s=>{const a=.35+.65*Math.abs(Math.sin(t*.8+s.p));g.fillStyle='rgba(244,243,240,'+a.toFixed(2)+')';g.fillRect(s.x,s.y,1,1);if(s.s&&a>.85){g.fillRect(s.x-1,s.y,3,1);g.fillRect(s.x,s.y-1,1,3)}});
+ const mx=Math.round(W*(W<200?.72:.8)),my=W<200?46:30;g.fillStyle='#e8e6e1';for(let y=-8;y<=8;y++){const w=Math.round(Math.sqrt(64-y*y));g.fillRect(mx-w,my+y,w*2,1)}g.fillStyle='#c9c7c2';g.fillRect(mx-3,my-2,3,2);g.fillRect(mx+2,my+3,2,2);g.fillRect(mx-1,my+5,2,1);
+ g.fillStyle='rgba(44,45,51,.9)';[[18,.9,60],[44,.5,90],[70,.7,50]].forEach(([y,v,w],i)=>{const x=((t*v*3+i*137)%(W+w))-w;g.fillRect(Math.round(x),y,w,3);g.fillRect(Math.round(x)+8,y-2,w-20,2)});
+ B.filter(b=>b.l===0).forEach(b=>{g.fillStyle='#25262c';g.fillRect(b.x,140-b.h,b.w,b.h);if(b.ant){g.fillRect(b.x+(b.w>>1),140-b.h-8,1,8);if(Math.sin(t*3)>0){g.fillStyle='#e5484d';g.fillRect(b.x+(b.w>>1),140-b.h-9,1,1)}}});
+ B.filter(b=>b.l===1).forEach(b=>{g.fillStyle='#3b2621';g.fillRect(b.x,140-b.h,b.w,b.h);if(b.saw){for(let x=b.x;x<b.x+b.w-1;x+=6)for(let k=1;k<6&&x+k<b.x+b.w;k++)g.fillRect(x+k,140-b.h-k,1,k)}if(b.ch){g.fillStyle='#2e1e1a';g.fillRect(b.x+b.w-6,140-b.h-14,3,14)}});
+ wins.forEach((w,i)=>{const on=w.on!==(Math.sin(t*.25+i*1.7)>.985);g.fillStyle=on?'rgba(221,232,107,.75)':'#2a1c18';g.fillRect(w.x,w.y,2,2)});
+ g.fillStyle='#1d1d20';g.fillRect(0,140,W,12);
+ g.fillStyle='#45444a';g.fillRect(0,152,W,H-152);g.fillStyle='#6b6a65';g.fillRect(0,152,W,1);g.fillStyle='#3a3a3f';for(let x=0;x<W;x+=14)g.fillRect(x,153,1,H-153);
+ const bx=Math.round(W*.16),bob=Math.sin(t*4)>0?0:1;spr(SPRITE.K,bx,136+bob);spr(SPRITE.E,bx+15,136+(1-bob));
+ g.fillStyle='rgba(244,243,240,.85)';snow.forEach(f=>{const y=(f.y+t*f.v)%H,x=(f.x+Math.sin(t*.8+f.a)*4+W)%W;g.fillRect(x|0,y|0,1,1)});
+};
+const RMq=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+let raf=0,vis=true,t0=performance.now(),lastDraw=0;
+const loop=ts=>{raf=0;if(ts-lastDraw>32){draw((ts-t0)/1000);lastDraw=ts}if(vis&&!RMq())raf=requestAnimationFrame(loop)};
+const kick=()=>{if(!raf)raf=requestAnimationFrame(loop)};
+build();draw(0);
+addEventListener('resize',()=>{build();draw((performance.now()-t0)/1000)});
+if('IntersectionObserver'in window)new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis)kick()}).observe(hero);
+kick();
+
+/* prologue -> title -> menu */
+const pro=$('prologue'),lines=[...pro.querySelectorAll('p')],logo=$('tlogo'),skip=$('tskip');
+let phase='pro',timers=[];
+const toTitle=()=>{if(phase!=='pro')return;phase='title';timers.forEach(clearTimeout);hero.classList.add('titled');skip.hidden=true;try{sessionStorage.setItem('kk-pro','1')}catch(e){}};
+let seen='';try{seen=sessionStorage.getItem('kk-pro')||''}catch(e){}
+if(seen||location.hash||RMq()){hero.classList.add('titled','instant');phase='title';skip.hidden=true}
+else{lines.forEach((p,i)=>timers.push(setTimeout(()=>p.classList.add('on'),500+i*1900)));timers.push(setTimeout(toTitle,500+lines.length*1900+1600))}
+skip.addEventListener('click',toTitle);
+hero.addEventListener('click',e=>{if(phase==='pro'&&!e.target.closest('a,button'))toTitle()});
+addEventListener('keydown',e=>{if(phase==='pro'&&(e.key==='Enter'||e.key===' '||e.key==='Escape')&&hero.getBoundingClientRect().bottom>0){e.preventDefault();toTitle()}});
+const menu=$('tmenu'),ps=$('pstart');
+menu.querySelectorAll('.tc').forEach(e=>e.innerHTML=pxc(CUR,'',''));
+ps.addEventListener('click',()=>{ps.hidden=true;menu.hidden=false;const f=menu.querySelector('button');f&&f.focus()});
+menu.addEventListener('keydown',e=>{const b=[...menu.querySelectorAll('button')],i=b.indexOf(document.activeElement);if(e.key==='ArrowDown'){e.preventDefault();b[(i+1)%b.length].focus()}else if(e.key==='ArrowUp'){e.preventDefault();b[(i-1+b.length)%b.length].focus()}});
+menu.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;const go=b.dataset.go,sm={behavior:RMq()?'auto':'smooth'};
+ if(go==='new')$('wins').scrollIntoView(sm);
+ else if(go==='cont'){const L=D.logs[0];if(L)location.hash='log-'+L.id;else $('log').scrollIntoView(sm)}
+ else if(go==='coin'){$('coin').click();$('playlist').scrollIntoView(sm)}});
+}
 
 /* Rally: a tiny co-op tennis game. kumkoon (left) times the swing, ENEE (right) always returns. */
 {
