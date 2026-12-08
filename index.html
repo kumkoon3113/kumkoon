@@ -176,7 +176,7 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
     </div>
     <div class="rx">
       <ul class="tips" id="tips"></ul>
-      <button class="sfx" id="sfx" type="button">효과음 켜짐</button>
+      <button class="sfx" id="sfx" type="button">효과음 꺼짐</button>
     </div>
     <div class="rgw">
       <div class="hud" aria-hidden="true"><span id="rnow">RALLY 00</span><span class="bst" id="rbest">BEST 00</span></div>
@@ -459,8 +459,8 @@ const bg=document.createElement('canvas');bg.width=W;bg.height=H;
  x.fillStyle='#26272b';x.fillRect(119,19,3,3);x.fillRect(119,106,3,3)}
 
 const G={mode:'attract',rally:0,best:0,t:0,b:null,p1:{y:C,ty:C,sw:0,cd:0},p2:{y:C,ty:C,sw:0,cd:0}};
-let sfx=true;
-try{G.best=+localStorage.getItem('kk-rally-best')||0;sfx=localStorage.getItem('kk-sfx')!=='off'}catch(e){}
+let sfx=false;
+try{G.best=+localStorage.getItem('kk-rally-best')||0;sfx=localStorage.getItem('kk-sfx')==='on'}catch(e){}
 /*hook*/
 const rand=(a,b)=>a+Math.random()*(b-a);
 const pad=n=>String(n).padStart(2,'0');
