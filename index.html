@@ -16,7 +16,7 @@
    PICTURE the latest log's photo large, or the two pixel characters when nothing is posted yet
    COLOUR Seongsu concrete greys, charcoal ink, red-brick accent, a small optic-yellow ball
    TYPE Archivo condensed with Black Han Sans for titles, IBM Plex Sans KR for text, Silkscreen for pixel bits
-   LAYOUT coin strip; hero; log grid; playlist with player; party; small wins; about; fixed now-playing bar */
+   LAYOUT coin strip; hero; log grid; playlist with player; rally mini-game; party; small wins; about; fixed now-playing bar */
 :root{color-scheme:light dark;--bg:light-dark(#ecebe8,#1b1b1a);--ink:light-dark(#26272b,#e8e6e1);--mut:light-dark(#62615c,#a3a19b);--line:light-dark(#d5d3ce,#34332f);--field:light-dark(#c9c7c2,#2a2a28);--card:light-dark(#f5f4f1,#242422);--brick:light-dark(#a8533c,#c97a62);--deep:light-dark(#2e2f33,#111112);--ball:#dde86b;--disp:'Archivo','Black Han Sans',sans-serif;--pix:'Silkscreen',monospace}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -78,7 +78,7 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
   <div class="wrap">
     <nav class="nav" aria-label="주요 메뉴">
       <a class="logo" href="#top"><span id="lav" aria-hidden="true"></span>kumkoon</a>
-      <div class="links"><a href="#log">Log</a><a href="#playlist">Playlist</a><a href="#party">Party</a><a href="#wins">Achievements</a><a href="#about">About</a></div>
+      <div class="links"><a href="#log">Log</a><a href="#playlist">Playlist</a><a href="#rally">Rally</a><a href="#party">Party</a><a href="#wins">Achievements</a><a href="#about">About</a></div>
     </nav>
     <div class="hgrid" id="hero"></div>
   </div>
@@ -142,6 +142,48 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
     <div class="pl">
       <div class="pbox"><div id="ytp"></div><div class="poster" id="poster"><div><span id="pdisc"></span>곡을 누르면 여기서 재생돼요</div></div></div>
       <div><ol class="songs" id="songs"></ol><p class="empty" id="sempty" hidden>곧 좋아하는 곡들로 채울게요.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.rly{background:var(--deep);color:#f2f1ee}
+.rg{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);grid-template-areas:"t g" "x g";grid-template-rows:auto 1fr;gap:0 clamp(24px,4vw,56px);align-items:start}
+.rt{grid-area:t}.rx{grid-area:x}.rgw{grid-area:g}
+.rly .sub{margin:14px 0 0;color:#c4c2bc;max-width:40ch}
+.tips{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:10px;font-size:15px;color:#d2d0ca;max-width:40ch}
+.tips li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:12px;align-items:start}
+.tips svg{width:18px;height:18px;margin-top:3px}
+.sfx{margin-top:22px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid #55565b;background:none;color:#f2f1ee;font-size:14px}
+.hud{display:flex;justify-content:space-between;gap:12px;font:400 clamp(13px,1.4vw,16px)/1 var(--pix);color:var(--ball);padding:0 2px 12px}
+.hud .bst{color:#d2d0ca}
+.rgame{position:relative;border-radius:4px;overflow:hidden;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+.rgame:focus-visible{outline:3px solid var(--ball);outline-offset:3px}
+.rgame canvas{display:block;width:100%;height:auto;aspect-ratio:240/128;image-rendering:pixelated}
+.rmsg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;gap:6px;justify-items:center;background:rgba(17,17,18,.84);color:var(--ball);font:400 clamp(13px,2vw,20px)/1.2 var(--pix);padding:12px 18px;border-radius:4px;text-align:center;pointer-events:none;white-space:nowrap}
+.rmsg b{font-weight:400;color:#f4f3f0}.rmsg small{font-size:.75em;color:#f2a0a0}
+.pop{position:absolute;transform:translate(-50%,-100%);font:400 clamp(11px,1.6vw,17px)/1 var(--pix);color:#f4f3f0;text-shadow:0 2px 0 #26272b;pointer-events:none;white-space:nowrap;animation:pop .75s ease-out forwards}
+.pop.y{color:var(--ball)}
+.pop.big{font-size:clamp(18px,3.2vw,32px)}
+@keyframes pop{to{opacity:0;transform:translate(-50%,-190%)}}
+@media(max-width:860px){.rg{grid-template-columns:minmax(0,1fr);grid-template-areas:"t" "g" "x";grid-template-rows:auto}.rgw{margin-top:24px}.rly .sub,.tips{max-width:56ch}}
+</style>
+<section class="band rly" id="rally">
+  <div class="wrap rg">
+    <div class="rt">
+      <h2>Rally</h2>
+      <p class="sub">ENEE와 랠리를 이어가 보세요. 왼쪽이 kumkoon이에요. 공이 앞으로 오면 화면을 탭하거나 스페이스바를 누르세요.</p>
+    </div>
+    <div class="rx">
+      <ul class="tips" id="tips"></ul>
+      <button class="sfx" id="sfx" type="button">효과음 켜짐</button>
+    </div>
+    <div class="rgw">
+      <div class="hud" aria-hidden="true"><span id="rnow">RALLY 00</span><span class="bst" id="rbest">BEST 00</span></div>
+      <div class="rgame" id="rgame" role="button" tabindex="0" aria-label="랠리 미니게임. 탭하거나 스페이스바를 누르면 공을 쳐요.">
+        <canvas id="rcv" width="240" height="128"></canvas>
+        <div class="rmsg" id="rmsg" aria-live="polite"><span class="blink">Tap to serve</span></div>
+      </div>
     </div>
   </div>
 </section>
@@ -396,6 +438,97 @@ $('sil').innerHTML=px('NOBODY','')+px('NOBODY','')+px('NOBODY','')+px('NOBODY','
 {const HEX={s:'#f1c9a5',h:'#2b2320',e:'#26272b',w:'#f4f3f0',m:'#c0605a',l:'#cfdbe6',o:'#6b6a65'},pat=PX.P1;
  const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 18 18" shape-rendering="crispEdges">'+pat.map((r,y)=>[...r].map((ch,x)=>HEX[ch]?'<rect x="'+x+'" y="'+y+'" width="1" height="1" fill="'+HEX[ch]+'"/>':'').join('')).join('')+'</svg>';
  const ln=document.createElement('link');ln.rel='icon';ln.href='data:image/svg+xml,'+encodeURIComponent(svg);document.head.appendChild(ln)}
+
+/* Rally: a tiny co-op tennis game. kumkoon (left) times the swing, ENEE (right) always returns. */
+{
+const cv=$('rcv'),g=cv.getContext('2d'),el=$('rgame'),W=240,H=128,X1=28,X2=213,C=64,TOP=38,BOT=90;
+const HX={k:'#26272b',y:'#dde86b',b:'#a8533c',r:'#e5484d',g:'#62615c',s:'#f1c9a5',h:'#2b2320',m:'#c0605a',w:'#f4f3f0',o:'#6b6a65',c:'#26272b',e:'#26272b',q:'#f2a0a0',n:'#5a3a2e',v:'#ec7c96',l:'#cfdbe6'};
+const mk=p=>{const c=document.createElement('canvas');c.width=p[0].length;c.height=p.length;const x=c.getContext('2d');p.forEach((r,j)=>[...r].forEach((ch,i)=>{if(HX[ch]){x.fillStyle=HX[ch];x.fillRect(i,j,1,1)}}));return c};
+const rot=(p,cw)=>{const h=p.length,w=p[0].length,o=[];for(let i=0;i<w;i++){let s='';for(let j=0;j<h;j++)s+=cw?p[h-1-j][i]:p[j][w-1-i];o.push(s)}return o};
+const RK=['.kkk.','klllk','klllk','klllk','.kkk.','..b..','..b..','..b..'],RE=RK.map(r=>r.replace(/k/g,'v').replace(/b/g,'n'));
+const S={p1:mk(PX.P1),p2:mk(PX.P2),r1:mk(RK),r1s:mk(rot(RK,1)),r2:mk(RE),r2s:mk(rot(RE,0)),ball:mk(['.yy.','yyyy','yyyy','.yy.'])};
+const bg=document.createElement('canvas');bg.width=W;bg.height=H;
+{const x=bg.getContext('2d');let sd=11;const rn=()=>(sd=sd*16807%2147483647)/2147483647;
+ x.fillStyle='#9a968f';x.fillRect(0,0,W,H);
+ x.fillStyle='#b4b0a8';x.fillRect(32,24,176,80);
+ for(let i=0;i<700;i++){x.fillStyle=rn()<.5?'rgba(255,255,255,.1)':'rgba(38,39,43,.08)';x.fillRect(rn()*W|0,rn()*H|0,1,1)}
+ x.fillStyle='#f4f3f0';
+ [[32,24,176,1],[32,103,176,1],[32,24,1,80],[207,24,1,80],[32,34,176,1],[32,93,176,1],[73,34,1,60],[167,34,1,60],[73,64,95,1],[33,64,3,1],[204,64,3,1]].forEach(r=>x.fillRect(r[0],r[1],r[2],r[3]));
+ x.fillStyle='rgba(38,39,43,.3)';x.fillRect(121,22,2,84);
+ x.fillStyle='#f4f3f0';x.fillRect(120,22,1,84);
+ x.fillStyle='#26272b';x.fillRect(119,19,3,3);x.fillRect(119,106,3,3)}
+
+const G={mode:'attract',rally:0,best:0,t:0,b:null,p1:{y:C,ty:C,sw:0,cd:0},p2:{y:C,ty:C,sw:0,cd:0}};
+let sfx=true;
+try{G.best=+localStorage.getItem('kk-rally-best')||0;sfx=localStorage.getItem('kk-sfx')!=='off'}catch(e){}
+/*hook*/
+const rand=(a,b)=>a+Math.random()*(b-a);
+const pad=n=>String(n).padStart(2,'0');
+const hud=()=>{$('rnow').textContent='RALLY '+pad(G.rally);$('rbest').textContent='BEST '+pad(G.best)};
+const msg=h=>{$('rmsg').innerHTML=h;$('rmsg').hidden=!h};
+const pop=(t,x,y,c)=>{const e=document.createElement('span');e.className='pop'+(c?' '+c:'');e.textContent=t;e.style.left=(x/W*100)+'%';e.style.top=(y/H*100)+'%';el.appendChild(e);setTimeout(()=>e.remove(),800)};
+let ac=null;
+const beep=(f,d,type,f2)=>{if(!sfx||G.mode==='attract')return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();const o=ac.createOscillator(),v=ac.createGain(),t=ac.currentTime;o.type=type||'square';o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);v.gain.setValueAtTime(.045,t);v.gain.exponentialRampToValueAtTime(.0005,t+d);o.connect(v);v.connect(ac.destination);o.start(t);o.stop(t+d+.02)}catch(e){}};
+
+const speed=()=>Math.max(.52,1.2*Math.pow(.97,G.rally));
+const shot=(to,x0,y0,y1,dur,bb,hh)=>{G.b={to,x0,y0,x1:to==='R'?X2:X1,y1,dur,bb,hh,e:0,sw:0};const rc=to==='R'?G.p2:G.p1,ht=to==='R'?G.p1:G.p2;rc.ty=y1;ht.ty=C+rand(-8,8)};
+const pos=b=>{const s=b.e/b.dur,x=b.x0+(b.x1-b.x0)*s,y=b.y0+(b.y1-b.y0)*s;let z=0;if(s<b.bb)z=Math.sin(Math.PI*s/b.bb)*b.hh+5*(1-s/b.bb);else if(s<1.25)z=Math.sin(Math.PI*(s-b.bb)/(1.25-b.bb))*b.hh*.4;return{s,x,y,z}};
+
+const eneeHit=P=>{let d=1.3,bb=.72,hh=14;
+ if(G.mode==='play'){d=speed();const r=Math.random();if(G.rally>3&&r<.14){d*=1.3;bb=.8;hh=26}else if(G.rally>5&&r<.36){d*=.86;hh=8}beep(523,.05)}
+ shot('L',P.x,P.y,rand(TOP,BOT),d,bb,hh)};
+const p1Hit=P=>{const t=P.s<1?(P.s-1)/.14:(P.s-1)/.16,side=G.p1.y>=C?1:-1,nice=Math.abs(t)<.3;let y1,label;
+ if(nice){y1=C+(Math.random()<.5?-1:1)*rand(18,26);label='Nice!'}
+ else if(t<0){y1=C-side*(12+(-t)*16);label='Cross'}
+ else{y1=C+side*(12+t*16);label='Line'}
+ y1=Math.max(TOP,Math.min(BOT,y1+rand(-3,3)));
+ G.rally++;hud();
+ shot('R',P.x,P.y,y1,speed()*(nice?.66:.82),.72,nice?9:14);
+ beep(nice?988:784,.06);
+ pop(label,X1+14,G.p1.y-12,nice?'y':'');
+ if([10,20,30,50,100].includes(G.rally)){pop(G.rally+' Rally!',W/2,50,'big y');setTimeout(()=>beep(1175,.12),90)}};
+const miss=()=>{G.mode='over';beep(330,.35,'square',90);pop('Miss',X1+10,G.p1.y-12);
+ const nb=G.rally>G.best&&G.rally>0;if(nb){G.best=G.rally;try{localStorage.setItem('kk-rally-best',G.best)}catch(e){}}
+ setTimeout(()=>{hud();G.mode='attract';G.b=null;msg('<b>Rally '+G.rally+'</b>'+(nb?'<small>New best!</small>':'')+'<span class="blink">Tap to play again</span>');kick()},1100)};
+const start=()=>{G.mode='play';G.rally=0;hud();msg('');G.p1.sw=.16;G.p1.cd=.25;beep(880,.05);shot('R',X1,G.p1.y,rand(TOP,BOT),1.05,.68,16);kick()};
+const act=()=>{
+ if(G.mode==='attract'){start();return}
+ if(G.mode!=='play'||G.p1.cd>0)return;
+ G.p1.sw=.16;G.p1.cd=.26;
+ const b=G.b;if(b&&b.to==='L'){const P=pos(b);if(P.s>=.86&&P.s<=1.16){p1Hit(P);return}}
+ beep(170,.04,'triangle')};
+
+const upd=dt=>{G.t+=dt;
+ [G.p1,G.p2].forEach(p=>{const d=p.ty-p.y,m=150*dt;p.y+=Math.abs(d)<m?d:Math.sign(d)*m;p.sw=Math.max(0,p.sw-dt);p.cd=Math.max(0,p.cd-dt)});
+ const b=G.b;
+ if(!b){if(G.mode==='attract')shot('L',X2,G.p2.y,rand(TOP,BOT),1.3,.72,14);return}
+ b.e+=dt;const P=pos(b);
+ if(b.to==='R'){if(P.s>=.95&&!b.sw){b.sw=1;G.p2.sw=.16}if(P.s>=1)eneeHit(P)}
+ else if(G.mode==='attract'){if(P.s>=.95&&!b.sw){b.sw=1;G.p1.sw=.16}if(P.s>=1)shot('R',P.x,P.y,rand(TOP,BOT),1.3,.72,14)}
+ else if(G.mode==='play'&&P.s>1.16)miss()};
+const draw=()=>{
+ g.drawImage(bg,0,0);
+ const y1=Math.round(G.p1.y),y2=Math.round(G.p2.y);
+ g.fillStyle='rgba(38,39,43,.25)';g.fillRect(8,y1+8,12,2);g.fillRect(222,y2+7,12,2);
+ g.drawImage(S.p1,6,y1-8);g.drawImage(S.p2,221,y2-8);
+ if(G.p1.sw>0)g.drawImage(S.r1s,22,y1-4);else g.drawImage(S.r1,22,y1-8);
+ if(G.p2.sw>0)g.drawImage(S.r2s,212,y2-4);else g.drawImage(S.r2,215,y2-8);
+ const b=G.b;if(b){const P=pos(b);if(P.x>-6&&P.x<W+6){const x=Math.round(P.x),y=Math.round(P.y);g.fillStyle='rgba(38,39,43,.4)';g.fillRect(x-2,y,4,2);g.drawImage(S.ball,x-2,Math.round(P.y-P.z)-3)}}};
+
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+let raf=0,last=0,vis=false;
+const frame=ts=>{raf=0;const dt=last?Math.min(.05,(ts-last)/1000):0;last=ts;upd(dt);draw();if(vis&&!(reduce.matches&&G.mode==='attract'))raf=requestAnimationFrame(frame);else last=0};
+function kick(){if(!raf){last=0;raf=requestAnimationFrame(frame)}}
+if('IntersectionObserver'in window)new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis)kick()}).observe(el);else{vis=true;kick()}
+
+el.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)return;if(G.mode==='play')act()});
+el.addEventListener('click',e=>{if(G.mode!=='play'||e.detail===0)act()});
+el.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();if(!e.repeat)act()}});
+const sb=$('sfx'),sfxUI=()=>{sb.textContent='효과음 '+(sfx?'켜짐':'꺼짐')};
+sb.addEventListener('click',()=>{sfx=!sfx;sfxUI();try{localStorage.setItem('kk-sfx',sfx?'on':'off')}catch(e){}});
+$('tips').innerHTML=[['ball','일찍 치면 크로스, 늦게 치면 다운더라인으로 가요.'],['star','타이밍이 딱 맞으면 Nice! 공이 더 빠르게 날아가요.'],['heart','랠리가 길어질수록 공이 빨라져요.']].map(t=>'<li>'+px(t[0],'')+'<span>'+t[1]+'</span></li>').join('');
+sfxUI();hud();draw();
+}
 
 const live=/(^|\.)kumkoon\.com$|github\.io$/.test(location.hostname);
 renderAll();
