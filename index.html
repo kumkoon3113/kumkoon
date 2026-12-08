@@ -836,6 +836,19 @@ dialog::backdrop{background:rgba(20,20,22,.7)}
 .dx{position:sticky;top:0;display:flex;justify-content:flex-end;padding:10px 10px 0;background:var(--card);z-index:1}
 .dx button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:22px;line-height:1}
 .gal{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.cdots{display:flex;justify-content:center;gap:6px;margin-top:10px}
+.cdots i{width:6px;height:6px;border-radius:3px;background:color-mix(in srgb,var(--ink) 25%,transparent);transition:width .15s}
+.cdots i.on{width:16px;background:var(--ink)}
+.svcov .cdots{position:absolute;left:0;right:0;bottom:10px;margin:0;pointer-events:none}
+.svcov .cdots i{background:rgba(244,243,240,.55)}.svcov .cdots i.on{background:#f4f3f0}
+.dcar{margin:0 0 6px}
+.dcar .cart{padding:0;scroll-padding:0;gap:8px}
+.dcar .cart::after{display:none}
+.dcar .cph{flex:0 0 86%;aspect-ratio:4/5;max-height:72vh;border-radius:4px}
+.dcar .cnt{right:10px;top:10px}
+.dcar .cnav{display:grid;width:40px;height:40px;margin-top:-28px}
+.dcar .cnav[disabled]{display:none}
+.dcar .cprev{left:8px}.dcar .cnext{right:8px}
 .gal img{flex:none;width:min(100%,560px);aspect-ratio:4/5;object-fit:cover;border-radius:4px;scroll-snap-align:start}
 .gal.one img{width:100%;aspect-ratio:auto;max-height:70vh;object-fit:contain}
 .body{font-size:17px;max-width:62ch}
@@ -1035,10 +1048,14 @@ const CHL='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><p
 const PLAYI='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>';
 const strip=(ph,href,label)=>{const n=ph.length;if(!n)return '';
  return '<div class="car'+(n===1?' one':n===2?' two':'')+'" data-n="'+n+'"><div class="cart">'+ph.map((s,i)=>'<a class="cph" href="'+href+'"'+(i?' tabindex="-1"':'')+'><img src="'+esc(s)+'" alt="'+(i?'':esc(label)+' 사진 '+n+'장')+'" loading="lazy" decoding="async"></a>').join('')+'</div>'
- +(n>1?'<span class="cnt" aria-hidden="true">1 / '+n+'</span><button class="cnav cprev" type="button" aria-label="이전 사진" disabled>'+CHL+'</button><button class="cnav cnext" type="button" aria-label="다음 사진">'+CHR+'</button>':'')+'</div>'};
+ +(n>1?'<span class="cnt" aria-hidden="true">1 / '+n+'</span><button class="cnav cprev" type="button" aria-label="이전 사진" disabled>'+CHL+'</button><button class="cnav cnext" type="button" aria-label="다음 사진">'+CHR+'</button>'+dots(n):'')+'</div>'};
+const dgal=ph=>{const n=ph.length;if(!n)return '';if(n===1)return '<div class="gal one"><img src="'+esc(ph[0])+'" alt="" decoding="async"></div>';
+ return '<div class="car dcar" data-n="'+n+'"><div class="cart">'+ph.map((s,i)=>'<span class="cph"><img src="'+esc(s)+'" alt="사진 '+(i+1)+' / '+n+'" loading="'+(i<2?'eager':'lazy')+'" decoding="async"></span>').join('')+'</div><span class="cnt" aria-hidden="true">1 / '+n+'</span><button class="cnav cprev" type="button" aria-label="이전 사진" disabled>'+CHL+'</button><button class="cnav cnext" type="button" aria-label="다음 사진">'+CHR+'</button>'+dots(n)+'</div>'};
+const dots=n=>'<div class="cdots" aria-hidden="true">'+Array.from({length:n},(x,i)=>'<i'+(i?'':' class="on"')+'></i>').join('')+'</div>';
 const wireStrips=()=>{document.querySelectorAll('.car[data-n]').forEach(c=>{if(c.dataset.w)return;c.dataset.w='1';
  const t=c.querySelector('.cart'),n=+c.dataset.n,cnt=c.querySelector('.cnt'),pv=c.querySelector('.cprev'),nx=c.querySelector('.cnext');if(!cnt)return;
- const upd=()=>{const f=t.firstElementChild,w=(f?f.getBoundingClientRect().width:1)+6,end=t.scrollLeft>=t.scrollWidth-t.clientWidth-4,i=Math.min(n,Math.round(t.scrollLeft/w)+1);cnt.textContent=(end?n:i)+' / '+n;pv.disabled=t.scrollLeft<4;nx.disabled=end};
+ const dt=c.querySelectorAll('.cdots i');
+ const upd=()=>{const f=t.firstElementChild,w=(f?f.getBoundingClientRect().width:1)+(parseFloat(getComputedStyle(t).columnGap)||6),end=t.scrollLeft>=t.scrollWidth-t.clientWidth-4,i=end?n:Math.min(n,Math.round(t.scrollLeft/w)+1);cnt.textContent=i+' / '+n;pv.disabled=t.scrollLeft<4;nx.disabled=end;dt.forEach((d,k)=>d.classList.toggle('on',k===i-1))};
  let q=0;t.addEventListener('scroll',()=>{cancelAnimationFrame(q);q=requestAnimationFrame(upd)},{passive:true});
  const by=d=>t.scrollBy({left:d*t.clientWidth*.8,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
  pv.addEventListener('click',()=>by(-1));nx.addEventListener('click',()=>by(1));upd()})};
@@ -1118,7 +1135,7 @@ const svCard=(x,first)=>{const o=x.o,href=sHref(x),tx=textOf(o.body),isT=x.t==='
   +'<span class="smeta">'+(first?'<span class="lsl">Latest save</span>':'')+party(o.with_enee)+(x.d?'<time datetime="'+x.d+'">'+fmt(x.d)+'</time>':'')+sKind(x)+'<span class="cb" data-cid="'+sCid(x)+'"></span></span>'
   +'<a class="svh" href="'+href+'"><h3>'+esc(o.title)+'</h3></a>'+(tx?'<p class="svx">'+esc(tx)+'</p>':'')
   +(first&&isT?tnotes(o):'')
-  +(first?'<div class="svf">'+(!isT&&o.song_link?'<button class="fact song" type="button" data-song="log" data-id="'+esc(o.id)+'"><span class="pi">'+PLAYI+'</span>'+esc(o.song_title||'그날의 곡')+'</button>':'')+'<a class="load" href="'+href+'">'+pxc(CUR,'','')+'불러오기</a></div>':'')
+  +(first?'<div class="svf">'+'<a class="load" href="'+href+'">'+pxc(CUR,'','')+'불러오기</a></div>':'')
   +'</div></li>'};
 const renderSave=()=>{const S=saveItems();
  $('svcount').textContent=S.length?sno(S.length)+' saves':'';
@@ -1175,7 +1192,7 @@ const openTennis=id=>{
  else if(P&&P.k==='ig'&&P.perm)emb='<div class="igw"><blockquote class="instagram-media" data-instgrm-permalink="'+esc(P.perm)+'" data-instgrm-version="14"><a href="'+esc(P.perm)+'" target="_blank" rel="noopener">Instagram에서 보기</a></blockquote></div>';
  else if(t.video&&safe(t.video)!=='#')emb='<div><a class="btn" href="'+esc(t.video)+'" target="_blank" rel="noopener"><span class="pi">+</span><span><b>영상 보기</b></span></a></div>';
  const who=[t.partner?(k==='lesson'?'코치 ':'함께 ')+t.partner:'',t.opponent?'상대 '+t.opponent:''].filter(Boolean).join(', ');
- $('dbody').innerHTML='<div class="meta">'+tmetaH(t)+'<span>'+esc(fmt(t.date))+'</span>'+(t.place?'<span>'+esc(t.place)+'</span>':'')+(t.with_enee?p2b:'')+'</div><h2 id="dtitle">'+esc(t.title)+'</h2>'+(isMatch(t)?scoreboard(t):'')+(who?'<p class="meta" style="margin:0">'+esc(who)+'</p>':'')+hearts(t.hp)+tnotes(t)+'<div class="body">'+clean(t.body)+'</div>'+(ph.length?'<div class="gal'+(ph.length===1?' one':'')+'">'+ph.map(s=>'<img src="'+esc(s)+'" alt="" loading="lazy" decoding="async">').join('')+'</div>':'')+emb;
+ $('dbody').innerHTML='<div class="meta">'+tmetaH(t)+'<span>'+esc(fmt(t.date))+'</span>'+(t.place?'<span>'+esc(t.place)+'</span>':'')+(t.with_enee?p2b:'')+'</div><h2 id="dtitle">'+esc(t.title)+'</h2>'+(isMatch(t)?scoreboard(t):'')+(who?'<p class="meta" style="margin:0">'+esc(who)+'</p>':'')+hearts(t.hp)+tnotes(t)+'<div class="body">'+clean(t.body)+'</div>'+dgal(ph)+emb;
  if(emb&&on&&yt&&ytReady)yt.pauseVideo();
  social(pid('log','tennis-'+t.id));
  showDlg('tennis');
@@ -1203,11 +1220,11 @@ const dlg=$('dlg');
 const openLog=id=>{
  const L=D.logs.find(l=>String(l.id)===id);if(!L)return;
  const ph=(L.photos||[]).filter(Boolean),imgs=ph.length?ph:(L.cover?[L.cover]:[]);
- $('dbody').innerHTML='<div class="meta">'+(L.with_enee?p2b:'')+'<span>'+esc(tl(L.topic))+'</span><span>'+esc(fmt(L.date))+'</span></div><h2 id="dtitle">'+esc(L.title)+'</h2>'+(imgs.length?'<div class="gal'+(imgs.length===1?' one':'')+'">'+imgs.map(s=>'<img src="'+esc(s)+'" alt="" loading="lazy" decoding="async">').join('')+'</div>':'')+'<div class="body">'+clean(L.body)+'</div>'+(L.song_link?'<div><button class="btn" type="button" data-song="log" data-id="'+esc(L.id)+'">'+play+'<span><b>'+esc(L.song_title||'그날의 곡')+'</b><small>그날의 곡</small></span></button></div>':'');
+ $('dbody').innerHTML='<div class="meta">'+(L.with_enee?p2b:'')+'<span>'+esc(tl(L.topic))+'</span><span>'+esc(fmt(L.date))+'</span></div><h2 id="dtitle">'+esc(L.title)+'</h2>'+dgal(imgs)+'<div class="body">'+clean(L.body)+'</div>';
  social(pid('log',L.id));
  showDlg('log');
 };
-const showDlg=k=>{dlg.dataset.kind=k;if(!dlg.open){try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}}};
+const showDlg=k=>{dlg.dataset.kind=k;if(!dlg.open){try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}}wireStrips()};
 const openQuest=id=>{
  const Q=(D.quests||[]).find(q=>String(q.id)===id);if(!Q)return;
  $('dbody').innerHTML='<div class="meta"><span class="st '+esc(STAT[Q.status]?Q.status:'playing')+'">'+(STAT[Q.status]||STAT.playing)+'</span><span>'+esc(kd(Q.kind)[0])+', '+esc(STK[Q.status]||STK.playing)+'</span>'+(Q.with_enee?p2b:'')+'<span>'+qdates(Q)+'</span></div><h2 id="dtitle">'+esc(Q.title)+'</h2>'+(Q.cover?'<div class="gal one"><img src="'+esc(Q.cover)+'" alt=""></div>':'')+(Q.summary?'<p class="dnote">'+esc(Q.summary)+'</p>':'')+(Q.status==='clear'?hearts(Q.rating):'')+'<div class="body">'+clean(Q.body)+'</div>';
@@ -1384,7 +1401,7 @@ const openPlace=id=>{
  const ll=P.ll||parseLL(P.coords,P.gmap),ph=(P.photos||[]).filter(Boolean);
  const g=safe(P.gmap)!=='#'?P.gmap:(ll?'https://www.google.com/maps/search/?api=1&query='+ll[0]+','+ll[1]:'');
  const go=(g?'<a class="g" href="'+esc(g)+'" target="_blank" rel="noopener">구글맵에서 보기</a>':'')+(ll?'<a href="https://map.kakao.com/link/map/'+encodeURIComponent(P.title)+','+ll[0]+','+ll[1]+'" target="_blank" rel="noopener">카카오맵</a>':'')+'<a href="https://map.naver.com/p/search/'+encodeURIComponent(P.title)+'" target="_blank" rel="noopener">네이버 지도</a>';
- $('dbody').innerHTML='<div class="meta"><span>'+esc(pkd(P.kind)[0])+'</span>'+(P.area?'<span>'+esc(P.area)+'</span>':'')+(P.with_enee?p2b:'')+'</div><h2 id="dtitle">'+esc(P.title)+'</h2>'+(ph.length?'<div class="gal'+(ph.length===1?' one':'')+'">'+ph.map(s=>'<img src="'+esc(s)+'" alt="" loading="lazy" decoding="async">').join('')+'</div>':'')+(P.summary?'<p class="dnote">'+esc(P.summary)+'</p>':'')+'<div class="body">'+clean(P.body)+'</div><div class="mapgo">'+go+'</div>';
+ $('dbody').innerHTML='<div class="meta"><span>'+esc(pkd(P.kind)[0])+'</span>'+(P.area?'<span>'+esc(P.area)+'</span>':'')+(P.with_enee?p2b:'')+'</div><h2 id="dtitle">'+esc(P.title)+'</h2>'+dgal(ph)+(P.summary?'<p class="dnote">'+esc(P.summary)+'</p>':'')+'<div class="body">'+clean(P.body)+'</div><div class="mapgo">'+go+'</div>';
  social(pid('place',P.id));
  showDlg('place');
  if(LMready&&P.ll&&here!==P.id){partyAt(P);LM.setView(P.ll,Math.max(LM.getZoom(),15))}
