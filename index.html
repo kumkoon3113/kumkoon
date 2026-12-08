@@ -335,12 +335,6 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
 .appb svg{width:14px;height:14px;transition:transform .15s}
 .appb[aria-expanded=true] svg{transform:rotate(180deg)}
 .jd{font:400 11px/1 var(--pix);color:var(--mut)}
-.djn{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:start}
-.djav{width:44px;height:44px;border-radius:6px;background:#f4f3f0;display:grid;place-items:center;box-shadow:0 2px 0 rgba(0,0,0,.15)}
-.djav svg{width:34px;height:34px}
-.djn p{margin:0;background:#f4f3f0;color:#26272b;border-radius:4px 16px 16px 16px;padding:10px 16px 12px;box-shadow:0 2px 0 rgba(0,0,0,.15)}
-.djn p span{display:block;font:400 10px/1 var(--pix);color:#a8533c;margin-bottom:6px}
-.djn b{display:block;font-size:17px;line-height:1.45}
 .listen{display:grid;gap:10px;padding:12px 14px 14px;border-radius:10px;background:#2e2f33;color:#f2f1ee;box-shadow:inset 0 2px 0 rgba(0,0,0,.25)}
 .lt{margin:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;font-size:14px;color:#e6e4df}
 .lt span{font:400 11px/1 var(--pix);color:var(--ball)}
@@ -387,7 +381,6 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
                 <p class="nowtxt" id="nowtxt">테이프를 넣고 ▶를 눌러주세요.</p>
               </div>
             </div>
-            <div class="djn" id="djn" hidden><span class="djav" id="djav"></span><p><span>kumkoon</span><b id="djt"></b></p></div>
             <div class="listen" id="listen"><p class="lt"><span>Listen on</span>지금 이 곡, 내 앱에서 듣기</p><div class="lapps" id="lapps"></div></div>
           </div>
           <div class="spk" aria-hidden="true"></div>
@@ -777,7 +770,7 @@ const PAUSE='M7 5h4v14H7zM13 5h4v14h-4z',PLAY='M8 5v14l11-7z';
 const setIcon=()=>{$('npi').setAttribute('d',on?PAUSE:PLAY);$('npb').setAttribute('aria-label',on?'일시정지':'재생');np.classList.toggle('on',on);$('kpi').setAttribute('d',on?PAUSE:PLAY);$('kplay').setAttribute('aria-label',on?'일시정지':'재생');$('bb').classList.toggle('on',on);$('tape').classList.toggle('on',on);nowLine()};
 let lsong=null;
 const listenBar=s=>{lsong=s;const box=$('listen');if(!s||!s.title){box.hidden=true;return}box.hidden=false;const q=[s.title,s.artist].filter(Boolean).join(' ');const L=[...APPS].sort((a,b)=>(b[0]===myApp)-(a[0]===myApp));$('lapps').innerHTML=L.map(a=>'<a href="'+esc(a[2](q))+'" target="_blank" rel="noopener" data-app="'+a[0]+'"'+(a[0]===myApp?' class="mine"':'')+'>'+esc(a[1])+'</a>').join('')};
-const tapeLabel=(c,s)=>{$('tside').textContent=c;$('ttitle').textContent=s.title||'그날의 곡';$('tart').textContent=s.artist||'';$('djt').textContent=s.note||'';$('djn').hidden=!s.note;listenBar(s.link!==undefined||s.artist!==undefined?s:null)};
+const tapeLabel=(c,s)=>{$('tside').textContent=c;$('ttitle').textContent=s.title||'그날의 곡';$('tart').textContent=s.artist||'';listenBar(s.link!==undefined||s.artist!==undefined?s:null)};
 function cue(){const P=D.playlist||[];if(P.length){tapeLabel('A1',P[0]);$('nowtxt').innerHTML='노란 ▶ 버튼을 누르면 <b>A1</b>부터 재생돼요.'}else{tapeLabel('A1',{title:'테이프를 준비하고 있어요'});listenBar(null);$('nowtxt').textContent='곧 좋아하는 곡들로 채울게요.'}}
 function nowLine(){if(!cur)return;const c=cur.src==='pl'?code(cur.i):'그날의 곡',t=$('ttitle').textContent;$('nowtxt').innerHTML='<b>'+esc(c)+'</b> '+esc(t)+(on?' 재생 중':' 일시정지')}
 const say=m=>{$('npm').textContent=m||'';$('npm').hidden=!m};
@@ -814,13 +807,14 @@ document.addEventListener('click',e=>{
  const ab=e.target.closest('.appb');if(ab){const box=$(ab.getAttribute('aria-controls')),open=ab.getAttribute('aria-expanded')!=='true';if(open){const li=ab.closest('.js');box.innerHTML=appLinks(D.playlist[+li.dataset.i]||{})}ab.setAttribute('aria-expanded',open);box.hidden=!open;return}
  const ap=e.target.closest('.apps a,.lapps a');if(ap){myApp=ap.dataset.app;try{localStorage.setItem('kk-app',myApp)}catch(err){}setTimeout(()=>listenBar(lsong),0);return}
  const al=e.target.closest('[data-alb]');if(al){const t=al.dataset.alb;album=album===t?'':t;renderLogs();if(!t)$('log').scrollIntoView({behavior:'smooth'});return}
- const pl=e.target.closest('[data-place]');if(pl){const w=document.querySelector('.mapw'),r=w.getBoundingClientRect();if(r.bottom<80||r.top>innerHeight-80)w.scrollIntoView({behavior:RM()?'auto':'smooth',block:'center'});warpTo(pl.dataset.place);return}
+ const pl=e.target.closest('[data-place]');if(pl&&!PL().find(p=>p.id===pl.dataset.place)){const P=(D.places||[]).find(p=>p.id===pl.dataset.place);if(P)dungeon(P.title,(PKE[P.kind]||PKE.etc)+' / Enter',()=>{location.hash='place-'+P.id});return}
+ if(pl){const w=document.querySelector('.mapw'),r=w.getBoundingClientRect();if(r.bottom<80||r.top>innerHeight-80)w.scrollIntoView({behavior:RM()?'auto':'smooth',block:'center'});warpTo(pl.dataset.place);return}
  const en=e.target.closest('[data-enter]');if(en){const P=PL().find(p=>p.id===en.dataset.enter);if(P){LM&&LM.closePopup();dungeon(P.title,(PKE[P.kind]||PKE.etc)+' / Enter',()=>{location.hash='place-'+P.id})}return}
  const bx=e.target.closest('[data-box]');if(bx){bx.classList.add('shake');setTimeout(()=>{bx.classList.remove('shake');openBox(+bx.dataset.box)},matchMedia('(prefers-reduced-motion: reduce)').matches?0:300);return}
 });
 $('coin').addEventListener('click',()=>{const c=$('coin');if(c.classList.contains('in'))return;c.classList.add('in');c.setAttribute('aria-label','Credit 01. Now playing.');const P=D.playlist||[];if(P.length)playSong(P[0],{src:'pl',i:0});else $('playlist').scrollIntoView({behavior:'smooth'});setTimeout(()=>{$('ct').innerHTML='<b>Credit 01.</b> Now playing.'},420)});
 
-$('cic').innerHTML=px('coin','');$('djav').innerHTML=px('P1','');$('lav').innerHTML=px('P1','');$('pdisc').innerHTML=px('disc','');
+$('cic').innerHTML=px('coin','');$('lav').innerHTML=px('P1','');$('pdisc').innerHTML=px('disc','');
 $('sil').innerHTML=px('NOBODY','')+px('NOBODY','')+px('NOBODY','')+px('NOBODY','');
 {const HEX={s:'#f1c9a5',h:'#2b2320',e:'#26272b',w:'#f4f3f0',m:'#c0605a',l:'#cfdbe6',o:'#6b6a65'},pat=PX.P1;
  const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 18 18" shape-rendering="crispEdges">'+pat.map((r,y)=>[...r].map((ch,x)=>HEX[ch]?'<rect x="'+x+'" y="'+y+'" width="1" height="1" fill="'+HEX[ch]+'"/>':'').join('')).join('')+'</svg>';
@@ -840,8 +834,8 @@ const PL=()=>(D.places||[]).map(p=>({...p,ll:parseLL(p.coords,p.gmap)})).filter(
 const RM=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 let LM=null,LMreq=false,LMready=false,mks={},sK=null,sE=null,here='',busy=false,pend='';
 const renderPlaces=()=>{
- const P=PL();
- $('plist').innerHTML=P.map(p=>'<li><button class="pli" type="button" data-place="'+esc(p.id)+'" aria-current="'+(p.id===here)+'"><span class="cur">'+pxc(CUR,'','')+'</span>'+pxc(PIN,pkd(p.kind)[1],'pin')+'<span><b>'+esc(p.title)+'</b><small>'+esc([pkd(p.kind)[0],p.area].filter(Boolean).join(', '))+'<span class="cb" data-cid="'+pid('place',p.id)+'"></span></small></span></button></li>').join('');
+ const P=(D.places||[]).map(p=>({...p,ll:parseLL(p.coords,p.gmap)}));
+ $('plist').innerHTML=P.map(p=>'<li><button class="pli" type="button" data-place="'+esc(p.id)+'" aria-current="'+(p.id===here)+'"><span class="cur">'+pxc(CUR,'','')+'</span>'+pxc(PIN,pkd(p.kind)[1],'pin')+'<span><b>'+esc(p.title)+'</b><small>'+esc([pkd(p.kind)[0],p.area].filter(Boolean).join(', '))+(p.ll?'':' (지도 위치 없음)')+'<span class="cb" data-cid="'+pid('place',p.id)+'"></span></small></span></button></li>').join('');
  $('plist').hidden=!P.length;$('pempty').hidden=!!P.length;
  if(LMready)drawMarkers();
 };
