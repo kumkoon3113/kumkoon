@@ -4,6 +4,7 @@ permalink: /data.json
 ---
 {%- assign logs = site.logs | sort: "date" | reverse -%}
 {%- assign quests = site.quests | sort: "date" | reverse -%}
+{%- assign places = site.places | sort: "date" | reverse -%}
 {
   "logs": [
   {%- for p in logs %}
@@ -34,6 +35,23 @@ permalink: /data.json
       "summary": {{ p.summary | jsonify }},
       "with_enee": {{ p.with_enee | default: false | jsonify }},
       "cover": {{ p.cover | jsonify }},
+      "body": {{ p.content | markdownify | jsonify }}
+    }{% unless forloop.last %},{% endunless %}
+  {%- endfor %}
+  ],
+  "places": [
+  {%- for p in places %}
+    {
+      "id": {{ p.id | split: "/" | last | jsonify }},
+      "title": {{ p.title | jsonify }},
+      "kind": {{ p.kind | default: "etc" | jsonify }},
+      "area": {{ p.area | jsonify }},
+      "coords": {{ p.coords | jsonify }},
+      "gmap": {{ p.gmap | jsonify }},
+      "summary": {{ p.summary | jsonify }},
+      "date": {{ p.date | date: "%Y-%m-%d" | jsonify }},
+      "with_enee": {{ p.with_enee | default: false | jsonify }},
+      "photos": {{ p.photos | jsonify }},
       "body": {{ p.content | markdownify | jsonify }}
     }{% unless forloop.last %},{% endunless %}
   {%- endfor %}

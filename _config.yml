@@ -7,6 +7,8 @@ collections:
     output: false
   quests:
     output: false
+  places:
+    output: false
 
 exclude:
   - README.md

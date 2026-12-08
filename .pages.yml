@@ -146,6 +146,71 @@ content:
         description: 날짜별로 이어서 쓰다가, 다 끝나면 리뷰를 남겨요.
         type: rich-text
 
+  - name: places
+    label: Map
+    type: collection
+    path: _places
+    filename: '{year}-{month}-{day}-{hour}{minute}{second}.md'
+    view:
+      fields: [title, kind, area]
+      primary: title
+      sort: [date, title]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: 장소 이름
+        type: string
+        required: true
+      - name: kind
+        label: 종류
+        type: select
+        default: food
+        options:
+          values:
+            - { value: food, label: 맛집 }
+            - { value: cafe, label: 카페 }
+            - { value: tennis, label: 테니스장 }
+            - { value: trip, label: 여행지 }
+            - { value: etc, label: 기타 }
+      - name: area
+        label: 지역
+        description: 예) 성수, 송도, 제주
+        type: string
+      - name: coords
+        label: 좌표
+        description: PC 구글맵에서 장소를 우클릭하면 맨 위에 나오는 숫자(예 37.5445, 127.0557)를 눌러 복사해 붙여주세요. 이게 있어야 지도에 핀이 찍혀요.
+        type: string
+        required: true
+      - name: gmap
+        label: 구글맵 링크
+        description: 구글맵에서 공유 → 링크 복사한 주소예요.
+        type: string
+      - name: summary
+        label: 한 줄 소개
+        type: string
+      - name: date
+        label: 처음 간 날짜
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+      - name: with_enee
+        label: ENEE와 함께
+        description: 체크하면 지도에서 ENEE가 kumkoon을 따라다녀요.
+        type: boolean
+        default: true
+      - name: photos
+        label: 사진
+        description: 최대 10장. 아이폰 사진은 JPG로 올려주세요(HEIC는 안 돼요).
+        type: image
+        options:
+          multiple: { max: 10 }
+      - name: body
+        label: 기록
+        type: rich-text
+
   - name: mystery
     label: Mystery Box
     type: file
@@ -252,4 +317,8 @@ content:
       - name: instagram
         label: 인스타그램 아이디
         description: '@ 없이 아이디만 적어주세요. 비워두면 표시하지 않아요.'
+        type: string
+      - name: ledger
+        label: 오락실 장부 주소
+        description: 댓글과 방문자 기능을 켜는 구글 시트 배포 주소예요. 안내받은 주소를 붙여넣고, 비워두면 두 기능이 꺼져요.
         type: string
