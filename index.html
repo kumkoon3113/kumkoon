@@ -384,7 +384,7 @@ const renderLogs=()=>{
  $('grid').innerHTML=list.map(L=>'<a class="card" href="#log-'+esc(L.id)+'">'+media(L,L.title)+'<div class="ci"><b>'+esc(L.title)+'</b><span class="meta">'+(L.with_enee?p2b:'')+'<span>'+esc(tl(L.topic))+'</span><span>'+esc(fmt(L.date))+'</span></span></div></a>').join('');
  $('grid').hidden=!D.logs.length;$('lempty').hidden=!!D.logs.length;
 };
-const APPS=[['spotify','Spotify',q=>'https://open.spotify.com/search/'+encodeURIComponent(q)],['apple','Apple Music',q=>'https://music.apple.com/kr/search?term='+encodeURIComponent(q)],['ytm','YouTube Music',q=>'https://music.youtube.com/search?q='+encodeURIComponent(q)],['tidal','TIDAL',q=>'https://listen.tidal.com/search?q='+encodeURIComponent(q)]];
+const APPS=[['spotify','Spotify',q=>'https://open.spotify.com/search/'+encodeURIComponent(q)],['apple','Apple Music',q=>'https://music.apple.com/kr/search?term='+encodeURIComponent(q)],['ytm','YouTube Music',q=>'https://music.youtube.com/search?q='+encodeURIComponent(q)],['melon','멜론',q=>'https://www.melon.com/search/total/index.htm?q='+encodeURIComponent(q)],['tidal','TIDAL',q=>'https://listen.tidal.com/search?q='+encodeURIComponent(q)]];
 let myApp='';try{myApp=localStorage.getItem('kk-app')||''}catch(e){}
 const code=i=>String.fromCharCode(65+Math.floor(i/9)%26)+(i%9+1);
 const appLinks=s=>{const q=[s.title,s.artist].filter(Boolean).join(' ');const L=[...APPS].sort((a,b)=>(b[0]===myApp)-(a[0]===myApp));return '<p>쓰는 앱을 고르면 그 앱에서 이 곡을 찾아줘요.</p>'+L.map(a=>'<a href="'+esc(a[2](q))+'" target="_blank" rel="noopener" data-app="'+a[0]+'"'+(a[0]===myApp?' class="mine"':'')+'>'+esc(a[1])+'</a>').join('')};
