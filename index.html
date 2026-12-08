@@ -64,7 +64,7 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
  .links.fr{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent)}
  .links.fl{-webkit-mask-image:linear-gradient(90deg,transparent,#000 36px);mask-image:linear-gradient(90deg,transparent,#000 36px)}
  .links.fl.fr{-webkit-mask-image:linear-gradient(90deg,transparent,#000 36px calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,transparent,#000 36px calc(100% - 36px),transparent)}
- .links a{font-size:12px;padding:0 7px 0 15px}
+ .links a{font-size:12px;padding:0 6px 0 14px}
  .links .hc{left:5px;width:6px;height:9px;margin-top:-4.5px}
 }
 .hero.ttl{position:relative;min-height:max(440px,calc(100svh - var(--hud) - var(--npb) - 64px));background:#0c0c0e;color:#f2f1ee;padding-top:8px;overflow:hidden;display:flex;flex-direction:column}
@@ -110,7 +110,7 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
 <nav class="mbar" id="mbar" aria-label="주요 메뉴">
   <div class="wrap">
     <a class="logo" href="#top"><span id="lav" aria-hidden="true"></span><span class="lgt">KUMKOON</span></a>
-    <div class="links" id="links"><a href="#log">Log</a><a href="#map" data-room="map">Map</a><a href="#playlist">BGM</a><a href="#rally" data-room="rally">Rally</a><a href="#party" data-room="party">Party</a></div>
+    <div class="links" id="links"><a href="#log">Log</a><a href="#tennis" data-room="tennis">Tennis</a><a href="#map" data-room="map">Map</a><a href="#playlist">BGM</a><a href="#party" data-room="party">Party</a></div>
   </div>
 </nav>
 <header class="hero ttl" id="top">
@@ -285,7 +285,6 @@ body.inroom .room.on{display:block;min-height:calc(100svh - var(--hud) - var(--n
       <p class="demo" id="demo" hidden>미리보기라 예시 내용이 들어 있어요. kumkoon.com에는 직접 올린 내용만 보여요.</p>
       <div class="fhead"><h2>Log</h2><span class="fcount" id="fcount"></span></div>
       <div class="ffil" id="ffil" role="group" aria-label="기록 종류" hidden></div>
-      <div class="tstats" id="tstats" hidden></div>
       <ol class="feed" id="feed"></ol>
       <button class="fmore" id="fmore" type="button" hidden>더 보기</button>
       <p class="empty" id="fempty" hidden>첫 기록을 준비하고 있어요.</p>
@@ -528,6 +527,26 @@ body.inroom .room.on{display:block;min-height:calc(100svh - var(--hud) - var(--n
 
 <style>
 .tstats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;background:var(--line);border-radius:8px;overflow:hidden;margin-bottom:22px;outline:1px solid var(--line)}
+.tns{background:var(--field)}
+.tfil{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.tfil button{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-size:14px}
+.tfil button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tlist{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.tcard{display:grid;grid-template-columns:76px minmax(0,1fr);background:var(--card);border-radius:8px;overflow:hidden;text-decoration:none;outline:1px solid var(--line);outline-offset:-1px}
+.tcard:hover{outline:2px solid var(--ink);outline-offset:-2px}
+.tdate{background:var(--deep);color:#f2f1ee;display:grid;align-content:start;justify-items:center;gap:4px;padding:16px 6px;text-align:center}
+.tdate b{font:800 26px/1 var(--disp);font-stretch:80%}
+.tdate span{font:400 10px/1 var(--pix);color:#a9a7a1}
+.tdate i{font:400 10px/1 var(--pix);font-style:normal;color:var(--ball);margin-top:6px}
+.tbody{padding:16px 18px;display:grid;gap:10px;min-width:0}
+.tmeta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:13px;color:var(--mut)}
+.tbody h3{margin:0;font:800 clamp(20px,2.2vw,24px)/1.15 var(--disp);font-stretch:80%}
+.tx{margin:0;font-size:16px;line-height:1.65;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.thumbs{display:flex;gap:6px}.thumbs img{width:56px;height:56px;object-fit:cover;border-radius:4px}
+@media(max-width:560px){.tcard{grid-template-columns:58px minmax(0,1fr)}.tdate b{font-size:22px}.tbody{padding:14px}}
+.room>.band:first-child{padding-top:clamp(18px,2.6vw,32px)}
+.room h2:focus{outline:none}
+.tns .tlist{max-width:860px}
 .tstat{background:var(--card);padding:14px 16px;display:grid;gap:6px}
 .tstat span{font:400 11px/1 var(--pix);color:var(--mut)}
 .tstat b{font:800 clamp(26px,3vw,36px)/1 var(--disp);font-stretch:80%}
@@ -578,12 +597,25 @@ body.inroom .room.on{display:block;min-height:calc(100svh - var(--hud) - var(--n
 @keyframes pop{to{opacity:0;transform:translate(-50%,-190%)}}
 @media(max-width:860px){.rg{grid-template-columns:minmax(0,1fr);grid-template-areas:"t" "g" "x";grid-template-rows:auto}.rgw{margin-top:24px}.rly .sub,.tips{max-width:56ch}}
 </style>
-<section class="band rly room" id="rally" data-room="rally">
+<div class="room" id="tennis" data-room="tennis">
+<section class="band tns">
   <div class="wrap">
-  <div class="rbar"><button class="rexit" type="button" data-exit><span class="rcur"></span>돌아가기</button></div>
+    <div class="rbar"><button class="rexit" type="button" data-exit><span class="rcur"></span>돌아가기</button></div>
+    <div class="shead">
+      <h2>Tennis</h2>
+      <p class="sub">코트 위의 일기장. 경기 스코어, 레슨에서 배운 것, 연습하며 느낀 걸 남겨요. 아래에서 ENEE와 랠리도 할 수 있어요.</p>
+    </div>
+    <div class="tstats" id="tstats" hidden></div>
+    <div class="tfil" id="tfil" role="group" aria-label="테니스 일지 종류" hidden></div>
+    <ol class="tlist" id="tlist"></ol>
+    <p class="empty" id="tempty" hidden>첫 테니스 일지를 준비하고 있어요.</p>
+  </div>
+</section>
+<section class="band rly" id="rally">
+  <div class="wrap">
   <div class="rg">
     <div class="rt">
-      <h2>Rally</h2>
+      <h3 class="h3">Rally</h3>
       <p class="sub">ENEE와 랠리를 이어가 보세요. 왼쪽이 KUMKOON이에요. 공이 앞으로 오면 화면을 탭하거나 스페이스바를 누르세요.</p>
     </div>
     <div class="rx">
@@ -600,6 +632,7 @@ body.inroom .room.on{display:block;min-height:calc(100svh - var(--hud) - var(--n
   </div>
   </div>
 </section>
+</div>
 
 <style>
 .pt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
@@ -924,13 +957,24 @@ const renderFeed=()=>{
  $('feed').innerHTML=L.slice(0,fshow).map(fcard).join('');
  $('feed').hidden=!L.length;$('fempty').hidden=!!L.length;$('fmore').hidden=L.length<=fshow;
  $('fcount').textContent=all.length?String(all.length).padStart(2,'0')+' records':'';
- renderTStats(fcat==='tennis');wireStrips();
+ wireStrips();
 };
 const renderSide=()=>{
  let best=0;try{best=+localStorage.getItem('kk-rally-best')||0}catch(e){}
- const R=[['map','Map','장소 '+(D.places||[]).length+'곳'],['rally','Rally','Best '+String(best).padStart(2,'0')],['party','Party','업적 '+(D.achievements||[]).length+'개'],['bgm','BGM',(D.playlist||[]).length+'곡']];
+ const R=[['tennis','Tennis','일지 '+(D.tennis||[]).length+'개, Rally '+String(best).padStart(2,'0')],['map','Map','장소 '+(D.places||[]).length+'곳'],['party','Party','업적 '+(D.achievements||[]).length+'개'],['bgm','BGM',(D.playlist||[]).length+'곡']];
  $('cwin').innerHTML=R.map(r=>'<li><a class="cw" href="#'+(r[0]==='bgm'?'playlist':r[0])+'"'+(r[0]==='bgm'?'':' data-room="'+r[0]+'"')+'><span class="cur">'+pxc(CUR,'','')+'</span><b>'+r[1]+'</b><small>'+esc(r[2])+'</small></a></li>').join('');
  $('pwin').innerHTML='<h3>Party</h3><div class="pm"><span class="pp">'+px('P1','')+'</span><span><b>KUMKOON</b><small>Lv.313, ISTP</small></span></div><div class="pm"><span class="pp p2">'+px('P2','')+'</span><span><b>ENEE</b><small>Lv.??, ESFJ</small></span></div>';
+};
+const tcard=t=>{const d=new Date(String(t.date).slice(0,10)+'T00:00:00'),ok=!isNaN(d),k=t.kind||'match',tx=textOf(t.body),ph=(t.photos||[]).filter(Boolean);
+ return '<li><a class="tcard" href="#tennis-'+esc(t.id)+'"><div class="tdate">'+(ok?'<span>'+d.getFullYear()+'.'+String(d.getMonth()+1).padStart(2,'0')+'</span><b>'+String(d.getDate()).padStart(2,'0')+'</b><span>'+DOW[d.getDay()]+'</span>':'')+'</div><div class="tbody"><div class="tmeta">'+tmetaH(t)+(t.place?'<span>'+esc(t.place)+'</span>':'')+(k==='lesson'&&t.partner?'<span>코치 '+esc(t.partner)+'</span>':'')+(t.with_enee?p2b:'')+hearts(t.hp)+'<span class="cb" data-cid="'+pid('log','tennis-'+t.id)+'"></span></div><h3>'+esc(t.title)+'</h3>'+(isMatch(t)?scoreboard(t):'')+(tx?'<p class="tx">'+esc(tx)+'</p>':'')+tnotes(t)+(ph.length?'<div class="thumbs">'+ph.slice(0,4).map(s=>'<img src="'+esc(s)+'" alt="" loading="lazy" decoding="async">').join('')+'</div>':'')+'</div></a></li>'};
+let tfilter='all';
+const renderTennis=()=>{
+ const T=D.tennis||[];renderTStats(true);
+ const kinds=[...new Set(T.map(t=>t.kind||'match'))];
+ $('tfil').hidden=kinds.length<2;
+ $('tfil').innerHTML=['all',...Object.keys(TK).filter(k=>kinds.includes(k))].map(k=>'<button type="button" data-tf="'+k+'" aria-pressed="'+(tfilter===k)+'">'+(k==='all'?'전체':tkd(k)[1])+'</button>').join('');
+ const L=T.filter(t=>tfilter==='all'||(t.kind||'match')===tfilter);
+ $('tlist').innerHTML=L.map(tcard).join('');$('tlist').hidden=!L.length;$('tempty').hidden=!!L.length;
 };
 const openTennis=id=>{
  const t=(D.tennis||[]).find(x=>String(x.id)===id);if(!t)return;
@@ -993,7 +1037,7 @@ const openBox=i=>{
  if(P.k==='ig'&&P.perm)igProcess();
 };
 const openFromHash=()=>{const h=decodeURIComponent(location.hash||'');if(h.startsWith('#log-'))openLog(h.slice(5));else if(h.startsWith('#quest-'))openQuest(h.slice(7));else if(h.startsWith('#place-'))openPlace(h.slice(7));else if(h.startsWith('#tennis-'))openTennis(h.slice(8));else if(dlg.open&&dlg.dataset.kind!=='box')dlg.close()};
-const renderAll=()=>{renderHero();renderFeed();renderPlaces();renderSongs();renderParty();renderWins();renderAbout();renderSide();badges();renderCounter();route()};
+const renderAll=()=>{renderHero();renderFeed();renderTennis();renderPlaces();renderSongs();renderParty();renderWins();renderAbout();renderSide();badges();renderCounter();route();if(room&&pendSub&&$(pendSub))$(pendSub).scrollIntoView({block:'start'})};
 $('dclose').addEventListener('click',()=>dlg.close());
 dlg.addEventListener('close',()=>{$('dbody').innerHTML='';dlg.dataset.kind='';if(DLGH.test(location.hash))history.replaceState(room?{room}:null,'',room?'#'+room:location.pathname+location.search)});
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
@@ -1039,6 +1083,7 @@ document.addEventListener('click',e=>{
  if(b){if(b.dataset.song==='pl'){const i=+b.dataset.i;playSong(D.playlist[i],{src:'pl',i})}else{const L=D.logs.find(l=>String(l.id)===b.dataset.id);if(L){const s={title:L.song_title,artist:'',link:L.song_link};playSong(s,{src:'log',song:s})}}return}
  const ab=e.target.closest('.appb');if(ab){const box=$(ab.getAttribute('aria-controls')),open=ab.getAttribute('aria-expanded')!=='true';if(open){const li=ab.closest('.js');box.innerHTML=appLinks(D.playlist[+li.dataset.i]||{})}ab.setAttribute('aria-expanded',open);box.hidden=!open;return}
  const ap=e.target.closest('.apps a,.lapps a');if(ap){myApp=ap.dataset.app;try{localStorage.setItem('kk-app',myApp)}catch(err){}setTimeout(()=>listenBar(lsong),0);return}
+ const tf=e.target.closest('[data-tf]');if(tf){tfilter=tf.dataset.tf;renderTennis();badges();return}
  const fc=e.target.closest('[data-fc]');if(fc){fcat=fc.dataset.fc;fshow=8;renderFeed();badges();return}
  if(e.target.closest('#fmore')){fshow+=8;renderFeed();badges();return}
  const gp=e.target.closest('[data-goplace]');if(gp){const id=gp.dataset.goplace;enterRoom('map',()=>warpTo(id));return}
@@ -1156,15 +1201,16 @@ const openPlace=id=>{
 if('IntersectionObserver'in window)new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();initMap()}},{rootMargin:'400px'}).observe($('map'));else initMap();
 
 /* Rooms: Map, Rally and Party open as their own screens behind the dungeon transition. The home is the title, the log feed and the BGM deck. */
-const ROOMS={map:['World map','Map'],rally:['Mini game','Rally court'],party:['Status','Party']};
+const ROOMS={tennis:['Court','Tennis'],map:['World map','Map'],party:['Status','Party']},RA={about:'party',rally:'tennis'};
 const DLGH=/^#(log|quest|place|tennis)-/;
-const roomOf=h=>{h=String(h||'').replace(/^#/,'');return ROOMS[h]?h:h==='about'?'party':''};
-let room='',homeY=0,routed=false,onRoom=()=>{};
+const roomOf=h=>{h=String(h||'').replace(/^#/,'');return ROOMS[h]?h:RA[h]||''};
+let room='',homeY=0,routed=false,pendSub='',onRoom=()=>{};
 const applyRoom=r=>{
  document.body.classList.toggle('inroom',!!r);
  document.querySelectorAll('.room').forEach(x=>x.classList.toggle('on',x.dataset.room===r));
- if(r){scrollTo(0,0);if(r==='map'){initMap();if(LM)LM.invalidateSize()}const h=document.querySelector('#'+r+' h2');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}}
- else{renderSide();badges();scrollTo(0,homeY)}
+ if(r){scrollTo(0,0);if(r==='map'){initMap();if(LM)LM.invalidateSize()}const h=document.querySelector('#'+r+' h2');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}
+  const sub=location.hash.slice(1);pendSub=sub&&sub!==r&&RA[sub]===r&&$(sub)?sub:'';if(pendSub)$(pendSub).scrollIntoView({block:'start'})}
+ else{pendSub='';renderSide();badges();scrollTo(0,homeY)}
 };
 const goRoom=(r,after,instant)=>{
  if(r===room){after&&after();return}
