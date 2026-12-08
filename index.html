@@ -214,10 +214,23 @@ a.fmore{display:grid;place-items:center;color:inherit;text-decoration:none}
 .sts dd{margin:0;font:800 24px/1 var(--disp);font-stretch:80%;color:#f2f1ee}
 .sts dd small{font-size:.6em;color:#a9a7a1;margin-left:2px}
 .stach{position:relative;display:grid;grid-template-columns:56px minmax(0,1fr);gap:5px 14px;align-items:center;padding:14px 16px;border-radius:6px;background:#26272b;box-shadow:inset 0 0 0 1px #45464b;color:#f2f1ee;text-decoration:none;overflow:hidden}
+a.stach{padding:18px 18px 16px;background:var(--ball);color:#26272b;box-shadow:0 4px 0 #9aa13a}
+a.stach .wu{color:#4d5020}
+a.stach .wb{width:64px;height:64px;box-shadow:0 0 0 4px #26272b}
+a.stach .wb svg{width:36px;height:36px}
+a.stach b{font:800 clamp(19px,2vw,22px)/1.2 var(--disp);font-stretch:80%;padding-right:40px}
+a.stach small{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;color:#3a3b2a;font-weight:600}
+a.stach small svg{width:16px;height:16px}
+.stg{display:inline-flex;align-items:center;gap:2px;white-space:nowrap}
+a.stach .wu{padding-right:52px}
+.stk{display:inline-block;padding:4px 10px;border-radius:999px;background:#26272b;color:var(--ball);font:700 12px/1.3 'IBM Plex Sans KR',system-ui,sans-serif}
+a.stach .nt{top:12px;right:12px}
 .stach .wb{grid-row:1/4}
 .stach b{font-size:16px;line-height:1.35}
 .stach small{font-size:13px;color:#a9a7a1}
-a.stach:hover{box-shadow:inset 0 0 0 2px var(--ball)}
+.stach{grid-template-columns:auto minmax(0,1fr)}
+a.stach:hover{box-shadow:0 4px 0 #9aa13a,inset 0 0 0 2px #26272b}
+a.stach:focus-visible{outline:3px solid #f4f3f0;outline-offset:3px}
 a.stach::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.16) 50%,transparent 65%);transform:translateX(-100%);animation:shine 1.8s .6s ease-out 1;pointer-events:none}
 @keyframes shine{to{transform:translateX(100%)}}
 .stach.none .wb{opacity:.45;box-shadow:none}
@@ -428,14 +441,48 @@ body.inroom #bgm.room.on{visibility:visible;position:static;height:auto;overflow
 .achh .h3{color:#f2f1ee}
 .achh span{font:400 12px/1 var(--pix);color:var(--ball)}
 .achh p{margin:0;font-size:14px;color:#a9a7a1}
-.wins{list-style:none;margin:0 calc(-1 * clamp(18px,3vw,28px));padding:6px clamp(18px,3vw,28px) 12px;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:#45464b transparent}
-.wins li{position:relative;flex:0 0 clamp(250px,25vw,300px);scroll-snap-align:start;display:grid;grid-template-columns:56px minmax(0,1fr);gap:4px 14px;align-content:center;background:#26272b;border-radius:10px;padding:16px;box-shadow:inset 0 0 0 1px #45464b;overflow:hidden}
-.wins li .wb{grid-row:1/5}
-.wins b{font-size:15px;line-height:1.35;color:#f2f1ee}
-.wins .wn{font-size:13px;color:#a9a7a1;line-height:1.4}
 .nt{position:absolute;right:10px;top:10px;font:400 10px/1 var(--pix);background:#e5484d;color:#fff;padding:4px 6px;border-radius:3px}
-.wins li.new b{padding-right:34px}
-.wempty{margin:0;color:#a9a7a1;font-size:14px}
+.wempty{margin:14px 0 0;color:#a9a7a1;font-size:14px}
+/* medal: light disc, dark ring, pixel badge */
+.md{position:relative;display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:#f4f3f0;box-shadow:0 0 0 3px var(--ball),0 0 14px rgba(221,232,107,.3);flex:none}
+.md svg{width:30px;height:30px}.md .pk{fill:#26272b}
+.md.lock{background:#2e2f33;box-shadow:inset 0 0 0 2px #3a3b40;font:400 20px/1 var(--pix);color:#55565b}
+.ach2{display:grid;gap:12px;margin-bottom:14px}
+@media(min-width:900px){.ach2{grid-template-columns:minmax(0,1.7fr) minmax(260px,1fr)}}
+/* spotlight: the selected trophy on a yellow plate */
+.spot{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:20px;padding:22px clamp(18px,3vw,28px);border-radius:10px;background:var(--ball);color:#26272b;overflow:hidden;box-shadow:0 5px 0 #9aa13a}
+.sray{position:absolute;left:clamp(18px,3vw,28px);top:50%;width:96px;height:96px;margin:-90px 0 0 -42px;padding:42px;box-sizing:content-box;border-radius:50%;background:repeating-conic-gradient(rgba(38,39,43,.1) 0 9deg,transparent 9deg 22deg);pointer-events:none}
+.md.big{width:96px;height:96px;background:#f4f3f0;box-shadow:0 0 0 5px #26272b,0 6px 0 5px rgba(38,39,43,.25)}
+.md.big svg{width:54px;height:54px}
+.md.big.lock{background:#2e2f33;box-shadow:0 0 0 5px #26272b;font-size:34px;color:#8f8d87}
+.spt{position:relative;display:grid;gap:6px;min-width:0}
+.spl{font:400 10px/1.2 var(--pix);color:#4d5020}
+.spt b{font:800 clamp(22px,2.6vw,30px)/1.15 var(--disp);font-stretch:80%}
+.spt p{margin:0;font-size:15px;line-height:1.5;color:#3a3b2a}
+.spot .nt{top:12px;right:12px}
+.spot.none{background:#26272b;color:#f2f1ee;box-shadow:inset 0 0 0 1px #45464b}.spot.none .spl{color:var(--ball)}.spot.none p{color:#a9a7a1}
+@media(max-width:520px){.spot{grid-template-columns:1fr;justify-items:start;gap:14px}.sray{top:22px;margin:-42px 0 0 -42px}}
+/* rank: the title you hold and how far the next one is */
+.rank{display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:center;gap:8px 14px;padding:18px;border-radius:10px;background:#26272b;box-shadow:inset 0 0 0 1px #45464b}
+.rkl{grid-column:1/-1;font:700 12px/1 'IBM Plex Sans KR',system-ui,sans-serif;color:var(--ball)}
+.rkn{font:800 24px/1.1 var(--disp);font-stretch:80%;color:#f2f1ee}
+.rkc{grid-row:2;grid-column:2;display:grid;justify-items:end;font:400 26px/1 var(--pix);color:var(--ball)}
+.rkc small{font-size:8px;color:#a9a7a1;margin-top:4px}
+.rbar{grid-column:1/-1;display:block;height:12px;border-radius:3px;background:repeating-linear-gradient(90deg,#3a3b40 0 10px,#2e2f33 10px 12px);overflow:hidden}
+.rbar i{display:block;height:100%;background:repeating-linear-gradient(90deg,var(--ball) 0 10px,#c7cf45 10px 12px)}
+.rks{grid-column:1/-1;font-size:13px;color:#a9a7a1}
+/* trophy case: collected medals and locked slots */
+.tcase{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(min-width:760px){.tcase{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.tc{position:relative;display:grid;justify-items:center;align-content:start;gap:8px;width:100%;height:100%;min-height:150px;padding:16px 10px 12px;border:0;border-radius:8px;background:#26272b;color:#f2f1ee;text-align:center;cursor:pointer;box-shadow:inset 0 0 0 1px #45464b}
+button.tc:hover{background:#2e2f33}
+.tc[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--ball);background:#2e2f33}
+.tc:focus-visible{outline:2px solid var(--ball);outline-offset:2px}
+.tc b{font-size:13px;line-height:1.35;font-weight:700;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tc>span:last-of-type{font:400 9px/1 var(--pix);color:#a9a7a1}
+.tc.lk{cursor:default;background:none;box-shadow:none;outline:1px dashed #3a3b40;outline-offset:-1px}
+.tc.lk b{color:#55565b}.tc.lk>span:last-of-type{color:#45464b}
+.tnew{position:absolute;top:10px;right:10px;width:8px;height:8px;border-radius:2px;background:#e5484d}
 .ab>.h3{font-size:clamp(28px,3.4vw,40px);margin:0}
 </style>
 
@@ -876,7 +923,6 @@ body.inroom #bgm.room.on{visibility:visible;position:static;height:auto;overflow
 <style>
 
 .pk{fill:var(--ink)}.py{fill:#dde86b}.pb{fill:var(--brick)}.pr{fill:#e5484d}.pg{fill:var(--mut)}.ps{fill:#f1c9a5}.ph{fill:#2b2320}.pm{fill:#c0605a}.pw{fill:#f4f3f0}.po{fill:#6b6a65}.pc0{fill:#26272b}.pe{fill:#26272b}.pq{fill:#f2a0a0}.pn{fill:#5a3a2e}.pv{fill:#ec7c96}.pz{fill:#cfdbe6}
-@media(max-width:700px){.wins{grid-template-columns:minmax(0,1fr)}}
 </style>
 <style>
 .about{background:var(--field)}
@@ -911,8 +957,9 @@ body.inroom #bgm.room.on{visibility:visible;position:static;height:auto;overflow
     <div class="blk" id="wins">
       <div class="achp">
         <div class="achh"><h3 class="h3">Achievements</h3><span id="wcount"></span><p>대단하진 않지만 기억하고 싶은 사소한 업적들.</p></div>
-        <ul class="wins" id="winlist"></ul>
-        <p class="wempty" id="wempty" hidden>첫 업적을 기다리는 중이에요.</p>
+        <div class="ach2" id="ach2"></div>
+        <ul class="tcase" id="winlist" aria-label="업적 도감"></ul>
+        <p class="wempty" id="wempty" hidden>첫 업적을 기다리는 중이에요. 업적을 올리면 잠긴 칸이 하나씩 열려요.</p>
       </div>
     </div>
     <div class="blk ab">
@@ -1270,7 +1317,7 @@ const renderStatus=()=>{const S=saveItems(),Q=D.quests||[],A=D.achievements||[],
  const st=[['Saves',S.length],['Quests',Q.length?Q.filter(q=>q.status!=='clear').length+'<small>/'+Q.length+'</small>':'-'],['Trophies',A.length],['Travelers',ST.total?num(ST.total,4):'-']];
  $('stw').innerHTML='<div class="stp"><h3>Party</h3><div class="pm"><span class="pp">'+px('P1','')+'</span><span><b>KUMKOON</b><small>Lv.313, ISTP</small></span></div><div class="pm"><span class="pp p2">'+px('P2','')+'</span><span><b>ENEE</b><small>Lv.??, ESFJ</small></span></div></div>'
   +'<dl class="sts">'+st.map(s=>'<div><dt>'+s[0]+'</dt><dd>'+s[1]+'</dd></div>').join('')+'</dl>'
-  +(a?'<a class="stach" href="#party" data-room="party"><span class="wb">'+px(PX[a.icon]?a.icon:'trophy','')+'</span><span class="wu">Achievement unlocked'+(a.date?' '+esc(fmt(a.date)):'')+'</span><b>'+esc(a.title)+'</b><small>업적 '+A.length+'개, 눌러서 전체 보기</small></a>'
+  +(a?'<a class="stach" href="#wins"><span class="wb">'+px(PX[a.icon]?a.icon:'trophy','')+'</span><span class="wu">Achievement unlocked'+(a.date?' '+esc(fmt(a.date)):'')+'</span><b>'+esc(a.title)+'</b><small><span class="stk">칭호 '+rankOf(A.length).name+'</span><span class="stg">업적 '+A.length+'개 모두 보기'+CHR+'</span></small>'+(achNew(a)?'<span class="nt">New</span>':'')+'</a>'
      :'<div class="stach none"><span class="wb">'+px('trophy','')+'</span><span class="wu">Achievement</span><b>첫 업적을 기다리는 중이에요</b></div>')};
 const qrow=Q=>'<li><a class="qr" href="#quest-'+esc(Q.id)+'">'+qmedia(Q)+'<div class="qi"><span class="qm"><span class="st '+esc(STAT[Q.status]?Q.status:'playing')+'">'+(STAT[Q.status]||STAT.playing)+'</span><span>'+esc(kd(Q.kind)[0])+'</span>'+(Q.with_enee?p2b:'')+'<span class="cb" data-cid="'+pid('quest',Q.id)+'"></span></span><b>'+esc(Q.title)+'</b>'+(Q.summary?'<small>'+esc(Q.summary)+'</small>':'')+(Q.status==='clear'?hearts(Q.rating):'')+'<span class="qm">'+qdates(Q)+'</span></div></a></li>';
 const renderQuests=()=>{const Q=D.quests||[],now=Q.filter(q=>q.status!=='clear'),done=Q.filter(q=>q.status==='clear').sort((a,b)=>d10(b.cleared||b.date).localeCompare(d10(a.cleared||a.date)));
@@ -1346,12 +1393,24 @@ const renderParty=()=>{
  $('pt').innerHTML='<div class="pc p1"><div class="por">'+px('P1','KUMKOON 도트 초상화')+'</div><div><span class="pl1">Player 1</span><b>KUMKOON</b><span class="cls">Lv.313 (ISTP)</span><p>이곳의 주인공. 테니스, 음악, 게임, 영화를 두루 좋아하는 40대. 레벨업보다 경험치 쌓는 재미로 플레이 중이다.</p></div></div>'
   +'<div class="pc p2"><div class="por">'+px('P2','ENEE 도트 초상화')+'</div><div><span class="pl1">Player 2</span><b>ENEE</b><span class="cls">Lv.?? (ESFJ)</span><p>주인공의 짝꿍. 따뜻하고 착한 마음씨의 플레이어지만, 주인공에게만은 매우 엄격하다. 버그가 아니라 원래 그런 설정이다. 테니스를 매우 사랑한다.</p></div></div>';
 };
-const renderWins=()=>{
- const W=[...(D.achievements||[])].reverse();
- $('winlist').innerHTML=W.map((w,i)=>'<li'+(i===0?' class="new"':'')+'><span class="wb">'+px(PX[w.icon]?w.icon:'trophy','')+'</span><span class="wu">Unlocked'+(w.date?' '+esc(fmt(w.date)):'')+'</span><b>'+esc(w.title)+'</b>'+(w.note?'<span class="wn">'+esc(w.note)+'</span>':'')+(i===0?'<span class="nt">New</span>':'')+'</li>').join('');
- $('wcount').textContent=W.length?String(W.length).padStart(2,'0')+' unlocked':'';
- $('winlist').hidden=!W.length;$('wempty').hidden=!!W.length;
-};
+/* Achievements: a title (rank) that grows with the count, a spotlight, and a trophy case with locked slots */
+const RANKS=[[0,'무명 모험가'],[1,'초보 모험가'],[3,'견습 모험가'],[6,'숙련 모험가'],[10,'베테랑 생활인'],[20,'전설의 생활인']];
+const rankOf=n=>{let i=0;RANKS.forEach((r,j)=>{if(n>=r[0])i=j});const c=RANKS[i],nx=RANKS[i+1];return {name:c[1],next:nx,pct:nx?Math.round((n-c[0])/(nx[0]-c[0])*100):100}};
+const achSorted=()=>[...(D.achievements||[])].map((a,i)=>({...a,i})).sort((p,q)=>d10(q.date).localeCompare(d10(p.date))||q.i-p.i);
+const achNew=a=>{const d=d10(a.date);return !!d&&Date.now()-new Date(d+'T00:00:00+09:00').getTime()<30*864e5};
+const medal=(a,cls)=>'<span class="md'+(cls?' '+cls:'')+'">'+px(PX[a.icon]?a.icon:'trophy','')+'</span>';
+let achSel=0;
+const renderWins=()=>{const W=achSorted(),n=W.length,R=rankOf(n);if(achSel>=n)achSel=0;const a=W[achSel];
+ $('wcount').textContent=sno(n)+' unlocked';
+ const rank='<div class="rank"><span class="rkl">칭호</span><b class="rkn">'+R.name+'</b><span class="rkc">'+sno(n)+'<small>trophies</small></span>'
+  +(R.next?'<span class="rbar" role="img" aria-label="다음 칭호까지 '+R.pct+'%"><i style="width:'+Math.max(R.pct,4)+'%"></i></span><small class="rks">다음 칭호 \''+R.next[1]+'\'까지 '+(R.next[0]-n)+'개</small>':'<small class="rks">최고 칭호에 도달했어요</small>')+'</div>';
+ const spot=a?'<div class="spot">'+'<span class="sray" aria-hidden="true"></span>'+medal(a,'big')+'<div class="spt"><span class="spl">'+(achSel===0?'Latest trophy':'Trophy')+(a.date?' '+esc(fmt(a.date)):'')+'</span><b>'+esc(a.title)+'</b>'+(a.note?'<p>'+esc(a.note)+'</p>':'')+'</div>'+(achNew(a)?'<span class="nt">New</span>':'')+'</div>'
+  :'<div class="spot none"><span class="md big lock" aria-hidden="true">?</span><div class="spt"><span class="spl">Trophy</span><b>첫 업적을 기다리는 중</b><p>사소해도 괜찮아요. 하나 올리면 여기서 빛나요.</p></div></div>';
+ $('ach2').innerHTML=spot+rank;
+ const total=Math.max(6,Math.ceil((n+1)/6)*6);
+ $('winlist').innerHTML=W.map((w,i)=>'<li><button class="tc" type="button" data-ach="'+i+'" aria-pressed="'+(i===achSel)+'">'+medal(w)+'<b>'+esc(w.title)+'</b><span>'+(w.date?esc(fmt(w.date)):'')+'</span>'+(achNew(w)?'<i class="tnew" aria-label="새 업적"></i>':'')+'</button></li>').join('')
+  +Array(total-n).fill('<li aria-hidden="true"><span class="tc lk"><span class="md lock">?</span><b>???</b><span>Locked</span></span></li>').join('');
+ $('wempty').hidden=!!n};
 const renderAbout=()=>{
  const a=D.about||{},clean_=v=>String(v||'').replace(/^@/,'').trim();
  const ig=clean_(a.instagram),tn=a.tennis!==undefined?clean_(a.tennis):'life.in.the.court';
@@ -1428,6 +1487,7 @@ $('kplay').addEventListener('click',()=>{if(!on)toggle()});$('kpause').addEventL
 const mmss=t=>{t=Math.max(0,t|0);return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
 setInterval(()=>{if(!ytReady||!yt||!yt.getDuration)return;const d=yt.getDuration()||0,c=yt.getCurrentTime()||0;$('tcur').textContent=mmss(c);$('tdur').textContent=mmss(d)},500);
 $('npn').addEventListener('click',next);
+$('winlist').addEventListener('click',e=>{const b=e.target.closest('[data-ach]');if(!b)return;achSel=+b.dataset.ach;renderWins();const sp=document.querySelector('.spot');if(sp&&sp.getBoundingClientRect().top<70)sp.scrollIntoView({behavior:'smooth',block:'start'});const f=document.querySelector('[data-ach="'+achSel+'"]');f&&f.focus({preventScroll:true})});
 $('slprev').innerHTML=CHL+'<span>이전</span>';$('slnext').innerHTML='<span>다음</span>'+CHR;
 $('sldots').addEventListener('click',e=>{const b=e.target.closest('[data-slpg]');if(b)slGo(0,+b.dataset.slpg)});
 $('slprev').addEventListener('click',()=>slGo(-1));$('slnext').addEventListener('click',()=>slGo(1));
@@ -1561,7 +1621,7 @@ const openPlace=id=>{
 if('IntersectionObserver'in window)new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();initMap()}},{rootMargin:'400px'}).observe($('map'));else initMap();
 
 /* Rooms: Save Point (all saves), Map, Rally and Party open as their own screens behind the dungeon transition. The home is the title, the log feed and the BGM deck. */
-const ROOMS={saves:['Load game','Save Point'],arena:['Tennis court','Arena'],map:['World map','Map'],bgm:['Sound room','BGM'],party:['Status','Party']},RA={about:'party',rally:'arena',tennis:'arena',playlist:'bgm'};
+const ROOMS={saves:['Load game','Save Point'],arena:['Tennis court','Arena'],map:['World map','Map'],bgm:['Sound room','BGM'],party:['Status','Party']},RA={about:'party',wins:'party',rally:'arena',tennis:'arena',playlist:'bgm'};
 const DLGH=/^#(log|quest|place|tennis)-/;
 const roomOf=h=>{h=String(h||'').replace(/^#/,'');return ROOMS[h]?h:RA[h]||''};
 let room='',homeY=0,routed=false,pendSub='',onRoom=()=>{};
@@ -1581,7 +1641,7 @@ const goRoom=(r,after,instant)=>{
  const swap=()=>{applyRoom(r);after&&after()};
  if(instant)swap();else if(r)dungeon(ROOMS[r][1],ROOMS[r][0]+' / Enter',swap);else dungeon('','',swap,true);
 };
-const enterRoom=(r,after)=>{if(location.hash!=='#'+r)history.pushState({room:r},'','#'+r);goRoom(r,after)};
+const enterRoom=(r,after,hh)=>{const sub=hh&&RA[hh.slice(1)]===r?hh.slice(1):'',t='#'+(sub||r);if(location.hash!==t)history.pushState({room:r},'',t);if(sub&&r===room){$(sub)&&$(sub).scrollIntoView({block:'start',behavior:'smooth'});return}goRoom(r,after)};
 const leaveRoom=after=>{history.pushState(null,'',location.pathname+location.search);goRoom('',after)};
 const route=()=>{const h=location.hash;if(!DLGH.test(h)){const r=roomOf(h);if(r!==room)goRoom(r,null,!routed)}routed=true;openFromHash()};
 try{history.scrollRestoration='manual'}catch(e){}
@@ -1592,7 +1652,7 @@ document.addEventListener('click',e=>{
  if(e.target.closest('[data-exit]')){e.preventDefault();leaveRoom();return}
  const a=e.target.closest('a[href^="#"]');if(!a)return;
  const h=a.getAttribute('href'),r=a.dataset.room||roomOf(h);
- if(r){e.preventDefault();enterRoom(r);return}
+ if(r){e.preventDefault();enterRoom(r,null,h);return}
  if(room&&!DLGH.test(h)){e.preventDefault();const id=h.slice(1);leaveRoom(()=>{const t=id&&id!=='top'?$(id):null;if(t)t.scrollIntoView({block:'start'});else scrollTo(0,0)})}
 });
 document.querySelectorAll('.rcur').forEach(x=>x.innerHTML=pxc(CUR,'',''));
