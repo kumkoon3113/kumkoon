@@ -226,6 +226,14 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
 .rpgpop p{margin:0 0 10px;color:#d2d0ca}
 .enter svg{width:8px;height:12px}
 .enter{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:4px;border:0;background:var(--ball);color:#26272b;font:400 13px/1 var(--pix)}
+.mhint{position:absolute;left:50%;top:50%;z-index:600;transform:translate(-50%,-50%);margin:0;max-width:80%;background:rgba(17,17,18,.82);color:#f2f1ee;font-size:14px;text-align:center;padding:12px 16px;border-radius:6px;pointer-events:none;opacity:0;transition:opacity .2s}
+.mhint.on{opacity:1}
+.mapw.act{box-shadow:0 0 0 3px var(--ink)}
+.mall{display:block;min-height:34px;padding:0 10px;border:2px solid rgba(0,0,0,.2);border-radius:4px;background:#fff;color:#26272b;font:600 13px/1 'IBM Plex Sans KR',sans-serif;cursor:pointer;background-clip:padding-box}
+.mall:hover{background:#f4f3f0}
+.leaflet-tooltip.ptip{background:var(--deep);color:#f2f1ee;border:0;border-radius:4px;box-shadow:0 2px 0 rgba(0,0,0,.25);font:600 12px/1.2 'IBM Plex Sans KR',sans-serif;padding:5px 8px}
+.leaflet-tooltip-bottom.ptip::before{border-bottom-color:var(--deep)}
+#lmap.far .ptip{display:none}
 .mempty{position:absolute;left:16px;right:16px;bottom:16px;z-index:500;margin:0;background:var(--deep);color:#f2f1ee;border-radius:4px;padding:10px 14px;font-size:14px}
 .dun{position:fixed;inset:0;z-index:2000;display:grid;grid-template-columns:repeat(12,1fr);grid-template-rows:repeat(8,1fr);pointer-events:none}
 .dun i{background:#111112;opacity:0;transition:opacity .08s steps(1)}
@@ -857,6 +865,14 @@ const initMap=()=>{if(LMreq)return;LMreq=true;
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,referrerPolicy:'strict-origin-when-cross-origin',attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(LM);
   sE=L.marker([37.5445,127.0557],{icon:sprIcon('E'),interactive:false,keyboard:false,zIndexOffset:900}).addTo(LM);
   sK=L.marker([37.5445,127.0557],{icon:sprIcon('K'),interactive:false,keyboard:false,zIndexOffset:1000}).addTo(LM);
+  const box=$('lmap'),wrap=box.parentNode,hint=document.createElement('p');hint.className='mhint';hint.textContent='지도를 한 번 클릭하면 마우스 휠로 확대·축소할 수 있어요';wrap.appendChild(hint);
+  let act=false,ht=0;
+  LM.on('mousedown click',()=>{if(act)return;act=true;LM.scrollWheelZoom.enable();wrap.classList.add('act');hint.classList.remove('on')});
+  box.addEventListener('mouseleave',()=>{act=false;LM.scrollWheelZoom.disable();wrap.classList.remove('act')});
+  box.addEventListener('wheel',()=>{if(act)return;hint.classList.add('on');clearTimeout(ht);ht=setTimeout(()=>hint.classList.remove('on'),1800)},{passive:true});
+  const All=L.Control.extend({options:{position:'topleft'},onAdd(){const b=L.DomUtil.create('button','mall');b.type='button';b.textContent='전체 보기';b.title='모든 장소 한눈에 보기';L.DomEvent.disableClickPropagation(b);L.DomEvent.on(b,'click',()=>fitAll());return b}});
+  new All().addTo(LM);
+  const far=()=>box.classList.toggle('far',LM.getZoom()<13);LM.on('zoomend',far);far();
   LMready=true;drawMarkers(true);
   if(pend){const id=pend;pend='';warpTo(id)}
  }).catch(()=>{$('lmap').innerHTML='<p class="mempty">지도를 불러오지 못했어요. 새로고침해 보세요.</p>'})};
@@ -867,13 +883,14 @@ const partyAt=P=>{sK.setLatLng(P.ll);sE.setLatLng(P.ll);spEl(sE).classList.toggl
 const drawMarkers=first=>{
  Object.values(mks).forEach(m=>m.remove());mks={};
  const P=PL();
- P.forEach(p=>{mks[p.id]=L.marker(p.ll,{icon:L.divIcon({className:'mpin',html:pxc(PIN,pkd(p.kind)[1]),iconSize:[30,30],iconAnchor:[15,30]}),title:p.title,alt:p.title}).addTo(LM).on('click',()=>warpTo(p.id))});
+ P.forEach(p=>{mks[p.id]=L.marker(p.ll,{icon:L.divIcon({className:'mpin',html:pxc(PIN,pkd(p.kind)[1]),iconSize:[30,30],iconAnchor:[15,30]}),title:p.title,alt:p.title}).addTo(LM).bindTooltip(esc(p.title),{permanent:true,direction:'bottom',offset:[0,2],className:'ptip',interactive:false}).on('click',()=>warpTo(p.id))});
  if(!P.length){spEl(sE).classList.add('gone');return}
  if(first||!here||!P.find(p=>p.id===here)){
   if(P.length>1)LM.fitBounds(P.map(p=>p.ll),{padding:[48,48],maxZoom:15});else LM.setView(P[0].ll,15);
   partyAt(P[0]);
  }else partyAt(P.find(p=>p.id===here));
 };
+const fitAll=()=>{const P=PL();if(!P.length)return;LM.closePopup();if(P.length>1)LM.flyToBounds(P.map(p=>p.ll),{padding:[48,48],maxZoom:15,duration:RM()?.01:.8});else LM.flyTo(P[0].ll,15,{duration:RM()?.01:.8})};
 const arrive=P=>{
  L.popup({className:'rpgpop',offset:[0,-28],autoPanPadding:[24,24],maxWidth:260}).setLatLng(P.ll).setContent('<span class="pk2">'+(PKE[P.kind]||PKE.etc)+'</span><b>'+esc(P.title)+'</b>'+(P.summary?'<p>'+esc(P.summary)+'</p>':'<p>'+esc([pkd(P.kind)[0],P.area].filter(Boolean).join(', '))+'</p>')+'<button class="enter" type="button" data-enter="'+esc(P.id)+'">'+pxc(CURK,'','')+'들어가기</button>').openOn(LM);
 };
@@ -910,7 +927,7 @@ const openPlace=id=>{
  const ll=P.ll||parseLL(P.coords,P.gmap),ph=(P.photos||[]).filter(Boolean);
  const g=safe(P.gmap)!=='#'?P.gmap:(ll?'https://www.google.com/maps/search/?api=1&query='+ll[0]+','+ll[1]:'');
  const go=(g?'<a class="g" href="'+esc(g)+'" target="_blank" rel="noopener">구글맵에서 보기</a>':'')+(ll?'<a href="https://map.kakao.com/link/map/'+encodeURIComponent(P.title)+','+ll[0]+','+ll[1]+'" target="_blank" rel="noopener">카카오맵</a>':'')+'<a href="https://map.naver.com/p/search/'+encodeURIComponent(P.title)+'" target="_blank" rel="noopener">네이버 지도</a>';
- $('dbody').innerHTML='<div class="meta"><span>'+esc(pkd(P.kind)[0])+'</span>'+(P.area?'<span>'+esc(P.area)+'</span>':'')+(P.with_enee?p2b:'')+'<span>'+esc(fmt(P.date))+'</span></div><h2 id="dtitle">'+esc(P.title)+'</h2>'+(ph.length?'<div class="gal'+(ph.length===1?' one':'')+'">'+ph.map(s=>'<img src="'+esc(s)+'" alt="" loading="lazy" decoding="async">').join('')+'</div>':'')+(P.summary?'<p class="dnote">'+esc(P.summary)+'</p>':'')+'<div class="body">'+clean(P.body)+'</div><div class="mapgo">'+go+'</div>';
+ $('dbody').innerHTML='<div class="meta"><span>'+esc(pkd(P.kind)[0])+'</span>'+(P.area?'<span>'+esc(P.area)+'</span>':'')+(P.with_enee?p2b:'')+'</div><h2 id="dtitle">'+esc(P.title)+'</h2>'+(ph.length?'<div class="gal'+(ph.length===1?' one':'')+'">'+ph.map(s=>'<img src="'+esc(s)+'" alt="" loading="lazy" decoding="async">').join('')+'</div>':'')+(P.summary?'<p class="dnote">'+esc(P.summary)+'</p>':'')+'<div class="body">'+clean(P.body)+'</div><div class="mapgo">'+go+'</div>';
  social(pid('place',P.id));
  showDlg('place');
  if(LMready&&P.ll&&here!==P.id){partyAt(P);LM.setView(P.ll,Math.max(LM.getZoom(),15))}
