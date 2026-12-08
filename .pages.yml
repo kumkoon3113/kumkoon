@@ -154,10 +154,10 @@ content:
     view:
       fields: [title, kind, area]
       primary: title
-      sort: [date, title]
+      sort: [title]
       default:
-        sort: date
-        order: desc
+        sort: title
+        order: asc
     fields:
       - name: title
         label: 장소 이름
@@ -189,15 +189,9 @@ content:
       - name: summary
         label: 한 줄 소개
         type: string
-      - name: date
-        label: 처음 간 날짜
-        type: date
-        required: true
-        options:
-          format: yyyy-MM-dd
       - name: with_enee
         label: ENEE와 함께
-        description: 체크하면 지도에서 ENEE가 kumkoon을 따라다녀요.
+        description: 체크하면 지도에서 ENEE가 KUMKOON을 따라다녀요.
         type: boolean
         default: true
       - name: photos
@@ -315,6 +309,10 @@ content:
         type: text
       - name: instagram
         label: 인스타그램 아이디
+        description: '@ 없이 아이디만 적어주세요. 비워두면 표시하지 않아요.'
+        type: string
+      - name: tennis
+        label: 테니스 인스타그램 아이디
         description: '@ 없이 아이디만 적어주세요. 비워두면 표시하지 않아요.'
         type: string
       - name: ledger
