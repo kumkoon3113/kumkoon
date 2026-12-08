@@ -280,27 +280,37 @@ a.stach::after{content:"";position:absolute;inset:0;background:linear-gradient(1
 @media(hover:hover){.slots{padding-left:14px}}
 @media(hover:none){.slcur{display:none}}
 .slot{min-width:0}
-.slb{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:14px;height:96px;padding:10px 14px 10px 10px;border-radius:4px;background:#1d1d20;color:#f2f1ee;text-decoration:none;box-shadow:inset 0 0 0 1px #34353a}
+.slb{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:14px;height:88px;padding:10px 14px 10px 10px;border-radius:4px;background:#1d1d20;color:#f2f1ee;text-decoration:none;box-shadow:inset 0 0 0 1px #34353a}
 a.slb:hover,a.slb:focus-visible{background:#26272b;box-shadow:inset 0 0 0 2px var(--ball);outline:none}
 .slcur{position:absolute;left:-14px;top:50%;width:8px;height:12px;margin-top:-6px;opacity:0}
 .slcur svg{width:8px;height:12px;display:block}
 a.slb:hover .slcur,a.slb:focus-visible .slcur{opacity:1}
-.slth{position:relative;width:76px;height:76px;border-radius:3px;overflow:hidden;background:#2e2f33}
+.slth{position:relative;width:68px;height:68px;border-radius:3px;overflow:hidden;background:#2e2f33}
 .slth img,.slth svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.sltx{display:grid;gap:6px;min-width:0}
+.sltx{display:grid;gap:5px;min-width:0}
 .slno{display:flex;align-items:baseline;gap:10px;font:400 10px/1 var(--pix);color:var(--ball)}
 .slno time{margin-left:auto;color:#a9a7a1}
-.slt{font:800 19px/1.1 var(--disp);font-stretch:80%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.slt{font:800 18px/1.1 var(--disp);font-stretch:80%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .slm{display:flex;align-items:center;gap:8px;min-width:0;font-size:13px;color:#c9c7c2;white-space:nowrap;overflow:hidden}
 .slm>span:last-child{overflow:hidden;text-overflow:ellipsis}
 .slm .spp>span{width:22px;height:22px}.slm .spp svg{width:17px;height:17px}
 .slot.nodata .slb{display:grid;place-items:center;grid-template-columns:1fr;background:none;box-shadow:none;outline:1px dashed #3a3b40;outline-offset:-1px;font:400 11px/1 var(--pix);color:#55565b}
-.slpg{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:14px;font:400 11px/1 var(--pix);color:#c9c7c2}
+/* the pager stays in reach at the bottom of the screen when the slots run past it */
+.slpg{position:sticky;bottom:0;z-index:2;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;margin-top:4px;padding:10px 0 calc(6px + env(safe-area-inset-bottom));background:#111112}
 .slpg[hidden]{display:none}
-.slpg button{display:grid;place-items:center;width:48px;height:38px;border:0;border-radius:4px;background:#2e2f33;color:#f2f1ee;cursor:pointer}
-.slpg button svg{width:18px;height:18px}
-.slpg button:disabled{opacity:.3;cursor:default}
-.slpg button:focus-visible{outline:2px solid var(--ball);outline-offset:2px}
+.slk{display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 14px;border:0;border-radius:4px;background:#2e2f33;color:#f2f1ee;font:600 14px/1 'IBM Plex Sans KR',system-ui,sans-serif;cursor:pointer}
+.slk svg{width:18px;height:18px}
+.slk.nx{padding:0 12px 0 18px;background:var(--ball);color:#26272b;box-shadow:0 3px 0 #9aa13a}
+.slk.nx:active{transform:translateY(2px);box-shadow:0 1px 0 #9aa13a}
+.slk:disabled{background:#232327;color:#55565b;box-shadow:none;cursor:default}
+.slk:focus-visible{outline:2px solid var(--ball);outline-offset:3px}
+.slpi{display:grid;justify-items:center;gap:6px;font:400 10px/1 var(--pix);color:#a9a7a1}
+.sldots{display:flex;flex-wrap:wrap;justify-content:center}
+.sldots button{display:grid;place-items:center;width:22px;height:22px;padding:0;border:0;background:none;cursor:pointer}
+.sldots i{width:8px;height:8px;border-radius:2px;background:#45464b}
+.sldots [aria-current] i{background:var(--ball)}
+.sldots button:hover i{background:#8f8d87}
+.sldots button:focus-visible{outline:2px solid var(--ball);outline-offset:0;border-radius:4px}
 @media(min-width:760px){
  .slots{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 30px}
  .slb{height:116px;gap:18px}
@@ -555,7 +565,7 @@ body.inroom #bgm.room.on{visibility:visible;position:static;height:auto;overflow
     <div class="rw slw">
       <div class="slhd"><b>Load game</b><span id="slcount"></span></div>
       <ol class="slots" id="slots"></ol>
-      <div class="slpg" id="slpg"><button type="button" id="slprev" aria-label="이전 페이지"></button><span id="slpn" aria-live="polite"></span><button type="button" id="slnext" aria-label="다음 페이지"></button></div>
+      <div class="slpg" id="slpg"><button type="button" class="slk" id="slprev" aria-label="이전 페이지"></button><div class="slpi"><span id="slpn" aria-live="polite"></span><span class="sldots" id="sldots"></span></div><button type="button" class="slk nx" id="slnext" aria-label="다음 페이지"></button></div>
     </div>
   </div>
 </section>
@@ -1152,8 +1162,8 @@ const saveItems=()=>{const S=[...(D.logs||[]).map(o=>({t:'log',d:d10(o.date),o})
  S.sort((a,b)=>a.d.localeCompare(b.d)||(a.t===b.t?0:a.t==='log'?-1:1));S.forEach((x,i)=>{x.n=i+1});return S.reverse()};
 const SVHOME=3;
 let slpage=0,slper=0;
-const slotPer=()=>{const wide=innerWidth>=760,L=$('slots'),t=L&&L.getBoundingClientRect().top,top=t>0?t+scrollY:(wide?330:300),avail=innerHeight-top-(wide?92:84),
- h=wide?126:104;return wide?2*Math.max(3,Math.min(4,Math.floor(avail/h))):Math.max(3,Math.min(5,Math.floor(avail/h)))};
+const slotPer=()=>{const wide=innerWidth>=760,L=$('slots'),t=L&&L.getBoundingClientRect().top,top=t>0?t+scrollY:(wide?330:290),avail=innerHeight-top-(wide?72:70),
+ h=wide?126:96;return wide?2*Math.max(3,Math.min(5,Math.floor(avail/h))):Math.max(5,Math.min(8,Math.floor(avail/h)))};
 const slKind=x=>(x.t==='place'?[pkd(x.o.kind)[0],x.o.area]:[tl(tof(x.o)),x.o.area]).filter(Boolean).join(', ');
 const slot=x=>{const o=x.o,ph=sPhotos(x)[0];
  return '<li class="slot"><a class="slb" href="'+sHref(x)+'"><span class="slcur" aria-hidden="true">'+pxc(CUR,'','')+'</span><span class="slth">'+(ph?'<img src="'+esc(ph)+'" alt="" loading="lazy" decoding="async">':scene(scat(x),o.id))+'</span>'
@@ -1161,8 +1171,12 @@ const slot=x=>{const o=x.o,ph=sPhotos(x)[0];
 const renderSlots=keep=>{const S=saveItems(),first=slpage*(slper||1);slper=slotPer();if(keep)slpage=Math.floor(first/slper);
  const pages=Math.max(1,Math.ceil(S.length/slper));slpage=Math.min(Math.max(0,slpage),pages-1);const P=S.slice(slpage*slper,slpage*slper+slper);
  $('slots').innerHTML=P.map(slot).join('')+Array(slper-P.length).fill('<li class="slot nodata" aria-hidden="true"><span class="slb">No data</span></li>').join('');
- $('slcount').textContent=sno(S.length)+' saves';$('slpn').textContent='Page '+(slpage+1)+' / '+pages;$('slpg').hidden=pages<2;$('slprev').disabled=!slpage;$('slnext').disabled=slpage>=pages-1};
-const slGo=d=>{const n=slpage+d;if(n<0||n*slper>=saveItems().length)return;slpage=n;renderSlots()};let qshow=3,bxshow=4;
+ const a=slpage*slper+1,z=Math.min(S.length,a+slper-1);
+ $('slcount').textContent=S.length?(pages>1?a+'-'+z+' / ':'')+S.length+' saves':'';$('slpn').textContent='Page '+(slpage+1)+' / '+pages;$('slpg').hidden=pages<2;$('slprev').disabled=!slpage;$('slnext').disabled=slpage>=pages-1;
+ $('sldots').innerHTML=pages<=10?Array.from({length:pages},(_,i)=>'<button type="button" data-slpg="'+i+'" aria-label="'+(i+1)+'페이지"'+(i===slpage?' aria-current="page"':'')+'><i></i></button>').join(''):''};
+const slGo=(d,to)=>{const S=saveItems(),n=to!=null?to:slpage+d;if(n===slpage||n<0||n*slper>=S.length)return;const dir=n>slpage?1:-1;slpage=n;renderSlots();
+ const L=$('slots'),w=document.querySelector('.slw').getBoundingClientRect();if(w.top<64)scrollTo({top:scrollY+w.top-72,behavior:'smooth'});
+ if(L.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches)L.animate([{opacity:0,transform:'translateX('+dir*22+'px)'},{opacity:1,transform:'none'}],{duration:200,easing:'ease-out'})};let qshow=3,bxshow=4;
 const party=w=>'<span class="spp" role="img" aria-label="'+(w?'KUMKOON과 ENEE':'KUMKOON')+'"><span>'+px('P1','')+'</span>'+(w?'<span class="e">'+px('P2','')+'</span>':'')+'</span>';
 const sHref=x=>'#'+x.t+'-'+esc(x.o.id);
 const sCid=x=>x.t==='tennis'?pid('log','tennis-'+x.o.id):x.t==='place'?pid('place',x.o.id):pid('log',x.o.id);
@@ -1409,7 +1423,8 @@ $('kplay').addEventListener('click',()=>{if(!on)toggle()});$('kpause').addEventL
 const mmss=t=>{t=Math.max(0,t|0);return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
 setInterval(()=>{if(!ytReady||!yt||!yt.getDuration)return;const d=yt.getDuration()||0,c=yt.getCurrentTime()||0;$('tcur').textContent=mmss(c);$('tdur').textContent=mmss(d)},500);
 $('npn').addEventListener('click',next);
-$('slprev').innerHTML=CHL;$('slnext').innerHTML=CHR;
+$('slprev').innerHTML=CHL+'<span>이전</span>';$('slnext').innerHTML='<span>다음</span>'+CHR;
+$('sldots').addEventListener('click',e=>{const b=e.target.closest('[data-slpg]');if(b)slGo(0,+b.dataset.slpg)});
 $('slprev').addEventListener('click',()=>slGo(-1));$('slnext').addEventListener('click',()=>slGo(1));
 addEventListener('keydown',e=>{if(room!=='saves'||dlg.open||e.altKey||e.metaKey||e.ctrlKey||(e.target.closest&&e.target.closest('input,textarea,select')))return;if(e.key==='ArrowLeft'){slGo(-1)}else if(e.key==='ArrowRight'){slGo(1)}});
 {let sx=0,sy=0;const L=$('slots');L.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});L.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5)slGo(dx<0?1:-1)},{passive:true})}
