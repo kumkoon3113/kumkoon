@@ -16,14 +16,14 @@
    PICTURE the seasonal rooftop title scene; photos lead each log card
    COLOUR Seongsu concrete greys, charcoal ink, red-brick accent, a small optic-yellow ball
    TYPE Archivo condensed with Black Han Sans for titles, IBM Plex Sans KR for text, Silkscreen for pixel bits
-   LAYOUT menu bar; title screen; status window; save point (logs and tennis entries as save slots); quest board; mystery boxes; BGM album wall; world entrances; rooms (Arena, Map, BGM boombox, Party) open behind the dungeon wipe; fixed BGM bar */
-:root{color-scheme:light dark;--bg:light-dark(#ecebe8,#1b1b1a);--ink:light-dark(#26272b,#e8e6e1);--mut:light-dark(#62615c,#a3a19b);--line:light-dark(#d5d3ce,#34332f);--field:light-dark(#c9c7c2,#2a2a28);--card:light-dark(#f5f4f1,#242422);--brick:light-dark(#a8533c,#c97a62);--deep:light-dark(#2e2f33,#111112);--ball:#dde86b;--disp:'Archivo','Black Han Sans',sans-serif;--pix:'Silkscreen',monospace;--hud:56px;--npb:68px}
+   LAYOUT menu bar; title screen; status window; save point (logs and tennis entries as save slots); quest board; mystery boxes; BGM album wall; world entrances; rooms (Arena, Map, BGM boombox, Party) open behind the dungeon wipe; music plays in the BGM room only */
+:root{color-scheme:light dark;--bg:light-dark(#ecebe8,#1b1b1a);--ink:light-dark(#26272b,#e8e6e1);--mut:light-dark(#62615c,#a3a19b);--line:light-dark(#d5d3ce,#34332f);--field:light-dark(#c9c7c2,#2a2a28);--card:light-dark(#f5f4f1,#242422);--brick:light-dark(#a8533c,#c97a62);--deep:light-dark(#2e2f33,#111112);--ball:#dde86b;--disp:'Archivo','Black Han Sans',sans-serif;--pix:'Silkscreen',monospace;--hud:56px;--npb:0px}
 @media(max-width:960px){:root{--hud:52px}}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{scroll-padding-top:calc(var(--hud) + 16px)}
-body{margin:0;font-synthesis:none;background:var(--bg);color:var(--ink);font:16px/1.6 'IBM Plex Sans KR',system-ui,sans-serif;overflow-x:clip;padding-bottom:110px;word-break:keep-all;overflow-wrap:break-word}
+body{margin:0;font-synthesis:none;background:var(--bg);color:var(--ink);font:16px/1.6 'IBM Plex Sans KR',system-ui,sans-serif;overflow-x:clip;padding-bottom:0;word-break:keep-all;overflow-wrap:break-word}
 @media (pointer:fine){body{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Cpath d='M2 0h4v1h1v1h1v4h-1v1h-1v1h-4v-1h-1v-1h-1v-4h1v-1h1z' fill='%2326272b'/%3E%3Cpath d='M2 1h4v1h1v4h-1v1h-4v-1h-1v-4h1z' fill='%23dde86b'/%3E%3Cpath d='M2 2h1v1h-1zM1 3h1v2h-1zM2 5h1v1h-1zM5 2h1v1h-1zM6 3h1v2h-1zM5 5h1v1h-1z' fill='%23ffffff'/%3E%3C/svg%3E") 8 8,auto}}
 .band{padding-block:clamp(32px,5vw,72px);padding-inline:max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
@@ -315,16 +315,6 @@ a.stach::after{content:"";position:absolute;inset:0;background:linear-gradient(1
 /* the BGM room stays laid out but invisible elsewhere, so a playing video can float as a mini player */
 #bgm.room{display:block;visibility:hidden;position:absolute;left:0;top:0;width:100%;height:0;overflow:hidden;pointer-events:none}
 body.inroom #bgm.room.on{visibility:visible;position:static;height:auto;overflow:visible;pointer-events:auto;min-height:calc(100svh - var(--hud) - var(--npb))}
-.pipbar{display:none}
-.tv.pip{visibility:visible;pointer-events:auto;position:fixed;right:16px;bottom:calc(var(--npb) + 12px);z-index:1250;width:368px;padding:6px;border-radius:10px;box-shadow:0 0 0 2px #3a3b40,0 12px 32px rgba(0,0,0,.45)}
-.tv.pip .pbox{aspect-ratio:auto;height:200px;border-radius:4px}
-.tv.pip .pipbar{display:flex;align-items:center;gap:6px;padding:2px 2px 6px;color:#f2f1ee}
-.pipk{font:400 10px/1 var(--pix);color:var(--ball)}
-.pipbar b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;font-weight:500}
-.pipbar button{display:grid;place-items:center;min-height:32px;min-width:32px;padding:0 10px;border-radius:4px;border:0;background:#2e2f33;color:#f2f1ee;font:400 10px/1 var(--pix)}
-.pipbar button:hover{background:#45464b}
-@media(max-width:600px){.tv.pip{width:212px;right:10px}.pipk{display:none}}
-.npt{cursor:pointer}
 /* quest board */
 .qst{background:var(--field)}
 .qcols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px clamp(20px,3vw,40px);align-items:start}
@@ -418,7 +408,7 @@ body.inroom #bgm.room.on{visibility:visible;position:static;height:auto;overflow
 </section>
 <section class="band hsec wallb homeonly" id="music">
   <div class="wrap">
-    <div class="hhead"><h2>BGM</h2><span class="hk" id="wallcount"></span><p class="sub">요즘 꽂힌 곡이에요. 여기서 가볍게 들어보고, 전체 트랙은 붐박스 방에서 골라 들어요.</p></div>
+    <div class="hhead"><h2>BGM</h2><span class="hk" id="wallcount"></span><p class="sub">요즘 꽂힌 곡이에요. 붐박스 방에 들어가면 재생되고, 전체 트랙도 거기서 골라 들어요.</p></div>
     <div class="onair" id="onair"></div>
     <p class="empty" id="wallempty" hidden>곧 좋아하는 곡들로 채울게요.</p>
   </div>
@@ -632,11 +622,12 @@ body.inroom #bgm.room.on{visibility:visible;position:static;height:auto;overflow
         <div class="bgrid">
           <div class="spk" aria-hidden="true"></div>
           <div class="mid">
-            <div class="tv"><div class="pipbar"><span class="pipk">BGM</span><b id="pipt"></b><button type="button" data-room-go="bgm">붐박스</button><button type="button" id="pipx" aria-label="일시정지"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg></button></div><div class="pbox"><div id="ytp"></div><div class="poster" id="poster"><div><span id="pdisc"></span>노란 ▶ 버튼을 누르면 A1부터 재생돼요</div></div></div></div>
+            <div class="tv"><div class="pbox"><div id="ytp"></div><div class="poster" id="poster"><div><span id="pdisc"></span>노란 ▶ 버튼을 누르면 A1부터 재생돼요</div></div></div></div>
             <div class="lcd">
               <div class="lrow"><span class="lcode" id="lcode">A1</span><span class="ltxt"><b id="ltitle">곧 좋아하는 곡들로 채울게요</b><span id="lartist"></span></span><span class="ltime"><span id="tcur">0:00</span> / <span id="tdur">0:00</span></span></div>
               <input type="range" id="pseek" min="0" max="1000" value="0" aria-label="재생 위치">
             </div>
+            <p class="bbm" id="npm" hidden></p>
             <div class="crow2">
               <div class="keys">
                 <button class="key" id="kprev" type="button" aria-label="이전 곡"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 6v12l-8-6zM20 6v12l-8-6z" fill="currentColor"/></svg></button>
@@ -905,7 +896,7 @@ dialog::backdrop{background:rgba(20,20,22,.7)}
 .cerr{margin:0;font-size:14px;color:var(--brick)}.cerr:empty{display:none}
 .cb{display:inline-flex;align-items:center;gap:4px;margin-left:6px;font:400 11px/1 var(--pix);color:var(--mut)}.cb:empty{display:none}
 .cb svg{width:12px;height:12px}
-.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0px));z-index:30;transform:translateX(-50%);background:var(--deep);color:var(--ball);font:400 14px/1 var(--pix);padding:14px 18px;border-radius:4px;box-shadow:inset 0 0 0 2px var(--deep),inset 0 0 0 4px #d2d0ca;white-space:nowrap;animation:tin .3s ease-out}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:30;transform:translateX(-50%);background:var(--deep);color:var(--ball);font:400 14px/1 var(--pix);padding:14px 18px;border-radius:4px;box-shadow:inset 0 0 0 2px var(--deep),inset 0 0 0 4px #d2d0ca;white-space:nowrap;animation:tin .3s ease-out}
 .toast.bye{opacity:0;transition:opacity .5s}
 @keyframes tin{from{transform:translate(-50%,12px);opacity:0}}
 .ctr{display:flex;flex-wrap:wrap;gap:4px 16px;font:400 12px/1.6 var(--pix);color:#a9a7a1}.ctr b{font-weight:400;color:var(--ball)}
@@ -928,6 +919,8 @@ dialog::backdrop{background:rgba(20,20,22,.7)}
 .npb{background:var(--ball);color:#26272b}
 .npn{background:#3a3b40;color:#f2f1ee;width:40px;height:40px}
 .npm{flex:1 1 100%;margin:0;font-size:13px;color:#d2d0ca}
+#np{display:none}
+.bbm{margin:0;padding:10px 14px;border-radius:8px;background:#1d1d20;color:#f2d08a;font-size:13px;line-height:1.5}
 </style>
 <div class="np" id="np" role="region" aria-label="지금 재생 중">
   <div class="npw">
@@ -935,7 +928,6 @@ dialog::backdrop{background:rgba(20,20,22,.7)}
     <div class="npt"><span class="npl" id="npl">BGM</span><span class="nps" id="nps">재생 대기 중</span> <span class="npa" id="npa"></span></div>
     <button class="npc npb" id="npb" type="button" aria-label="재생"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path id="npi" d="M8 5v14l11-7z" fill="currentColor"/></svg></button>
     <button class="npc npn" id="npn" type="button" aria-label="다음 곡"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l9 6-9 6zM16 6h2v12h-2z" fill="currentColor"/></svg></button>
-    <p class="npm" id="npm" hidden></p>
   </div>
 </div>
 
@@ -1200,10 +1192,10 @@ const wallList=()=>(D.playlist||[]).map((s,i)=>({s,i})).sort((a,b)=>d10(b.s.adde
 /* Home BGM: an on-air card for the track playing (or the newest), a few other covers, and the way into the boombox room */
 const renderOnair=()=>{const A=wallList(),box=$('onair');if(!box)return;
  $('wallcount').textContent=A.length?sno(A.length)+' tracks':'';$('wallempty').hidden=!!A.length;box.hidden=!A.length;if(!A.length){box.innerHTML='';return}
- const pl=cur&&cur.src==='pl'&&D.playlist[cur.i],ci=pl?cur.i:A[0].i,s=D.playlist[ci],live=!!pl&&on,others=A.filter(x=>x.i!==ci).slice(0,4);
+ const pl=cur&&cur.src==='pl'&&D.playlist[cur.i],ci=pl?cur.i:A[0].i,s=D.playlist[ci],others=A.filter(x=>x.i!==ci).slice(0,4);
  box.innerHTML='<div class="oa"><div class="oaart" data-art="'+ci+'" data-main="1">'+scene('vinyl',s.title||ci)+'<span class="albk">'+code(ci)+'</span></div>'
-  +'<div class="oain"><span class="oak'+(live?' live':'')+'">'+(live?'On air':pl?'Paused':'Latest track')+'</span><b class="oat">'+esc(s.title||'')+'</b>'+(s.artist?'<span class="oaa">'+esc(s.artist)+'</span>':'')+'<span class="oal" id="oaal"></span>'
-  +'<div class="oab"><button class="load" type="button" data-oaplay="'+ci+'">'+(live?'일시정지':'여기서 듣기')+'</button><a class="load ghost" href="#bgm" data-room="bgm">'+pxc(CUR.map(r=>r.replace(/w/g,'c')),'currentColor','')+'붐박스 입장</a></div>'
+  +'<div class="oain"><span class="oak">'+(pl?'Last played':'Latest track')+'</span><b class="oat">'+esc(s.title||'')+'</b>'+(s.artist?'<span class="oaa">'+esc(s.artist)+'</span>':'')+'<span class="oal" id="oaal"></span>'
+  +'<div class="oab"><button class="load" type="button" data-oaplay="'+ci+'">'+pxc(CUR,'','')+'붐박스에서 듣기</button></div>'
   +(others.length?'<div class="oan"><span>Other tracks</span><div class="oac">'+others.map(x=>'<button class="oacv" type="button" data-oaplay="'+x.i+'" data-art="'+x.i+'" aria-label="'+esc((x.s.title||'')+' 재생')+'" title="'+esc((x.s.title||'')+(x.s.artist?' – '+x.s.artist:''))+'">'+scene('vinyl',x.s.title||x.i)+'</button>').join('')+(A.length>5?'<a class="oamore" href="#bgm" data-room="bgm" aria-label="붐박스에서 나머지 '+(A.length-5)+'곡 보기">+'+(A.length-5)+'</a>':'')+'</div></div>':'')
   +'</div></div>';
  fillArt(box)};
@@ -1457,7 +1449,6 @@ let room='',homeY=0,routed=false,pendSub='',onRoom=()=>{};
 const applyRoom=r=>{
  document.body.classList.toggle('inroom',!!r);
  document.querySelectorAll('.room').forEach(x=>x.classList.toggle('on',x.dataset.room===r));
- pip();
  if(r){scrollTo(0,0);if(r==='map'){initMap();if(LM)LM.invalidateSize()}const h=document.querySelector('#'+r+' h2');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}
   const sub=location.hash.slice(1);pendSub=sub&&sub!==r&&RA[sub]===r&&$(sub)?sub:'';if(pendSub)$(pendSub).scrollIntoView({block:'start'})}
  else{pendSub='';renderWorld();badges();scrollTo(0,homeY)}
@@ -1465,6 +1456,7 @@ const applyRoom=r=>{
 const goRoom=(r,after,instant)=>{
  if(r===room){after&&after();return}
  if(!room)homeY=scrollY;
+ if(room==='bgm'&&on&&ytReady&&yt)yt.pauseVideo();
  room=r;document.body.dataset.room=r;onRoom();
  const swap=()=>{applyRoom(r);after&&after()};
  if(instant)swap();else if(r)dungeon(ROOMS[r][1],ROOMS[r][0]+' / Enter',swap);else dungeon('','',swap,true);
@@ -1486,16 +1478,10 @@ document.addEventListener('click',e=>{
 document.querySelectorAll('.rcur').forEach(x=>x.innerHTML=pxc(CUR,'',''));
 document.querySelectorAll('.aico').forEach(x=>x.innerHTML=pxc(PX.racket,'',''));
 document.querySelectorAll('.rcur2').forEach(x=>x.innerHTML=pxc(CUR,'',''));
-/* mini player: while a song plays outside the BGM room the boombox screen floats above the bottom bar (the YouTube player is never hidden while playing) */
-const pip=()=>{const tv=document.querySelector('#bgm .tv');if(!tv)return;const show=on&&room!=='bgm';tv.classList.toggle('pip',show);
- if(show){const P=D.playlist||[],s=cur?(cur.src==='pl'?P[cur.i]:cur.song):null;$('pipt').textContent=(s&&s.title)||''}};
-document.addEventListener('kk-play',()=>{pip();renderOnair()});
-$('pipx').addEventListener('click',()=>{if(ytReady&&yt)yt.pauseVideo()});
+/* music plays in the BGM room only: leaving the room pauses it, so the YouTube player is never hidden while playing */
+document.addEventListener('kk-play',()=>renderOnair());
 document.addEventListener('click',e=>{
- const oa=e.target.closest('[data-oaplay]');if(oa){const i=+oa.dataset.oaplay;if(cur&&cur.src==='pl'&&cur.i===i&&ytReady&&yt){on?yt.pauseVideo():yt.playVideo()}else playSong(D.playlist[i],{src:'pl',i});return}
- if(e.target.closest('[data-room-go]')){enterRoom('bgm');return}
- if(e.target.closest('.npt')&&room!=='bgm')enterRoom('bgm')});
-const npt=document.querySelector('.npt');if(npt){npt.setAttribute('role','button');npt.tabIndex=0;npt.setAttribute('aria-label','붐박스로 가기');npt.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();if(room!=='bgm')enterRoom('bgm')}})}
+ const oa=e.target.closest('[data-oaplay]');if(oa){const i=+oa.dataset.oaplay;enterRoom('bgm',()=>playSong(D.playlist[i],{src:'pl',i}));return}});
 
 /* Players and comments: a Google Sheet ledger behind an Apps Script web app (address set in About) */
 const LG=()=>String((D.about||{}).ledger||'').trim();
