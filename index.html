@@ -547,7 +547,8 @@ body.inroom #bgm.room.on{visibility:visible;position:static;height:auto;overflow
 
 <style>
 .pl-band{border-top:1px solid var(--line)}
-.plw{display:grid;gap:18px;margin-top:44px}
+.plw{display:grid;gap:18px;margin-top:24px}
+.plw>.bbx{margin-top:34px}
 .bbx{position:relative;width:100%;max-width:1120px;margin:0 auto}
 .bbx::before{content:"";position:absolute;left:50%;top:-34px;width:44%;height:46px;transform:translateX(-50%);border:11px solid #3a3b40;border-bottom:0;border-radius:22px 22px 0 0;box-shadow:inset 0 2px 0 rgba(255,255,255,.08)}
 .bb{position:relative;background:linear-gradient(#e6e4df,#c2c0ba);border-radius:20px;padding:14px clamp(14px,2vw,22px) clamp(16px,2vw,22px);box-shadow:inset 0 2px 0 rgba(255,255,255,.7),inset 0 -4px 0 rgba(0,0,0,.12),0 14px 30px rgba(20,20,22,.18);color:#26272b}
@@ -573,19 +574,13 @@ body.inroom #bgm.room.on{visibility:visible;position:static;height:auto;overflow
 .pbox iframe,#ytp{position:absolute;inset:0;width:100%;height:100%;border:0}
 .poster{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#d2d0ca;font-size:14px;padding:16px}
 .poster svg{width:56px;height:56px;display:block;margin:0 auto 12px}
-.lcd{background:#1b1b1d;border-radius:8px;padding:10px 14px 4px;box-shadow:inset 0 2px 6px rgba(0,0,0,.5);color:#f2f1ee}
+.lcd{background:#1b1b1d;border-radius:8px;padding:11px 14px;box-shadow:inset 0 2px 6px rgba(0,0,0,.5);color:#f2f1ee}
 .lrow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px}
 .lcode{font:400 12px/1 var(--pix);background:var(--ball);color:#26272b;padding:4px 6px;border-radius:3px}
 .ltxt{display:flex;align-items:baseline;gap:8px;min-width:0;white-space:nowrap;overflow:hidden}
 .ltxt b{font-size:15px;overflow:hidden;text-overflow:ellipsis}
 .ltxt span{font-size:13px;color:#a9a7a1;overflow:hidden;text-overflow:ellipsis}
 .ltime{font:400 11px/1 var(--pix);color:var(--ball);white-space:nowrap}
-.lcd input{width:100%;height:24px;margin:2px 0 0;background:none;-webkit-appearance:none;appearance:none;cursor:pointer;--p:0%}
-.lcd input::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--ball) var(--p),#45464b var(--p))}
-.lcd input::-moz-range-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--ball) var(--p),#45464b var(--p))}
-.lcd input::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;margin-top:-4px;border-radius:3px;background:#f4f3f0;border:2px solid #26272b}
-.lcd input::-moz-range-thumb{width:10px;height:10px;border-radius:3px;background:#f4f3f0;border:2px solid #26272b}
-.crow2{display:grid;gap:10px}
 .keys{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:8px}
 .listen{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 8px 6px 16px;border-radius:999px;background:#2e2f33;box-shadow:inset 0 2px 0 rgba(0,0,0,.25)}
 .lt{font:400 10px/1 var(--pix);color:var(--ball);white-space:nowrap}
@@ -607,6 +602,7 @@ body.inroom #bgm.room.on{visibility:visible;position:static;height:auto;overflow
 .jhead b{font:400 14px/1 var(--pix);color:var(--ball);font-weight:400}
 .jhead small{font-size:13px;color:#a9a7a1}
 .jscroll{flex:1}
+@media(max-width:1099px){.jscroll{max-height:min(440px,60svh);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}}
 .jtape{display:grid;place-items:center;padding:16px clamp(16px,2.4vw,24px) 6px;background:linear-gradient(var(--field),var(--card))}
 .jtape .tape{width:100%;max-width:280px}
 .tape{position:relative;aspect-ratio:1.58;border-radius:10px;background:radial-gradient(circle at 4% 7%,#8f8d87 0 2.2%,transparent 2.6%),radial-gradient(circle at 96% 7%,#8f8d87 0 2.2%,transparent 2.6%),radial-gradient(circle at 4% 93%,#8f8d87 0 2.2%,transparent 2.6%),radial-gradient(circle at 96% 93%,#8f8d87 0 2.2%,transparent 2.6%),#2e2f33;box-shadow:inset 0 0 0 2px #45464b,0 3px 0 rgba(0,0,0,.25);container-type:inline-size}
@@ -644,13 +640,13 @@ body.inroom #bgm.room.on{visibility:visible;position:static;height:auto;overflow
 .appb svg{width:14px;height:14px;transition:transform .15s}
 .appb[aria-expanded=true] svg{transform:rotate(180deg)}
 .jd{font:400 11px/1 var(--pix);color:var(--mut)}
-@media(min-width:1100px){.plw{grid-template-columns:minmax(0,2fr) minmax(320px,1fr);align-items:stretch;gap:20px}.bgrid{grid-template-columns:minmax(0,1fr) minmax(0,3fr) minmax(0,1fr)}.jscroll{position:relative;min-height:220px}.jscroll>.jlist{position:absolute;inset:0;overflow:auto;scrollbar-width:thin}.jlist{grid-template-columns:minmax(0,1fr);align-content:start}}
+@media(min-width:1100px){.plw{grid-template-columns:minmax(320px,1fr) minmax(0,2fr);align-items:stretch;gap:20px;margin-top:44px}.plw>.bbx{margin-top:0}.bgrid{grid-template-columns:minmax(0,1fr) minmax(0,3fr) minmax(0,1fr)}.jscroll{position:relative;min-height:220px}.jscroll>.jlist{position:absolute;inset:0;overflow:auto;scrollbar-width:thin}.jlist{grid-template-columns:minmax(0,1fr);align-content:start}}
 .apps{display:flex;flex-wrap:wrap;gap:8px;padding:0 0 14px 44px}
 .apps a{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-size:14px;text-decoration:none}
 .apps a:hover{border-color:var(--ink)}
 .apps a.mine{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .apps p{flex:1 1 100%;margin:0 0 2px;font-size:13px;color:var(--mut)}
-@media(max-width:860px){.bgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"m m" "l r";gap:12px}.bgrid>.spk:first-child{grid-area:l}.bgrid>.mid{grid-area:m}.bgrid>.spk:last-child{grid-area:r;flex-direction:row-reverse}.spk{flex-direction:row;justify-content:center;gap:9%;padding:14px 10px}.spk::before{width:24%}.spk::after{width:54%}.bbx::before{width:60%}}
+@media(max-width:860px){.bgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"l r" "m m";gap:12px}.bgrid>.spk:first-child{grid-area:l}.bgrid>.mid{grid-area:m}.bgrid>.spk:last-child{grid-area:r;flex-direction:row-reverse}.spk{flex-direction:row;justify-content:center;gap:9%;padding:14px 10px}.spk::before{width:24%}.spk::after{width:54%}.bbx::before{width:60%}}
 @media(max-width:560px){.ltxt span{display:none}.listen{padding-left:12px}.lapps{gap:4px}.bb{padding:12px 10px 14px;border-radius:16px}.tv{padding:6px;border-radius:10px}.pbox{aspect-ratio:auto;height:max(210px,56vw)}}
 @media(max-width:560px){.jt b{font-size:20px}}
 @media(prefers-reduced-motion:reduce){.tape.on .reel,.bb.on .spk::after,.bb.on .vu i{animation:none}}
@@ -664,35 +660,32 @@ body.inroom #bgm.room.on{visibility:visible;position:static;height:auto;overflow
       <p class="sub">요즘 꽂힌 곡들이에요. 곡을 누르면 붐박스에서 재생되고, 아래 아이콘을 누르면 내가 쓰는 앱에서 들을 수 있어요.</p>
     </div>
     <div class="plw" id="plw">
+    <div class="jcard">
+      <div class="jhead"><b>Tracklist</b><small id="jcount"></small></div>
+      <div class="jtape"><div class="tape" id="tape" aria-hidden="true"><div class="tl"><span class="tside" id="tside">A1</span><span class="tname">KUMKOON mix</span><span class="ttitle" id="ttitle"></span><span class="tart" id="tart"></span></div><div class="win"><i class="reel"></i><i class="reel"></i></div><div class="tb"></div></div></div>
+      <div class="jscroll"><div class="jlist" id="songs"></div></div>
+    </div>
     <div class="bbx">
       <div class="bb" id="bb">
         <div class="brow"><span class="brand">KUMKOON <small>KK-1 Stereo</small></span><span style="display:flex;align-items:center;gap:10px"><span class="vu" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="led" aria-hidden="true"></span></span></div>
         <div class="bgrid">
           <div class="spk" aria-hidden="true"></div>
           <div class="mid">
-            <div class="tv"><div class="pbox"><div id="ytp"></div><div class="poster" id="poster"><div><span id="pdisc"></span>노란 ▶ 버튼을 누르면 A1부터 재생돼요</div></div></div></div>
             <div class="lcd">
               <div class="lrow"><span class="lcode" id="lcode">A1</span><span class="ltxt"><b id="ltitle">곧 좋아하는 곡들로 채울게요</b><span id="lartist"></span></span><span class="ltime"><span id="tcur">0:00</span> / <span id="tdur">0:00</span></span></div>
-              <input type="range" id="pseek" min="0" max="1000" value="0" aria-label="재생 위치">
+            </div>
+            <div class="keys">
+              <button class="key" id="kprev" type="button" aria-label="이전 곡"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 6v12l-8-6zM20 6v12l-8-6z" fill="currentColor"/></svg></button>
+              <button class="key play" id="kplay" type="button" aria-label="재생"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="kpi" d="M8 5v14l11-7z" fill="currentColor"/></svg></button>
+              <button class="key" id="knext" type="button" aria-label="다음 곡"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 6v12l8-6zM4 6v12l8-6z" fill="currentColor"/></svg></button>
             </div>
             <p class="bbm" id="npm" hidden></p>
-            <div class="crow2">
-              <div class="keys">
-                <button class="key" id="kprev" type="button" aria-label="이전 곡"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 6v12l-8-6zM20 6v12l-8-6z" fill="currentColor"/></svg></button>
-                <button class="key play" id="kplay" type="button" aria-label="재생"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="kpi" d="M8 5v14l11-7z" fill="currentColor"/></svg></button>
-                <button class="key" id="knext" type="button" aria-label="다음 곡"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 6v12l8-6zM4 6v12l8-6z" fill="currentColor"/></svg></button>
-              </div>
-              <div class="listen" id="listen"><span class="lt">Listen on</span><div class="lapps" id="lapps"></div></div>
-            </div>
+            <div class="tv"><div class="pbox"><div id="ytp"></div><div class="poster" id="poster"><div><span id="pdisc"></span>노란 ▶ 버튼을 누르면 A1부터 재생돼요</div></div></div></div>
+            <div class="listen" id="listen"><span class="lt">Listen on</span><div class="lapps" id="lapps"></div></div>
           </div>
           <div class="spk" aria-hidden="true"></div>
         </div>
       </div>
-    </div>
-    <div class="jcard">
-      <div class="jhead"><b>Tracklist</b><small id="jcount"></small></div>
-      <div class="jtape"><div class="tape" id="tape" aria-hidden="true"><div class="tl"><span class="tside" id="tside">A1</span><span class="tname">KUMKOON mix</span><span class="ttitle" id="ttitle"></span><span class="tart" id="tart"></span></div><div class="win"><i class="reel"></i><i class="reel"></i></div><div class="tb"></div></div></div>
-      <div class="jscroll"><div class="jlist" id="songs"></div></div>
     </div>
     </div>
     <p class="empty" id="sempty" hidden>곧 좋아하는 곡들로 채울게요.</p>
@@ -1365,10 +1358,7 @@ const prev=()=>{const P=D.playlist||[];if(!P.length)return;if(ytReady&&yt&&yt.ge
 $('npb').addEventListener('click',toggle);
 $('kplay').addEventListener('click',toggle);$('knext').addEventListener('click',next);$('kprev').addEventListener('click',prev);
 const mmss=t=>{t=Math.max(0,t|0);return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
-let seeking=false;const sk=$('pseek');
-setInterval(()=>{if(!ytReady||!yt||!yt.getDuration)return;const d=yt.getDuration()||0,c=yt.getCurrentTime()||0;if(!seeking){sk.value=d?Math.round(c/d*1000):0;sk.style.setProperty('--p',(d?c/d*100:0)+'%')}$('tcur').textContent=mmss(c);$('tdur').textContent=mmss(d)},500);
-sk.addEventListener('input',()=>{seeking=true;sk.style.setProperty('--p',sk.value/10+'%')});
-sk.addEventListener('change',()=>{if(ytReady&&yt&&yt.getDuration){yt.seekTo(sk.value/1000*(yt.getDuration()||0),true)}seeking=false});
+setInterval(()=>{if(!ytReady||!yt||!yt.getDuration)return;const d=yt.getDuration()||0,c=yt.getCurrentTime()||0;$('tcur').textContent=mmss(c);$('tdur').textContent=mmss(d)},500);
 $('npn').addEventListener('click',next);
 document.addEventListener('click',e=>{
  const b=e.target.closest('[data-song]');
