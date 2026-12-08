@@ -254,7 +254,8 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
 
 <style>
 .pl-band{border-top:1px solid var(--line)}
-.bbx{position:relative;max-width:1120px;margin:44px auto 0}
+.plw{display:grid;gap:18px;margin-top:44px}
+.bbx{position:relative;width:100%;max-width:1120px;margin:0 auto}
 .bbx::before{content:"";position:absolute;left:50%;top:-34px;width:44%;height:46px;transform:translateX(-50%);border:11px solid #3a3b40;border-bottom:0;border-radius:22px 22px 0 0;box-shadow:inset 0 2px 0 rgba(255,255,255,.08)}
 .bb{position:relative;background:linear-gradient(#e6e4df,#c2c0ba);border-radius:20px;padding:14px clamp(14px,2vw,22px) clamp(16px,2vw,22px);box-shadow:inset 0 2px 0 rgba(255,255,255,.7),inset 0 -4px 0 rgba(0,0,0,.12),0 14px 30px rgba(20,20,22,.18);color:#26272b}
 .brow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
@@ -306,7 +307,7 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
 .prog input::-moz-range-thumb{width:12px;height:12px;border-radius:3px;background:#26272b;border:2px solid #f4f3f0}
 .nowtxt{margin:0;font-size:13px;color:#3a3b40;line-height:1.4}
 .nowtxt b{color:#26272b}
-.jcard{display:grid;grid-template-columns:64px minmax(0,1fr);margin-top:32px;background:var(--card);border-radius:6px;overflow:hidden;outline:1px solid var(--line);outline-offset:-1px}
+.jcard{display:grid;grid-template-columns:64px minmax(0,1fr);width:100%;max-width:1120px;margin:0 auto;background:var(--card);border-radius:6px;overflow:hidden;outline:1px solid var(--line);outline-offset:-1px}
 .spine{background:#a8533c;color:#f4f3f0;display:flex;align-items:center;justify-content:center;padding:18px 0}
 .spine span{writing-mode:vertical-rl;transform:rotate(180deg);font:400 26px/1 'Nanum Pen Script',cursive;white-space:nowrap;letter-spacing:.04em}
 .jlist{padding:clamp(16px,2.4vw,28px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:8px clamp(20px,3vw,44px)}
@@ -325,12 +326,22 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
 .jsb:hover .jp{background:var(--ball);border-color:var(--ball);color:#26272b}
 .js.on .jp{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .js.on .jc{background:var(--ball);color:#26272b;padding:3px 4px;border-radius:3px;justify-self:start}
-.jx{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px;padding:0 0 6px 44px}
+.jt .jd{margin-top:4px}
 .appb{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0;background:none;border:0;font-size:13px;font-weight:500;color:var(--mut)}
 .appb:hover{color:var(--ink)}
 .appb svg{width:14px;height:14px;transition:transform .15s}
 .appb[aria-expanded=true] svg{transform:rotate(180deg)}
 .jd{font:400 11px/1 var(--pix);color:var(--mut)}
+.listen{display:grid;gap:10px;padding:12px 14px 14px;border-radius:10px;background:#2e2f33;color:#f2f1ee;box-shadow:inset 0 2px 0 rgba(0,0,0,.25)}
+.lt{margin:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;font-size:14px;color:#e6e4df}
+.lt span{font:400 11px/1 var(--pix);color:var(--ball)}
+.lapps{display:flex;flex-wrap:wrap;gap:6px}
+.lapps a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;background:#45464b;color:#f2f1ee;font-size:13px;font-weight:500;text-decoration:none}
+.lapps a:hover{background:#5a5b60}
+.lapps a.mine{background:var(--ball);color:#26272b}
+.lapps a:focus-visible{outline:3px solid var(--ball);outline-offset:2px}
+@media(pointer:coarse){.lapps a{min-height:44px}}
+@media(min-width:1100px){.plw{grid-template-columns:minmax(0,1.7fr) minmax(320px,1fr);align-items:stretch;gap:20px}.bgrid{grid-template-columns:minmax(0,.85fr) minmax(0,3fr) minmax(0,.85fr)}.jscroll{position:relative;min-height:320px}.jscroll>.jlist{position:absolute;inset:0;overflow:auto;scrollbar-width:thin}.jlist{grid-template-columns:minmax(0,1fr);align-content:start}}
 .apps{display:flex;flex-wrap:wrap;gap:8px;padding:0 0 14px 44px}
 .apps a{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-size:14px;text-decoration:none}
 .apps a:hover{border-color:var(--ink)}
@@ -345,8 +356,9 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
   <div class="wrap">
     <div class="shead">
       <h2>Playlist</h2>
-      <p class="sub">요즘 꽂힌 곡들을 테이프 하나에 녹음해 뒀어요. 노란 ▶ 버튼을 누르면 여기서 바로 재생되고, 전곡은 각자 쓰는 앱에서도 들을 수 있어요.</p>
+      <p class="sub">요즘 꽂힌 곡들을 테이프 하나에 녹음해 뒀어요. 곡을 누르면 붐박스에서 재생되고, 붐박스 아래 버튼으로 자기가 쓰는 앱에서 바로 들을 수 있어요.</p>
     </div>
+    <div class="plw" id="plw">
     <div class="bbx">
       <div class="bb" id="bb">
         <div class="brow"><span class="brand">kumkoon <small>KK-1 Stereo cassette</small></span><span style="display:flex;align-items:center;gap:10px"><span class="vu" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="led" aria-hidden="true"></span></span></div>
@@ -366,6 +378,7 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
                 <p class="nowtxt" id="nowtxt">테이프를 넣고 ▶를 눌러주세요.</p>
               </div>
             </div>
+            <div class="listen" id="listen"><p class="lt"><span>Listen on</span>지금 이 곡, 내 앱에서 듣기</p><div class="lapps" id="lapps"></div></div>
           </div>
           <div class="spk" aria-hidden="true"></div>
         </div>
@@ -373,7 +386,8 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
     </div>
     <div class="jcard">
       <div class="spine" aria-hidden="true"><span>kumkoon mix</span></div>
-      <div class="jlist" id="songs"></div>
+      <div class="jscroll"><div class="jlist" id="songs"></div></div>
+    </div>
     </div>
     <p class="empty" id="sempty" hidden>곧 좋아하는 곡들로 채울게요.</p>
   </div>
@@ -692,7 +706,7 @@ const appLinks=s=>{const q=[s.title,s.artist].filter(Boolean).join(' ');const L=
 const renderSongs=()=>{
  const P=D.playlist||[],sides={};
  P.forEach((s,i)=>{const k=code(i)[0];(sides[k]=sides[k]||[]).push([s,i])});
- $('songs').innerHTML=Object.keys(sides).map(k=>'<h3 class="sideh">Side '+k+' <small>'+sides[k].length+'곡</small></h3><ol class="songs">'+sides[k].map(([s,i])=>'<li class="js" data-i="'+i+'"><button class="jsb" type="button" data-song="pl" data-i="'+i+'" aria-label="'+esc(code(i)+', '+[s.title,s.artist].filter(Boolean).join(', ')+' 재생')+'"><span class="jc" aria-hidden="true">'+code(i)+'</span><span class="jt"><b>'+esc(s.title)+'</b>'+(s.artist?'<span class="ja">'+esc(s.artist)+'</span>':'')+(s.note?'<small>'+esc(s.note)+'</small>':'')+'</span><span class="jp" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></button><div class="jx"><button class="appb" type="button" aria-expanded="false" aria-controls="apps-'+i+'">내 앱으로 듣기<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>'+(s.added?'<span class="jd">'+esc(fmt(s.added))+'</span>':'')+'</div><div class="apps" id="apps-'+i+'" hidden></div></li>').join('')+'</ol>').join('');
+ $('songs').innerHTML=Object.keys(sides).map(k=>'<h3 class="sideh">Side '+k+' <small>'+sides[k].length+'곡, 누르면 바로 재생돼요</small></h3><ol class="songs">'+sides[k].map(([s,i])=>'<li class="js" data-i="'+i+'"><button class="jsb" type="button" data-song="pl" data-i="'+i+'" aria-label="'+esc(code(i)+', '+[s.title,s.artist].filter(Boolean).join(', ')+' 재생')+'"><span class="jc" aria-hidden="true">'+code(i)+'</span><span class="jt"><b>'+esc(s.title)+'</b>'+(s.artist?'<span class="ja">'+esc(s.artist)+'</span>':'')+(s.note?'<small>'+esc(s.note)+'</small>':'')+(s.added?'<span class="jd">'+esc(fmt(s.added))+'</span>':'')+'</span><span class="jp" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></button></li>').join('')+'</ol>').join('');
  $('songs').closest('.jcard').hidden=!P.length;$('sempty').hidden=!!P.length;
  if(!cur)cue();
  markOn();
@@ -751,8 +765,10 @@ dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 const np=$('np');let on=false,yt=null,ytReady=false,ytFail=false,curId='',cur=null;
 const PAUSE='M7 5h4v14H7zM13 5h4v14h-4z',PLAY='M8 5v14l11-7z';
 const setIcon=()=>{$('npi').setAttribute('d',on?PAUSE:PLAY);$('npb').setAttribute('aria-label',on?'일시정지':'재생');np.classList.toggle('on',on);$('kpi').setAttribute('d',on?PAUSE:PLAY);$('kplay').setAttribute('aria-label',on?'일시정지':'재생');$('bb').classList.toggle('on',on);$('tape').classList.toggle('on',on);nowLine()};
-const tapeLabel=(c,s)=>{$('tside').textContent=c;$('ttitle').textContent=s.title||'그날의 곡';$('tart').textContent=s.artist||''};
-function cue(){const P=D.playlist||[];if(P.length){tapeLabel('A1',P[0]);$('nowtxt').innerHTML='노란 ▶ 버튼을 누르면 <b>A1</b>부터 재생돼요.'}else{tapeLabel('A1',{title:'테이프를 준비하고 있어요'});$('nowtxt').textContent='곧 좋아하는 곡들로 채울게요.'}}
+let lsong=null;
+const listenBar=s=>{lsong=s;const box=$('listen');if(!s||!s.title){box.hidden=true;return}box.hidden=false;const q=[s.title,s.artist].filter(Boolean).join(' ');const L=[...APPS].sort((a,b)=>(b[0]===myApp)-(a[0]===myApp));$('lapps').innerHTML=L.map(a=>'<a href="'+esc(a[2](q))+'" target="_blank" rel="noopener" data-app="'+a[0]+'"'+(a[0]===myApp?' class="mine"':'')+'>'+esc(a[1])+'</a>').join('')};
+const tapeLabel=(c,s)=>{$('tside').textContent=c;$('ttitle').textContent=s.title||'그날의 곡';$('tart').textContent=s.artist||'';listenBar(s.link!==undefined||s.artist!==undefined?s:null)};
+function cue(){const P=D.playlist||[];if(P.length){tapeLabel('A1',P[0]);$('nowtxt').innerHTML='노란 ▶ 버튼을 누르면 <b>A1</b>부터 재생돼요.'}else{tapeLabel('A1',{title:'테이프를 준비하고 있어요'});listenBar(null);$('nowtxt').textContent='곧 좋아하는 곡들로 채울게요.'}}
 function nowLine(){if(!cur)return;const c=cur.src==='pl'?code(cur.i):'그날의 곡',t=$('ttitle').textContent;$('nowtxt').innerHTML='<b>'+esc(c)+'</b> '+esc(t)+(on?' 재생 중':' 일시정지')}
 const say=m=>{$('npm').textContent=m||'';$('npm').hidden=!m};
 const blocked='이 화면에서는 유튜브 재생이 막혀 있어요. kumkoon.com에서는 재생돼요.';
@@ -786,7 +802,7 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('[data-song]');
  if(b){if(b.dataset.song==='pl'){const i=+b.dataset.i;playSong(D.playlist[i],{src:'pl',i})}else{const L=D.logs.find(l=>String(l.id)===b.dataset.id);if(L){const s={title:L.song_title,artist:'',link:L.song_link};playSong(s,{src:'log',song:s})}}return}
  const ab=e.target.closest('.appb');if(ab){const box=$(ab.getAttribute('aria-controls')),open=ab.getAttribute('aria-expanded')!=='true';if(open){const li=ab.closest('.js');box.innerHTML=appLinks(D.playlist[+li.dataset.i]||{})}ab.setAttribute('aria-expanded',open);box.hidden=!open;return}
- const ap=e.target.closest('.apps a');if(ap){myApp=ap.dataset.app;try{localStorage.setItem('kk-app',myApp)}catch(err){}return}
+ const ap=e.target.closest('.apps a,.lapps a');if(ap){myApp=ap.dataset.app;try{localStorage.setItem('kk-app',myApp)}catch(err){}setTimeout(()=>listenBar(lsong),0);return}
  const al=e.target.closest('[data-alb]');if(al){const t=al.dataset.alb;album=album===t?'':t;renderLogs();if(!t)$('log').scrollIntoView({behavior:'smooth'});return}
  const pl=e.target.closest('[data-place]');if(pl){const w=document.querySelector('.mapw'),r=w.getBoundingClientRect();if(r.bottom<80||r.top>innerHeight-80)w.scrollIntoView({behavior:RM()?'auto':'smooth',block:'center'});warpTo(pl.dataset.place);return}
  const en=e.target.closest('[data-enter]');if(en){const P=PL().find(p=>p.id===en.dataset.enter);if(P){LM&&LM.closePopup();dungeon(P.title,(PKE[P.kind]||PKE.etc)+' / Enter',()=>{location.hash='place-'+P.id})}return}
