@@ -290,6 +290,28 @@ a.stach::after{content:"";position:absolute;inset:0;background:linear-gradient(1
 .rcur2 svg{width:6px;height:9px;display:block}
 @media(max-width:900px){.wallg{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.albt small{display:none}.albt b{font-size:13px}.albp{width:32px;height:32px;right:6px;bottom:6px}.albk{left:6px;top:6px}.albn{display:none}}
+/* home BGM: on-air card with the official cover */
+.onair{max-width:900px}
+.oa{display:grid;grid-template-columns:minmax(160px,280px) minmax(0,1fr);gap:clamp(18px,3vw,36px);align-items:center}
+.oaart{position:relative;aspect-ratio:1;border-radius:6px;overflow:hidden;background:#111112;box-shadow:0 12px 30px rgba(17,17,18,.22)}
+.oaart img,.oaart svg,.oacv img,.oacv svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.oain{display:grid;gap:6px;align-content:center;min-width:0}
+.oak{justify-self:start;font:400 10px/1 var(--pix);padding:5px 7px;border-radius:3px;background:var(--ink);color:var(--bg)}
+.oak.live{background:#e5484d;color:#fff}
+.oat{font:800 clamp(24px,3vw,34px)/1.15 var(--disp);font-stretch:80%}
+.oaa{font-size:16px;font-weight:500}
+.oal{font-size:14px;color:var(--mut);min-height:1.45em}
+.oab{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.oab .load{margin-left:0}
+.load.ghost{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.load.ghost:hover{background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.oan{display:grid;gap:8px;margin-top:16px}
+.oan>span{font:400 10px/1 var(--pix);color:var(--mut)}
+.oac{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.oacv{position:relative;width:56px;height:56px;padding:0;border:0;border-radius:4px;overflow:hidden;background:#111112}
+.oacv:hover,.oacv:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.oamore{display:grid;place-items:center;width:56px;height:56px;border-radius:4px;background:var(--deep);color:#f2f1ee;font:400 12px/1 var(--pix);text-decoration:none}
+@media(max-width:600px){.oa{grid-template-columns:128px minmax(0,1fr);gap:16px;align-items:start}.oat{font-size:22px}.oaa{font-size:15px}.oab{gap:8px}.oab .load{padding:0 12px;min-height:40px}.oacv,.oamore{width:44px;height:44px}}
 /* the BGM room stays laid out but invisible elsewhere, so a playing video can float as a mini player */
 #bgm.room{display:block;visibility:hidden;position:absolute;left:0;top:0;width:100%;height:0;overflow:hidden;pointer-events:none}
 body.inroom #bgm.room.on{visibility:visible;position:static;height:auto;overflow:visible;pointer-events:auto;min-height:calc(100svh - var(--hud) - var(--npb))}
@@ -395,14 +417,9 @@ body.inroom #bgm.room.on{visibility:visible;position:static;height:auto;overflow
   </div>
 </section>
 <section class="band hsec wallb homeonly" id="music">
-  <div class="wrap wallg">
-    <div class="walli">
-      <div class="hhead"><h2>BGM</h2><span class="hk" id="wallcount"></span></div>
-      <p class="sub">요즘 꽂힌 곡들의 앨범 커버예요. 커버를 누르면 붐박스 방으로 들어가서 바로 재생돼요.</p>
-      <div class="wnote" id="wnote" hidden></div>
-      <a class="load" href="#bgm" data-room="bgm"><span class="rcur2"></span>붐박스 입장</a>
-    </div>
-    <ol class="wall" id="wall"></ol>
+  <div class="wrap">
+    <div class="hhead"><h2>BGM</h2><span class="hk" id="wallcount"></span><p class="sub">요즘 꽂힌 곡이에요. 여기서 가볍게 들어보고, 전체 트랙은 붐박스 방에서 골라 들어요.</p></div>
+    <div class="onair" id="onair"></div>
     <p class="empty" id="wallempty" hidden>곧 좋아하는 곡들로 채울게요.</p>
   </div>
 </section>
@@ -1160,12 +1177,36 @@ const renderBoxes=()=>{const B=[...(D.mystery||[])].map((b,i)=>({...b,i})).sort(
  $('boxes').innerHTML=B.slice(0,bxshow).map(b=>{const P=plat(b.link);return '<button class="mbx mb-'+P.k+'" type="button" data-box="'+b.i+'"><span class="mbp">'+px('box','')+'</span><span class="mbt">'+esc(P.name)+'</span><b>'+esc(b.note||b.title||'무엇이 들었을까요?')+'</b><small>'+(b.date?esc(fmt(b.date)):'')+'<span class="cb" data-cid="'+pid('box',b.link)+'"></span></small></button>'}).join('');
  $('boxmore').hidden=B.length<=bxshow};
 const ytThumb=link=>{const id=ytId(link);return id?'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg':''};
+/* Official album art and album info from the iTunes Search API, matched by the title and artist entered in the CMS (JSONP, cached per song for 30 days) */
+const ART={};let jpn=0;
+const artKey=s=>(String(s.title||'')+'|'+String(s.artist||'')).toLowerCase().trim();
+const cleanT=t=>String(t||'').replace(/[(\[](feat|ft|with|prod)\b[^)\]]*[)\]]/ig,'').replace(/\s(feat|ft)\.?\s.*$/i,'').replace(/\s+/g,' ').trim();
+const jsonp=url=>new Promise(res=>{const cb='kkjp'+(++jpn),sc=document.createElement('script');let done=false;
+ const end=v=>{if(done)return;done=true;try{delete window[cb]}catch(e){window[cb]=undefined}sc.remove();res(v)};
+ window[cb]=d=>end(d);sc.src=url+'&callback='+cb;sc.onerror=()=>end(null);setTimeout(()=>end(null),7000);document.head.appendChild(sc)});
+const lookupArt=s=>{const k=artKey(s);if(!k||k==='|')return Promise.resolve(null);if(ART[k])return ART[k];
+ return ART[k]=(async()=>{try{const c=JSON.parse(localStorage.getItem('kk-art:'+k)||'null');if(c&&Date.now()-c.t<2592e6)return c.v}catch(e){}
+  const t=cleanT(s.title).toLowerCase(),a=String(s.artist||'').toLowerCase().split(/,|&| feat| x /)[0].trim(),q=encodeURIComponent((cleanT(s.title)+' '+a).trim());let v=null,ok=false;
+  for(const cc of ['KR','US']){const r=await jsonp('https://itunes.apple.com/search?term='+q+'&entity=song&limit=10&country='+cc);if(r)ok=true;const L=(r&&r.results)||[];
+   const an=x=>String(x.artistName||'').toLowerCase(),tn=x=>String(x.trackName||'').toLowerCase();
+   const hit=(a?L.find(x=>an(x).includes(a)&&tn(x).includes(t))||L.find(x=>an(x).includes(a)&&t.includes(cleanT(tn(x))))||L.find(x=>an(x).includes(a)):L.find(x=>tn(x)===t))||null;
+   if(hit&&hit.artworkUrl100){v={art:String(hit.artworkUrl100).replace(/\/\d+x\d+bb\./,'/600x600bb.'),album:String(hit.collectionName||'').replace(/ - (Single|EP)$/,''),year:String(hit.releaseDate||'').slice(0,4)};break}}
+  if(ok)try{localStorage.setItem('kk-art:'+k,JSON.stringify({t:Date.now(),v}))}catch(e){}
+  return v})()};
+const fillArt=root=>{root.querySelectorAll('[data-art]').forEach(el=>{const i=+el.dataset.art,s=(D.playlist||[])[i];if(!s)return;
+ lookupArt(s).then(v=>{if(!v||!v.art||!el.isConnected)return;const im=new Image();im.alt='';im.decoding='async';im.onload=()=>{el.querySelectorAll('svg').forEach(x=>x.remove());el.prepend(im);el.classList.add('has')};im.src=v.art;
+  const al=el.dataset.main&&$('oaal');if(al&&v.album)al.textContent=v.album+(v.year?', '+v.year:'')})})};
 const wallList=()=>(D.playlist||[]).map((s,i)=>({s,i})).sort((a,b)=>d10(b.s.added).localeCompare(d10(a.s.added))||b.i-a.i);
-const renderWall=()=>{const A=wallList(),W9=A.slice(0,9);
- $('wallcount').textContent=A.length?sno(A.length)+' tracks':'';
- $('wall').innerHTML=W9.map(({s,i})=>{const th=ytThumb(s.link);return '<li><button class="alb'+(cur&&cur.src==='pl'&&cur.i===i?' on':'')+'" type="button" data-wall="'+i+'" aria-label="'+esc((s.title||'')+(s.artist?', '+s.artist:'')+' 재생')+'"><span class="albc">'+(th?'<img src="'+esc(th)+'" alt="" loading="lazy" decoding="async">':scene('vinyl',s.title||i))+'<span class="albk">'+code(i)+'</span>'+(s.note?'<span class="albn">'+px('P1','')+'</span>':'')+'<span class="albp">'+PLAYI+'</span></span><span class="albt"><b>'+esc(s.title||'')+'</b><small>'+esc(s.artist||'')+'</small></span></button></li>'}).join('');
- $('wall').hidden=!A.length;$('wallempty').hidden=!!A.length;
- const n=A.find(x=>x.s.note);$('wnote').hidden=!n;if(n)$('wnote').innerHTML='<span class="jn">'+px('P1','')+'<span>'+esc(n.s.note)+'</span></span><small>'+esc(n.s.title||'')+(n.s.artist?', '+esc(n.s.artist):'')+'</small>'};
+/* Home BGM: an on-air card for the track playing (or the newest), a few other covers, and the way into the boombox room */
+const renderOnair=()=>{const A=wallList(),box=$('onair');if(!box)return;
+ $('wallcount').textContent=A.length?sno(A.length)+' tracks':'';$('wallempty').hidden=!!A.length;box.hidden=!A.length;if(!A.length){box.innerHTML='';return}
+ const pl=cur&&cur.src==='pl'&&D.playlist[cur.i],ci=pl?cur.i:A[0].i,s=D.playlist[ci],live=!!pl&&on,others=A.filter(x=>x.i!==ci).slice(0,4);
+ box.innerHTML='<div class="oa"><div class="oaart" data-art="'+ci+'" data-main="1">'+scene('vinyl',s.title||ci)+'<span class="albk">'+code(ci)+'</span></div>'
+  +'<div class="oain"><span class="oak'+(live?' live':'')+'">'+(live?'On air':pl?'Paused':'Latest track')+'</span><b class="oat">'+esc(s.title||'')+'</b>'+(s.artist?'<span class="oaa">'+esc(s.artist)+'</span>':'')+'<span class="oal" id="oaal"></span>'
+  +'<div class="oab"><button class="load" type="button" data-oaplay="'+ci+'">'+(live?'일시정지':'여기서 듣기')+'</button><a class="load ghost" href="#bgm" data-room="bgm">'+pxc(CUR.map(r=>r.replace(/w/g,'c')),'currentColor','')+'붐박스 입장</a></div>'
+  +(others.length?'<div class="oan"><span>Other tracks</span><div class="oac">'+others.map(x=>'<button class="oacv" type="button" data-oaplay="'+x.i+'" data-art="'+x.i+'" aria-label="'+esc((x.s.title||'')+' 재생')+'" title="'+esc((x.s.title||'')+(x.s.artist?' – '+x.s.artist:''))+'">'+scene('vinyl',x.s.title||x.i)+'</button>').join('')+(A.length>5?'<a class="oamore" href="#bgm" data-room="bgm" aria-label="붐박스에서 나머지 '+(A.length-5)+'곡 보기">+'+(A.length-5)+'</a>':'')+'</div></div>':'')
+  +'</div></div>';
+ fillArt(box)};
 const renderWorld=()=>{let best=0;try{best=+localStorage.getItem('kk-rally-best')||0}catch(e){}
  const T=D.tennis||[],P=(D.places||[]).slice().sort((a,b)=>(d10(b.id)||d10(b.date)).localeCompare(d10(a.id)||d10(a.date))),A=D.achievements||[];
  const W=[['arena','racket','Arena','테니스 코트: 전적, 스킬, Rally','일지 '+T.length+'개'+(T[0]?', 최근 '+T[0].title:'')+'. Rally 최고 '+sno(best)+'.'],
@@ -1245,7 +1286,7 @@ const openBox=i=>{
  if(P.k==='ig'&&P.perm)igProcess();
 };
 const openFromHash=()=>{const h=decodeURIComponent(location.hash||'');if(h.startsWith('#log-'))openLog(h.slice(5));else if(h.startsWith('#quest-'))openQuest(h.slice(7));else if(h.startsWith('#place-'))openPlace(h.slice(7));else if(h.startsWith('#tennis-'))openTennis(h.slice(8));else if(dlg.open&&dlg.dataset.kind!=='box')dlg.close()};
-const renderAll=()=>{renderHero();renderStatus();renderSave();renderQuests();renderBoxes();renderWall();renderWorld();renderTennis();renderPlaces();renderSongs();renderParty();renderWins();renderAbout();badges();renderCounter();route();if(room&&pendSub&&$(pendSub))$(pendSub).scrollIntoView({block:'start'})};
+const renderAll=()=>{renderHero();renderStatus();renderSave();renderQuests();renderBoxes();renderOnair();renderWorld();renderTennis();renderPlaces();renderSongs();renderParty();renderWins();renderAbout();badges();renderCounter();route();if(room&&pendSub&&$(pendSub))$(pendSub).scrollIntoView({block:'start'})};
 $('dclose').addEventListener('click',()=>dlg.close());
 dlg.addEventListener('close',()=>{$('dbody').innerHTML='';dlg.dataset.kind='';if(DLGH.test(location.hash))history.replaceState(room?{room}:null,'',room?'#'+room:location.pathname+location.search)});
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
@@ -1260,7 +1301,7 @@ const tapeLabel=(c,s)=>{$('lcode').textContent=c;$('ltitle').textContent=s.title
 function cue(){const P=D.playlist||[];if(P.length)tapeLabel('A1',P[0]);else{tapeLabel('A1',{title:'곧 좋아하는 곡들로 채울게요'});listenBar(null)}}
 const say=m=>{$('npm').textContent=m||'';$('npm').hidden=!m};
 const blocked='이 화면에서는 유튜브 재생이 막혀 있어요. kumkoon.com에서는 재생돼요.';
-function markOn(){document.querySelectorAll('.js').forEach(li=>li.classList.toggle('on',!!cur&&cur.src==='pl'&&+li.dataset.i===cur.i));document.querySelectorAll('.alb').forEach(b=>b.classList.toggle('on',!!cur&&cur.src==='pl'&&+b.dataset.wall===cur.i))}
+function markOn(){document.querySelectorAll('.js').forEach(li=>li.classList.toggle('on',!!cur&&cur.src==='pl'&&+li.dataset.i===cur.i));renderOnair()}
 const setNow=s=>{$('npl').textContent='Now playing';$('nps').textContent=s.title||'그날의 곡';$('npa').textContent=s.artist||'';tapeLabel(cur&&cur.src==='pl'?code(cur.i):'★',s);markOn()};
 const loadYT=()=>new Promise(res=>{if(window.YT&&YT.Player){res();return}if(ytFail){res();return}const prev=window.onYouTubeIframeAPIReady;window.onYouTubeIframeAPIReady=()=>{prev&&prev();res()};const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=()=>{ytFail=true;res()};document.head.appendChild(s);setTimeout(()=>{if(!(window.YT&&YT.Player)){ytFail=true;res()}},8000)});
 const makePlayer=id=>new Promise(res=>{if(yt||ytFail||!(window.YT&&YT.Player)){res();return}
@@ -1448,10 +1489,10 @@ document.querySelectorAll('.rcur2').forEach(x=>x.innerHTML=pxc(CUR,'',''));
 /* mini player: while a song plays outside the BGM room the boombox screen floats above the bottom bar (the YouTube player is never hidden while playing) */
 const pip=()=>{const tv=document.querySelector('#bgm .tv');if(!tv)return;const show=on&&room!=='bgm';tv.classList.toggle('pip',show);
  if(show){const P=D.playlist||[],s=cur?(cur.src==='pl'?P[cur.i]:cur.song):null;$('pipt').textContent=(s&&s.title)||''}};
-document.addEventListener('kk-play',pip);
+document.addEventListener('kk-play',()=>{pip();renderOnair()});
 $('pipx').addEventListener('click',()=>{if(ytReady&&yt)yt.pauseVideo()});
 document.addEventListener('click',e=>{
- const w=e.target.closest('[data-wall]');if(w){const i=+w.dataset.wall;enterRoom('bgm',()=>playSong(D.playlist[i],{src:'pl',i}));return}
+ const oa=e.target.closest('[data-oaplay]');if(oa){const i=+oa.dataset.oaplay;if(cur&&cur.src==='pl'&&cur.i===i&&ytReady&&yt){on?yt.pauseVideo():yt.playVideo()}else playSong(D.playlist[i],{src:'pl',i});return}
  if(e.target.closest('[data-room-go]')){enterRoom('bgm');return}
  if(e.target.closest('.npt')&&room!=='bgm')enterRoom('bgm')});
 const npt=document.querySelector('.npt');if(npt){npt.setAttribute('role','button');npt.tabIndex=0;npt.setAttribute('aria-label','붐박스로 가기');npt.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();if(room!=='bgm')enterRoom('bgm')}})}
