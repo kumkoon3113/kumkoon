@@ -224,7 +224,7 @@ a.stach::after{content:"";position:absolute;inset:0;background:linear-gradient(1
 @media(max-width:600px){.stw{grid-template-columns:minmax(0,1fr);padding:14px 10px 10px}.stp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.stp h3{grid-column:1/-1}.pm{padding:6px 4px;gap:10px;grid-template-columns:38px minmax(0,1fr)}.pp{width:38px;height:38px}.pp svg{width:28px;height:28px}}
 /* save point */
 .lsl{font:400 10px/1 var(--pix);background:var(--ball);color:#26272b;padding:5px 7px;border-radius:3px}
-.load{margin-left:auto;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border-radius:4px;background:var(--deep);color:#f2f1ee;font:400 12px/1 var(--pix);text-decoration:none}
+.load{margin-left:auto;border:0;cursor:pointer;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border-radius:4px;background:var(--deep);color:#f2f1ee;font:400 12px/1 var(--pix);text-decoration:none}
 .load svg{width:6px;height:9px}
 .load:hover{background:#3a3b40}
 .spp{display:inline-flex;gap:3px}
@@ -481,6 +481,12 @@ body.inroom #bgm.room.on{visibility:visible;position:static;height:auto;overflow
 .mapgo{display:flex;flex-wrap:wrap;gap:8px}
 .mapgo a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-size:14px;text-decoration:none}
 .mapgo a.g{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.mapgo .w{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:0;background:var(--deep);color:#f2f1ee;font-size:14px}
+.mapgo .w svg{width:16px;height:16px}
+.dl .body+.mapgo{margin-top:18px}
+.svpin{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:4px;background:var(--field)}.svpin svg{width:16px;height:16px}
+.load.ghost svg{width:14px;height:14px}
+.svf .ghost+.load{margin-left:0}
 @media(max-width:860px){.mg{grid-template-columns:minmax(0,1fr)}.mapw{order:-1;min-height:0;aspect-ratio:4/3;max-height:70vh}.rwin{max-height:none}}
 </style>
 <section class="band mapb room" id="map" data-room="map">
@@ -1069,14 +1075,16 @@ const wireStrips=()=>{document.querySelectorAll('.car[data-n]').forEach(c=>{if(c
  const by=d=>t.scrollBy({left:d*t.clientWidth*.8,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
  pv.addEventListener('click',()=>by(-1));nx.addEventListener('click',()=>by(1));upd()})};
 /* every daily log and tennis entry is a save; numbered from the oldest */
-const saveItems=()=>{const S=(D.logs||[]).map(o=>({t:'log',d:d10(o.date),o}));
+const saveItems=()=>{const S=[...(D.logs||[]).map(o=>({t:'log',d:d10(o.date),o})),...(D.places||[]).filter(o=>(o.photos||[]).some(Boolean)).map(o=>({t:'place',d:d10(o.date)||d10(o.id),o}))];
  S.sort((a,b)=>a.d.localeCompare(b.d)||(a.t===b.t?0:a.t==='log'?-1:1));S.forEach((x,i)=>{x.n=i+1});return S.reverse()};
 let svshow=6,qshow=3,bxshow=4;
 const party=w=>'<span class="spp" role="img" aria-label="'+(w?'KUMKOON과 ENEE':'KUMKOON')+'"><span>'+px('P1','')+'</span>'+(w?'<span class="e">'+px('P2','')+'</span>':'')+'</span>';
 const sHref=x=>'#'+x.t+'-'+esc(x.o.id);
-const sCid=x=>x.t==='tennis'?pid('log','tennis-'+x.o.id):pid('log',x.o.id);
+const sCid=x=>x.t==='tennis'?pid('log','tennis-'+x.o.id):x.t==='place'?pid('place',x.o.id):pid('log',x.o.id);
+const sMap=x=>x.t==='place'?(parseLL(x.o.coords,x.o.gmap)?x.o.id:''):x.t==='log'&&parseLL(x.o.gmap)?'s-'+x.o.id:'';
+const sPin=x=>sMap(x)?'<span class="svpin" title="Map에 있어요">'+pxc(PIN,pkd(x.t==='place'?x.o.kind:(SKIND[x.o.topic]||'etc'))[1],'')+'</span>':'';
 const sPhotos=x=>{const ph=(x.o.photos||[]).filter(Boolean);return ph.length?ph:(x.o.cover?[x.o.cover]:[])};
-const sKind=x=>x.t==='log'?'<span>'+esc(tl(tof(x.o)))+'</span>':tmetaH(x.o);
+const sKind=x=>x.t==='place'?'<span>'+esc([pkd(x.o.kind)[0],x.o.area].filter(Boolean).join(', '))+'</span>':x.t==='log'?'<span>'+esc([tl(tof(x.o)),x.o.area].filter(Boolean).join(', '))+'</span>':tmetaH(x.o);
 /* 8-bit covers for saves without photos: one small scene per category, varied by the entry id */
 const hsh=s=>{let h=2166136261;for(const c of String(s))h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0};
 const SCN={};
@@ -1134,17 +1142,17 @@ const scene=(cat,id)=>{const key=cat+'|'+id;if(SCN[key])return SCN[key];
  let out='';for(let y=0;y<H;y++){let x=0;while(x<W){const c=G[y*W+x];let k=x+1;while(k<W&&G[y*W+k]===c)k++;if(c)out+='<rect x="'+x+'" y="'+y+'" width="'+(k-x)+'" height="1" fill="'+c+'"/>';x=k}}
  return SCN[key]='<svg viewBox="0 0 32 24" preserveAspectRatio="xMidYMid slice" shape-rendering="crispEdges" aria-hidden="true">'+out+'</svg>'};
 /* Save Point: category tabs and visual save cards; photos scroll on the card, saves without photos get an 8-bit cover */
-const scat=x=>x.t==='tennis'?'tennis':tof(x.o);
+const scat=x=>x.t==='tennis'?'tennis':x.t==='place'?({food:'food',cafe:'food',tennis:'tennis',trip:'trip'}[x.o.kind]||'daily'):tof(x.o);
 const svCover=x=>{const o=x.o,href=sHref(x),ph=sPhotos(x),isT=x.t==='tennis';
  const badge='<span class="svno">SAVE '+sno(x.n)+'</span>';
  const sc=isT&&isMatch(o)&&(o.score||TR[o.result])?'<span class="svsc">'+(TR[o.result]?'<b class="r-'+o.result+'">'+TR[o.result]+'</b>':'')+esc(o.score||'')+'</span>':'';
  return '<div class="svcov">'+(ph.length?strip(ph,href,o.title):'<a class="svpx" href="'+href+'" tabindex="-1" aria-hidden="true">'+scene(scat(x),o.id)+'</a>')+badge+sc+'</div>'};
-const svCard=(x,first)=>{const o=x.o,href=sHref(x),tx=textOf(o.body),isT=x.t==='tennis';
+const svCard=(x,first)=>{const o=x.o,href=sHref(x),tx=x.t==='place'?(o.summary||textOf(o.body)):textOf(o.body),isT=x.t==='tennis',mp=sMap(x);
  return '<li class="svc'+(first?' first':'')+'">'+svCover(x)+'<div class="svt">'
-  +'<span class="smeta">'+(first?'<span class="lsl">Latest save</span>':'')+party(o.with_enee)+(x.d?'<time datetime="'+x.d+'">'+fmt(x.d)+'</time>':'')+sKind(x)+'<span class="cb" data-cid="'+sCid(x)+'"></span></span>'
+  +'<span class="smeta">'+(first?'<span class="lsl">Latest save</span>':'')+party(o.with_enee)+(x.d?'<time datetime="'+x.d+'">'+fmt(x.d)+'</time>':'')+sPin(x)+sKind(x)+'<span class="cb" data-cid="'+sCid(x)+'"></span></span>'
   +'<a class="svh" href="'+href+'"><h3>'+esc(o.title)+'</h3></a>'+(tx?'<p class="svx">'+esc(tx)+'</p>':'')
   +(first&&isT?tnotes(o):'')
-  +(first?'<div class="svf">'+'<a class="load" href="'+href+'">'+pxc(CUR,'','')+'불러오기</a></div>':'')
+  +(first?'<div class="svf">'+(mp?'<button class="load ghost" type="button" data-goplace="'+esc(mp)+'">'+pxc(PIN,'#a8533c','')+'지도에서 보기</button>':'')+'<a class="load" href="'+href+'">'+pxc(CUR,'','')+'불러오기</a></div>':'')
   +'</div></li>'};
 const renderSave=()=>{const S=saveItems();
  $('svcount').textContent=S.length?sno(S.length)+' saves':'';
@@ -1200,9 +1208,9 @@ const renderOnair=()=>{const A=wallList(),box=$('onair');if(!box)return;
   +'</div></div>';
  fillArt(box)};
 const renderWorld=()=>{let best=0;try{best=+localStorage.getItem('kk-rally-best')||0}catch(e){}
- const T=D.tennis||[],P=(D.places||[]).slice().sort((a,b)=>(d10(b.id)||d10(b.date)).localeCompare(d10(a.id)||d10(a.date))),A=D.achievements||[];
+ const T=D.tennis||[],MP=MPall().sort((a,b)=>(b.d||'').localeCompare(a.d||'')),A=D.achievements||[];
  const W=[['arena','racket','Arena','테니스 코트: 전적, 스킬, Rally','일지 '+T.length+'개'+(T[0]?', 최근 '+T[0].title:'')+'. Rally 최고 '+sno(best)+'.'],
-  ['map','pin','Map','다녀온 곳으로 워프','장소 '+P.length+'곳'+(P[0]?', 최근 '+P[0].title:'')+'.'],
+  ['map','pin','Map','다녀온 곳으로 워프','장소 '+MP.length+'곳'+(MP[0]?', 최근 '+MP[0].title:'')+'.'],
   ['party','P1','Party','주인공과 파티원, 업적 진열장','파티원 2명, 업적 '+A.length+'개.'],
   ['bgm','disc','BGM','사운드 룸의 붐박스','트랙 '+(D.playlist||[]).length+'곡'+(wallList()[0]?', 최근 '+wallList()[0].s.title:'')+'.']];
  $('wtiles').innerHTML=W.map(w=>'<a class="wt" href="#'+w[0]+'" data-room="'+w[0]+'"><span class="wti">'+pxc(PX[w[1]],'','')+'</span><span class="wtk">'+w[2]+'</span><b>'+w[3]+'</b><small>'+esc(w[4])+'</small><span class="wgo">'+pxc(CUR,'','')+'입장</span></a>').join('')};
@@ -1253,7 +1261,8 @@ const dlg=$('dlg');
 const openLog=id=>{
  const L=D.logs.find(l=>String(l.id)===id);if(!L)return;
  const ph=(L.photos||[]).filter(Boolean),imgs=ph.length?ph:(L.cover?[L.cover]:[]);
- $('dbody').innerHTML='<div class="meta">'+(L.with_enee?p2b:'')+'<span>'+esc(tl(L.topic))+'</span><span>'+esc(fmt(L.date))+'</span></div><h2 id="dtitle">'+esc(L.title)+'</h2>'+dgal(imgs)+'<div class="body">'+clean(L.body)+'</div>';
+ const lll=parseLL(L.gmap);
+ $('dbody').innerHTML='<div class="meta">'+(L.with_enee?p2b:'')+'<span>'+esc(tl(L.topic))+'</span>'+(L.area?'<span>'+esc(L.area)+'</span>':'')+'<span>'+esc(fmt(L.date))+'</span></div><h2 id="dtitle">'+esc(L.title)+'</h2>'+dgal(imgs)+'<div class="body">'+clean(L.body)+'</div>'+(L.gmap?mapGo({title:L.title,gmap:L.gmap,ll:lll},lll&&room!=='map'?'s-'+L.id:''):'');
  social(pid('log',L.id));
  showDlg('log');
 };
@@ -1328,9 +1337,10 @@ document.addEventListener('click',e=>{
  if(e.target.closest('#svmore')){svshow+=6;renderSave();badges();return}
  if(e.target.closest('#qmore')){qshow+=3;renderQuests();badges();return}
  if(e.target.closest('#boxmore')){bxshow+=4;renderBoxes();badges();return}
- const pl=e.target.closest('[data-place]');if(pl&&!PL().find(p=>p.id===pl.dataset.place)){const P=(D.places||[]).find(p=>p.id===pl.dataset.place);if(P)dungeon(P.title,(PKE[P.kind]||PKE.etc)+' / Enter',()=>{location.hash='place-'+P.id});return}
+ const pl=e.target.closest('[data-place]');if(pl&&!PL().find(p=>p.id===pl.dataset.place)){const P=MPall().find(p=>p.id===pl.dataset.place);if(P)dungeon(P.title,(PKE[P.kind]||PKE.etc)+' / Enter',()=>{location.hash=mpHash(P)});return}
  if(pl){const w=document.querySelector('.mapw'),r=w.getBoundingClientRect();if(r.bottom<80||r.top>innerHeight-80)w.scrollIntoView({behavior:RM()?'auto':'smooth',block:'center'});warpTo(pl.dataset.place);return}
- const en=e.target.closest('[data-enter]');if(en){const P=PL().find(p=>p.id===en.dataset.enter);if(P){LM&&LM.closePopup();dungeon(P.title,(PKE[P.kind]||PKE.etc)+' / Enter',()=>{location.hash='place-'+P.id})}return}
+ const en=e.target.closest('[data-enter]');if(en){const P=PL().find(p=>p.id===en.dataset.enter);if(P){LM&&LM.closePopup();dungeon(P.title,(PKE[P.kind]||PKE.etc)+' / Enter',()=>{location.hash=mpHash(P)})}return}
+ const gp=e.target.closest('[data-goplace]');if(gp){const id=gp.dataset.goplace;if(dlg.open)dlg.close();enterRoom('map',()=>warpTo(id));return}
  const bx=e.target.closest('[data-box]');if(bx){bx.classList.add('shake');setTimeout(()=>{bx.classList.remove('shake');openBox(+bx.dataset.box)},matchMedia('(prefers-reduced-motion: reduce)').matches?0:300);return}
 });
 
@@ -1354,12 +1364,16 @@ const olc=c=>{c=String(c).toUpperCase().replace(/[^23456789CFGHJMPQRVWX]/g,'');i
 const parseLL=(...src)=>{for(const v of src){let t=String(v||'');try{t=decodeURIComponent(t)}catch(e){}
  const m=t.match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/)||t.match(/(-?\d{1,2}\.\d+)\s*,\s*(-?\d{1,3}\.\d+)/);if(m){const a=+m[1],b=+m[2];if(Math.abs(a)<=90&&Math.abs(b)<=180&&(a||b))return[a,b]}
  const pc=t.match(/([23456789CFGHJMPQRVWX]{8}\+[23456789CFGHJMPQRVWX]{2,3})/i);if(pc){const r=olc(pc[1]);if(r)return r}}return null};
-const PL=()=>(D.places||[]).map(p=>({...p,ll:parseLL(p.coords,p.gmap)})).filter(p=>p.ll);
+const SKIND={food:'food',trip:'trip',tennis:'tennis'};
+const MPall=()=>[...(D.places||[]).map(p=>({...p,src:'place',d:d10(p.date)||d10(p.id),ll:parseLL(p.coords,p.gmap)})),
+ ...(D.logs||[]).filter(l=>l.gmap).map(l=>({id:'s-'+l.id,lid:l.id,src:'log',d:d10(l.date),title:l.title,kind:SKIND[l.topic]||'etc',area:l.area||'',summary:textOf(l.body).slice(0,90),with_enee:l.with_enee,gmap:l.gmap,photos:l.photos,ll:parseLL(l.gmap)}))];
+const PL=()=>MPall().filter(p=>p.ll);
+const mpHash=P=>P.src==='log'?'log-'+P.lid:'place-'+P.id;
 const RM=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 let LM=null,LMreq=false,LMready=false,mks={},sK=null,sE=null,here='',busy=false,pend='';
 const renderPlaces=()=>{
- const P=(D.places||[]).map(p=>({...p,ll:parseLL(p.coords,p.gmap)}));
- $('plist').innerHTML=P.map(p=>'<li><button class="pli" type="button" data-place="'+esc(p.id)+'" aria-current="'+(p.id===here)+'"><span class="cur">'+pxc(CUR,'','')+'</span>'+pxc(PIN,pkd(p.kind)[1],'pin')+'<span><b>'+esc(p.title)+'</b><small>'+esc([pkd(p.kind)[0],p.area].filter(Boolean).join(', '))+(p.ll?'':' (지도 위치 없음)')+'<span class="cb" data-cid="'+pid('place',p.id)+'"></span></small></span></button></li>').join('');
+ const P=MPall().sort((a,b)=>(b.d||'').localeCompare(a.d||''));
+ $('plist').innerHTML=P.map(p=>'<li><button class="pli" type="button" data-place="'+esc(p.id)+'" aria-current="'+(p.id===here)+'"><span class="cur">'+pxc(CUR,'','')+'</span>'+pxc(PIN,pkd(p.kind)[1],'pin')+'<span><b>'+esc(p.title)+'</b><small>'+esc([pkd(p.kind)[0],p.area,p.src==='log'?'일상 스냅':''].filter(Boolean).join(', '))+(p.ll?'':' (지도 위치 없음)')+'<span class="cb" data-cid="'+(p.src==='log'?pid('log',p.lid):pid('place',p.id))+'"></span></small></span></button></li>').join('');
  $('plist').hidden=!P.length;$('pempty').hidden=!!P.length;
  if(LMready)drawMarkers();
 };
@@ -1429,12 +1443,12 @@ const dungeon=(title,sub,done,fast)=>{
  setTimeout(()=>{d.classList.remove('title');done();ord.forEach((ix,n)=>setTimeout(()=>{cells[ix].style.opacity=0},n*3))},T);
  setTimeout(()=>d.remove(),T+96*3+200);
 };
+const mapGo=(P,warpId)=>{const ll=P.ll,g=safe(P.gmap)!=='#'?P.gmap:(ll?'https://www.google.com/maps/search/?api=1&query='+ll[0]+','+ll[1]:'');
+ return '<div class="mapgo">'+(warpId?'<button class="w" type="button" data-goplace="'+esc(warpId)+'">'+pxc(PIN,'#dde86b','')+'지도에서 보기</button>':'')+(g?'<a class="g" href="'+esc(g)+'" target="_blank" rel="noopener">구글맵</a>':'')+(ll?'<a href="https://map.kakao.com/link/map/'+encodeURIComponent(P.title)+','+ll[0]+','+ll[1]+'" target="_blank" rel="noopener">카카오맵</a>':'')+'<a href="https://map.naver.com/p/search/'+encodeURIComponent(P.title)+'" target="_blank" rel="noopener">네이버 지도</a></div>'};
 const openPlace=id=>{
  const P=PL().find(p=>String(p.id)===id)||(D.places||[]).find(p=>String(p.id)===id);if(!P)return;
  const ll=P.ll||parseLL(P.coords,P.gmap),ph=(P.photos||[]).filter(Boolean);
- const g=safe(P.gmap)!=='#'?P.gmap:(ll?'https://www.google.com/maps/search/?api=1&query='+ll[0]+','+ll[1]:'');
- const go=(g?'<a class="g" href="'+esc(g)+'" target="_blank" rel="noopener">구글맵에서 보기</a>':'')+(ll?'<a href="https://map.kakao.com/link/map/'+encodeURIComponent(P.title)+','+ll[0]+','+ll[1]+'" target="_blank" rel="noopener">카카오맵</a>':'')+'<a href="https://map.naver.com/p/search/'+encodeURIComponent(P.title)+'" target="_blank" rel="noopener">네이버 지도</a>';
- $('dbody').innerHTML='<div class="meta"><span>'+esc(pkd(P.kind)[0])+'</span>'+(P.area?'<span>'+esc(P.area)+'</span>':'')+(P.with_enee?p2b:'')+'</div><h2 id="dtitle">'+esc(P.title)+'</h2>'+dgal(ph)+(P.summary?'<p class="dnote">'+esc(P.summary)+'</p>':'')+'<div class="body">'+clean(P.body)+'</div><div class="mapgo">'+go+'</div>';
+ $('dbody').innerHTML='<div class="meta"><span>'+esc(pkd(P.kind)[0])+'</span>'+(P.area?'<span>'+esc(P.area)+'</span>':'')+(P.with_enee?p2b:'')+'</div><h2 id="dtitle">'+esc(P.title)+'</h2>'+dgal(ph)+(P.summary?'<p class="dnote">'+esc(P.summary)+'</p>':'')+'<div class="body">'+clean(P.body)+'</div>'+mapGo({title:P.title,gmap:P.gmap,ll},room==='map'||!ll?'':P.id);
  social(pid('place',P.id));
  showDlg('place');
  if(LMready&&P.ll&&here!==P.id){partyAt(P);LM.setView(P.ll,Math.max(LM.getZoom(),15))}

@@ -44,6 +44,14 @@ content:
         description: 체크하면 노란 P2 배지가 붙어요.
         type: boolean
         default: true
+      - name: gmap
+        label: 장소 (구글맵 주소)
+        description: 다녀온 곳을 Map에도 꽂고 싶을 때만 채워요. PC 구글맵에서 장소를 클릭한 뒤, 브라우저 맨 위 주소창의 긴 주소(https://www.google.com/maps/place/...)를 통째로 붙여주세요. 비워두면 Save Point에만 올라가요.
+        type: string
+      - name: area
+        label: 지역
+        description: 예) 성수, 가평. 지도 목록에 함께 보여요.
+        type: string
       - name: cover
         label: 대표 이미지
         description: 앨범 커버처럼 바꾼 이미지를 넣는 칸이에요. 비워두면 첫 번째 사진이 대표 이미지가 돼요.

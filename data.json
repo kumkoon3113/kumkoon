@@ -17,8 +17,8 @@ permalink: /data.json
       "with_enee": {{ p.with_enee | default: false | jsonify }},
       "cover": {{ p.cover | jsonify }},
       "photos": {{ p.photos | jsonify }},
-      "song_title": {{ p.song_title | jsonify }},
-      "song_link": {{ p.song_link | jsonify }},
+      "gmap": {{ p.gmap | jsonify }},
+      "area": {{ p.area | jsonify }},
       "body": {{ p.content | markdownify | jsonify }}
     }{% unless forloop.last %},{% endunless %}
   {%- endfor %}
