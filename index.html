@@ -9,13 +9,13 @@
 <meta property="og:description" content="Insert coin. Press play.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;500;700&family=Nanum+Pen+Script&family=Silkscreen&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;500;700&family=Silkscreen&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday and personal, playful but calm
    IDEA an arcade cabinet that doubles as a jukebox: insert a coin, the day's log and a song come out
    PICTURE the latest log's photo large, or the two pixel characters when nothing is posted yet
    COLOUR Seongsu concrete greys, charcoal ink, red-brick accent, a small optic-yellow ball
-   TYPE Archivo condensed with Black Han Sans for titles, IBM Plex Sans KR for text, Silkscreen for pixel bits, Nanum Pen Script for tape labels
+   TYPE Archivo condensed with Black Han Sans for titles, IBM Plex Sans KR for text, Silkscreen for pixel bits
    LAYOUT coin strip; hero; log albums; quest log; mystery boxes; map with warping party; playlist with player; rally mini-game; about with party and wins; small wins; about; fixed now-playing bar */
 :root{color-scheme:light dark;--bg:light-dark(#ecebe8,#1b1b1a);--ink:light-dark(#26272b,#e8e6e1);--mut:light-dark(#62615c,#a3a19b);--line:light-dark(#d5d3ce,#34332f);--field:light-dark(#c9c7c2,#2a2a28);--card:light-dark(#f5f4f1,#242422);--brick:light-dark(#a8533c,#c97a62);--deep:light-dark(#2e2f33,#111112);--ball:#dde86b;--disp:'Archivo','Black Han Sans',sans-serif;--pix:'Silkscreen',monospace}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -285,8 +285,8 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
 .tl::before{content:"";position:absolute;left:0;right:0;top:0;height:30%;background:linear-gradient(#a8533c 0 70%,#dde86b 70% 85%,#a8533c 85%)}
 .tside{position:absolute;left:4%;top:5%;width:12cqw;height:12cqw;max-width:30px;max-height:30px;display:grid;place-items:center;background:#26272b;color:#dde86b;border-radius:3px;font:400 min(3.8cqw,13px)/1 var(--pix);z-index:1}
 .tname{position:absolute;left:20%;right:4%;top:4%;height:22%;display:flex;align-items:center;font:400 min(3.6cqw,12px)/1 var(--pix);color:#f4f3f0;white-space:nowrap;overflow:hidden}
-.ttitle{position:absolute;left:5%;right:5%;top:31%;font:400 min(8.2cqw,30px)/1 'Nanum Pen Script',cursive;color:#26272b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
-.tart{position:absolute;left:5%;right:5%;top:51%;font:400 min(5.8cqw,20px)/1 'Nanum Pen Script',cursive;color:#a8533c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
+.ttitle{position:absolute;left:5%;right:5%;top:32%;font:800 min(6.4cqw,24px)/1.1 var(--disp);font-stretch:75%;color:#26272b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
+.tart{position:absolute;left:5%;right:5%;top:52%;font:500 min(4cqw,14px)/1.1 'IBM Plex Sans KR',sans-serif;color:#a8533c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
 .win{position:absolute;left:24%;right:24%;top:65%;height:20%;border-radius:999px;background:#1b1b1d;box-shadow:inset 0 0 0 2px #45464b;display:flex;align-items:center;justify-content:space-between;padding:0 4%}
 .win::before{content:"";position:absolute;left:22%;right:22%;top:30%;bottom:30%;background:#5a3a2e;border-radius:2px}
 .reel{position:relative;z-index:1;width:15cqw;max-width:52px;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#1b1b1d 0 18%,transparent 19%),repeating-conic-gradient(#f4f3f0 0 10deg,#c9c7c2 10deg 60deg);box-shadow:0 0 0 3px #5a3a2e}
@@ -307,20 +307,23 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
 .prog input::-moz-range-thumb{width:12px;height:12px;border-radius:3px;background:#26272b;border:2px solid #f4f3f0}
 .nowtxt{margin:0;font-size:13px;color:#3a3b40;line-height:1.4}
 .nowtxt b{color:#26272b}
-.jcard{display:grid;grid-template-columns:64px minmax(0,1fr);width:100%;max-width:1120px;margin:0 auto;background:var(--card);border-radius:6px;overflow:hidden;outline:1px solid var(--line);outline-offset:-1px}
-.spine{background:#a8533c;color:#f4f3f0;display:flex;align-items:center;justify-content:center;padding:18px 0}
-.spine span{writing-mode:vertical-rl;transform:rotate(180deg);font:400 26px/1 'Nanum Pen Script',cursive;white-space:nowrap;letter-spacing:.04em}
-.jlist{padding:clamp(16px,2.4vw,28px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:8px clamp(20px,3vw,44px)}
-.sideh{grid-column:1/-1;display:flex;align-items:baseline;gap:12px;margin:0;padding-bottom:8px;border-bottom:2px solid var(--ink);font:400 14px/1 var(--pix)}
+.jcard{display:flex;flex-direction:column;width:100%;max-width:1120px;margin:0 auto;background:var(--card);border-radius:6px;overflow:hidden;outline:1px solid var(--line);outline-offset:-1px}
+.jhead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;background:var(--deep);color:#f2f1ee;padding:14px clamp(16px,2.4vw,24px)}
+.jhead b{font:400 14px/1 var(--pix);color:var(--ball);font-weight:400}
+.jhead small{font-size:13px;color:#a9a7a1}
+.jscroll{flex:1}
+.jlist{padding:8px clamp(16px,2.4vw,24px) 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:8px clamp(20px,3vw,44px)}
+.sideh{grid-column:1/-1;display:flex;align-items:baseline;gap:12px;margin:12px 0 0;padding-bottom:8px;border-bottom:2px solid var(--ink);font:400 13px/1 var(--pix)}
 .sideh small{font:400 13px/1 'IBM Plex Sans KR',sans-serif;color:var(--mut)}
 .songs{list-style:none;margin:0;padding:0;display:contents}
 .js{border-bottom:1px dashed var(--line)}
 .jsb{width:100%;display:grid;grid-template-columns:34px minmax(0,1fr) 40px;gap:10px;align-items:center;background:none;border:0;padding:12px 0 6px;text-align:left}
 .jc{font:400 13px/1 var(--pix);color:var(--brick)}
 .jt{display:grid;gap:2px}
-.jt b{font:400 26px/1.05 'Nanum Pen Script',cursive;color:var(--ink)}
+.jt b{font:800 22px/1.1 var(--disp);font-stretch:80%;color:var(--ink)}
 .ja{font-size:14px;font-weight:500;color:var(--ink)}
-.jt small{font-size:13px;color:var(--mut);line-height:1.4}
+.jn{display:inline-flex;align-items:flex-start;gap:8px;justify-self:start;margin-top:6px;padding:7px 12px 7px 7px;border-radius:4px 14px 14px 14px;background:light-dark(#eef2b4,#3a3c25);color:var(--ink);font-size:15px;font-weight:500;line-height:1.4}
+.jn svg{width:20px;height:20px;flex:none;margin-top:1px}
 .jp{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);background:var(--bg)}
 .jp svg{width:14px;height:14px}
 .jsb:hover .jp{background:var(--ball);border-color:var(--ball);color:#26272b}
@@ -332,6 +335,12 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
 .appb svg{width:14px;height:14px;transition:transform .15s}
 .appb[aria-expanded=true] svg{transform:rotate(180deg)}
 .jd{font:400 11px/1 var(--pix);color:var(--mut)}
+.djn{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:start}
+.djav{width:44px;height:44px;border-radius:6px;background:#f4f3f0;display:grid;place-items:center;box-shadow:0 2px 0 rgba(0,0,0,.15)}
+.djav svg{width:34px;height:34px}
+.djn p{margin:0;background:#f4f3f0;color:#26272b;border-radius:4px 16px 16px 16px;padding:10px 16px 12px;box-shadow:0 2px 0 rgba(0,0,0,.15)}
+.djn p span{display:block;font:400 10px/1 var(--pix);color:#a8533c;margin-bottom:6px}
+.djn b{display:block;font-size:17px;line-height:1.45}
 .listen{display:grid;gap:10px;padding:12px 14px 14px;border-radius:10px;background:#2e2f33;color:#f2f1ee;box-shadow:inset 0 2px 0 rgba(0,0,0,.25)}
 .lt{margin:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;font-size:14px;color:#e6e4df}
 .lt span{font:400 11px/1 var(--pix);color:var(--ball)}
@@ -349,7 +358,7 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
 .apps p{flex:1 1 100%;margin:0 0 2px;font-size:13px;color:var(--mut)}
 @media(max-width:860px){.bgrid{grid-template-columns:minmax(0,1fr)}.spk{display:none}.bb::after{content:"";display:block;height:14px;margin-top:16px;border-radius:7px;background:radial-gradient(#3a3b40 1.3px,transparent 1.8px) 0 0/7px 7px,#1d1d20}.deck{grid-template-columns:minmax(0,1fr)}.bbx::before{width:60%}.tape{width:100%;max-width:340px;justify-self:center}}
 @media(max-width:560px){.bb{padding:12px 10px 14px;border-radius:16px}.tv{padding:6px;border-radius:10px}.pbox{aspect-ratio:auto;height:max(210px,56vw)}}
-@media(max-width:560px){.jcard{grid-template-columns:minmax(0,1fr)}.spine{padding:10px 16px;justify-content:flex-start}.spine span{writing-mode:horizontal-tb;transform:none;font-size:24px}.jt b{font-size:24px}}
+@media(max-width:560px){.jt b{font-size:20px}}
 @media(prefers-reduced-motion:reduce){.tape.on .reel,.bb.on .spk::after,.bb.on .vu i{animation:none}}
 </style>
 <section class="band pl-band" id="playlist">
@@ -378,6 +387,7 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
                 <p class="nowtxt" id="nowtxt">테이프를 넣고 ▶를 눌러주세요.</p>
               </div>
             </div>
+            <div class="djn" id="djn" hidden><span class="djav" id="djav"></span><p><span>kumkoon</span><b id="djt"></b></p></div>
             <div class="listen" id="listen"><p class="lt"><span>Listen on</span>지금 이 곡, 내 앱에서 듣기</p><div class="lapps" id="lapps"></div></div>
           </div>
           <div class="spk" aria-hidden="true"></div>
@@ -385,7 +395,7 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
       </div>
     </div>
     <div class="jcard">
-      <div class="spine" aria-hidden="true"><span>kumkoon mix</span></div>
+      <div class="jhead"><b>Tracklist</b><small id="jcount"></small></div>
       <div class="jscroll"><div class="jlist" id="songs"></div></div>
     </div>
     </div>
@@ -706,8 +716,8 @@ const appLinks=s=>{const q=[s.title,s.artist].filter(Boolean).join(' ');const L=
 const renderSongs=()=>{
  const P=D.playlist||[],sides={};
  P.forEach((s,i)=>{const k=code(i)[0];(sides[k]=sides[k]||[]).push([s,i])});
- $('songs').innerHTML=Object.keys(sides).map(k=>'<h3 class="sideh">Side '+k+' <small>'+sides[k].length+'곡, 누르면 바로 재생돼요</small></h3><ol class="songs">'+sides[k].map(([s,i])=>'<li class="js" data-i="'+i+'"><button class="jsb" type="button" data-song="pl" data-i="'+i+'" aria-label="'+esc(code(i)+', '+[s.title,s.artist].filter(Boolean).join(', ')+' 재생')+'"><span class="jc" aria-hidden="true">'+code(i)+'</span><span class="jt"><b>'+esc(s.title)+'</b>'+(s.artist?'<span class="ja">'+esc(s.artist)+'</span>':'')+(s.note?'<small>'+esc(s.note)+'</small>':'')+(s.added?'<span class="jd">'+esc(fmt(s.added))+'</span>':'')+'</span><span class="jp" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></button></li>').join('')+'</ol>').join('');
- $('songs').closest('.jcard').hidden=!P.length;$('sempty').hidden=!!P.length;
+ $('songs').innerHTML=Object.keys(sides).map(k=>'<h3 class="sideh">Side '+k+'</h3><ol class="songs">'+sides[k].map(([s,i])=>'<li class="js" data-i="'+i+'"><button class="jsb" type="button" data-song="pl" data-i="'+i+'" aria-label="'+esc(code(i)+', '+[s.title,s.artist].filter(Boolean).join(', ')+' 재생')+'"><span class="jc" aria-hidden="true">'+code(i)+'</span><span class="jt"><b>'+esc(s.title)+'</b>'+(s.artist?'<span class="ja">'+esc(s.artist)+'</span>':'')+(s.note?'<span class="jn">'+px('P1','')+'<span>'+esc(s.note)+'</span></span>':'')+(s.added?'<span class="jd">'+esc(fmt(s.added))+'</span>':'')+'</span><span class="jp" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></button></li>').join('')+'</ol>').join('');
+ $('songs').closest('.jcard').hidden=!P.length;$('jcount').textContent=P.length?P.length+'곡, 누르면 붐박스에서 재생돼요':'';$('sempty').hidden=!!P.length;
  if(!cur)cue();
  markOn();
 };
@@ -767,7 +777,7 @@ const PAUSE='M7 5h4v14H7zM13 5h4v14h-4z',PLAY='M8 5v14l11-7z';
 const setIcon=()=>{$('npi').setAttribute('d',on?PAUSE:PLAY);$('npb').setAttribute('aria-label',on?'일시정지':'재생');np.classList.toggle('on',on);$('kpi').setAttribute('d',on?PAUSE:PLAY);$('kplay').setAttribute('aria-label',on?'일시정지':'재생');$('bb').classList.toggle('on',on);$('tape').classList.toggle('on',on);nowLine()};
 let lsong=null;
 const listenBar=s=>{lsong=s;const box=$('listen');if(!s||!s.title){box.hidden=true;return}box.hidden=false;const q=[s.title,s.artist].filter(Boolean).join(' ');const L=[...APPS].sort((a,b)=>(b[0]===myApp)-(a[0]===myApp));$('lapps').innerHTML=L.map(a=>'<a href="'+esc(a[2](q))+'" target="_blank" rel="noopener" data-app="'+a[0]+'"'+(a[0]===myApp?' class="mine"':'')+'>'+esc(a[1])+'</a>').join('')};
-const tapeLabel=(c,s)=>{$('tside').textContent=c;$('ttitle').textContent=s.title||'그날의 곡';$('tart').textContent=s.artist||'';listenBar(s.link!==undefined||s.artist!==undefined?s:null)};
+const tapeLabel=(c,s)=>{$('tside').textContent=c;$('ttitle').textContent=s.title||'그날의 곡';$('tart').textContent=s.artist||'';$('djt').textContent=s.note||'';$('djn').hidden=!s.note;listenBar(s.link!==undefined||s.artist!==undefined?s:null)};
 function cue(){const P=D.playlist||[];if(P.length){tapeLabel('A1',P[0]);$('nowtxt').innerHTML='노란 ▶ 버튼을 누르면 <b>A1</b>부터 재생돼요.'}else{tapeLabel('A1',{title:'테이프를 준비하고 있어요'});listenBar(null);$('nowtxt').textContent='곧 좋아하는 곡들로 채울게요.'}}
 function nowLine(){if(!cur)return;const c=cur.src==='pl'?code(cur.i):'그날의 곡',t=$('ttitle').textContent;$('nowtxt').innerHTML='<b>'+esc(c)+'</b> '+esc(t)+(on?' 재생 중':' 일시정지')}
 const say=m=>{$('npm').textContent=m||'';$('npm').hidden=!m};
@@ -810,7 +820,7 @@ document.addEventListener('click',e=>{
 });
 $('coin').addEventListener('click',()=>{const c=$('coin');if(c.classList.contains('in'))return;c.classList.add('in');c.setAttribute('aria-label','Credit 01. Now playing.');const P=D.playlist||[];if(P.length)playSong(P[0],{src:'pl',i:0});else $('playlist').scrollIntoView({behavior:'smooth'});setTimeout(()=>{$('ct').innerHTML='<b>Credit 01.</b> Now playing.'},420)});
 
-$('cic').innerHTML=px('coin','');$('lav').innerHTML=px('P1','');$('pdisc').innerHTML=px('disc','');
+$('cic').innerHTML=px('coin','');$('djav').innerHTML=px('P1','');$('lav').innerHTML=px('P1','');$('pdisc').innerHTML=px('disc','');
 $('sil').innerHTML=px('NOBODY','')+px('NOBODY','')+px('NOBODY','')+px('NOBODY','');
 {const HEX={s:'#f1c9a5',h:'#2b2320',e:'#26272b',w:'#f4f3f0',m:'#c0605a',l:'#cfdbe6',o:'#6b6a65'},pat=PX.P1;
  const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 18 18" shape-rendering="crispEdges">'+pat.map((r,y)=>[...r].map((ch,x)=>HEX[ch]?'<rect x="'+x+'" y="'+y+'" width="1" height="1" fill="'+HEX[ch]+'"/>':'').join('')).join('')+'</svg>';
