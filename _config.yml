@@ -1,0 +1,10 @@
+title: kumkoon
+timezone: Asia/Seoul
+future: true
+
+collections:
+  logs:
+    output: false
+
+exclude:
+  - README.md

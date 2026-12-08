@@ -1,0 +1,143 @@
+media:
+  input: images
+  output: /images
+  extensions: [jpg, jpeg, png, webp, gif]
+  maxsize: 10MB
+  rename: random
+
+content:
+  - name: logs
+    label: 일상 기록
+    type: collection
+    path: _logs
+    filename: '{year}-{month}-{day}-{hour}{minute}{second}.md'
+    view:
+      fields: [title, date, topic]
+      primary: title
+      sort: [date, title]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: 제목
+        type: string
+        required: true
+      - name: date
+        label: 날짜
+        type: date
+        options:
+          format: yyyy-MM-dd
+      - name: topic
+        label: 카테고리
+        type: select
+        default: daily
+        options:
+          values:
+            - { value: tennis, label: 테니스 }
+            - { value: food, label: 맛집과 카페 }
+            - { value: trip, label: 여행 }
+            - { value: music, label: 음악 }
+            - { value: game, label: 게임 }
+            - { value: daily, label: 일상 }
+      - name: with_enee
+        label: ENEE와 함께
+        description: 체크하면 노란 P2 배지가 붙어요.
+        type: boolean
+        default: true
+      - name: cover
+        label: 대표 이미지
+        description: 앨범 커버처럼 바꾼 이미지를 넣는 칸이에요. 비워두면 첫 번째 사진이 대표 이미지가 돼요.
+        type: image
+      - name: photos
+        label: 사진
+        description: 최대 10장. 아이폰 사진은 JPG로 올려주세요(HEIC는 안 돼요).
+        type: image
+        options:
+          multiple: { max: 10 }
+      - name: song_title
+        label: 그날의 곡
+        description: 예) Accordion - Madvillain
+        type: string
+      - name: song_link
+        label: 그날의 곡 유튜브 링크
+        description: 유튜브에서 공유 → 링크 복사한 주소를 붙여주세요.
+        type: string
+      - name: body
+        label: 글
+        type: rich-text
+
+  - name: playlist
+    label: 플레이리스트
+    type: file
+    path: _data/playlist.yml
+    list: true
+    fields:
+      - name: title
+        label: 곡 제목
+        type: string
+        required: true
+      - name: artist
+        label: 아티스트
+        type: string
+      - name: link
+        label: 유튜브 링크
+        description: 유튜브에서 공유 → 링크 복사한 주소를 붙여주세요.
+        type: string
+        required: true
+      - name: note
+        label: 한 줄 코멘트
+        type: string
+
+  - name: achievements
+    label: 사소한 업적
+    type: file
+    path: _data/achievements.yml
+    list: true
+    fields:
+      - name: title
+        label: 업적
+        description: 예) 처음으로 ENEE한테 한 세트 따냄
+        type: string
+        required: true
+      - name: date
+        label: 날짜
+        type: date
+        default: ""
+        options:
+          format: yyyy-MM-dd
+      - name: note
+        label: 한 줄 메모
+        type: string
+      - name: icon
+        label: 배지 그림
+        type: select
+        default: trophy
+        options:
+          values:
+            - { value: trophy, label: 트로피 }
+            - { value: heart, label: 하트 }
+            - { value: ball, label: 테니스공 }
+            - { value: cup, label: 커피 }
+            - { value: pin, label: 여행 핀 }
+            - { value: disc, label: 레코드 }
+            - { value: pad, label: 게임패드 }
+            - { value: pen, label: 연필 }
+            - { value: star, label: 별 }
+
+  - name: about
+    label: About
+    type: file
+    path: _data/about.yml
+    fields:
+      - name: headline
+        label: 한 줄 소개
+        type: string
+      - name: body
+        label: 소개글
+        description: 줄을 바꾸면 화면에서도 줄이 바뀌어요.
+        type: text
+      - name: instagram
+        label: 인스타그램 아이디
+        description: '@ 없이 아이디만 적어주세요. 비워두면 표시하지 않아요.'
+        type: string
