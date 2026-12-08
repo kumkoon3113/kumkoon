@@ -66,6 +66,101 @@ content:
         label: 글
         type: rich-text
 
+  - name: tennis
+    label: 테니스 일지
+    type: collection
+    path: _tennis
+    filename: '{year}-{month}-{day}-{hour}{minute}{second}.md'
+    view:
+      fields: [title, date, kind]
+      primary: title
+      sort: [date, title]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: 제목
+        description: 예) 일요일 아침 복식, 포핸드 레슨 12회차
+        type: string
+        required: true
+      - name: date
+        label: 날짜
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+      - name: kind
+        label: 종류
+        type: select
+        default: match
+        options:
+          values:
+            - { value: match, label: 경기 }
+            - { value: lesson, label: 레슨 }
+            - { value: practice, label: 연습 }
+            - { value: tourney, label: 대회 }
+      - name: result
+        label: 결과
+        type: select
+        default: none
+        options:
+          values:
+            - { value: none, label: 기록 안 함 }
+            - { value: win, label: 승 }
+            - { value: loss, label: 패 }
+            - { value: draw, label: 무승부 }
+      - name: score
+        label: 스코어
+        description: 우리 점수를 앞에 써주세요. 예) 6-4 3-6 10-8, 타이브레이크는 7-6(5)
+        type: string
+      - name: partner
+        label: 함께한 사람
+        description: 복식 파트너나 코치 이름. 여러 명이면 쉼표로 구분해요.
+        type: string
+      - name: opponent
+        label: 상대
+        type: string
+      - name: place
+        label: 코트
+        type: string
+      - name: with_enee
+        label: ENEE와 함께
+        description: 같은 팀이었거나 같이 쳤으면 체크하세요.
+        type: boolean
+        default: false
+      - name: hp
+        label: 컨디션
+        type: select
+        default: "0"
+        options:
+          values:
+            - { value: "0", label: 기록 안 함 }
+            - { value: "1", label: 하트 1개 }
+            - { value: "2", label: 하트 2개 }
+            - { value: "3", label: 하트 3개 }
+            - { value: "4", label: 하트 4개 }
+            - { value: "5", label: 하트 5개 }
+      - name: good
+        label: 잘된 것
+        type: string
+      - name: fix
+        label: 다음에 고칠 것
+        type: string
+      - name: body
+        label: 일기
+        type: rich-text
+      - name: photos
+        label: 사진 (선택)
+        description: 최대 10장. 아이폰 사진은 JPG로 올려주세요(HEIC는 안 돼요).
+        type: image
+        options:
+          multiple: { max: 10 }
+      - name: video
+        label: 영상 링크 (선택)
+        description: 유튜브나 인스타그램 공유 링크를 붙여주세요.
+        type: string
+
   - name: quests
     label: Quest
     type: collection

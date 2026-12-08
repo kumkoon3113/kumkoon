@@ -22,7 +22,7 @@
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{scroll-padding-top:16px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'IBM Plex Sans KR',system-ui,sans-serif;overflow-x:clip;padding-bottom:110px;word-break:keep-all;overflow-wrap:break-word}
+body{margin:0;font-synthesis:none;background:var(--bg);color:var(--ink);font:16px/1.6 'IBM Plex Sans KR',system-ui,sans-serif;overflow-x:clip;padding-bottom:110px;word-break:keep-all;overflow-wrap:break-word}
 @media (pointer:fine){body{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Cpath d='M2 0h4v1h1v1h1v4h-1v1h-1v1h-4v-1h-1v-1h-1v-4h1v-1h1z' fill='%2326272b'/%3E%3Cpath d='M2 1h4v1h1v4h-1v1h-4v-1h-1v-4h1z' fill='%23dde86b'/%3E%3Cpath d='M2 2h1v1h-1zM1 3h1v2h-1zM2 5h1v1h-1zM5 2h1v1h-1zM6 3h1v2h-1zM5 5h1v1h-1z' fill='%23ffffff'/%3E%3C/svg%3E") 8 8,auto}}
 .band{padding-block:clamp(32px,5vw,72px);padding-inline:max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
@@ -109,7 +109,7 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
   <div class="wrap">
     <nav class="nav" aria-label="주요 메뉴">
       <a class="logo" href="#top"><span id="lav" aria-hidden="true"></span>KUMKOON</a>
-      <div class="links"><a href="#log">Log</a><a href="#quest">Quest</a><a href="#box">Mystery Box</a><a href="#map">Map</a><a href="#playlist">Playlist</a><a href="#rally">Rally</a><a href="#about">About</a></div>
+      <div class="links"><a href="#log">Log</a><a href="#quest">Quest</a><a href="#box">Mystery Box</a><a href="#map">Map</a><a href="#playlist">Playlist</a><a href="#tennis">Tennis</a><a href="#rally">Rally</a><a href="#about">About</a></div>
     </nav>
   </div>
   <div class="tstage">
@@ -490,6 +490,64 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
 
 
 <style>
+.tns{background:var(--field)}
+.tstats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;background:var(--line);border-radius:8px;overflow:hidden;margin-bottom:22px;outline:1px solid var(--line)}
+.tstat{background:var(--card);padding:14px 16px;display:grid;gap:6px}
+.tstat span{font:400 11px/1 var(--pix);color:var(--mut)}
+.tstat b{font:800 clamp(26px,3vw,36px)/1 var(--disp);font-stretch:80%}
+.tstat b small{font-size:.5em;color:var(--mut);font-weight:700;margin-left:4px}
+.tstat.hi{background:var(--deep);color:#f2f1ee}.tstat.hi span{color:var(--ball)}
+.tfil{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.tfil button{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-size:14px}
+.tfil button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tlist{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.tcard{display:grid;grid-template-columns:76px minmax(0,1fr);background:var(--card);border-radius:8px;overflow:hidden;text-decoration:none;outline:1px solid var(--line);outline-offset:-1px}
+.tcard:hover{outline:2px solid var(--ink);outline-offset:-2px}
+.tdate{background:var(--deep);color:#f2f1ee;display:grid;align-content:start;justify-items:center;gap:4px;padding:16px 6px;text-align:center}
+.tdate b{font:800 26px/1 var(--disp);font-stretch:80%}
+.tdate span{font:400 10px/1 var(--pix);color:#a9a7a1}
+.tdate i{font:400 10px/1 var(--pix);font-style:normal;color:var(--ball);margin-top:6px}
+.tbody{padding:16px 18px;display:grid;gap:10px;min-width:0}
+.tmeta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:13px;color:var(--mut)}
+.tk2{font:400 10px/1 var(--pix);padding:4px 6px;border-radius:3px;background:var(--ink);color:var(--bg)}
+.tk2.lesson{background:var(--brick);color:#fff}.tk2.practice{background:var(--mut);color:var(--bg)}.tk2.tourney{background:var(--ball);color:#26272b}
+.tres{font:400 11px/1 var(--pix);padding:4px 6px;border-radius:3px}
+.tres.r-win{background:var(--ball);color:#26272b}.tres.r-loss{background:#45464b;color:#f2f1ee}.tres.r-draw{background:var(--line);color:var(--ink)}
+.tbody h3{margin:0;font:800 clamp(20px,2.2vw,24px)/1.15 var(--disp);font-stretch:80%}
+.tx{margin:0;font-size:16px;line-height:1.65;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.tnotes{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px}
+.tnotes span{display:inline-flex;gap:6px}
+.tnotes b{font:400 10px/1.6 var(--pix);color:var(--brick)}
+.tnotes span.fx b{color:var(--mut)}
+.thumbs{display:flex;gap:6px}.thumbs img{width:56px;height:56px;object-fit:cover;border-radius:4px}
+.sb{display:grid;background:#1d1d20;color:#f2f1ee;border-radius:6px;overflow:hidden;max-width:520px}
+.sbr{display:grid;grid-template-columns:16px minmax(0,1fr) repeat(var(--n),34px);align-items:center;gap:0;min-height:36px;border-bottom:1px solid #2e2f33}
+.sbr:last-child{border-bottom:0}
+.sbr .sw{color:var(--ball);font-size:10px;text-align:center}
+.sbr .nm{font-size:14px;font-weight:600;padding:0 10px 0 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sbr .st2{display:grid;place-items:center;height:100%;font:800 18px/1 var(--disp);font-stretch:80%;background:#26272b;border-left:1px solid #1d1d20;color:#8f8d87}
+.sbr .st2.w{color:var(--ball)}
+.sbr .st2 sup{font-size:10px;margin-left:1px}
+.sbraw{font:600 15px/1.4 'IBM Plex Sans KR',sans-serif}
+.dl .sb{margin-top:2px}
+.dl .tnotes{font-size:15px}
+@media(max-width:860px){.tstats{grid-template-columns:repeat(3,minmax(0,1fr))}.tstat:nth-child(n+4){grid-column:span 1}}
+@media(max-width:560px){.tstats{grid-template-columns:repeat(2,minmax(0,1fr))}.tstat.hi{grid-column:1/-1}.tcard{grid-template-columns:58px minmax(0,1fr)}.tdate b{font-size:22px}.tbody{padding:14px}}
+</style>
+<section class="band tns" id="tennis">
+  <div class="wrap">
+    <div class="shead">
+      <h2>Tennis</h2>
+      <p class="sub">코트 위의 일기장. 경기 스코어, 레슨에서 배운 것, 연습하며 느낀 걸 남겨요.</p>
+    </div>
+    <div class="tstats" id="tstats" hidden></div>
+    <div class="tfil" id="tfil" role="group" aria-label="테니스 일지 종류" hidden></div>
+    <ol class="tlist" id="tlist"></ol>
+    <p class="empty" id="tempty" hidden>첫 테니스 일지를 준비하고 있어요.</p>
+  </div>
+</section>
+
+<style>
 .rly{background:var(--deep);color:#f2f1ee}
 .rg{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);grid-template-areas:"t g" "x g";grid-template-rows:auto 1fr;gap:0 clamp(24px,4vw,56px);align-items:start}
 .rt{grid-area:t}.rx{grid-area:x}.rgw{grid-area:g}
@@ -730,6 +788,12 @@ const DEMO={
   {id:'demo-q2',title:'테니스 이너 게임',kind:'book',status:'clear',date:'2026-10-02',cleared:'2026-11-15',rating:4,summary:'레슨 받기 전에 한 챕터씩',with_enee:false,cover:'',body:'<p>머리로 치지 말고 공을 보라는 얘기를 이렇게 길게 할 수 있다니. 근데 효과는 있었다.</p>'},
   {id:'demo-q3',title:'퍼펙트 데이즈',kind:'movie',status:'clear',date:'2026-11-29',cleared:'2026-11-29',rating:5,summary:'둘 다 엔딩 크레딧까지 앉아 있었던 영화',with_enee:true,cover:'',body:'<p>보고 나서 성수까지 걸어갔다.</p>'}
  ],
+ tennis:[
+  {id:'demo-t3',title:'일요일 아침 복식, 3세트 접전',date:'2026-12-06',kind:'match',result:'win',score:'6-4 3-6 10-8',partner:'ENEE',opponent:'클럽 형님 팀',place:'송도 코트',with_enee:true,hp:'4',good:'백핸드 다운더라인 두 번 성공',fix:'세컨드 서브 더블폴트',photos:[],video:'',body:'<p>2세트에서 서브가 무너졌는데 ENEE가 네트에서 다 막아줬다. 매치 타이브레이크 8-8에서 리턴이 라인에 꽂혔을 때 둘이 소리 질렀다.</p>'},
+  {id:'demo-t2',title:'포핸드 레슨 12회차',date:'2026-12-03',kind:'lesson',result:'none',score:'',partner:'김 코치님',opponent:'',place:'성수 실내 코트',with_enee:false,hp:'3',good:'임팩트 후 팔로스루가 길어졌다',fix:'준비 자세에서 라켓이 늦게 뒤로 감',photos:[],video:'',body:'<p>오늘은 오픈 스탠스만 40분. 코치님 말로는 하체가 먼저 돌고 팔이 따라와야 한다고.</p>'},
+  {id:'demo-t1',title:'퇴근 후 벽치기 30분',date:'2026-11-28',kind:'practice',result:'none',score:'',partner:'',opponent:'',place:'',with_enee:false,hp:'2',good:'',fix:'백핸드 슬라이스 높이',photos:[],video:'',body:'<p>추워서 손이 안 풀렸다. 그래도 슬라이스 감은 조금 잡힘.</p>'},
+  {id:'demo-t0',title:'클럽 월례 대회 1회전',date:'2026-11-16',kind:'tourney',result:'loss',score:'4-6 6-7(5)',partner:'ENEE',opponent:'B조 1번 시드',place:'송도 코트',with_enee:true,hp:'3',good:'',fix:'',photos:[],video:'',body:'<p>타이브레이크까지 갔다. 졌지만 제일 재밌었던 경기.</p>'}
+ ],
  places:[
   {id:'demo-p1',title:'성수 골목 카페',kind:'cafe',area:'성수',coords:'37.5446, 127.0558',gmap:'',summary:'창가 자리가 명당, 라떼는 ENEE 승',date:'2026-11-22',with_enee:true,photos:[],body:'<p>주말 오전엔 자리가 금방 차요.</p>'},
   {id:'demo-p2',title:'송도 테니스장',kind:'tennis',area:'송도',coords:'37.3891, 126.6436',gmap:'',summary:'일요일 아침 7시 고정',date:'2026-10-05',with_enee:true,photos:[],body:''},
@@ -744,12 +808,13 @@ const DEMO={
  about:{headline:'테니스와 외국힙합, 그리고 ENEE와의 하루.',body:'KUMKOON은 제 닉네임이에요.\n성수로 출근하는 40대 마케터가 사소한 하루를 남기는 곳이에요.',instagram:''}
 };
 
-let D={logs:[],places:[],quests:[],mystery:[],playlist:[],achievements:[],about:{}};
+let D={logs:[],tennis:[],places:[],quests:[],mystery:[],playlist:[],achievements:[],about:{}};
 let album='';
 
 const renderHero=()=>{
  const ab=D.about||{},it=[];$('tsub').textContent=ab.headline||'';
  const L=D.logs[0];if(L)it.push(['New log',L.title,'#log-'+L.id]);
+ const TT=(D.tennis||[])[0];if(TT)it.push(['Tennis',TT.title+(TR[TT.result]?' ('+TR[TT.result]+(TT.score?' '+TT.score:'')+')':''),'#tennis-'+TT.id]);
  const Q=(D.quests||[])[0];if(Q)it.push([Q.status==='clear'?'Quest clear':'Quest',Q.title,'#quest-'+Q.id]);
  const P=(D.places||[])[0];if(P)it.push(['Map',P.title,'#place-'+P.id]);
  const X=(D.mystery||[]).slice(-1)[0];if(X)it.push(['Mystery box',X.note||X.title||'새 상자','#box']);
@@ -801,6 +866,50 @@ const renderSongs=()=>{
  if(!cur)cue();
  markOn();
 };
+/* Tennis diary: season stats, scoreboard cards, full entries in the dialog */
+const TK={match:['Match','경기'],lesson:['Lesson','레슨'],practice:['Practice','연습'],tourney:['Tournament','대회']},tkd=k=>TK[k]||TK.match;
+const TR={win:'W',loss:'L',draw:'D'},DOW=['SUN','MON','TUE','WED','THU','FRI','SAT'];
+let tfilter='all';
+const isMatch=t=>(t.kind||'match')==='match'||t.kind==='tourney';
+const sets=sc=>{const r=[];String(sc||'').replace(/(\d{1,2})\s*[-:]\s*(\d{1,2})(?:\s*\((\d{1,2})\))?/g,(m,a,b,t)=>{r.push([+a,+b,t||''])});return r};
+const scoreboard=T=>{const S=sets(T.score);if(!S.length)return T.score?'<p class="sbraw">'+esc(T.score)+'</p>':'';
+ const us=['KUMKOON',T.partner].filter(Boolean).join(' / '),them=T.opponent||'상대';
+ const row=(nm,me,w)=>'<div class="sbr"><span class="sw" aria-hidden="true">'+(w?'▶':'')+'</span><span class="nm">'+esc(nm)+'</span>'+S.map(s=>{const a=me?s[0]:s[1],b=me?s[1]:s[0];return '<span class="st2'+(a>b?' w':'')+'">'+a+(s[2]&&a<b?'<sup>'+esc(s[2])+'</sup>':'')+'</span>'}).join('')+'</div>';
+ return '<div class="sb" style="--n:'+S.length+'" role="img" aria-label="'+esc(us+' 대 '+them+', '+T.score)+'">'+row(us,1,T.result==='win')+row(them,0,T.result==='loss')+'</div>'};
+const tnotes=t=>(t.good||t.fix)?'<div class="tnotes">'+(t.good?'<span><b>Good</b>'+esc(t.good)+'</span>':'')+(t.fix?'<span class="fx"><b>Next</b>'+esc(t.fix)+'</span>':'')+'</div>':'';
+const tmetaH=t=>{const k=t.kind||'match';return '<span class="tk2 '+k+'">'+tkd(k)[0]+'</span>'+(TR[t.result]?'<span class="tres r-'+t.result+'">'+TR[t.result]+'</span>':'')};
+const tcard=t=>{const d=new Date(String(t.date).slice(0,10)+'T00:00:00'),ok=!isNaN(d),k=t.kind||'match',tx=textOf(t.body),ph=(t.photos||[]).filter(Boolean);
+ return '<li><a class="tcard" href="#tennis-'+esc(t.id)+'"><div class="tdate">'+(ok?'<span>'+d.getFullYear()+'.'+String(d.getMonth()+1).padStart(2,'0')+'</span><b>'+String(d.getDate()).padStart(2,'0')+'</b><span>'+DOW[d.getDay()]+'</span>':'')+'</div><div class="tbody"><div class="tmeta">'+tmetaH(t)+(t.place?'<span>'+esc(t.place)+'</span>':'')+(k==='lesson'&&t.partner?'<span>코치 '+esc(t.partner)+'</span>':'')+(t.with_enee?p2b:'')+hearts(t.hp)+'<span class="cb" data-cid="'+pid('log','tennis-'+t.id)+'"></span></div><h3>'+esc(t.title)+'</h3>'+(isMatch(t)?scoreboard(t):'')+(tx?'<p class="tx">'+esc(tx)+'</p>':'')+tnotes(t)+(ph.length?'<div class="thumbs">'+ph.slice(0,4).map(s=>'<img src="'+esc(s)+'" alt="" loading="lazy" decoding="async">').join('')+'</div>':'')+'</div></a></li>'};
+const renderTennis=()=>{
+ const T=D.tennis||[];
+ if(T.length){
+  const yr=String(new Date().getFullYear()),days=new Set(T.filter(t=>String(t.date).startsWith(yr)).map(t=>String(t.date).slice(0,10))).size;
+  const M=T.filter(isMatch),w=M.filter(t=>t.result==='win').length,l=M.filter(t=>t.result==='loss').length,rate=w+l?Math.round(w/(w+l)*100):null;
+  let st='',n=0;for(const t of M){if(t.result!=='win'&&t.result!=='loss')continue;const c=t.result==='win'?'W':'L';if(!st)st=c;if(c===st)n++;else break}
+  const les=T.filter(t=>t.kind==='lesson').length;
+  $('tstats').innerHTML=[['Court days '+yr,days+'<small>일</small>',1],['Record',w+'<small>승</small> '+l+'<small>패</small>'],['Win rate',rate===null?'-':rate+'<small>%</small>'],['Streak',st?st+n:'-'],['Lessons',les+'<small>회</small>']].map(x=>'<div class="tstat'+(x[2]?' hi':'')+'"><span>'+x[0]+'</span><b>'+x[1]+'</b></div>').join('');
+ }
+ $('tstats').hidden=!T.length;
+ const kinds=[...new Set(T.map(t=>t.kind||'match'))];
+ $('tfil').hidden=kinds.length<2;
+ $('tfil').innerHTML=['all',...Object.keys(TK).filter(k=>kinds.includes(k))].map(k=>'<button type="button" data-tf="'+k+'" aria-pressed="'+(tfilter===k)+'">'+(k==='all'?'전체':tkd(k)[1])+'</button>').join('');
+ const L=T.filter(t=>tfilter==='all'||(t.kind||'match')===tfilter);
+ $('tlist').innerHTML=L.map(tcard).join('');$('tlist').hidden=!L.length;$('tempty').hidden=!!L.length;
+};
+const openTennis=id=>{
+ const t=(D.tennis||[]).find(x=>String(x.id)===id);if(!t)return;
+ const k=t.kind||'match',ph=(t.photos||[]).filter(Boolean),P=t.video?plat(t.video):null;
+ let emb='';
+ if(P&&P.k==='yt'&&P.id)emb='<div class="emb'+(P.tall?' tall':'')+'"><iframe src="https://www.youtube-nocookie.com/embed/'+esc(P.id)+'?rel=0&playsinline=1" title="'+esc(t.title)+' 영상" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>';
+ else if(P&&P.k==='ig'&&P.perm)emb='<div class="igw"><blockquote class="instagram-media" data-instgrm-permalink="'+esc(P.perm)+'" data-instgrm-version="14"><a href="'+esc(P.perm)+'" target="_blank" rel="noopener">Instagram에서 보기</a></blockquote></div>';
+ else if(t.video&&safe(t.video)!=='#')emb='<div><a class="btn" href="'+esc(t.video)+'" target="_blank" rel="noopener"><span class="pi">+</span><span><b>영상 보기</b></span></a></div>';
+ const who=[t.partner?(k==='lesson'?'코치 ':'함께 ')+t.partner:'',t.opponent?'상대 '+t.opponent:''].filter(Boolean).join(', ');
+ $('dbody').innerHTML='<div class="meta">'+tmetaH(t)+'<span>'+esc(fmt(t.date))+'</span>'+(t.place?'<span>'+esc(t.place)+'</span>':'')+(t.with_enee?p2b:'')+'</div><h2 id="dtitle">'+esc(t.title)+'</h2>'+(isMatch(t)?scoreboard(t):'')+(who?'<p class="meta" style="margin:0">'+esc(who)+'</p>':'')+hearts(t.hp)+tnotes(t)+'<div class="body">'+clean(t.body)+'</div>'+(ph.length?'<div class="gal'+(ph.length===1?' one':'')+'">'+ph.map(s=>'<img src="'+esc(s)+'" alt="" loading="lazy" decoding="async">').join('')+'</div>':'')+emb;
+ if(emb&&on&&yt&&ytReady)yt.pauseVideo();
+ social(pid('log','tennis-'+t.id));
+ showDlg('tennis');
+ if(P&&P.k==='ig'&&P.perm)igProcess();
+};
 const renderParty=()=>{
  $('pt').innerHTML='<div class="pc p1"><div class="por">'+px('P1','KUMKOON 도트 초상화')+'</div><div><span class="pl1">Player 1</span><b>KUMKOON</b><span class="cls">Lv.313 (ISTP)</span><p>이곳의 주인공. 테니스, 음악, 게임, 영화를 두루 좋아하는 40대. 레벨업보다 경험치 쌓는 재미로 플레이 중이다.</p></div></div>'
   +'<div class="pc p2"><div class="por">'+px('P2','ENEE 도트 초상화')+'</div><div><span class="pl1">Player 2</span><b>ENEE</b><span class="cls">Lv.?? (ESFJ)</span><p>주인공의 짝꿍. 따뜻하고 착한 마음씨의 플레이어지만, 주인공에게만은 매우 엄격하다. 버그가 아니라 원래 그런 설정이다. 테니스를 매우 사랑한다.</p></div></div>';
@@ -847,11 +956,11 @@ const openBox=i=>{
  showDlg('box');
  if(P.k==='ig'&&P.perm)igProcess();
 };
-const openFromHash=()=>{const h=decodeURIComponent(location.hash||'');if(h.startsWith('#log-'))openLog(h.slice(5));else if(h.startsWith('#quest-'))openQuest(h.slice(7));else if(h.startsWith('#place-'))openPlace(h.slice(7));else if(dlg.open&&dlg.dataset.kind!=='box')dlg.close()};
-const renderAll=()=>{renderHero();renderLogs();renderQuests();renderBoxes();renderPlaces();renderSongs();renderParty();renderWins();renderAbout();badges();renderCounter();openFromHash()};
+const openFromHash=()=>{const h=decodeURIComponent(location.hash||'');if(h.startsWith('#log-'))openLog(h.slice(5));else if(h.startsWith('#quest-'))openQuest(h.slice(7));else if(h.startsWith('#place-'))openPlace(h.slice(7));else if(h.startsWith('#tennis-'))openTennis(h.slice(8));else if(dlg.open&&dlg.dataset.kind!=='box')dlg.close()};
+const renderAll=()=>{renderHero();renderLogs();renderQuests();renderBoxes();renderPlaces();renderTennis();renderSongs();renderParty();renderWins();renderAbout();badges();renderCounter();openFromHash()};
 window.addEventListener('hashchange',openFromHash);
 $('dclose').addEventListener('click',()=>dlg.close());
-dlg.addEventListener('close',()=>{$('dbody').innerHTML='';dlg.dataset.kind='';if(/^#(log|quest|place)-/.test(location.hash))history.replaceState(null,'',location.pathname+location.search)});
+dlg.addEventListener('close',()=>{$('dbody').innerHTML='';dlg.dataset.kind='';if(/^#(log|quest|place|tennis)-/.test(location.hash))history.replaceState(null,'',location.pathname+location.search)});
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 
 const np=$('np');let on=false,yt=null,ytReady=false,ytFail=false,curId='',cur=null;
@@ -895,6 +1004,7 @@ document.addEventListener('click',e=>{
  if(b){if(b.dataset.song==='pl'){const i=+b.dataset.i;playSong(D.playlist[i],{src:'pl',i})}else{const L=D.logs.find(l=>String(l.id)===b.dataset.id);if(L){const s={title:L.song_title,artist:'',link:L.song_link};playSong(s,{src:'log',song:s})}}return}
  const ab=e.target.closest('.appb');if(ab){const box=$(ab.getAttribute('aria-controls')),open=ab.getAttribute('aria-expanded')!=='true';if(open){const li=ab.closest('.js');box.innerHTML=appLinks(D.playlist[+li.dataset.i]||{})}ab.setAttribute('aria-expanded',open);box.hidden=!open;return}
  const ap=e.target.closest('.apps a,.lapps a');if(ap){myApp=ap.dataset.app;try{localStorage.setItem('kk-app',myApp)}catch(err){}setTimeout(()=>listenBar(lsong),0);return}
+ const tf=e.target.closest('[data-tf]');if(tf){tfilter=tf.dataset.tf;renderTennis();badges();return}
  const al=e.target.closest('[data-alb]');if(al){const t=al.dataset.alb;album=album===t?'':t;renderLogs();if(!t)$('log').scrollIntoView({behavior:'smooth'});return}
  const pl=e.target.closest('[data-place]');if(pl&&!PL().find(p=>p.id===pl.dataset.place)){const P=(D.places||[]).find(p=>p.id===pl.dataset.place);if(P)dungeon(P.title,(PKE[P.kind]||PKE.etc)+' / Enter',()=>{location.hash='place-'+P.id});return}
  if(pl){const w=document.querySelector('.mapw'),r=w.getBoundingClientRect();if(r.bottom<80||r.top>innerHeight-80)w.scrollIntoView({behavior:RM()?'auto':'smooth',block:'center'});warpTo(pl.dataset.place);return}
@@ -1210,7 +1320,7 @@ sfxUI();hud();draw();
 const live=/(^|\.)kumkoon\.com$|github\.io$/.test(location.hostname);
 renderAll();
 fetch('/data.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(String(r.status));return r.json()}).then(j=>{
- D={logs:Array.isArray(j.logs)?j.logs:[],places:Array.isArray(j.places)?j.places:[],quests:Array.isArray(j.quests)?j.quests:[],mystery:Array.isArray(j.mystery)?j.mystery:[],playlist:Array.isArray(j.playlist)?j.playlist:[],achievements:Array.isArray(j.achievements)?j.achievements:[],about:j.about||{}};
+ D={logs:Array.isArray(j.logs)?j.logs:[],tennis:Array.isArray(j.tennis)?j.tennis:[],places:Array.isArray(j.places)?j.places:[],quests:Array.isArray(j.quests)?j.quests:[],mystery:Array.isArray(j.mystery)?j.mystery:[],playlist:Array.isArray(j.playlist)?j.playlist:[],achievements:Array.isArray(j.achievements)?j.achievements:[],about:j.about||{}};
  renderAll();boot();
  if(D.playlist.length){const id=ytId(D.playlist[0].link);if(id)loadYT().then(()=>makePlayer(id))}
 }).catch(()=>{if(!live){D=DEMO;$('demo').hidden=false;renderAll()}});

@@ -5,6 +5,8 @@ future: true
 collections:
   logs:
     output: false
+  tennis:
+    output: false
   quests:
     output: false
   places:
