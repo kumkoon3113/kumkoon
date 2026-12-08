@@ -501,7 +501,7 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
     <div class="blk" id="party">
       <div class="shead">
         <h3 class="h3">Party</h3>
-        <p class="sub">일상의 대부분은 와이프 ENEE와 함께라, ENEE는 고정 멤버 Player 2예요. 가끔 등장하는 사람들은 동료로 파티에 합류해요.</p>
+        <p class="sub">KUMKOON의 파티를 소개합니다. Player 2 ENEE는 고정 멤버라 교체할 수 없습니다.</p>
       </div>
       <div class="pt" id="pt"></div>
       <div class="npcs"><div class="sil" id="sil"></div><div><b>동료 자리</b><span>아직 비어 있어요. 새로운 사람이 등장하면 도트 초상화와 함께 여기에 합류해요.</span></div></div>
@@ -724,8 +724,8 @@ const renderSongs=()=>{
 const renderParty=()=>{
  const n=D.logs.filter(l=>l.with_enee).length,t=D.logs.length;
  const hearts=t?D.logs.slice(0,12).map(l=>px(l.with_enee?'heart':'heartg','')).join('')+'<span>함께한 기록 '+n+' / '+t+'</span>':px('heart','')+'<span>첫 기록부터 함께해요</span>';
- $('pt').innerHTML='<div class="pc p1"><div class="por">'+px('P1','kumkoon 도트 초상화')+'</div><div><span class="pl1">Player 1</span><b>kumkoon</b><span class="cls">Lv.40+ ISTP 마케터</span><p>이 사이트의 주인장. 말수는 적고 손이 먼저 가는 타입. 백핸드 수련 중이고, 게임은 사두기만 해요.</p><span class="eq">장비: 뿔테 안경</span></div></div>'
-  +'<div class="pc p2"><div class="por">'+px('P2','ENEE 도트 초상화')+'</div><div><span class="pl1">Player 2</span><b>ENEE</b><span class="cls">Lv.?? 올라운더</span><p>kumkoon의 와이프이자 거의 모든 기록의 공동 주인공. 함께한 날엔 노란 P2 배지가 붙어요.</p><div class="hearts">'+hearts+'</div><span class="eq">장비: 분홍 리본</span></div></div>';
+ $('pt').innerHTML='<div class="pc p1"><div class="por">'+px('P1','kumkoon 도트 초상화')+'</div><div><span class="pl1">Player 1</span><b>KUMKOON</b><span class="cls">Lv.313 (ISTP)</span><p>이곳의 주인공. 테니스, 음악, 게임, 영화를 두루 좋아하는 40대. 레벨업보다 경험치 쌓는 재미로 플레이 중이다.</p><span class="eq">장비: 뿔테 안경</span></div></div>'
+  +'<div class="pc p2"><div class="por">'+px('P2','ENEE 도트 초상화')+'</div><div><span class="pl1">Player 2</span><b>ENEE</b><span class="cls">Lv.?? (ESFJ)</span><p>주인공의 짝꿍. 따뜻하고 착한 마음씨의 플레이어지만, 주인공에게만은 매우 엄격하다. 버그가 아니라 원래 그런 설정이다. 테니스를 매우 사랑한다.</p><div class="hearts">'+hearts+'</div><span class="eq">장비: 분홍 리본</span></div></div>';
 };
 const renderWins=()=>{
  const W=D.achievements||[];
