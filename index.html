@@ -16,7 +16,7 @@
    PICTURE the latest log's photo large, or the two pixel characters when nothing is posted yet
    COLOUR Seongsu concrete greys, charcoal ink, red-brick accent, a small optic-yellow ball
    TYPE Archivo condensed with Black Han Sans for titles, IBM Plex Sans KR for text, Silkscreen for pixel bits
-   LAYOUT coin strip; hero; log grid; playlist with player; rally mini-game; party; small wins; about; fixed now-playing bar */
+   LAYOUT coin strip; hero; log albums; quest log; mystery boxes; playlist with player; rally mini-game; about with party and wins; small wins; about; fixed now-playing bar */
 :root{color-scheme:light dark;--bg:light-dark(#ecebe8,#1b1b1a);--ink:light-dark(#26272b,#e8e6e1);--mut:light-dark(#62615c,#a3a19b);--line:light-dark(#d5d3ce,#34332f);--field:light-dark(#c9c7c2,#2a2a28);--card:light-dark(#f5f4f1,#242422);--brick:light-dark(#a8533c,#c97a62);--deep:light-dark(#2e2f33,#111112);--ball:#dde86b;--disp:'Archivo','Black Han Sans',sans-serif;--pix:'Silkscreen',monospace}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -64,6 +64,7 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
 .hact{display:flex;flex-wrap:wrap;gap:10px}
 .sq{position:relative;aspect-ratio:1;overflow:hidden;border-radius:2px;background:#b4b0a8}
 .sq img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.sq .pk{fill:#26272b}
 .pxph{position:absolute;inset:0;display:grid;place-items:center;container-type:inline-size}
 .pxph svg{width:34cqw;height:34cqw}
 .duo{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:5%;container-type:inline-size}
@@ -78,7 +79,7 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
   <div class="wrap">
     <nav class="nav" aria-label="주요 메뉴">
       <a class="logo" href="#top"><span id="lav" aria-hidden="true"></span>kumkoon</a>
-      <div class="links"><a href="#log">Log</a><a href="#playlist">Playlist</a><a href="#rally">Rally</a><a href="#party">Party</a><a href="#wins">Achievements</a><a href="#about">About</a></div>
+      <div class="links"><a href="#log">Log</a><a href="#quest">Quest</a><a href="#box">Mystery Box</a><a href="#playlist">Playlist</a><a href="#rally">Rally</a><a href="#about">About</a></div>
     </nav>
     <div class="hgrid" id="hero"></div>
   </div>
@@ -87,9 +88,16 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
 <style>
 .shead{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 28px;margin-bottom:24px}
 .sub{margin:0;color:var(--mut);flex:1 1 260px;max-width:56ch}
-.filters{display:flex;flex-wrap:wrap;gap:8px}
-.filters button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-size:15px}
-.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.albums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2vw,24px);margin-bottom:clamp(28px,4vw,40px)}
+.alb{display:grid;gap:10px;background:none;border:0;padding:0;text-align:left}
+.alc{position:relative;aspect-ratio:1;border-radius:3px;background:var(--field);box-shadow:5px -5px 0 -1px var(--bg),5px -5px 0 0 var(--line),10px -10px 0 -1px var(--bg),10px -10px 0 0 var(--line);margin:10px 10px 0 0;transition:transform .15s}
+.alc .sq{position:absolute;inset:0;border-radius:3px}
+@media(hover:hover){.alb:hover .alc{transform:translateY(-3px)}}
+.alb[aria-pressed=true] .alc{outline:3px solid var(--ink);outline-offset:2px}
+.alb b{display:block;font-size:17px;line-height:1.3}
+.alb small{display:block;font-size:14px;color:var(--mut)}
+.albar{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;margin:0 0 14px;font-size:15px;color:var(--mut)}
+.albar button{min-height:44px;padding:0 4px;background:none;border:0;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:4px}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3vw,40px) clamp(16px,2.4vw,28px);border-top:2px solid var(--ink);padding-top:24px}
 .card{display:block;text-decoration:none}
 .card .sq{transition:transform .15s}
@@ -100,7 +108,7 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
 .empty{margin:0;padding:28px 0;color:var(--mut)}
 .demo{margin:0 0 16px;font-size:13px;color:var(--brick)}
 @media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.filters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1 * max(5vw,16px));padding-inline:max(5vw,16px);width:calc(100% + 2 * max(5vw,16px))}.filters::-webkit-scrollbar{display:none}.filters button{flex:none;padding:0 14px}}
+@media(max-width:600px){.shead{flex-direction:column;align-items:flex-start}.shead .sub{flex:none}.albums{gap:12px 10px}.alc{margin:6px 6px 0 0;box-shadow:3px -3px 0 -1px var(--bg),3px -3px 0 0 var(--line),6px -6px 0 -1px var(--bg),6px -6px 0 0 var(--line)}.alb{gap:8px}.alb b{font-size:14px;line-height:1.25}.alb small{font-size:12px}}
 @media(max-width:480px){.ci b{font-size:15px}.meta{font-size:13px}}
 </style>
 <section class="band" id="log">
@@ -108,11 +116,71 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
     <p class="demo" id="demo" hidden>미리보기라 예시 내용이 들어 있어요. kumkoon.com에는 직접 올린 내용만 보여요.</p>
     <div class="shead">
       <h2>Log</h2>
-      <p class="sub">테니스, 맛집과 카페, 여행, 음악, 그리고 사소한 하루. 노란 P2 배지는 ENEE와 함께한 날이에요.</p>
-      <div class="filters" id="filters" role="group" aria-label="카테고리 필터"></div>
+      <p class="sub">테니스, 맛집과 카페, 여행, 일상. 직접 찍은 기록을 앨범별로 모았어요. 노란 P2 배지는 ENEE와 함께한 날이에요.</p>
     </div>
+    <div class="albums" id="albums" role="group" aria-label="앨범"></div>
+    <p class="albar" id="albar" hidden></p>
     <div class="grid" id="grid"></div>
     <p class="empty" id="lempty" hidden>첫 기록을 준비하고 있어요.</p>
+  </div>
+</section>
+
+<style>
+.qst{background:var(--field)}
+.qcols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px clamp(20px,3vw,40px);align-items:start}
+.qh{display:flex;align-items:baseline;gap:10px;margin:0 0 14px;padding-bottom:10px;border-bottom:2px solid var(--ink);font-size:18px}
+.qh span{font:400 13px/1 var(--pix);color:var(--mut)}
+.ql{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.qr{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;align-items:start;background:var(--card);border-radius:6px;padding:14px;text-decoration:none}
+.qr:hover{outline:2px solid var(--ink);outline-offset:-2px}
+.qr .sq{border-radius:4px;background:var(--field)}
+.qr .sq .pk{fill:var(--ink)}
+.qr .pxph svg{width:56cqw;height:56cqw}
+.qi{display:grid;gap:5px}
+.qm{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font-size:13px;color:var(--mut)}
+.qi b{font-size:17px;line-height:1.35}
+.qi small{font-size:14px;color:var(--mut);line-height:1.45}
+.st{font:400 11px/1 var(--pix);padding:4px 7px;border-radius:3px;white-space:nowrap}
+.st.playing{background:var(--ball);color:#26272b}.st.paused{background:var(--line);color:var(--mut)}.st.clear{background:var(--ink);color:var(--bg)}
+.hts{display:flex;gap:2px}.hts svg{width:16px;height:16px}
+@media(max-width:760px){.qcols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:440px){.qr{grid-template-columns:56px minmax(0,1fr);gap:12px;padding:12px}.qi b{font-size:16px}}
+.boxes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2vw,24px)}
+.mbx{display:grid;gap:8px;align-content:start;background:none;border:0;padding:0;text-align:left}
+.mbp{aspect-ratio:4/3;border-radius:4px;background:var(--field);display:grid;place-items:center;container-type:inline-size}
+.mbp svg{width:42cqw;height:42cqw;transition:transform .15s}
+@media(hover:hover){.mbx:hover .mbp svg{transform:translateY(-4px) rotate(-4deg)}}
+.mbx.shake .mbp svg{animation:shake .32s}
+@keyframes shake{25%{transform:rotate(-8deg)}50%{transform:rotate(7deg)}75%{transform:rotate(-4deg)}}
+.mb-yt .po{fill:var(--brick)}.mb-ig .po{fill:#ec7c96}
+.mbt{font:400 12px/1 var(--pix);color:var(--brick)}
+.mb-ig .mbt{color:light-dark(#b8476a,#ec7c96)}.mb-etc .mbt{color:var(--mut)}
+.mbx b{font-size:16px;line-height:1.4}
+.mbx small{font-size:13px;color:var(--mut)}
+@media(max-width:900px){.boxes{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.boxes{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px}.mbx b{font-size:15px}}
+</style>
+<section class="band qst" id="quest">
+  <div class="wrap">
+    <div class="shead">
+      <h2>Quest</h2>
+      <p class="sub">재밌게 보고, 읽고, 플레이한 것들의 진행 기록과 리뷰예요. 끝까지 가면 클리어!</p>
+    </div>
+    <div class="qcols">
+      <div><h3 class="qh">진행 중인 퀘스트 <span id="qn1"></span></h3><ul class="ql" id="qnow"></ul><p class="empty" id="qnowe" hidden>지금은 쉬어가는 중이에요.</p></div>
+      <div><h3 class="qh">클리어한 퀘스트 <span id="qn2"></span></h3><ul class="ql" id="qdone"></ul><p class="empty" id="qdonee" hidden>첫 클리어를 기다리는 중이에요.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="box">
+  <div class="wrap">
+    <div class="shead">
+      <h2>Mystery Box</h2>
+      <p class="sub">요즘 재밌게 본 영상과 게시물을 상자에 하나씩 담아뒀어요. 열어보기 전엔 뭐가 들었는지 몰라요.</p>
+    </div>
+    <div class="boxes" id="boxes"></div>
+    <p class="empty" id="boxe" hidden>첫 상자를 포장하고 있어요.</p>
   </div>
 </section>
 
@@ -204,7 +272,6 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
 </section>
 
 <style>
-.pty{background:var(--field)}
 .pt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
 .pc{background:var(--card);border-radius:6px;padding:20px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px 22px;align-items:center}
 .por{width:132px;height:132px;border-radius:6px;background:var(--field);display:grid;place-items:center;flex:none}
@@ -227,17 +294,6 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
 @media(max-width:860px){.pt{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:440px){.pc{padding:16px;gap:12px 16px;align-items:start}.por{width:84px;height:84px}.por svg{width:64px;height:64px}.pc b{font-size:20px;margin-top:6px}.pc p{font-size:14px}}
 </style>
-<section class="band pty" id="party">
-  <div class="wrap">
-    <div class="shead">
-      <h2>Party</h2>
-      <p class="sub">일상의 대부분은 와이프 ENEE와 함께라, ENEE는 고정 멤버 Player 2예요. 가끔 등장하는 사람들은 동료로 파티에 합류해요.</p>
-    </div>
-    <div class="pt" id="pt"></div>
-    <div class="npcs"><div class="sil" id="sil"></div><div><b>동료 자리</b><span>아직 비어 있어요. 새로운 사람이 등장하면 도트 초상화와 함께 여기에 합류해요.</span></div></div>
-  </div>
-</section>
-
 <style>
 .wins{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .wins li{background:var(--card);border-radius:6px;padding:16px;display:grid;grid-template-columns:40px minmax(0,1fr);gap:2px 14px;align-content:start}
@@ -248,19 +304,10 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
 .pk{fill:var(--ink)}.py{fill:#dde86b}.pb{fill:var(--brick)}.pr{fill:#e5484d}.pg{fill:var(--mut)}.ps{fill:#f1c9a5}.ph{fill:#2b2320}.pm{fill:#c0605a}.pw{fill:#f4f3f0}.po{fill:#6b6a65}.pc0{fill:#26272b}.pe{fill:#26272b}.pq{fill:#f2a0a0}.pn{fill:#5a3a2e}.pv{fill:#ec7c96}.pz{fill:#cfdbe6}
 @media(max-width:700px){.wins{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band" id="wins" style="border-top:1px solid var(--line)">
-  <div class="wrap">
-    <div class="shead">
-      <h2>Achievements</h2>
-      <p class="sub">대단하진 않지만 기억하고 싶은 사소한 업적들.</p>
-    </div>
-    <ul class="wins" id="winlist"></ul>
-    <p class="empty" id="wempty" hidden>첫 업적을 기다리는 중이에요.</p>
-  </div>
-</section>
-
 <style>
-.about{border-top:1px solid var(--line)}
+.about{background:var(--field)}
+.blk{margin-top:clamp(44px,6vw,80px);padding-top:clamp(28px,4vw,44px);border-top:2px solid var(--ink)}
+.h3{font-family:var(--disp);font-weight:800;font-stretch:75%;font-synthesis:none;font-size:clamp(28px,3.4vw,40px);line-height:1.05;margin:0}
 .ab{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:20px 64px;align-items:start}
 .ab h3{margin:0 0 12px;font-size:clamp(20px,2.4vw,26px);line-height:1.35}
 .ab p{margin:0;font-size:17px;max-width:58ch;white-space:pre-line}
@@ -271,9 +318,27 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
 .fw a{color:#f2f1ee}
 </style>
 <section class="band about" id="about">
-  <div class="wrap ab">
-    <h2>About</h2>
-    <div><h3 id="ahead"></h3><p id="abody"></p><a class="ig" id="aig" hidden></a></div>
+  <div class="wrap">
+    <div class="ab">
+      <h2>About</h2>
+      <div><h3 id="ahead"></h3><p id="abody"></p><a class="ig" id="aig" hidden></a></div>
+    </div>
+    <div class="blk" id="party">
+      <div class="shead">
+        <h3 class="h3">Party</h3>
+        <p class="sub">일상의 대부분은 와이프 ENEE와 함께라, ENEE는 고정 멤버 Player 2예요. 가끔 등장하는 사람들은 동료로 파티에 합류해요.</p>
+      </div>
+      <div class="pt" id="pt"></div>
+      <div class="npcs"><div class="sil" id="sil"></div><div><b>동료 자리</b><span>아직 비어 있어요. 새로운 사람이 등장하면 도트 초상화와 함께 여기에 합류해요.</span></div></div>
+    </div>
+    <div class="blk" id="wins">
+      <div class="shead">
+        <h3 class="h3">Achievements</h3>
+        <p class="sub">대단하진 않지만 기억하고 싶은 사소한 업적들.</p>
+      </div>
+      <ul class="wins" id="winlist"></ul>
+      <p class="empty" id="wempty" hidden>첫 업적을 기다리는 중이에요.</p>
+    </div>
   </div>
 </section>
 <footer class="foot band">
@@ -292,6 +357,12 @@ dialog::backdrop{background:rgba(20,20,22,.7)}
 .gal.one img{width:100%;aspect-ratio:auto;max-height:70vh;object-fit:contain}
 .body{font-size:17px;max-width:62ch}
 .body img{max-width:100%;height:auto}
+.emb{position:relative;aspect-ratio:16/9;background:#111112;border-radius:4px;overflow:hidden}
+.emb.tall{aspect-ratio:9/16;width:min(100%,calc(68dvh * 9 / 16));margin:0 auto}
+.emb iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.igw{display:flex;justify-content:center}.igw blockquote{margin:0!important;min-width:280px!important;max-width:540px!important;width:100%!important}
+.dnote{margin:0;font-size:17px}
+.dl .hts svg{width:20px;height:20px}
 .body p{margin:0 0 12px}
 @media(max-width:600px){dialog{width:100vw;max-width:100vw;max-height:100dvh;height:100dvh;border-radius:0;margin:0}}
 </style>
@@ -327,6 +398,10 @@ const $=id=>document.getElementById(id);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const TOPIC={tennis:['테니스','ball'],food:['맛집과 카페','cup'],trip:['여행','pin'],music:['음악','disc'],game:['게임','pad'],daily:['일상','pen']};
 const tl=t=>(TOPIC[t]||TOPIC.daily)[0];
+const ALB=['tennis','food','trip','daily'],tof=l=>ALB.includes(l.topic)?l.topic:'daily';
+const KIND={movie:['영화','film'],series:['드라마·시리즈','tv'],book:['책','book'],game:['게임','pad'],etc:['기타','star']},kd=k=>KIND[k]||KIND.etc;
+const STAT={playing:'In progress',paused:'Paused',clear:'Clear!'},STK={playing:'진행 중',paused:'잠시 멈춤',clear:'클리어'};
+const safe=u=>/^https?:\/\//i.test(String(u||''))?String(u):'#';
 const PX={
  trophy:['.kkkkkk.','kkyyyykk','k.yyyy.k','.kyyyyk.','..kyyk..','...kk...','..kkkk..','.kkkkkk.'],
  heart:['........','.rr..rr.','rrrrrrrr','rrrrrrrr','.rrrrrr.','..rrrr..','...rr...','........'],
@@ -337,6 +412,10 @@ const PX={
  pad:['........','.kkkkkk.','kkbkkkyk','kbbbkykk','kkbkkkyk','kkkkkkkk','kk....kk','........'],
  ball:['..yyyy..','.ykyyyy.','yykyyyyy','ykyyyyky','yyyyyyky','yyyyykyy','.yyyyyy.','..yyyy..'],
  disc:['..kkkk..','.kkkkkk.','kkkyykkk','kkybbykk','kkybbykk','kkkyykkk','.kkkkkk.','..kkkk..'],
+ film:['.kbkbkbk','kbkbkbk.','kkkkkkkk','kwwwwwwk','kwwwwwwk','kwwwwwwk','kkkkkkkk','........'],
+ book:['.kkkkkk.','kbbbbbwk','kbbbbbwk','kbyybbwk','kbbbbbwk','kbbbbbwk','kkkkkkkk','........'],
+ tv:['..k..k..','...kk...','kkkkkkkk','kllllllk','kllllllk','kllllllk','kkkkkkkk','.k....k.'],
+ box:['....y..y....','.....yy.....','kkkkkyykkkkk','kkkkkyykkkkk','.oooooooooo.','.oooowwoooo.','.ooowoowooo.','.oooooowooo.','.ooooowoooo.','.oooooooooo.','.ooooowoooo.','.oooooooooo.'],
  star:['...yy...','...yy...','yyyyyyyy','.yyyyyy.','..yyyy..','.yyyyyy.','.yy..yy.','yy....yy'],
  coin:['..yyyy..','.yyyyyy.','yyyycyyy','yyyycyyy','yyyycyyy','yyyycyyy','.yyyyyy.','..yyyy..'],
  P1:['.....hhhhhh.h...','...hhhhhhhhhh...','..hhhhhhhhhhhh..','..hhhhhhhhhhhh..','..hhsssssshhhh..','..hssssssssssh..','..seeeeeeeeees..','.ssewlleewlless.','.ssellleellless.','..seeeeeeeeees..','...ssssssssss...','...ssssssmmss...','....ssssssss....','......ssss......','...oooooooooo...','..oooooooooooo..'],
@@ -360,12 +439,22 @@ const DEMO={
   {id:'demo-1',title:'퇴근길 플레이리스트',date:'2026-11-08',topic:'music',with_enee:false,cover:'',photos:[],song_title:'',song_link:'',body:'<p>성수에서 집까지, 오늘은 붐뱁만.</p>'}
  ],
  playlist:[{title:'Accordion',artist:'Madvillain',link:'',note:'출근길 고정곡',added:'2026-12-08'},{title:'Electric Relaxation',artist:'A Tribe Called Quest',link:'',note:'',added:''},{title:'Shook Ones, Pt. II',artist:'Mobb Deep',link:'',note:'테니스 치러 가는 길',added:'2026-11-30'}],
+ quests:[
+  {id:'demo-q1',title:'엘든 링',kind:'game',status:'playing',date:'2026-11-20',cleared:'',rating:0,summary:'퇴근 후 30분씩, 아직 첫 보스에서 막힘',with_enee:false,cover:'',body:'<p><b>11.20</b> 시작. 캐릭터 만드는 데만 40분.</p><p><b>12.02</b> 첫 보스 7트째.</p>'},
+  {id:'demo-q2',title:'테니스 이너 게임',kind:'book',status:'clear',date:'2026-10-02',cleared:'2026-11-15',rating:4,summary:'레슨 받기 전에 한 챕터씩',with_enee:false,cover:'',body:'<p>머리로 치지 말고 공을 보라는 얘기를 이렇게 길게 할 수 있다니. 근데 효과는 있었다.</p>'},
+  {id:'demo-q3',title:'퍼펙트 데이즈',kind:'movie',status:'clear',date:'2026-11-29',cleared:'2026-11-29',rating:5,summary:'둘 다 엔딩 크레딧까지 앉아 있었던 영화',with_enee:true,cover:'',body:'<p>보고 나서 성수까지 걸어갔다.</p>'}
+ ],
+ mystery:[
+  {link:'https://www.youtube.com/',note:'테니스 치는 사람이면 무조건 웃는 영상',title:'',date:'2026-12-01'},
+  {link:'https://www.instagram.com/',note:'성수 새 카페 후보',title:'',date:'2026-12-03'},
+  {link:'https://www.youtube.com/shorts/',note:'ENEE가 10번 돌려본 쇼츠',title:'',date:'2026-12-05'}
+ ],
  achievements:[{title:'처음으로 ENEE한테 한 세트 따냄',date:'2026-11-30',note:'타이브레이크 끝에',icon:'trophy'},{title:'성수 카페 도장 깨기 시작',date:'',note:'',icon:'cup'}],
  about:{headline:'테니스와 외국힙합, 그리고 ENEE와의 하루.',body:'kumkoon은 제 닉네임이에요.\n성수로 출근하는 40대 마케터가 사소한 하루를 남기는 곳이에요.',instagram:''}
 };
 
-let D={logs:[],playlist:[],achievements:[],about:{}};
-let filter='all';
+let D={logs:[],quests:[],mystery:[],playlist:[],achievements:[],about:{}};
+let album='';
 
 const renderHero=()=>{
  const L=D.logs[0],ab=D.about||{};
@@ -377,12 +466,34 @@ const renderHero=()=>{
  }
 };
 const renderLogs=()=>{
- const topics=[...new Set(D.logs.map(l=>l.topic||'daily'))];
- $('filters').hidden=topics.length<2;
- $('filters').innerHTML=['all',...topics].map(t=>'<button type="button" data-f="'+esc(t)+'" aria-pressed="'+(t===filter)+'">'+(t==='all'?'전체':esc(tl(t)))+'</button>').join('');
- const list=D.logs.filter(l=>filter==='all'||(l.topic||'daily')===filter);
- $('grid').innerHTML=list.map(L=>'<a class="card" href="#log-'+esc(L.id)+'">'+media(L,L.title)+'<div class="ci"><b>'+esc(L.title)+'</b><span class="meta">'+(L.with_enee?p2b:'')+'<span>'+esc(tl(L.topic))+'</span><span>'+esc(fmt(L.date))+'</span></span></div></a>').join('');
- $('grid').hidden=!D.logs.length;$('lempty').hidden=!!D.logs.length;
+ $('albums').innerHTML=ALB.map(t=>{const L=D.logs.filter(l=>tof(l)===t),c=L.find(l=>l.cover||(l.photos&&l.photos[0]))||{topic:t};
+  return '<button class="alb" type="button" data-alb="'+t+'" aria-pressed="'+(album===t)+'"><span class="alc">'+media(c,'')+'</span><span><b>'+esc(tl(t))+'</b><small>'+(L.length?L.length+'개의 기록':'비어 있어요')+'</small></span></button>'}).join('');
+ const list=D.logs.filter(l=>!album||tof(l)===album);
+ $('albar').hidden=!album;
+ if(album)$('albar').innerHTML='<span>'+esc(tl(album))+' 앨범, '+list.length+'개의 기록</span><button type="button" data-alb="">전체 보기</button>';
+ $('grid').innerHTML=list.map(L=>'<a class="card" href="#log-'+esc(L.id)+'">'+media(L,L.title)+'<div class="ci"><b>'+esc(L.title)+'</b><span class="meta">'+(L.with_enee?p2b:'')+'<span>'+esc(tl(tof(L)))+'</span><span>'+esc(fmt(L.date))+'</span></span></div></a>').join('');
+ $('grid').hidden=!list.length;$('lempty').hidden=!!list.length;
+ $('lempty').textContent=D.logs.length?'이 앨범은 아직 비어 있어요.':'첫 기록을 준비하고 있어요.';
+};
+const hearts=n=>{n=Math.max(0,Math.min(5,+n||0));return n?'<span class="hts" role="img" aria-label="하트 '+n+'개">'+[1,2,3,4,5].map(i=>px(i<=n?'heart':'heartg','')).join('')+'</span>':''};
+const qdates=Q=>{const a=fmt(Q.date),b=fmt(Q.cleared);return esc(a&&b&&a!==b?a+' ~ '+b:(b||a))};
+const qmedia=Q=>'<div class="sq">'+(Q.cover?'<img src="'+esc(Q.cover)+'" alt="" loading="lazy" decoding="async">':'<div class="pxph">'+px(kd(Q.kind)[1],'')+'</div>')+'</div>';
+const qrow=Q=>'<li><a class="qr" href="#quest-'+esc(Q.id)+'">'+qmedia(Q)+'<div class="qi"><span class="qm"><span class="st '+esc(STAT[Q.status]?Q.status:'playing')+'">'+(STAT[Q.status]||STAT.playing)+'</span><span>'+esc(kd(Q.kind)[0])+'</span>'+(Q.with_enee?p2b:'')+'</span><b>'+esc(Q.title)+'</b>'+(Q.summary?'<small>'+esc(Q.summary)+'</small>':'')+(Q.status==='clear'?hearts(Q.rating):'')+'<span class="qm">'+qdates(Q)+'</span></div></a></li>';
+const renderQuests=()=>{
+ const Q=D.quests||[],now=Q.filter(q=>q.status!=='clear'),done=Q.filter(q=>q.status==='clear');
+ $('qnow').innerHTML=now.map(qrow).join('');$('qdone').innerHTML=done.map(qrow).join('');
+ $('qn1').textContent=now.length?String(now.length).padStart(2,'0'):'';$('qn2').textContent=done.length?String(done.length).padStart(2,'0'):'';
+ $('qnow').hidden=!now.length;$('qnowe').hidden=!!now.length;$('qdone').hidden=!done.length;$('qdonee').hidden=!!done.length;
+};
+const plat=u=>{u=String(u||'');if(/youtube\.com|youtu\.be/i.test(u)){const tall=/\/shorts\//i.test(u);return{k:'yt',name:tall?'Shorts':'YouTube',id:ytId(u),tall}}
+ const m=u.match(/instagram\.com\/(?:[A-Za-z0-9_.]+\/)?(p|reels?|tv)\/([A-Za-z0-9_-]+)/i);if(m)return{k:'ig',name:m[1].toLowerCase()==='p'?'Instagram':'Reels',perm:'https://www.instagram.com/'+(m[1].toLowerCase()==='p'?'p':'reel')+'/'+m[2]+'/'};
+ if(/instagram\.com/i.test(u))return{k:'ig',name:'Instagram'};
+ let h='';try{h=new URL(u).hostname.replace(/^www\./,'')}catch(e){}return{k:'etc',name:/tiktok/i.test(h)?'TikTok':(h||'Link')}};
+const boxList=()=>[...(D.mystery||[])].map((b,i)=>({...b,i})).reverse();
+const renderBoxes=()=>{
+ const B=boxList();
+ $('boxes').innerHTML=B.map(b=>{const P=plat(b.link);return '<button class="mbx mb-'+P.k+'" type="button" data-box="'+b.i+'"><span class="mbp">'+px('box','')+'</span><span class="mbt">'+esc(P.name)+'</span><b>'+esc(b.note||b.title||'무엇이 들었을까요?')+'</b>'+(b.date?'<small>'+esc(fmt(b.date))+'</small>':'')+'</button>'}).join('');
+ $('boxes').hidden=!B.length;$('boxe').hidden=!!B.length;
 };
 const APPS=[['spotify','Spotify',q=>'https://open.spotify.com/search/'+encodeURIComponent(q)],['apple','Apple Music',q=>'https://music.apple.com/kr/search?term='+encodeURIComponent(q)],['ytm','YouTube Music',q=>'https://music.youtube.com/search?q='+encodeURIComponent(q)],['melon','멜론',q=>'https://www.melon.com/search/total/index.htm?q='+encodeURIComponent(q)],['tidal','TIDAL',q=>'https://listen.tidal.com/search?q='+encodeURIComponent(q)]];
 let myApp='';try{myApp=localStorage.getItem('kk-app')||''}catch(e){}
@@ -415,13 +526,31 @@ const openLog=id=>{
  const L=D.logs.find(l=>String(l.id)===id);if(!L)return;
  const ph=(L.photos||[]).filter(Boolean),imgs=ph.length?ph:(L.cover?[L.cover]:[]);
  $('dbody').innerHTML='<div class="meta">'+(L.with_enee?p2b:'')+'<span>'+esc(tl(L.topic))+'</span><span>'+esc(fmt(L.date))+'</span></div><h2 id="dtitle">'+esc(L.title)+'</h2>'+(imgs.length?'<div class="gal'+(imgs.length===1?' one':'')+'">'+imgs.map(s=>'<img src="'+esc(s)+'" alt="" loading="lazy" decoding="async">').join('')+'</div>':'')+'<div class="body">'+clean(L.body)+'</div>'+(L.song_link?'<div><button class="btn" type="button" data-song="log" data-id="'+esc(L.id)+'">'+play+'<span><b>'+esc(L.song_title||'그날의 곡')+'</b><small>그날의 곡</small></span></button></div>':'');
- if(!dlg.open){try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}}
+ showDlg('log');
 };
-const openFromHash=()=>{const h=decodeURIComponent(location.hash||'');if(h.startsWith('#log-'))openLog(h.slice(5));else if(dlg.open)dlg.close()};
-const renderAll=()=>{renderHero();renderLogs();renderSongs();renderParty();renderWins();renderAbout();openFromHash()};
+const showDlg=k=>{dlg.dataset.kind=k;if(!dlg.open){try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}}};
+const openQuest=id=>{
+ const Q=(D.quests||[]).find(q=>String(q.id)===id);if(!Q)return;
+ $('dbody').innerHTML='<div class="meta"><span class="st '+esc(STAT[Q.status]?Q.status:'playing')+'">'+(STAT[Q.status]||STAT.playing)+'</span><span>'+esc(kd(Q.kind)[0])+', '+esc(STK[Q.status]||STK.playing)+'</span>'+(Q.with_enee?p2b:'')+'<span>'+qdates(Q)+'</span></div><h2 id="dtitle">'+esc(Q.title)+'</h2>'+(Q.cover?'<div class="gal one"><img src="'+esc(Q.cover)+'" alt=""></div>':'')+(Q.summary?'<p class="dnote">'+esc(Q.summary)+'</p>':'')+(Q.status==='clear'?hearts(Q.rating):'')+'<div class="body">'+clean(Q.body)+'</div>';
+ showDlg('quest');
+};
+let igReq=false;
+const igProcess=()=>{if(window.instgrm&&instgrm.Embeds)instgrm.Embeds.process();else if(!igReq){igReq=true;const sc=document.createElement('script');sc.async=true;sc.src='https://www.instagram.com/embed.js';sc.onload=()=>{window.instgrm&&instgrm.Embeds.process()};document.body.appendChild(sc)}};
+const openBox=i=>{
+ const b=(D.mystery||[])[i];if(!b)return;const P=plat(b.link),url=safe(b.link);
+ let emb='';
+ if(P.k==='yt'&&P.id)emb='<div class="emb'+(P.tall?' tall':'')+'"><iframe src="https://www.youtube-nocookie.com/embed/'+esc(P.id)+'?rel=0&playsinline=1" title="'+esc(b.title||P.name)+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>';
+ else if(P.k==='ig'&&P.perm)emb='<div class="igw"><blockquote class="instagram-media" data-instgrm-permalink="'+esc(P.perm)+'" data-instgrm-version="14"><a href="'+esc(P.perm)+'" target="_blank" rel="noopener">Instagram에서 보기</a></blockquote></div>';
+ $('dbody').innerHTML='<div class="meta"><span class="mbt">'+esc(P.name)+'</span>'+(b.date?'<span>'+esc(fmt(b.date))+'</span>':'')+'</div><h2 id="dtitle">'+esc(b.title||b.note||'Mystery Box')+'</h2>'+(b.title&&b.note?'<p class="dnote">'+esc(b.note)+'</p>':'')+emb+(url!=='#'?'<div><a class="btn" href="'+esc(url)+'" target="_blank" rel="noopener"><span class="pi">+</span><span><b>원본에서 보기</b><small>'+esc(P.name)+'</small></span></a></div>':'');
+ if(on&&yt&&ytReady)yt.pauseVideo();
+ showDlg('box');
+ if(P.k==='ig'&&P.perm)igProcess();
+};
+const openFromHash=()=>{const h=decodeURIComponent(location.hash||'');if(h.startsWith('#log-'))openLog(h.slice(5));else if(h.startsWith('#quest-'))openQuest(h.slice(7));else if(dlg.open&&dlg.dataset.kind!=='box')dlg.close()};
+const renderAll=()=>{renderHero();renderLogs();renderQuests();renderBoxes();renderSongs();renderParty();renderWins();renderAbout();openFromHash()};
 window.addEventListener('hashchange',openFromHash);
 $('dclose').addEventListener('click',()=>dlg.close());
-dlg.addEventListener('close',()=>{if(location.hash.startsWith('#log-'))history.replaceState(null,'',location.pathname+location.search)});
+dlg.addEventListener('close',()=>{$('dbody').innerHTML='';dlg.dataset.kind='';if(/^#(log|quest)-/.test(location.hash))history.replaceState(null,'',location.pathname+location.search)});
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 
 const np=$('np');let on=false,yt=null,ytReady=false,ytFail=false,curId='',cur=null;
@@ -452,7 +581,8 @@ document.addEventListener('click',e=>{
  if(b){if(b.dataset.song==='pl'){const i=+b.dataset.i;playSong(D.playlist[i],{src:'pl',i})}else{const L=D.logs.find(l=>String(l.id)===b.dataset.id);if(L){const s={title:L.song_title,artist:'',link:L.song_link};playSong(s,{src:'log',song:s})}}return}
  const ab=e.target.closest('.appb');if(ab){const box=$(ab.getAttribute('aria-controls')),open=ab.getAttribute('aria-expanded')!=='true';if(open){const li=ab.closest('.js');box.innerHTML=appLinks(D.playlist[+li.dataset.i]||{})}ab.setAttribute('aria-expanded',open);box.hidden=!open;return}
  const ap=e.target.closest('.apps a');if(ap){myApp=ap.dataset.app;try{localStorage.setItem('kk-app',myApp)}catch(err){}return}
- const f=e.target.closest('#filters button');if(f){filter=f.dataset.f;renderLogs()}
+ const al=e.target.closest('[data-alb]');if(al){const t=al.dataset.alb;album=album===t?'':t;renderLogs();if(!t)$('log').scrollIntoView({behavior:'smooth'});return}
+ const bx=e.target.closest('[data-box]');if(bx){bx.classList.add('shake');setTimeout(()=>{bx.classList.remove('shake');openBox(+bx.dataset.box)},matchMedia('(prefers-reduced-motion: reduce)').matches?0:300);return}
 });
 $('coin').addEventListener('click',()=>{const c=$('coin');if(c.classList.contains('in'))return;c.classList.add('in');c.setAttribute('aria-label','Credit 01. Now playing.');const P=D.playlist||[];if(P.length)playSong(P[0],{src:'pl',i:0});else $('playlist').scrollIntoView({behavior:'smooth'});setTimeout(()=>{$('ct').innerHTML='<b>Credit 01.</b> Now playing.'},420)});
 
@@ -556,7 +686,7 @@ sfxUI();hud();draw();
 const live=/(^|\.)kumkoon\.com$|github\.io$/.test(location.hostname);
 renderAll();
 fetch('/data.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(String(r.status));return r.json()}).then(j=>{
- D={logs:Array.isArray(j.logs)?j.logs:[],playlist:Array.isArray(j.playlist)?j.playlist:[],achievements:Array.isArray(j.achievements)?j.achievements:[],about:j.about||{}};
+ D={logs:Array.isArray(j.logs)?j.logs:[],quests:Array.isArray(j.quests)?j.quests:[],mystery:Array.isArray(j.mystery)?j.mystery:[],playlist:Array.isArray(j.playlist)?j.playlist:[],achievements:Array.isArray(j.achievements)?j.achievements:[],about:j.about||{}};
  renderAll();
  if(D.playlist.length){const id=ytId(D.playlist[0].link);if(id)loadYT().then(()=>makePlayer(id))}
 }).catch(()=>{if(!live){D=DEMO;$('demo').hidden=false;renderAll()}});
