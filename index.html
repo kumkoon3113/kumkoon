@@ -578,7 +578,7 @@ a.stach::after{content:"";position:absolute;inset:0;background:linear-gradient(1
 
 
 <style>
-.tstats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;background:var(--line);border-radius:8px;overflow:hidden;margin-bottom:22px;outline:1px solid var(--line)}
+.tstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border-radius:8px;overflow:hidden;margin-bottom:22px;outline:1px solid var(--line)}
 .tns{background:var(--field)}
 .tfil{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
 .tfil button{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-size:14px}
@@ -604,6 +604,9 @@ a.stach::after{content:"";position:absolute;inset:0;background:linear-gradient(1
 .tstat b{font:800 clamp(26px,3vw,36px)/1 var(--disp);font-stretch:80%}
 .tstat b small{font-size:.5em;color:var(--mut);font-weight:700;margin-left:4px}
 .tstat.hi{background:var(--deep);color:#f2f1ee}.tstat.hi span{color:var(--ball)}
+.tstat b.twp{font-size:clamp(18px,1.9vw,22px);line-height:1.3;font-stretch:normal}
+.tstat em{font-style:normal;font-size:13px;line-height:1.45;color:var(--mut)}
+.tstat.hi em{color:#c4c2bc}
 .tk2{font:400 10px/1 var(--pix);padding:4px 6px;border-radius:3px;background:var(--ink);color:var(--bg)}
 .tk2.lesson{background:var(--brick);color:#fff}.tk2.practice{background:var(--mut);color:var(--bg)}.tk2.tourney{background:var(--ball);color:#26272b}
 .tres{font:400 11px/1 var(--pix);padding:4px 6px;border-radius:3px}
@@ -624,8 +627,7 @@ a.stach::after{content:"";position:absolute;inset:0;background:linear-gradient(1
 .sbraw{font:600 15px/1.4 'IBM Plex Sans KR',sans-serif}
 .dl .sb{margin-top:2px}
 .dl .tnotes{font-size:15px}
-@media(max-width:860px){.tstats{grid-template-columns:repeat(3,minmax(0,1fr))}.tstat:nth-child(n+4){grid-column:span 1}}
-@media(max-width:560px){.tstats{grid-template-columns:repeat(2,minmax(0,1fr))}.tstat.hi{grid-column:1/-1}}
+@media(max-width:860px){.tstats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 
 <style>
@@ -946,13 +948,17 @@ const scoreboard=T=>{const S=sets(T.score);if(!S.length)return T.score?'<p class
  return '<div class="sb" style="--n:'+S.length+'" role="img" aria-label="'+esc(us+' 대 '+them+', '+T.score)+'">'+row(us,1,T.result==='win')+row(them,0,T.result==='loss')+'</div>'};
 const tnotes=t=>(t.good||t.fix)?'<div class="tnotes">'+(t.good?'<span><b>Skill Up</b>'+esc(t.good)+'</span>':'')+(t.fix?'<span class="tw"><b>Weak Point</b>'+esc(t.fix)+'</span>':'')+'</div>':'';
 const tmetaH=t=>{const k=t.kind||'match';return '<span class="tk2 '+k+'">'+tkd(k)[0]+'</span>'+(TR[t.result]?'<span class="tres r-'+t.result+'">'+TR[t.result]+'</span>':'')};
+/* Arena board: only numbers that grow when an entry is written, so sparse logging still reads right */
 const renderTStats=show=>{
  const T=D.tennis||[],el=$('tstats');el.hidden=!(show&&T.length);if(el.hidden)return;
- const yr=String(new Date().getFullYear()),days=new Set(T.filter(t=>String(t.date).startsWith(yr)).map(t=>String(t.date).slice(0,10))).size;
- const M=T.filter(isMatch),w=M.filter(t=>t.result==='win').length,l=M.filter(t=>t.result==='loss').length,rate=w+l?Math.round(w/(w+l)*100):null;
- let st='',n=0;for(const t of M){if(t.result!=='win'&&t.result!=='loss')continue;const c=t.result==='win'?'W':'L';if(!st)st=c;if(c===st)n++;else break}
- const les=T.filter(t=>t.kind==='lesson').length;
- el.innerHTML=[['Court days '+yr,days+'<small>일</small>',1],['Record',w+'<small>승</small> '+l+'<small>패</small>'],['Win rate',rate===null?'-':rate+'<small>%</small>'],['Streak',st?st+n:'-'],['Lessons',les+'<small>회</small>']].map(x=>'<div class="tstat'+(x[2]?' hi':'')+'"><span>'+x[0]+'</span><b>'+x[1]+'</b></div>').join('');
+ const sk=T.filter(t=>t.good),wk=T.find(t=>t.fix);
+ const M=T.filter(t=>isMatch(t)&&['win','loss','draw'].includes(t.result)),w=M.filter(t=>t.result==='win').length,l=M.filter(t=>t.result==='loss').length,dr=M.filter(t=>t.result==='draw').length;
+ const tile=x=>'<div class="tstat'+(x.hi?' hi':'')+'"><span>'+x.k+'</span><b'+(x.txt?' class="twp"':'')+'>'+x.v+'</b>'+(x.n?'<em>'+x.n+'</em>':'')+'</div>';
+ el.innerHTML=[
+  {k:'Skill Up',v:sk.length+'<small>개</small>',n:sk[0]?'최근: '+esc(sk[0].good):'첫 스킬을 기다리는 중이에요',hi:1},
+  {k:'Weak Point',v:wk?esc(wk.fix):'-',n:wk?esc(fmt(wk.date))+'에 적은 약점':'',txt:!!wk},
+  {k:'Logged record',v:M.length?w+'<small>승</small> '+l+'<small>패</small>'+(dr?' '+dr+'<small>무</small>':''):'-',n:'일지에 적은 경기만 세요'},
+  {k:'Entries',v:T.length+'<small>개</small>',n:'지금까지 쓴 테니스 일지'}].map(tile).join('');
 };
 /* Home: status window, save point, quest board, mystery box, world entrances */
 const d10=v=>{const m=String(v||'').match(/\d{4}-\d{2}-\d{2}/);return m?m[0]:''};
