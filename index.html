@@ -123,21 +123,36 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
 .pbox iframe,#ytp{position:absolute;inset:0;width:100%;height:100%;border:0}
 .poster{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#d2d0ca;font-size:14px;padding:16px}
 .poster svg{width:64px;height:64px;display:block;margin:0 auto 12px}
-.songs{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
-.songs button{width:100%;display:grid;grid-template-columns:2.4em minmax(0,1fr) auto;align-items:center;gap:4px 12px;padding:12px 4px;background:none;border:0;border-bottom:1px solid var(--line);text-align:left;min-height:56px}
-.songs .no{font:400 14px/1 var(--pix);color:var(--mut)}
-.songs b{display:block;font-size:16px;line-height:1.3}
-.songs small{display:block;font-size:14px;color:var(--mut)}
-.songs .pi{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center}
-.songs button.on{background:color-mix(in srgb,var(--ball) 30%,transparent)}
-.songs button.on .no{color:var(--brick)}
+.songs{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.js{background:var(--card);border-radius:3px;outline:1px solid var(--line);outline-offset:-1px;overflow:hidden}
+.jsb{width:100%;display:grid;grid-template-columns:60px minmax(0,1fr);background:none;border:0;padding:0;text-align:center;min-height:104px}
+.jc{background:var(--deep);color:var(--ball);font:400 18px/1 var(--pix);display:grid;place-items:center}
+.jt{display:grid;gap:9px;justify-items:center;align-content:center;padding:14px 16px}
+.jt b{font-size:17px;line-height:1.3}
+.ja{display:block;justify-self:stretch;background:var(--brick);color:light-dark(#fff,#1b1b1a);font:600 14px/1.2 'Archivo','IBM Plex Sans KR',sans-serif;font-stretch:90%;letter-spacing:.02em;padding:5px 10px;box-shadow:0 -3px 0 var(--card),0 -5px 0 var(--brick),0 3px 0 var(--card),0 5px 0 var(--brick);margin-block:4px}
+.jt small{font-size:14px;color:var(--mut);line-height:1.4}
+.jsb:hover .jc{text-decoration:underline;text-underline-offset:4px}
+.js.on{outline:3px solid var(--ink);outline-offset:-3px}
+.js.on .jc{background:var(--ball);color:#26272b}
+.jx{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px;border-top:1px dashed var(--line);padding:4px 12px 4px 8px}
+.appb{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 8px;background:none;border:0;font-size:14px;font-weight:500}
+.appb svg{width:16px;height:16px;transition:transform .15s}
+.appb[aria-expanded=true] svg{transform:rotate(180deg)}
+.jd{font:400 12px/1 var(--pix);color:var(--mut)}
+.apps{display:flex;flex-wrap:wrap;gap:8px;padding:2px 12px 14px}
+.apps a{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-size:14px;text-decoration:none}
+.apps a:hover{border-color:var(--ink)}
+.apps a.mine{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.apps p{flex:1 1 100%;margin:0 0 2px;font-size:13px;color:var(--mut)}
+@media(min-width:761px){.pl>div:first-child{position:sticky;top:16px}}
+@media(max-width:480px){.jsb{grid-template-columns:48px minmax(0,1fr);min-height:96px}.jc{font-size:15px}.jt{padding:12px}.jt b{font-size:16px}}
 @media(max-width:760px){.pl{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band pl-band" id="playlist">
   <div class="wrap">
     <div class="shead">
       <h2>Playlist</h2>
-      <p class="sub">요즘 자주 듣는 곡들이에요. 누르면 여기서 바로 재생돼요.</p>
+      <p class="sub">쥬크박스에 하나씩 꽂아두는 곡들이에요. 카드를 누르면 여기서 재생되고, 전곡은 각자 쓰는 앱에서도 들을 수 있어요.</p>
     </div>
     <div class="pl">
       <div class="pbox"><div id="ytp"></div><div class="poster" id="poster"><div><span id="pdisc"></span>곡을 누르면 여기서 재생돼요</div></div></div>
@@ -344,7 +359,7 @@ const DEMO={
   {id:'demo-2',title:'성수 골목 카페, 창가 자리',date:'2026-11-22',topic:'food',with_enee:true,cover:'',photos:[],song_title:'',song_link:'',body:'<p>라떼는 ENEE 승. 다음엔 디저트 먹으러 다시 오기로.</p>'},
   {id:'demo-1',title:'퇴근길 플레이리스트',date:'2026-11-08',topic:'music',with_enee:false,cover:'',photos:[],song_title:'',song_link:'',body:'<p>성수에서 집까지, 오늘은 붐뱁만.</p>'}
  ],
- playlist:[{title:'Accordion',artist:'Madvillain',link:'',note:'출근길 고정곡'},{title:'Electric Relaxation',artist:'A Tribe Called Quest',link:'',note:''}],
+ playlist:[{title:'Accordion',artist:'Madvillain',link:'',note:'출근길 고정곡',added:'2026-12-08'},{title:'Electric Relaxation',artist:'A Tribe Called Quest',link:'',note:'',added:''},{title:'Shook Ones, Pt. II',artist:'Mobb Deep',link:'',note:'테니스 치러 가는 길',added:'2026-11-30'}],
  achievements:[{title:'처음으로 ENEE한테 한 세트 따냄',date:'2026-11-30',note:'타이브레이크 끝에',icon:'trophy'},{title:'성수 카페 도장 깨기 시작',date:'',note:'',icon:'cup'}],
  about:{headline:'테니스와 외국힙합, 그리고 ENEE와의 하루.',body:'kumkoon은 제 닉네임이에요.\n성수로 출근하는 40대 마케터가 사소한 하루를 남기는 곳이에요.',instagram:''}
 };
@@ -369,10 +384,15 @@ const renderLogs=()=>{
  $('grid').innerHTML=list.map(L=>'<a class="card" href="#log-'+esc(L.id)+'">'+media(L,L.title)+'<div class="ci"><b>'+esc(L.title)+'</b><span class="meta">'+(L.with_enee?p2b:'')+'<span>'+esc(tl(L.topic))+'</span><span>'+esc(fmt(L.date))+'</span></span></div></a>').join('');
  $('grid').hidden=!D.logs.length;$('lempty').hidden=!!D.logs.length;
 };
+const APPS=[['spotify','Spotify',q=>'https://open.spotify.com/search/'+encodeURIComponent(q)],['apple','Apple Music',q=>'https://music.apple.com/kr/search?term='+encodeURIComponent(q)],['ytm','YouTube Music',q=>'https://music.youtube.com/search?q='+encodeURIComponent(q)],['tidal','TIDAL',q=>'https://listen.tidal.com/search?q='+encodeURIComponent(q)]];
+let myApp='';try{myApp=localStorage.getItem('kk-app')||''}catch(e){}
+const code=i=>String.fromCharCode(65+Math.floor(i/9)%26)+(i%9+1);
+const appLinks=s=>{const q=[s.title,s.artist].filter(Boolean).join(' ');const L=[...APPS].sort((a,b)=>(b[0]===myApp)-(a[0]===myApp));return '<p>쓰는 앱을 고르면 그 앱에서 이 곡을 찾아줘요.</p>'+L.map(a=>'<a href="'+esc(a[2](q))+'" target="_blank" rel="noopener" data-app="'+a[0]+'"'+(a[0]===myApp?' class="mine"':'')+'>'+esc(a[1])+'</a>').join('')};
 const renderSongs=()=>{
  const P=D.playlist||[];
- $('songs').innerHTML=P.map((s,i)=>'<li><button type="button" data-song="pl" data-i="'+i+'"><span class="no">'+String(i+1).padStart(2,'0')+'</span><span><b>'+esc(s.title)+'</b><small>'+esc([s.artist,s.note].filter(Boolean).join(', '))+'</small></span><span class="pi" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></button></li>').join('');
+ $('songs').innerHTML=P.map((s,i)=>'<li class="js" data-i="'+i+'"><button class="jsb" type="button" data-song="pl" data-i="'+i+'" aria-label="'+esc(code(i)+', '+[s.title,s.artist].filter(Boolean).join(', ')+' 재생')+'"><span class="jc" aria-hidden="true">'+code(i)+'</span><span class="jt"><b>'+esc(s.title)+'</b>'+(s.artist?'<span class="ja">'+esc(s.artist)+'</span>':'')+(s.note?'<small>'+esc(s.note)+'</small>':'')+'</span></button><div class="jx"><button class="appb" type="button" aria-expanded="false" aria-controls="apps-'+i+'">내 앱으로 듣기<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>'+(s.added?'<span class="jd">'+esc(fmt(s.added))+'</span>':'')+'</div><div class="apps" id="apps-'+i+'" hidden></div></li>').join('');
  $('songs').hidden=!P.length;$('sempty').hidden=!!P.length;
+ markOn();
 };
 const renderParty=()=>{
  const n=D.logs.filter(l=>l.with_enee).length,t=D.logs.length;
@@ -408,7 +428,8 @@ const np=$('np');let on=false,yt=null,ytReady=false,ytFail=false,curId='',cur=nu
 const setIcon=()=>{$('npi').setAttribute('d',on?'M7 5h4v14H7zM13 5h4v14h-4z':'M8 5v14l11-7z');$('npb').setAttribute('aria-label',on?'일시정지':'재생');np.classList.toggle('on',on)};
 const say=m=>{$('npm').textContent=m||'';$('npm').hidden=!m};
 const blocked='이 화면에서는 유튜브 재생이 막혀 있어요. kumkoon.com에서는 재생돼요.';
-const setNow=s=>{$('npl').textContent='Now playing';$('nps').textContent=s.title||'그날의 곡';$('npa').textContent=s.artist||'';document.querySelectorAll('.songs button').forEach(b=>b.classList.toggle('on',!!cur&&cur.src==='pl'&&+b.dataset.i===cur.i))};
+function markOn(){document.querySelectorAll('.js').forEach(li=>li.classList.toggle('on',!!cur&&cur.src==='pl'&&+li.dataset.i===cur.i))}
+const setNow=s=>{$('npl').textContent='Now playing';$('nps').textContent=s.title||'그날의 곡';$('npa').textContent=s.artist||'';markOn()};
 const loadYT=()=>new Promise(res=>{if(window.YT&&YT.Player){res();return}if(ytFail){res();return}const prev=window.onYouTubeIframeAPIReady;window.onYouTubeIframeAPIReady=()=>{prev&&prev();res()};const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=()=>{ytFail=true;res()};document.head.appendChild(s);setTimeout(()=>{if(!(window.YT&&YT.Player)){ytFail=true;res()}},8000)});
 const makePlayer=id=>new Promise(res=>{if(yt||ytFail||!(window.YT&&YT.Player)){res();return}
  yt=new YT.Player('ytp',{host:'https://www.youtube-nocookie.com',videoId:id,playerVars:{playsinline:1,rel:0},events:{onReady:()=>{ytReady=true;curId=id;res()},onStateChange:e=>{if(e.data===1){on=true;say('');$('poster').hidden=true}else if(e.data===2||e.data===0){on=false}setIcon();if(e.data===0&&cur&&cur.src==='pl')next()},onError:()=>{say('이 곡은 사이트 안에서 재생할 수 없어요. 유튜브에서 직접 들어주세요.')}}});
@@ -429,6 +450,8 @@ $('npn').addEventListener('click',next);
 document.addEventListener('click',e=>{
  const b=e.target.closest('[data-song]');
  if(b){if(b.dataset.song==='pl'){const i=+b.dataset.i;playSong(D.playlist[i],{src:'pl',i})}else{const L=D.logs.find(l=>String(l.id)===b.dataset.id);if(L){const s={title:L.song_title,artist:'',link:L.song_link};playSong(s,{src:'log',song:s})}}return}
+ const ab=e.target.closest('.appb');if(ab){const box=$(ab.getAttribute('aria-controls')),open=ab.getAttribute('aria-expanded')!=='true';if(open){const li=ab.closest('.js');box.innerHTML=appLinks(D.playlist[+li.dataset.i]||{})}ab.setAttribute('aria-expanded',open);box.hidden=!open;return}
+ const ap=e.target.closest('.apps a');if(ap){myApp=ap.dataset.app;try{localStorage.setItem('kk-app',myApp)}catch(err){}return}
  const f=e.target.closest('#filters button');if(f){filter=f.dataset.f;renderLogs()}
 });
 $('coin').addEventListener('click',()=>{const c=$('coin');if(c.classList.contains('in'))return;c.classList.add('in');c.setAttribute('aria-label','Credit 01. Now playing.');const P=D.playlist||[];if(P.length)playSong(P[0],{src:'pl',i:0});else $('playlist').scrollIntoView({behavior:'smooth'});setTimeout(()=>{$('ct').innerHTML='<b>Credit 01.</b> Now playing.'},420)});

@@ -88,6 +88,13 @@ content:
       - name: note
         label: 한 줄 코멘트
         type: string
+      - name: added
+        label: 꽂은 날짜
+        description: 비워두면 날짜 없이 보여요.
+        type: date
+        default: ""
+        options:
+          format: yyyy-MM-dd
 
   - name: achievements
     label: 사소한 업적
