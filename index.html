@@ -126,7 +126,7 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
       <ul class="tmenu" id="tmenu" hidden>
         <li><button type="button" data-go="new"><span class="tc" id="tc1"></span><b>New game</b><small>처음부터 둘러보기</small></button></li>
         <li><button type="button" data-go="cont"><span class="tc"></span><b>Continue</b><small>최근 기록 보기</small></button></li>
-        <li><button type="button" data-go="coin"><span class="tc"></span><b>Insert coin</b><small>음악과 함께 시작</small></button></li>
+        <li><button type="button" data-go="bgm"><span class="tc"></span><b>BGM</b><small id="tbgm">BGM 듣기</small></button></li>
       </ul>
     </div>
   </div>
@@ -856,7 +856,7 @@ dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 
 const np=$('np');let on=false,yt=null,ytReady=false,ytFail=false,curId='',cur=null;
 const PAUSE='M7 5h4v14H7zM13 5h4v14h-4z',PLAY='M8 5v14l11-7z';
-const setIcon=()=>{$('npi').setAttribute('d',on?PAUSE:PLAY);$('npb').setAttribute('aria-label',on?'일시정지':'재생');np.classList.toggle('on',on);$('kpi').setAttribute('d',on?PAUSE:PLAY);$('kplay').setAttribute('aria-label',on?'일시정지':'재생');$('bb').classList.toggle('on',on);$('tape').classList.toggle('on',on)};
+const setIcon=()=>{$('npi').setAttribute('d',on?PAUSE:PLAY);$('npb').setAttribute('aria-label',on?'일시정지':'재생');np.classList.toggle('on',on);$('kpi').setAttribute('d',on?PAUSE:PLAY);$('kplay').setAttribute('aria-label',on?'일시정지':'재생');$('bb').classList.toggle('on',on);const tb=$('tbgm');if(tb)tb.textContent=on?'BGM 끄기':'BGM 듣기';$('tape').classList.toggle('on',on)};
 let lsong=null;
 const FAV={spotify:'open.spotify.com',apple:'music.apple.com',ytm:'music.youtube.com',melon:'www.melon.com',tidal:'tidal.com'},ABBR={spotify:'S',apple:'A',ytm:'YT',melon:'멜',tidal:'T'};
 const listenBar=s=>{lsong=s;const box=$('listen');if(!s||!s.title){box.hidden=true;return}box.hidden=false;const q=[s.title,s.artist].filter(Boolean).join(' ');$('lapps').innerHTML=APPS.map(a=>'<a class="lic'+(a[0]===myApp?' mine':'')+'" href="'+esc(a[2](q))+'" target="_blank" rel="noopener" data-app="'+a[0]+'" title="'+esc(a[1])+'에서 듣기" aria-label="'+esc(a[1])+'에서 듣기"><img src="https://www.google.com/s2/favicons?domain='+FAV[a[0]]+'&amp;sz=64" alt="" width="22" height="22" loading="lazy" onerror="this.remove()"><span aria-hidden="true">'+ABBR[a[0]]+'</span></a>').join('')};
@@ -1113,7 +1113,7 @@ menu.addEventListener('keydown',e=>{const b=[...menu.querySelectorAll('button')]
 menu.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;const go=b.dataset.go,sm={behavior:RMq()?'auto':'smooth'};
  if(go==='new')$('wins').scrollIntoView(sm);
  else if(go==='cont'){const L=D.logs[0];if(L)location.hash='log-'+L.id;else $('log').scrollIntoView(sm)}
- else if(go==='coin'){$('coin').click();$('playlist').scrollIntoView(sm)}});
+ else if(go==='bgm'){if(!cur)$('coin').click();else toggle()}});
 }
 
 /* Rally: a tiny co-op tennis game. kumkoon (left) times the swing, ENEE (right) always returns. */
