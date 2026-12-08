@@ -468,20 +468,20 @@ body.inroom #bgm.room.on{visibility:visible;position:static;height:auto;overflow
 .rkn{font:800 24px/1.1 var(--disp);font-stretch:80%;color:#f2f1ee}
 .rkc{grid-row:2;grid-column:2;display:grid;justify-items:end;font:400 26px/1 var(--pix);color:var(--ball)}
 .rkc small{font-size:8px;color:#a9a7a1;margin-top:4px}
-.rbar{grid-column:1/-1;display:block;height:12px;border-radius:3px;background:repeating-linear-gradient(90deg,#3a3b40 0 10px,#2e2f33 10px 12px);overflow:hidden}
-.rbar i{display:block;height:100%;background:repeating-linear-gradient(90deg,var(--ball) 0 10px,#c7cf45 10px 12px)}
+.rkbar{grid-column:1/-1;display:block;height:12px;border-radius:3px;background:repeating-linear-gradient(90deg,#3a3b40 0 10px,#2e2f33 10px 12px);overflow:hidden}
+.rkbar i{display:block;height:100%;background:repeating-linear-gradient(90deg,var(--ball) 0 10px,#c7cf45 10px 12px)}
 .rks{grid-column:1/-1;font-size:13px;color:#a9a7a1}
 /* trophy case: collected medals and locked slots */
 .tcase{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 @media(min-width:760px){.tcase{grid-template-columns:repeat(6,minmax(0,1fr))}}
-.tc{position:relative;display:grid;justify-items:center;align-content:start;gap:8px;width:100%;height:100%;min-height:150px;padding:16px 10px 12px;border:0;border-radius:8px;background:#26272b;color:#f2f1ee;text-align:center;cursor:pointer;box-shadow:inset 0 0 0 1px #45464b}
-button.tc:hover{background:#2e2f33}
-.tc[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--ball);background:#2e2f33}
-.tc:focus-visible{outline:2px solid var(--ball);outline-offset:2px}
-.tc b{font-size:13px;line-height:1.35;font-weight:700;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.tc>span:last-of-type{font:400 9px/1 var(--pix);color:#a9a7a1}
-.tc.lk{cursor:default;background:none;box-shadow:none;outline:1px dashed #3a3b40;outline-offset:-1px}
-.tc.lk b{color:#55565b}.tc.lk>span:last-of-type{color:#45464b}
+.tcell{position:relative;display:grid;justify-items:center;align-content:start;gap:8px;width:100%;height:100%;min-height:150px;padding:16px 10px 12px;border:0;border-radius:8px;background:#26272b;color:#f2f1ee;text-align:center;cursor:pointer;box-shadow:inset 0 0 0 1px #45464b}
+button.tcell:hover{background:#2e2f33}
+.tcell[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--ball);background:#2e2f33}
+.tcell:focus-visible{outline:2px solid var(--ball);outline-offset:2px}
+.tcell b{font-size:13px;line-height:1.35;font-weight:700;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tcell>span:last-of-type{font:400 9px/1 var(--pix);color:#a9a7a1}
+.tcell.lk{cursor:default;background:none;box-shadow:none;outline:1px dashed #3a3b40;outline-offset:-1px}
+.tcell.lk b{color:#55565b}.tcell.lk>span:last-of-type{color:#45464b}
 .tnew{position:absolute;top:10px;right:10px;width:8px;height:8px;border-radius:2px;background:#e5484d}
 .ab>.h3{font-size:clamp(28px,3.4vw,40px);margin:0}
 </style>
@@ -1403,13 +1403,13 @@ let achSel=0;
 const renderWins=()=>{const W=achSorted(),n=W.length,R=rankOf(n);if(achSel>=n)achSel=0;const a=W[achSel];
  $('wcount').textContent=sno(n)+' unlocked';
  const rank='<div class="rank"><span class="rkl">칭호</span><b class="rkn">'+R.name+'</b><span class="rkc">'+sno(n)+'<small>trophies</small></span>'
-  +(R.next?'<span class="rbar" role="img" aria-label="다음 칭호까지 '+R.pct+'%"><i style="width:'+Math.max(R.pct,4)+'%"></i></span><small class="rks">다음 칭호 \''+R.next[1]+'\'까지 '+(R.next[0]-n)+'개</small>':'<small class="rks">최고 칭호에 도달했어요</small>')+'</div>';
+  +(R.next?'<span class="rkbar" role="img" aria-label="다음 칭호까지 '+R.pct+'%"><i style="width:'+Math.max(R.pct,4)+'%"></i></span><small class="rks">다음 칭호 \''+R.next[1]+'\'까지 '+(R.next[0]-n)+'개</small>':'<small class="rks">최고 칭호에 도달했어요</small>')+'</div>';
  const spot=a?'<div class="spot">'+'<span class="sray" aria-hidden="true"></span>'+medal(a,'big')+'<div class="spt"><span class="spl">'+(achSel===0?'Latest trophy':'Trophy')+(a.date?' '+esc(fmt(a.date)):'')+'</span><b>'+esc(a.title)+'</b>'+(a.note?'<p>'+esc(a.note)+'</p>':'')+'</div>'+(achNew(a)?'<span class="nt">New</span>':'')+'</div>'
   :'<div class="spot none"><span class="md big lock" aria-hidden="true">?</span><div class="spt"><span class="spl">Trophy</span><b>첫 업적을 기다리는 중</b><p>사소해도 괜찮아요. 하나 올리면 여기서 빛나요.</p></div></div>';
  $('ach2').innerHTML=spot+rank;
  const total=Math.max(6,Math.ceil((n+1)/6)*6);
- $('winlist').innerHTML=W.map((w,i)=>'<li><button class="tc" type="button" data-ach="'+i+'" aria-pressed="'+(i===achSel)+'">'+medal(w)+'<b>'+esc(w.title)+'</b><span>'+(w.date?esc(fmt(w.date)):'')+'</span>'+(achNew(w)?'<i class="tnew" aria-label="새 업적"></i>':'')+'</button></li>').join('')
-  +Array(total-n).fill('<li aria-hidden="true"><span class="tc lk"><span class="md lock">?</span><b>???</b><span>Locked</span></span></li>').join('');
+ $('winlist').innerHTML=W.map((w,i)=>'<li><button class="tcell" type="button" data-ach="'+i+'" aria-pressed="'+(i===achSel)+'">'+medal(w)+'<b>'+esc(w.title)+'</b><span>'+(w.date?esc(fmt(w.date)):'')+'</span>'+(achNew(w)?'<i class="tnew" aria-label="새 업적"></i>':'')+'</button></li>').join('')
+  +Array(total-n).fill('<li aria-hidden="true"><span class="tcell lk"><span class="md lock">?</span><b>???</b><span>Locked</span></span></li>').join('');
  $('wempty').hidden=!!n};
 const renderAbout=()=>{
  const a=D.about||{},clean_=v=>String(v||'').replace(/^@/,'').trim();
