@@ -313,30 +313,44 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
 .jhead b{font:400 14px/1 var(--pix);color:var(--ball);font-weight:400}
 .jhead small{font-size:13px;color:#a9a7a1}
 .jscroll{flex:1}
+.jtape{display:grid;place-items:center;padding:16px clamp(16px,2.4vw,24px) 6px;background:linear-gradient(var(--field),var(--card))}
+.jtape .tape{width:100%;max-width:280px}
+.tape{position:relative;aspect-ratio:1.58;border-radius:10px;background:radial-gradient(circle at 4% 7%,#8f8d87 0 2.2%,transparent 2.6%),radial-gradient(circle at 96% 7%,#8f8d87 0 2.2%,transparent 2.6%),radial-gradient(circle at 4% 93%,#8f8d87 0 2.2%,transparent 2.6%),radial-gradient(circle at 96% 93%,#8f8d87 0 2.2%,transparent 2.6%),#2e2f33;box-shadow:inset 0 0 0 2px #45464b,0 3px 0 rgba(0,0,0,.25);container-type:inline-size}
+.tl{position:absolute;left:7%;right:7%;top:8%;height:62%;border-radius:5px;background:#f4f3f0;overflow:hidden}
+.tl::before{content:"";position:absolute;left:0;right:0;top:0;height:30%;background:linear-gradient(#a8533c 0 70%,#dde86b 70% 85%,#a8533c 85%)}
+.tside{position:absolute;left:4%;top:5%;width:12cqw;height:12cqw;max-width:30px;max-height:30px;display:grid;place-items:center;background:#26272b;color:#dde86b;border-radius:3px;font:400 min(3.8cqw,13px)/1 var(--pix);z-index:1}
+.tname{position:absolute;left:20%;right:4%;top:4%;height:22%;display:flex;align-items:center;font:400 min(3.6cqw,12px)/1 var(--pix);color:#f4f3f0;white-space:nowrap;overflow:hidden}
+.ttitle{position:absolute;left:5%;right:5%;top:32%;font:800 min(6.4cqw,24px)/1.1 var(--disp);font-stretch:75%;color:#26272b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
+.tart{position:absolute;left:5%;right:5%;top:52%;font:500 min(4cqw,14px)/1.1 'IBM Plex Sans KR',sans-serif;color:#a8533c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
+.win{position:absolute;left:24%;right:24%;top:65%;height:20%;border-radius:999px;background:#1b1b1d;box-shadow:inset 0 0 0 2px #45464b;display:flex;align-items:center;justify-content:space-between;padding:0 4%}
+.win::before{content:"";position:absolute;left:22%;right:22%;top:30%;bottom:30%;background:#5a3a2e;border-radius:2px}
+.reel{position:relative;z-index:1;width:15cqw;max-width:52px;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#1b1b1d 0 18%,transparent 19%),repeating-conic-gradient(#f4f3f0 0 10deg,#c9c7c2 10deg 60deg);box-shadow:0 0 0 3px #5a3a2e}
+.tape.on .reel{animation:spin 1.8s linear infinite}
+.tb{position:absolute;left:20%;right:20%;bottom:0;height:16%;background:#3a3b40;clip-path:polygon(8% 0,92% 0,100% 100%,0 100%);border-radius:0 0 8px 8px}
 .jlist{padding:8px clamp(16px,2.4vw,24px) 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:8px clamp(20px,3vw,44px)}
-.sideh{grid-column:1/-1;display:flex;align-items:baseline;gap:12px;margin:12px 0 0;padding-bottom:8px;border-bottom:2px solid var(--ink);font:400 13px/1 var(--pix)}
+.sideh{grid-column:1/-1;display:flex;align-items:baseline;gap:12px;margin:8px 0 0;padding-bottom:8px;border-bottom:2px solid var(--ink);font:400 13px/1 var(--pix)}
 .sideh small{font:400 13px/1 'IBM Plex Sans KR',sans-serif;color:var(--mut)}
 .songs{list-style:none;margin:0;padding:0;display:contents}
 .js{border-bottom:1px dashed var(--line)}
-.jsb{width:100%;display:grid;grid-template-columns:34px minmax(0,1fr) 40px;gap:10px;align-items:center;background:none;border:0;padding:12px 0 6px;text-align:left}
+.jsb{width:100%;display:grid;grid-template-columns:30px minmax(0,1fr) 36px;gap:10px;align-items:center;background:none;border:0;padding:9px 0;text-align:left}
 .jc{font:400 13px/1 var(--pix);color:var(--brick)}
 .jt{display:grid;gap:2px}
-.jt b{font:800 22px/1.1 var(--disp);font-stretch:80%;color:var(--ink)}
-.ja{font-size:14px;font-weight:500;color:var(--ink)}
-.jn{display:inline-flex;align-items:flex-start;gap:8px;justify-self:start;margin-top:6px;padding:7px 12px 7px 7px;border-radius:4px 14px 14px 14px;background:light-dark(#eef2b4,#3a3c25);color:var(--ink);font-size:15px;font-weight:500;line-height:1.4}
-.jn svg{width:20px;height:20px;flex:none;margin-top:1px}
-.jp{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);background:var(--bg)}
+.jt b{font:800 18px/1.15 var(--disp);font-stretch:80%;color:var(--ink)}
+.ja{font-size:13px;font-weight:500;color:var(--mut)}
+.jn{display:inline-flex;align-items:flex-start;gap:6px;justify-self:start;margin-top:4px;padding:4px 10px 4px 5px;border-radius:4px 14px 14px 14px;background:light-dark(#eef2b4,#3a3c25);color:var(--ink);font-size:13px;font-weight:500;line-height:1.4}
+.jn svg{width:16px;height:16px;flex:none;margin-top:1px}
+.jp{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);background:var(--bg)}
 .jp svg{width:14px;height:14px}
 .jsb:hover .jp{background:var(--ball);border-color:var(--ball);color:#26272b}
 .js.on .jp{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .js.on .jc{background:var(--ball);color:#26272b;padding:3px 4px;border-radius:3px;justify-self:start}
-.jt .jd{margin-top:4px}
+.jt .jd{display:none}
 .appb{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0;background:none;border:0;font-size:13px;font-weight:500;color:var(--mut)}
 .appb:hover{color:var(--ink)}
 .appb svg{width:14px;height:14px;transition:transform .15s}
 .appb[aria-expanded=true] svg{transform:rotate(180deg)}
 .jd{font:400 11px/1 var(--pix);color:var(--mut)}
-@media(min-width:1100px){.plw{grid-template-columns:minmax(0,1.7fr) minmax(320px,1fr);align-items:stretch;gap:20px}.bgrid{grid-template-columns:minmax(0,.85fr) minmax(0,3fr) minmax(0,.85fr)}.jscroll{position:relative;min-height:320px}.jscroll>.jlist{position:absolute;inset:0;overflow:auto;scrollbar-width:thin}.jlist{grid-template-columns:minmax(0,1fr);align-content:start}}
+@media(min-width:1100px){.plw{grid-template-columns:minmax(0,1.7fr) minmax(320px,1fr);align-items:stretch;gap:20px}.bgrid{grid-template-columns:minmax(0,.85fr) minmax(0,3fr) minmax(0,.85fr)}.jscroll{position:relative;min-height:220px}.jscroll>.jlist{position:absolute;inset:0;overflow:auto;scrollbar-width:thin}.jlist{grid-template-columns:minmax(0,1fr);align-content:start}}
 .apps{display:flex;flex-wrap:wrap;gap:8px;padding:0 0 14px 44px}
 .apps a{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-size:14px;text-decoration:none}
 .apps a:hover{border-color:var(--ink)}
@@ -345,7 +359,7 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
 @media(max-width:860px){.bgrid{grid-template-columns:minmax(0,1fr)}.spk{display:none}.bb::after{content:"";display:block;height:14px;margin-top:16px;border-radius:7px;background:radial-gradient(#3a3b40 1.3px,transparent 1.8px) 0 0/7px 7px,#1d1d20}.bbx::before{width:60%}}
 @media(max-width:560px){.ltxt span{display:none}.crow2{justify-content:center}.keys{grid-template-columns:1fr 1.4fr 1fr;width:100%}.listen{width:100%;justify-content:space-between}.bb{padding:12px 10px 14px;border-radius:16px}.tv{padding:6px;border-radius:10px}.pbox{aspect-ratio:auto;height:max(210px,56vw)}}
 @media(max-width:560px){.jt b{font-size:20px}}
-@media(prefers-reduced-motion:reduce){.bb.on .spk::after,.bb.on .vu i{animation:none}}
+@media(prefers-reduced-motion:reduce){.tape.on .reel,.bb.on .spk::after,.bb.on .vu i{animation:none}}
 </style>
 <section class="band pl-band" id="playlist">
   <div class="wrap">
@@ -380,6 +394,7 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
     </div>
     <div class="jcard">
       <div class="jhead"><b>Tracklist</b><small id="jcount"></small></div>
+      <div class="jtape"><div class="tape" id="tape" aria-hidden="true"><div class="tl"><span class="tside" id="tside">A1</span><span class="tname">kumkoon mix</span><span class="ttitle" id="ttitle"></span><span class="tart" id="tart"></span></div><div class="win"><i class="reel"></i><i class="reel"></i></div><div class="tb"></div></div></div>
       <div class="jscroll"><div class="jlist" id="songs"></div></div>
     </div>
     </div>
@@ -758,11 +773,11 @@ dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 
 const np=$('np');let on=false,yt=null,ytReady=false,ytFail=false,curId='',cur=null;
 const PAUSE='M7 5h4v14H7zM13 5h4v14h-4z',PLAY='M8 5v14l11-7z';
-const setIcon=()=>{$('npi').setAttribute('d',on?PAUSE:PLAY);$('npb').setAttribute('aria-label',on?'일시정지':'재생');np.classList.toggle('on',on);$('kpi').setAttribute('d',on?PAUSE:PLAY);$('kplay').setAttribute('aria-label',on?'일시정지':'재생');$('bb').classList.toggle('on',on)};
+const setIcon=()=>{$('npi').setAttribute('d',on?PAUSE:PLAY);$('npb').setAttribute('aria-label',on?'일시정지':'재생');np.classList.toggle('on',on);$('kpi').setAttribute('d',on?PAUSE:PLAY);$('kplay').setAttribute('aria-label',on?'일시정지':'재생');$('bb').classList.toggle('on',on);$('tape').classList.toggle('on',on)};
 let lsong=null;
 const FAV={spotify:'open.spotify.com',apple:'music.apple.com',ytm:'music.youtube.com',melon:'www.melon.com',tidal:'tidal.com'},ABBR={spotify:'S',apple:'A',ytm:'YT',melon:'멜',tidal:'T'};
 const listenBar=s=>{lsong=s;const box=$('listen');if(!s||!s.title){box.hidden=true;return}box.hidden=false;const q=[s.title,s.artist].filter(Boolean).join(' ');$('lapps').innerHTML=APPS.map(a=>'<a class="lic'+(a[0]===myApp?' mine':'')+'" href="'+esc(a[2](q))+'" target="_blank" rel="noopener" data-app="'+a[0]+'" title="'+esc(a[1])+'에서 듣기" aria-label="'+esc(a[1])+'에서 듣기"><img src="https://www.google.com/s2/favicons?domain='+FAV[a[0]]+'&amp;sz=64" alt="" width="22" height="22" loading="lazy" onerror="this.remove()"><span aria-hidden="true">'+ABBR[a[0]]+'</span></a>').join('')};
-const tapeLabel=(c,s)=>{$('lcode').textContent=c;$('ltitle').textContent=s.title||'그날의 곡';$('lartist').textContent=s.artist||'';listenBar(s.link!==undefined||s.artist!==undefined?s:null)};
+const tapeLabel=(c,s)=>{$('lcode').textContent=c;$('ltitle').textContent=s.title||'그날의 곡';$('lartist').textContent=s.artist||'';$('tside').textContent=c;$('ttitle').textContent=s.title||'그날의 곡';$('tart').textContent=s.artist||'';listenBar(s.link!==undefined||s.artist!==undefined?s:null)};
 function cue(){const P=D.playlist||[];if(P.length)tapeLabel('A1',P[0]);else{tapeLabel('A1',{title:'곧 좋아하는 곡들로 채울게요'});listenBar(null)}}
 const say=m=>{$('npm').textContent=m||'';$('npm').hidden=!m};
 const blocked='이 화면에서는 유튜브 재생이 막혀 있어요. kumkoon.com에서는 재생돼요.';
@@ -820,7 +835,11 @@ const PIN=['..kkkkkk..','.kcccccck.','kccwwwwcck','kcwwwwwwck','kcwwwwwwck','kcc
 const CUR=['w....','ww...','www..','wwww.','www..','ww...','w....'],CURK=CUR.map(r=>r.replace(/w/g,'k'));
 const PKE={food:'Food',cafe:'Cafe',tennis:'Tennis court',trip:'Trip',etc:'Place'};
 const PK={food:['맛집','#a8533c'],cafe:['카페','#5a3a2e'],tennis:['테니스장','#dde86b'],trip:['여행지','#ec7c96'],etc:['기타','#6b6a65']},pkd=k=>PK[k]||PK.etc;
-const parseLL=(...src)=>{for(const v of src){const t=String(v||'');const m=t.match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/)||t.match(/(-?\d{1,2}\.\d+)\s*,\s*(-?\d{1,3}\.\d+)/);if(m){const a=+m[1],b=+m[2];if(Math.abs(a)<=90&&Math.abs(b)<=180&&(a||b))return[a,b]}}return null};
+const OLC='23456789CFGHJMPQRVWX';
+const olc=c=>{c=String(c).toUpperCase().replace(/[^23456789CFGHJMPQRVWX]/g,'');if(c.length<10)return null;const pv=[20,1,.05,.0025,.000125];let la=-90,lo=-180;for(let i=0;i<5;i++){la+=OLC.indexOf(c[2*i])*pv[i];lo+=OLC.indexOf(c[2*i+1])*pv[i]}let h=.000125,w=.000125;for(let i=10;i<c.length&&i<15;i++){h/=5;w/=4;const d=OLC.indexOf(c[i]);la+=Math.floor(d/4)*h;lo+=(d%4)*w}return[la+h/2,lo+w/2]};
+const parseLL=(...src)=>{for(const v of src){let t=String(v||'');try{t=decodeURIComponent(t)}catch(e){}
+ const m=t.match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/)||t.match(/(-?\d{1,2}\.\d+)\s*,\s*(-?\d{1,3}\.\d+)/);if(m){const a=+m[1],b=+m[2];if(Math.abs(a)<=90&&Math.abs(b)<=180&&(a||b))return[a,b]}
+ const pc=t.match(/([23456789CFGHJMPQRVWX]{8}\+[23456789CFGHJMPQRVWX]{2,3})/i);if(pc){const r=olc(pc[1]);if(r)return r}}return null};
 const PL=()=>(D.places||[]).map(p=>({...p,ll:parseLL(p.coords,p.gmap)})).filter(p=>p.ll);
 const RM=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 let LM=null,LMreq=false,LMready=false,mks={},sK=null,sE=null,here='',busy=false,pend='';
