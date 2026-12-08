@@ -930,8 +930,13 @@ dialog{width:min(760px,calc(100vw - 32px));max-height:calc(100dvh - 32px);border
 dialog::backdrop{background:rgba(20,20,22,.7)}
 .dl{padding:0 clamp(18px,3vw,32px) clamp(18px,3vw,32px);display:grid;gap:14px}
 .dl h2{font-size:clamp(28px,4vw,40px)}
-.dx{position:sticky;top:0;display:flex;justify-content:flex-end;padding:10px 10px 0;background:var(--card);z-index:1}
-.dx button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:22px;line-height:1}
+.dx{position:sticky;top:0;display:flex;justify-content:flex-end;padding:12px 12px 6px;background:var(--card);z-index:3}
+/* close: a solid dark key with a yellow X, the strongest thing at the top of every post */
+.dx button{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 18px 0 14px;border:0;border-radius:999px;background:#26272b;color:#f2f1ee;font:700 15px/1 'IBM Plex Sans KR',system-ui,sans-serif;box-shadow:0 3px 0 #0b0b0c,0 6px 16px rgba(17,17,18,.28);cursor:pointer}
+.dx button svg{width:20px;height:20px;color:var(--ball)}
+.dx button:hover{background:#111112}
+.dx button:active{transform:translateY(2px);box-shadow:0 1px 0 #0b0b0c}
+.dx button:focus-visible{outline:3px solid var(--ball);outline-offset:3px}
 .gal{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
 .cdots{display:flex;justify-content:center;gap:6px;margin-top:10px}
 .cdots i{width:6px;height:6px;border-radius:3px;background:color-mix(in srgb,var(--ink) 25%,transparent);transition:width .15s}
@@ -993,7 +998,7 @@ dialog::backdrop{background:rgba(20,20,22,.7)}
 .body p{margin:0 0 12px}
 @media(max-width:600px){dialog{width:100vw;max-width:100vw;max-height:100dvh;height:100dvh;border-radius:0;margin:0}}
 </style>
-<dialog id="dlg" aria-labelledby="dtitle"><div class="dx"><button id="dclose" type="button" aria-label="닫기">×</button></div><div class="dl" id="dbody"></div></dialog>
+<dialog id="dlg" aria-labelledby="dtitle"><div class="dx"><button id="dclose" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="square"/></svg><span>닫기</span></button></div><div class="dl" id="dbody"></div></dialog>
 
 <style>
 .np{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--deep);color:#f2f1ee;padding:10px max(5vw,16px) calc(10px + env(safe-area-inset-bottom,0px))}
