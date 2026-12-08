@@ -54,14 +54,6 @@ content:
         type: image
         options:
           multiple: { max: 10 }
-      - name: song_title
-        label: 그날의 곡
-        description: 예) Accordion - Madvillain
-        type: string
-      - name: song_link
-        label: 그날의 곡 유튜브 링크
-        description: 유튜브에서 공유 → 링크 복사한 주소를 붙여주세요.
-        type: string
       - name: body
         label: 글
         type: rich-text
