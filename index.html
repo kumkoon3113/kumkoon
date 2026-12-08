@@ -290,28 +290,34 @@ a.stach::after{content:"";position:absolute;inset:0;background:linear-gradient(1
 .rcur2 svg{width:6px;height:9px;display:block}
 @media(max-width:900px){.wallg{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.albt small{display:none}.albt b{font-size:13px}.albp{width:32px;height:32px;right:6px;bottom:6px}.albk{left:6px;top:6px}.albn{display:none}}
-/* home BGM: on-air card with the official cover */
-.onair{max-width:900px}
-.oa{display:grid;grid-template-columns:minmax(160px,280px) minmax(0,1fr);gap:clamp(18px,3vw,36px);align-items:center}
-.oaart{position:relative;aspect-ratio:1;border-radius:6px;overflow:hidden;background:#111112;box-shadow:0 12px 30px rgba(17,17,18,.22)}
-.oaart img,.oaart svg,.oacv img,.oacv svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.oain{display:grid;gap:6px;align-content:center;min-width:0}
-.oak{justify-self:start;font:400 10px/1 var(--pix);padding:5px 7px;border-radius:3px;background:var(--ink);color:var(--bg)}
-.oak.live{background:#e5484d;color:#fff}
-.oat{font:800 clamp(24px,3vw,34px)/1.15 var(--disp);font-stretch:80%}
-.oaa{font-size:16px;font-weight:500}
-.oal{font-size:14px;color:var(--mut);min-height:1.45em}
-.oab{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
-.oab .load{margin-left:0}
 .load.ghost{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
 .load.ghost:hover{background:color-mix(in srgb,var(--ink) 8%,transparent)}
-.oan{display:grid;gap:8px;margin-top:16px}
-.oan>span{font:400 10px/1 var(--pix);color:var(--mut)}
-.oac{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.oacv{position:relative;width:56px;height:56px;padding:0;border:0;border-radius:4px;overflow:hidden;background:#111112}
-.oacv:hover,.oacv:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-.oamore{display:grid;place-items:center;width:56px;height:56px;border-radius:4px;background:var(--deep);color:#f2f1ee;font:400 12px/1 var(--pix);text-decoration:none}
-@media(max-width:600px){.oa{grid-template-columns:128px minmax(0,1fr);gap:16px;align-items:start}.oat{font-size:22px}.oaa{font-size:15px}.oab{gap:8px}.oab .load{padding:0 12px;min-height:40px}.oacv,.oamore{width:44px;height:44px}}
+/* home BGM: a 3x3 wall of official covers; a cover opens the boombox room on that track */
+.cw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(6px,1vw,10px);max-width:520px;margin:0;padding:0;list-style:none}
+.cw li{aspect-ratio:1;min-width:0}
+.cwt{position:relative;display:block;width:100%;height:100%;padding:0;border:0;border-radius:4px;overflow:hidden;background:#111112;cursor:pointer;box-shadow:0 6px 16px rgba(17,17,18,.18)}
+.cwt img,.cwt>svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.cwt:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.cwp{position:absolute;inset:0;display:grid;place-items:center;background:rgba(17,17,18,.45);opacity:0;transition:opacity .15s}
+.cwp svg{width:12px;height:18px}
+.cwt:hover .cwp,.cwt:focus-visible .cwp{opacity:1}
+.cw .cwe{border-radius:4px;border:1.5px dashed rgba(38,39,43,.2);display:grid;place-items:center}
+.cwe svg{width:26%;height:auto;opacity:.16;filter:grayscale(1)}
+.mwrap{display:flex;flex-direction:column}
+.mside{display:contents}
+.mside .hhead{order:1}#onair{order:2}#wallempty{order:2}.cwf{order:3}
+.cwf{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:20px}
+.cwf[hidden]{display:none}
+@media(min-width:900px){
+ .mwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,500px);gap:clamp(40px,6vw,96px);align-items:stretch}
+ .mside{display:flex;flex-direction:column}
+ .mside .hhead .sub{flex:1 1 100%;margin-top:6px;max-width:34ch}
+ .cwf{margin-top:auto}
+ #wallempty{grid-column:2}
+}
+.cwf .load{margin-left:0}
+.cwm{font-size:14px;color:var(--mut)}
+@media(prefers-reduced-motion:reduce){.cwp{transition:none}}
 /* the BGM room stays laid out but invisible elsewhere, so a playing video can float as a mini player */
 #bgm.room{display:block;visibility:hidden;position:absolute;left:0;top:0;width:100%;height:0;overflow:hidden;pointer-events:none}
 body.inroom #bgm.room.on{visibility:visible;position:static;height:auto;overflow:visible;pointer-events:auto;min-height:calc(100svh - var(--hud) - var(--npb))}
@@ -407,9 +413,12 @@ body.inroom #bgm.room.on{visibility:visible;position:static;height:auto;overflow
   </div>
 </section>
 <section class="band hsec wallb homeonly" id="music">
-  <div class="wrap">
-    <div class="hhead"><h2>BGM</h2><span class="hk" id="wallcount"></span><p class="sub">요즘 꽂힌 곡이에요. 붐박스 방에 들어가면 재생되고, 전체 트랙도 거기서 골라 들어요.</p></div>
-    <div class="onair" id="onair"></div>
+  <div class="wrap mwrap">
+    <div class="mside">
+      <div class="hhead"><h2>BGM</h2><span class="hk" id="wallcount"></span><p class="sub">요즘 꽂힌 곡들이에요. 커버를 누르면 붐박스 방에서 그 곡이 재생돼요.</p></div>
+      <div class="cwf" id="cwf"></div>
+    </div>
+    <div id="onair"></div>
     <p class="empty" id="wallempty" hidden>곧 좋아하는 곡들로 채울게요.</p>
   </div>
 </section>
@@ -1194,18 +1203,15 @@ const lookupArt=s=>{const k=artKey(s);if(!k||k==='|')return Promise.resolve(null
   if(ok)try{localStorage.setItem('kk-art:'+k,JSON.stringify({t:Date.now(),v}))}catch(e){}
   return v})()};
 const fillArt=root=>{root.querySelectorAll('[data-art]').forEach(el=>{const i=+el.dataset.art,s=(D.playlist||[])[i];if(!s)return;
- lookupArt(s).then(v=>{if(!v||!v.art||!el.isConnected)return;const im=new Image();im.alt='';im.decoding='async';im.onload=()=>{el.querySelectorAll('svg').forEach(x=>x.remove());el.prepend(im);el.classList.add('has')};im.src=v.art;
-  const al=el.dataset.main&&$('oaal');if(al&&v.album)al.textContent=v.album+(v.year?', '+v.year:'')})})};
+ lookupArt(s).then(v=>{if(!v||!v.art||!el.isConnected)return;const im=new Image();im.alt='';im.decoding='async';im.onload=()=>{el.querySelectorAll(':scope>svg').forEach(x=>x.remove());el.prepend(im);el.classList.add('has')};im.src=v.art})})};
 const wallList=()=>(D.playlist||[]).map((s,i)=>({s,i})).sort((a,b)=>d10(b.s.added).localeCompare(d10(a.s.added))||b.i-a.i);
-/* Home BGM: an on-air card for the track playing (or the newest), a few other covers, and the way into the boombox room */
+/* Home BGM: the newest nine covers in a 3x3 wall; empty slots wait to be filled */
 const renderOnair=()=>{const A=wallList(),box=$('onair');if(!box)return;
- $('wallcount').textContent=A.length?sno(A.length)+' tracks':'';$('wallempty').hidden=!!A.length;box.hidden=!A.length;if(!A.length){box.innerHTML='';return}
- const pl=cur&&cur.src==='pl'&&D.playlist[cur.i],ci=pl?cur.i:A[0].i,s=D.playlist[ci],others=A.filter(x=>x.i!==ci).slice(0,4);
- box.innerHTML='<div class="oa"><div class="oaart" data-art="'+ci+'" data-main="1">'+scene('vinyl',s.title||ci)+'<span class="albk">'+code(ci)+'</span></div>'
-  +'<div class="oain"><span class="oak">'+(pl?'Last played':'Latest track')+'</span><b class="oat">'+esc(s.title||'')+'</b>'+(s.artist?'<span class="oaa">'+esc(s.artist)+'</span>':'')+'<span class="oal" id="oaal"></span>'
-  +'<div class="oab"><button class="load" type="button" data-oaplay="'+ci+'">'+pxc(CUR,'','')+'붐박스에서 듣기</button></div>'
-  +(others.length?'<div class="oan"><span>Other tracks</span><div class="oac">'+others.map(x=>'<button class="oacv" type="button" data-oaplay="'+x.i+'" data-art="'+x.i+'" aria-label="'+esc((x.s.title||'')+' 재생')+'" title="'+esc((x.s.title||'')+(x.s.artist?' – '+x.s.artist:''))+'">'+scene('vinyl',x.s.title||x.i)+'</button>').join('')+(A.length>5?'<a class="oamore" href="#bgm" data-room="bgm" aria-label="붐박스에서 나머지 '+(A.length-5)+'곡 보기">+'+(A.length-5)+'</a>':'')+'</div></div>':'')
-  +'</div></div>';
+ $('wallcount').textContent=A.length?sno(A.length)+' tracks':'';$('wallempty').hidden=!!A.length;box.hidden=!A.length;$('cwf').hidden=!A.length;if(!A.length){box.innerHTML='';return}
+ const W=A.slice(0,9),nm=x=>(x.s.title||'')+(x.s.artist?' – '+x.s.artist:'');
+ box.innerHTML='<ul class="cw">'+W.map(x=>'<li><button class="cwt" type="button" data-oaplay="'+x.i+'" data-art="'+x.i+'" aria-label="'+esc(nm(x)+', 붐박스에서 듣기')+'" title="'+esc(nm(x))+'">'+scene('vinyl',x.s.title||x.i)+'<span class="cwp">'+pxc(CUR,'','')+'</span></button></li>').join('')
+  +Array(9-W.length).fill('<li class="cwe" aria-hidden="true">'+pxc(PX.disc,'','')+'</li>').join('')+'</ul>';
+ $('cwf').innerHTML='<button class="load" type="button" data-oaplay="'+A[0].i+'">'+pxc(CUR,'','')+'붐박스에서 듣기</button>'+(A.length>9?'<span class="cwm">나머지 '+(A.length-9)+'곡은 붐박스 방에 있어요.</span>':'');
  fillArt(box)};
 const renderWorld=()=>{let best=0;try{best=+localStorage.getItem('kk-rally-best')||0}catch(e){}
  const T=D.tennis||[],MP=MPall().sort((a,b)=>(b.d||'').localeCompare(a.d||'')),A=D.achievements||[];
@@ -1493,7 +1499,6 @@ document.querySelectorAll('.rcur').forEach(x=>x.innerHTML=pxc(CUR,'',''));
 document.querySelectorAll('.aico').forEach(x=>x.innerHTML=pxc(PX.racket,'',''));
 document.querySelectorAll('.rcur2').forEach(x=>x.innerHTML=pxc(CUR,'',''));
 /* music plays in the BGM room only: leaving the room pauses it, so the YouTube player is never hidden while playing */
-document.addEventListener('kk-play',()=>renderOnair());
 document.addEventListener('click',e=>{
  const oa=e.target.closest('[data-oaplay]');if(oa){const i=+oa.dataset.oaplay;enterRoom('bgm',()=>playSong(D.playlist[i],{src:'pl',i}));return}});
 
