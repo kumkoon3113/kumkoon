@@ -2199,7 +2199,7 @@ function social(id){
   +'<div class="crow" id="crow"'+(me.name?' hidden':'')+'><label><span>닉네임</span><input name="nick" maxlength="16" autocomplete="nickname" value="'+esc(me.name)+'"></label></div>'
   +'<label><span class="sr">한마디</span><textarea name="msg" maxlength="300" rows="2" placeholder="짧게 한마디 남겨 주세요"></textarea></label><input class="hp" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">'
   +'<div class="cfa"><small>로그인 없이 남아요</small><span class="cbt"><button type="button" class="ccl" id="ccl">취소</button><button type="submit">남기기</button></span></div><p class="cerr" id="cerr" role="alert"></p></form></section>');
- api({a:'comments',id}).then(r=>{if(r&&r.ok&&$('cform')&&$('cform').dataset.post===id){cList(r.list||[]);if(r.rx)expSet(id,+r.rx.exp||0)}}).catch(()=>{const l=$('clist');if(l)l.innerHTML='<li class="cnone">한마디를 불러오지 못했어요.</li>'});
+ api({a:'comments',id}).then(r=>{if(r&&r.ok&&$('cform')&&$('cform').dataset.post===id){cList(r.list||[]);if(r.rx)expSet(id,rxSum(r.rx))}}).catch(()=>{const l=$('clist');if(l)l.innerHTML='<li class="cnone">한마디를 불러오지 못했어요.</li>'});
  const vk='kk-v-'+id;
  if(ls(vk)!==kst()){api({a:'view',id}).then(r=>{if(r&&r.ok){ST.plays[id]=r.plays;ls(vk,kst());const d=$('dplays');if(d)d.textContent=r.plays+' visits'}}).catch(()=>{})}
 }
@@ -2207,6 +2207,8 @@ function social(id){
 const PEN=['......cc','.....cyc','....cyc.','...cyc..','..cyc...','.ccc....','.cc.....','c.......'];
 const rxMine=()=>{try{const o=JSON.parse(ls('kk-rx')||'{}');return o&&typeof o==='object'?o:{}}catch(e){return {}}};
 const EXPN={};
+/* the ledger's totals (boot) add up every reaction kind, old heart/gg/nice taps included, so the button counts the same way; otherwise the number jumps between the two */
+const rxSum=o=>Object.keys(o||{}).reduce((a,k)=>a+Math.max(0,+o[k]||0),0);
 const expN=id=>EXPN[id]!==undefined?EXPN[id]:((ST.rc||{})[id]||0);
 const expOn=id=>(rxMine()[id]||[]).includes('exp');
 const expBtn=id=>'<button type="button" class="rxb" data-rx="exp" aria-pressed="'+expOn(id)+'">'+px('star','')+'<span>+1 EXP</span><b class="rxc">'+(expN(id)||'')+'</b></button>';
@@ -2215,7 +2217,7 @@ const expMark=(id,on)=>{const M=rxMine(),L=(M[id]||[]).filter(x=>x!=='exp');if(o
 document.addEventListener('click',e=>{
  const b=e.target.closest('.rxb');if(b){const id=b.closest('.rxn').dataset.post,on=!expOn(id),n0=expN(id);
   expMark(id,on);b.setAttribute('aria-pressed',String(on));expSet(id,n0+(on?1:-1));
-  apiPost({a:'react',id,r:'exp',on:on?1:-1,p:me.p||0}).then(r=>{if(r&&r.ok&&r.rx){expSet(id,+r.rx.exp||0);return}
+  apiPost({a:'react',id,r:'exp',on:on?1:-1,p:me.p||0}).then(r=>{if(r&&r.ok&&r.rx){expSet(id,rxSum(r.rx));return}
    expMark(id,!on);b.setAttribute('aria-pressed',String(!on));expSet(id,n0)}).catch(()=>{expMark(id,!on);b.setAttribute('aria-pressed',String(!on));expSet(id,n0)});return}
  if(e.target.closest('#copen')){cFold(false);return}
  if(e.target.closest('#ccl')){cFold(true);return}
