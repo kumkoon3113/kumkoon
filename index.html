@@ -664,10 +664,10 @@ button.tcell:hover{background:#2e2f33}
     <div class="rbar"><button class="rexit" type="button" data-exit><span class="rcur"></span>돌아가기</button></div>
     <div class="shead">
       <h2>Map</h2>
-      <p class="sub">다녀온 맛집, 카페, 테니스장, 여행지. 장소를 고르면 KUMKOON이 그곳으로 워프해요. 도착하면 들어가 보세요.</p>
+      <p class="sub">다녀온 맛집, 카페, 테니스장, 여행지. 목록이나 지도 핀을 누르면 그곳 기록이 바로 열려요.</p>
     </div>
     <div class="mg">
-      <div class="rwin"><h3>Warp to</h3><ul class="plist" id="plist"></ul><p class="empty" id="pempty" hidden style="color:#a9a7a1;padding:8px 10px">첫 장소를 찾아 떠날 준비 중이에요.</p></div>
+      <div class="rwin"><h3>Places</h3><ul class="plist" id="plist"></ul><p class="empty" id="pempty" hidden style="color:#a9a7a1;padding:8px 10px">첫 장소를 찾아 떠날 준비 중이에요.</p></div>
       <div class="mapw"><div id="lmap" role="region" aria-label="다녀온 장소 지도"></div></div>
     </div>
   </div>
@@ -1507,7 +1507,7 @@ const renderOnair=()=>{const A=wallList(),box=$('onair');if(!box)return;
 const renderWorld=()=>{let best=0;try{best=+localStorage.getItem('kk-rally-best')||0}catch(e){}
  const T=D.tennis||[],MP=MPall().sort((a,b)=>(b.d||'').localeCompare(a.d||'')),A=D.achievements||[];
  const W=[['arena','racket','Arena','테니스 일지와 ENEE와의 랠리','일지 '+T.length+'개'+(T[0]?', 최근 '+T[0].title:'')+'. Rally 최고 '+sno(best)+'.'],
-  ['map','pin','Map','다녀온 곳으로 워프','장소 '+MP.length+'곳'+(MP[0]?', 최근 '+MP[0].title:'')+'.'],
+  ['map','pin','Map','다녀온 맛집과 장소들','장소 '+MP.length+'곳'+(MP[0]?', 최근 '+MP[0].title:'')+'.'],
   ['party','P1','Party','주인공과 파티원, 업적 진열장','주인공 소개, 파티원 2명, 업적 '+A.length+'개.'],
   ['bgm','disc','BGM','사운드 룸의 붐박스','트랙 '+(D.playlist||[]).length+'곡'+(wallList()[0]?', 최근 '+wallList()[0].s.title:'')+'.']];
  $('wtiles').innerHTML=W.map(w=>'<a class="wt" href="#'+w[0]+'" data-room="'+w[0]+'"><span class="wti">'+pxc(PX[w[1]],'','')+'</span><span class="wtk">'+w[2]+'</span><b>'+w[3]+'</b><small>'+esc(w[4])+'</small><span class="wgo">'+pxc(CUR,'','')+'입장</span></a>').join('')};
@@ -1683,9 +1683,7 @@ document.addEventListener('click',e=>{
  const tp=e.target.closest('[data-tp]');if(tp){if(tp.disabled)return;tpage+=+tp.dataset.tp;renderTennis();badges();$('tennis').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});return}
  if(e.target.closest('#qmore')){qshow+=3;renderQuests();badges();return}
  if(e.target.closest('#boxmore')){bxshow+=4;renderBoxes();badges();return}
- const pl=e.target.closest('[data-place]');if(pl&&!PL().find(p=>p.id===pl.dataset.place)){const P=MPall().find(p=>p.id===pl.dataset.place);if(P)dungeon(P.title,(PKE[P.kind]||PKE.etc)+' / Enter',()=>{location.hash=mpHash(P)});return}
- if(pl){const w=document.querySelector('.mapw'),r=w.getBoundingClientRect();if(r.bottom<80||r.top>innerHeight-80)w.scrollIntoView({behavior:RM()?'auto':'smooth',block:'center'});warpTo(pl.dataset.place);return}
- const en=e.target.closest('[data-enter]');if(en){const P=PL().find(p=>p.id===en.dataset.enter);if(P){LM&&LM.closePopup();dungeon(P.title,(PKE[P.kind]||PKE.etc)+' / Enter',()=>{location.hash=mpHash(P)})}return}
+ const pl=e.target.closest('[data-place]');if(pl){openMapPlace(pl.dataset.place);return}
  const gp=e.target.closest('[data-goplace]');if(gp){const id=gp.dataset.goplace;if(dlg.open)dlg.close();enterRoom('map',()=>warpTo(id));return}
  const bx=e.target.closest('[data-box]');if(bx){bx.classList.add('shake');setTimeout(()=>{bx.classList.remove('shake');openBox(+bx.dataset.box)},matchMedia('(prefers-reduced-motion: reduce)').matches?0:300);return}
 });
@@ -1749,7 +1747,7 @@ const partyAt=P=>{sK.setLatLng(P.ll);sE.setLatLng(P.ll);spEl(sE).classList.toggl
 const drawMarkers=first=>{
  Object.values(mks).forEach(m=>m.remove());mks={};
  const P=PL();
- P.forEach(p=>{mks[p.id]=L.marker(p.ll,{icon:L.divIcon({className:'mpin',html:pxc(PIN,pkd(p.kind)[1]),iconSize:[30,30],iconAnchor:[15,30]}),title:p.title,alt:p.title}).addTo(LM).bindTooltip(esc(p.title),{permanent:true,direction:'bottom',offset:[0,2],className:'ptip',interactive:false}).on('click',()=>warpTo(p.id))});
+ P.forEach(p=>{mks[p.id]=L.marker(p.ll,{icon:L.divIcon({className:'mpin',html:pxc(PIN,pkd(p.kind)[1]),iconSize:[30,30],iconAnchor:[15,30]}),title:p.title,alt:p.title}).addTo(LM).bindTooltip(esc(p.title),{permanent:true,direction:'bottom',offset:[0,2],className:'ptip',interactive:false}).on('click',()=>openMapPlace(p.id))});
  if(!P.length){spEl(sE).classList.add('gone');return}
  if(first||!here||!P.find(p=>p.id===here)){
   if(P.length>1)LM.fitBounds(P.map(p=>p.ll),{padding:[48,48],maxZoom:15});else LM.setView(P[0].ll,15);
@@ -1757,20 +1755,21 @@ const drawMarkers=first=>{
  }else partyAt(P.find(p=>p.id===here));
 };
 const fitAll=()=>{const P=PL();if(!P.length)return;LM.closePopup();if(P.length>1)LM.flyToBounds(P.map(p=>p.ll),{padding:[48,48],maxZoom:15,duration:RM()?.01:.8});else LM.flyTo(P[0].ll,15,{duration:RM()?.01:.8})};
-const arrive=P=>{
- L.popup({className:'rpgpop',offset:[0,-28],autoPanPadding:[24,24],maxWidth:260}).setLatLng(P.ll).setContent('<span class="pk2">'+(PKE[P.kind]||PKE.etc)+'</span><b>'+esc(P.title)+'</b>'+(P.summary?'<p>'+esc(P.summary)+'</p>':'<p>'+esc([pkd(P.kind)[0],P.area].filter(Boolean).join(', '))+'</p>')+'<button class="enter" type="button" data-enter="'+esc(P.id)+'">'+pxc(CURK,'','')+'들어가기</button>').openOn(LM);
-};
+/* Picking a place opens its record straight away, like every other room; the party stands at that spot behind the post */
+const openMapPlace=id=>{const P=MPall().find(p=>p.id===id);if(!P)return;
+ if(LMready&&P.ll&&PL().find(p=>p.id===id)){LM.closePopup();partyAt(P);LM.setView(P.ll,Math.max(LM.getZoom(),15),{animate:false})}
+ location.hash=mpHash(P)};
 function warpTo(id){
  const P=PL().find(p=>p.id===id);if(!P)return;
  if(!LMready){pend=id;initMap();return}
  if(busy)return;
- if(here===id){LM.flyTo(P.ll,Math.max(LM.getZoom(),15),{duration:RM()?0:.6});arrive(P);return}
+ if(here===id){LM.flyTo(P.ll,Math.max(LM.getZoom(),15),{duration:RM()?0:.6});return}
  busy=true;LM.closePopup();
  const k=spEl(sK),e=spEl(sE),eOn=!e.classList.contains('gone'),rm=RM();
  const land=()=>{let done=false;const fin=()=>{if(done)return;done=true;
    partyAt(P);
    if(!rm){k.classList.add('in');if(P.with_enee)e.classList.add('in')}
-   setTimeout(()=>{k.classList.remove('in');e.classList.remove('in');busy=false;arrive(P)},rm?0:470)};
+   setTimeout(()=>{k.classList.remove('in');e.classList.remove('in');busy=false},rm?0:470)};
   LM.once('moveend',fin);setTimeout(fin,2200);
   LM.flyTo(P.ll,Math.max(LM.getZoom(),15),{duration:rm?.01:1.1})};
  if(rm){land();return}
