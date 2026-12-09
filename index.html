@@ -811,14 +811,19 @@ button.tcell:hover{background:#2e2f33}
 .room>.band:first-child{padding-top:clamp(18px,2.6vw,32px)}
 .room h2:focus{outline:none}
 .aico{display:inline-block;width:.72em;height:.72em;margin-right:.16em;vertical-align:-.02em}.aico svg{width:100%;height:100%;display:block}
-/* Arena: the diary on the left, the rally cabinet on the right; full width like the other rooms */
-.arena{display:grid;grid-template-columns:minmax(0,1fr) minmax(380px,460px);grid-template-areas:"main side";gap:28px;align-items:start}
-.amain{grid-area:main;min-width:0}
-.aside{grid-area:side;position:sticky;top:calc(var(--hud) + 16px)}
+/* Arena: the diary first, then the rally as a full-width arcade box; full width like the other rooms */
+.arena{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(32px,4vw,48px)}
+.amain{min-width:0}
 .ahd{display:flex;align-items:baseline;gap:12px;margin:0 0 16px}
 .ahd h3{margin:0;font:800 clamp(24px,2.6vw,30px)/1.1 var(--disp);font-stretch:80%}
 .ahd span{font:400 11px/1 var(--pix);color:var(--mut)}
-@media(max-width:1000px){.arena{grid-template-columns:minmax(0,1fr);grid-template-areas:"side" "main";gap:32px}.aside{position:static}}
+@media(min-width:820px){.tlist{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* pager */
+.tpg{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:22px}
+.tpg button{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:999px;border:0;background:var(--ink);color:var(--bg);font-size:14px;font-weight:700;cursor:pointer}
+.tpg button svg{width:18px;height:18px}
+.tpg button[disabled]{background:none;color:var(--mut);box-shadow:inset 0 0 0 1px var(--line);cursor:default}
+.tpg span{min-width:7em;text-align:center;font:400 12px/1 var(--pix);color:var(--ink)}
 /* diary: grouped by month, one card per remembered day */
 .tfil{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
 .tfil button{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-size:14px}
@@ -849,7 +854,7 @@ button.tcell:hover{background:#2e2f33}
 .tnotes b.tw{color:var(--mut)}
 .tcard .tnotes{background:var(--bg);border-radius:6px;padding:10px 12px}
 /* season summary, under the diary */
-.tsum{margin-top:36px}
+.tsum{margin:0}
 .tsh{margin:0 0 12px;font:400 12px/1 var(--pix);color:var(--mut);font-weight:400}
 .tstats{display:grid;grid-template-columns:repeat(var(--c,4),minmax(0,1fr));gap:1px;background:var(--line);border-radius:8px;overflow:hidden;outline:1px solid var(--line)}
 .tstat{background:var(--card);padding:14px 16px;display:grid;gap:6px;align-content:start}
@@ -879,20 +884,32 @@ button.tcell:hover{background:#2e2f33}
 </style>
 
 <style>
-.rly{background:#111112;color:#f2f1ee;border-radius:8px;padding:18px 20px 20px;box-shadow:inset 0 0 0 3px #111112,inset 0 0 0 5px #d2d0ca}
-.rlh{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 10px}
-.rlk{font:400 11px/1 var(--pix);color:var(--ball)}
-.rlt{display:flex;align-items:center;gap:10px;margin:0;font:800 clamp(24px,2.6vw,30px)/1.1 var(--disp);font-stretch:80%;color:#f2f1ee}
-.rli{flex:none;width:34px;height:34px;border-radius:6px;background:#2e2f33;display:grid;place-items:center}
-.rli svg{width:24px;height:24px;display:block;animation:bounce 1.1s ease-in-out infinite}
-@keyframes bounce{0%,100%{transform:translateY(3px)}45%{transform:translateY(-5px)}}
-@media(prefers-reduced-motion:reduce){.rli svg{animation:none}}
-.rly .sub{margin:8px 0 16px;color:#c4c2bc;font-size:14px;line-height:1.55}
-.tips{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:8px;font-size:13px;line-height:1.5;color:#d2d0ca}
+.rly{background:#111112;color:#f2f1ee;border-radius:8px;padding:12px;box-shadow:inset 0 0 0 3px #111112,inset 0 0 0 5px #d2d0ca}
+/* title screen: a night stadium with a clay court, drawn in pixels */
+.rts{position:relative;container-type:inline-size;aspect-ratio:16/5;border-radius:4px;overflow:hidden;background:#141833}
+#rtc{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;display:block}
+.rtt{position:absolute;inset:0 0 20% 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:12px}
+.rtk{font:400 11px/1 var(--pix);color:var(--ball);text-shadow:0 1px 0 #111112}
+.rtn{margin:2px 0 0;font:900 min(9cqw,96px)/.9 var(--disp);font-stretch:75%;letter-spacing:.01em;white-space:nowrap;background:linear-gradient(100deg,#e8e6e1 0 42%,#ffffff 48%,#e8e6e1 54% 100%) 0 0/300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #a8533c) drop-shadow(0 6px 0 #111112);animation:gleam 5s ease-in-out 1.5s infinite}
+.rtk2{font:400 clamp(10px,1.2vw,13px)/1 var(--pix);color:#f2f1ee;letter-spacing:.06em;background:#a8533c;padding:5px 9px;border-radius:2px;box-shadow:0 2px 0 #111112}
+.rtv{display:inline-flex;align-items:center;gap:8px;margin-top:4px;font-size:14px;font-weight:700;color:#f2f1ee;text-shadow:0 1px 0 #111112}
+.rtv i{font:400 11px/1 var(--pix);font-style:normal;color:var(--ball)}
+.rta{width:30px;height:30px;border-radius:4px;background:#2e2f33;display:grid;place-items:center;box-shadow:0 0 0 2px #111112}.rta.p2{background:var(--ball)}
+.rta svg{width:22px;height:22px}
+.rtp{margin-top:2px;min-height:44px;padding:0 22px;border:0;background:rgba(17,17,18,.72);border-radius:4px;color:var(--ball);font:400 clamp(13px,1.4vw,16px)/1 var(--pix);cursor:pointer}
+.rtp:hover{background:#111112}
+.rtp:focus-visible{outline:3px solid var(--ball);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.rtn{animation:none}}
+.rtn span{display:inline-block}
+@media(max-width:819px){.rts{aspect-ratio:4/3.6}.rtt{gap:7px;bottom:17%}.rtn{font-size:17cqw;line-height:.86}.rtn span{display:block}}
+/* the game */
+.rgw{max-width:760px;margin:20px auto 4px;padding:0 4px}
+.rft{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:12px 24px;margin-top:16px}
+.tips{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 24px;flex:1 1 520px;font-size:13px;line-height:1.5;color:#d2d0ca}
 .tips li{display:grid;grid-template-columns:16px minmax(0,1fr);gap:10px;align-items:start}
 .tips svg{width:16px;height:16px;margin-top:2px}
-.sfx{min-height:36px;padding:0 14px;border-radius:999px;border:1px solid #55565b;background:none;color:#f2f1ee;font-size:13px}
-@media(max-width:480px){.rly{padding:16px 14px 18px}}
+.sfx{flex:none;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid #55565b;background:none;color:#f2f1ee;font-size:13px}
+@media(max-width:640px){.rly{padding:8px}.rgw{margin-top:14px;padding:0 6px 6px}.tips{grid-template-columns:minmax(0,1fr);flex-basis:100%}}
 .hud{display:flex;justify-content:space-between;gap:12px;font:400 clamp(13px,1.4vw,16px)/1 var(--pix);color:var(--ball);padding:0 2px 12px}
 .hud .bst{color:#d2d0ca}
 .rgame{position:relative;border-radius:4px;overflow:hidden;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
@@ -919,23 +936,29 @@ button.tcell:hover{background:#2e2f33}
         <div class="tfil" id="tfil" role="group" aria-label="테니스 일지 종류" hidden></div>
         <div id="tlist"></div>
         <p class="empty" id="tempty" hidden>첫 테니스 일지를 준비하고 있어요.</p>
-        <div class="tsum" id="tsum" hidden><h3 class="tsh">기록 요약</h3><div class="tstats" id="tstats"></div></div>
+        <nav class="tpg" id="tpg" aria-label="테니스 일지 페이지" hidden></nav>
       </div>
-      <aside class="aside" aria-label="미니게임">
-        <div class="rly" id="rally">
-          <div class="rlh"><span class="rlk">Mini game</span><button class="sfx" id="sfx" type="button">효과음 꺼짐</button></div>
-          <h3 class="rlt"><span class="rli" id="ami-rly" aria-hidden="true"></span>ENEE와 랠리</h3>
-          <p class="sub">왼쪽이 KUMKOON. 공이 내 앞으로 오면 화면을 탭하거나 스페이스바를 누르세요.</p>
-          <div class="rgw">
-            <div class="hud" aria-hidden="true"><span id="rnow">RALLY 00</span><span class="bst" id="rbest">BEST 00</span></div>
-            <div class="rgame" id="rgame" role="button" tabindex="0" aria-label="랠리 미니게임. 탭하거나 스페이스바를 누르면 공을 쳐요.">
-              <canvas id="rcv" width="240" height="128"></canvas>
-              <div class="rmsg" id="rmsg" aria-live="polite"><span class="blink">Tap to serve</span></div>
-            </div>
+      <div class="rly" id="rally">
+        <div class="rts" id="rts">
+          <canvas id="rtc" aria-hidden="true"></canvas>
+          <div class="rtt">
+            <span class="rtk">Mini game</span>
+            <h3 class="rtn"><span>KUMKOON</span> <span>OPEN</span></h3>
+            <span class="rtk2">Rally Championship 2026</span>
+            <span class="rtv"><span class="rta" id="rta1"></span>KUMKOON<i>VS</i>ENEE<span class="rta p2" id="rta2"></span></span>
+            <button class="rtp" id="rtp" type="button"><span class="blink">Press start</span></button>
           </div>
-          <ul class="tips" id="tips"></ul>
         </div>
-      </aside>
+        <div class="rgw">
+          <div class="hud" aria-hidden="true"><span id="rnow">RALLY 00</span><span class="bst" id="rbest">BEST 00</span></div>
+          <div class="rgame" id="rgame" role="button" tabindex="0" aria-label="랠리 미니게임. 탭하거나 스페이스바를 누르면 공을 쳐요.">
+            <canvas id="rcv" width="240" height="128"></canvas>
+            <div class="rmsg" id="rmsg" aria-live="polite"><span class="blink">Tap to serve</span></div>
+          </div>
+          <div class="rft"><ul class="tips" id="tips"></ul><button class="sfx" id="sfx" type="button">효과음 꺼짐</button></div>
+        </div>
+      </div>
+      <div class="tsum" id="tsum" hidden><h3 class="tsh">기록 요약</h3><div class="tstats" id="tstats"></div></div>
     </div>
   </div>
 </section>
@@ -1407,15 +1430,19 @@ const renderWorld=()=>{let best=0;try{best=+localStorage.getItem('kk-rally-best'
  $('wtiles').innerHTML=W.map(w=>'<a class="wt" href="#'+w[0]+'" data-room="'+w[0]+'"><span class="wti">'+pxc(PX[w[1]],'','')+'</span><span class="wtk">'+w[2]+'</span><b>'+w[3]+'</b><small>'+esc(w[4])+'</small><span class="wgo">'+pxc(CUR,'','')+'입장</span></a>').join('')};
 const tcard=t=>{const d=new Date(String(t.date).slice(0,10)+'T00:00:00'),ok=!isNaN(d),k=t.kind||'match',tx=textOf(t.body),ph=(t.photos||[]).filter(Boolean),we=ok&&(d.getDay()===0||d.getDay()===6);
  return '<li><a class="tcard" href="#tennis-'+esc(t.id)+'"><div class="tdate">'+(ok?'<b>'+String(d.getDate()).padStart(2,'0')+'</b><span'+(we?' class="we"':'')+'>'+DOW[d.getDay()]+'</span>':'')+'</div><div class="tbody"><div class="tmeta">'+tmetaH(t)+(k==='lesson'&&t.partner?'<span>코치 '+esc(t.partner)+'</span>':'')+(t.place?'<span>'+esc(t.place)+'</span>':'')+(t.with_enee?p2b:'')+hearts(t.hp)+'<span class="cb" data-cid="'+pid('log','tennis-'+t.id)+'"></span></div><h3>'+esc(t.title)+'</h3>'+(isMatch(t)?scoreboard(t):'')+(tx?'<p class="tx">'+esc(tx)+'</p>':'')+tnotes(t)+(ph.length?'<div class="thumbs">'+ph.slice(0,4).map(s=>'<img src="'+esc(s)+'" alt="" loading="lazy" decoding="async">').join('')+'</div>':'')+'<span class="tgo">일지 읽기'+CHR+'</span></div></a></li>'};
-let tfilter='all';
+let tfilter='all',tpage=0;
+const TWIDE=matchMedia('(min-width:820px)'),tper=()=>TWIDE.matches?6:3;
 const renderTennis=()=>{
  const T=D.tennis||[];renderTStats(true);
  const kinds=[...new Set(T.map(t=>t.kind||'match'))];
  $('tfil').hidden=kinds.length<2;
  $('tfil').innerHTML=['all',...Object.keys(TK).filter(k=>kinds.includes(k))].map(k=>'<button type="button" data-tf="'+k+'" aria-pressed="'+(tfilter===k)+'">'+(k==='all'?'전체':tkd(k)[1])+'</button>').join('');
  const L=T.filter(t=>tfilter==='all'||(t.kind||'match')===tfilter);
- const G=[];L.forEach(t=>{const m=String(t.date||'').slice(0,7).replace('-','.')||'-';const g=G[G.length-1];if(g&&g.m===m)g.t.push(t);else G.push({m,t:[t]})});
- $('tlist').innerHTML=G.map(g=>'<div class="tgrp"><h3 class="tmh">'+esc(g.m)+'<small>'+g.t.length+'개</small></h3><ol class="tlist">'+g.t.map(tcard).join('')+'</ol></div>').join('');$('tlist').hidden=!L.length;$('tempty').hidden=!!L.length;
+ const per=tper(),pages=Math.max(1,Math.ceil(L.length/per));tpage=Math.max(0,Math.min(tpage,pages-1));
+ const mo=t=>String(t.date||'').slice(0,7).replace('-','.')||'-',MN={};L.forEach(t=>{MN[mo(t)]=(MN[mo(t)]||0)+1});
+ const G=[];L.slice(tpage*per,tpage*per+per).forEach(t=>{const m=mo(t),g=G[G.length-1];if(g&&g.m===m)g.t.push(t);else G.push({m,t:[t]})});
+ $('tlist').innerHTML=G.map(g=>'<div class="tgrp"><h3 class="tmh">'+esc(g.m)+'<small>'+MN[g.m]+'개</small></h3><ol class="tlist">'+g.t.map(tcard).join('')+'</ol></div>').join('');
+ $('tpg').hidden=pages<2;$('tpg').innerHTML=pages<2?'':'<button type="button" data-tp="-1"'+(tpage?'':' disabled')+'>'+CHL+'이전</button><span>Page '+(tpage+1)+' / '+pages+'</span><button type="button" data-tp="1"'+(tpage<pages-1?'':' disabled')+'>다음'+CHR+'</button>';$('tlist').hidden=!L.length;$('tempty').hidden=!!L.length;
  $('atl').textContent=T.length+'개';
 };
 const openTennis=id=>{
@@ -1542,7 +1569,8 @@ document.addEventListener('click',e=>{
  if(b){if(b.dataset.song==='pl'){const i=+b.dataset.i;playSong(D.playlist[i],{src:'pl',i})}else{const L=D.logs.find(l=>String(l.id)===b.dataset.id);if(L){const s={title:L.song_title,artist:'',link:L.song_link};playSong(s,{src:'log',song:s})}}return}
  const ab=e.target.closest('.appb');if(ab){const box=$(ab.getAttribute('aria-controls')),open=ab.getAttribute('aria-expanded')!=='true';if(open){const li=ab.closest('.js');box.innerHTML=appLinks(D.playlist[+li.dataset.i]||{})}ab.setAttribute('aria-expanded',open);box.hidden=!open;return}
  const ap=e.target.closest('.apps a,.lapps a');if(ap){myApp=ap.dataset.app;try{localStorage.setItem('kk-app',myApp)}catch(err){}setTimeout(()=>listenBar(lsong),0);return}
- const tf=e.target.closest('[data-tf]');if(tf){tfilter=tf.dataset.tf;renderTennis();badges();return}
+ const tf=e.target.closest('[data-tf]');if(tf){tfilter=tf.dataset.tf;tpage=0;renderTennis();badges();return}
+ const tp=e.target.closest('[data-tp]');if(tp){if(tp.disabled)return;tpage+=+tp.dataset.tp;renderTennis();badges();$('tennis').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});return}
  if(e.target.closest('#qmore')){qshow+=3;renderQuests();badges();return}
  if(e.target.closest('#boxmore')){bxshow+=4;renderBoxes();badges();return}
  const pl=e.target.closest('[data-place]');if(pl&&!PL().find(p=>p.id===pl.dataset.place)){const P=MPall().find(p=>p.id===pl.dataset.place);if(P)dungeon(P.title,(PKE[P.kind]||PKE.etc)+' / Enter',()=>{location.hash=mpHash(P)});return}
@@ -1699,7 +1727,8 @@ document.addEventListener('click',e=>{
  if(room&&!DLGH.test(h)){e.preventDefault();const id=h.slice(1);leaveRoom(()=>{const t=id&&id!=='top'?$(id):null;if(t)t.scrollIntoView({block:'start'});else scrollTo(0,0)})}
 });
 document.querySelectorAll('.rcur').forEach(x=>x.innerHTML=pxc(CUR,'',''));
-document.querySelectorAll('.aico').forEach(x=>x.innerHTML=pxc(PX.racket,'',''));$('ami-rly').innerHTML=pxc(PX.ball,'','');
+document.querySelectorAll('.aico').forEach(x=>x.innerHTML=pxc(PX.racket,'',''));$('rta1').innerHTML=pxc(PX.P1,'','');$('rta2').innerHTML=pxc(PX.P2,'','');
+TWIDE.addEventListener('change',()=>{tpage=0;renderTennis();badges()});
 document.querySelectorAll('.rcur2').forEach(x=>x.innerHTML=pxc(CUR,'',''));
 /* music plays in the BGM room only: leaving the room pauses it, so the YouTube player is never hidden while playing */
 document.addEventListener('click',e=>{
@@ -1950,8 +1979,42 @@ el.addEventListener('click',e=>{if(G.mode!=='play'||e.detail===0)act()});
 el.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();if(!e.repeat)act()}});
 const sb=$('sfx'),sfxUI=()=>{sb.textContent='효과음 '+(sfx?'켜짐':'꺼짐')};
 sb.addEventListener('click',()=>{sfx=!sfx;sfxUI();try{localStorage.setItem('kk-sfx',sfx?'on':'off')}catch(e){}});
-$('tips').innerHTML=[['ball','일찍 치면 크로스, 늦게 치면 다운더라인으로 가요.'],['star','타이밍이 딱 맞으면 Nice! 공이 더 빠르게 날아가요.'],['heart','랠리가 길어질수록 공이 빨라져요.']].map(t=>'<li>'+px(t[0],'')+'<span>'+t[1]+'</span></li>').join('');
+$('tips').innerHTML=[['racket','왼쪽이 KUMKOON. 공이 내 앞으로 오면 탭하거나 스페이스바!'],['ball','일찍 치면 크로스, 늦게 치면 다운더라인으로 가요.'],['star','타이밍이 딱 맞으면 Nice! 공이 더 빠르게 날아가요.'],['heart','랠리가 길어질수록 공이 빨라져요.']].map(t=>'<li>'+px(t[0],'')+'<span>'+t[1]+'</span></li>').join('');
 sfxUI();hud();draw();
+/* Press start on the title screen: bring the court into view and serve */
+$('rtp').addEventListener('click',()=>{el.scrollIntoView({block:'center',behavior:reduce.matches?'auto':'smooth'});setTimeout(()=>{el.focus({preventScroll:true});if(G.mode==='attract')start()},reduce.matches?0:500)});
+/* KUMKOON OPEN title screen: a night stadium over a clay court, camera flashes in the crowd */
+{const tc=$('rtc'),box=$('rts'),tb=document.createElement('canvas'),TH=112;let TW=0,tvis=false,tint=0;
+ const hx=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),mix=(a,b,t)=>'rgb('+a.map((v,i)=>Math.round(v+(b[i]-v)*t)).join(',')+')';
+ const build=()=>{const w=box.clientWidth,h=box.clientHeight;if(!w||!h)return false;const W=Math.max(120,Math.round(TH*w/h));if(W===TW)return true;TW=W;tb.width=tc.width=W;tb.height=tc.height=TH;
+  const x=tb.getContext('2d'),cx=W/2;let sd=29;const rn=()=>(sd=sd*16807%2147483647)/2147483647;
+  const s0=hx('#0b0f22'),s1=hx('#262b5e');for(let y=0;y<42;y++){x.fillStyle=mix(s0,s1,y/41);x.fillRect(0,y,W,1)}
+  for(let i=0;i<W/5;i++){x.fillStyle=rn()<.3?'#f4f3f0':'#7d83b8';x.fillRect(rn()*W|0,rn()*28|0,1,1)}
+  const LX=[Math.round(W*.08),Math.round(W*.92)];
+  x.fillStyle='rgba(255,244,196,.06)';LX.forEach(lx=>{const d=lx<cx?1:-1;x.beginPath();x.moveTo(lx-3,10);x.lineTo(lx+3,10);x.lineTo(cx+d*W*.08,TH);x.lineTo(cx-d*W*.22,TH);x.closePath();x.fill()});
+  x.fillStyle='#14172b';x.fillRect(0,38,W,4);x.fillStyle='#3a3f66';x.fillRect(0,41,W,1);
+  const P=['#e9c4a0','#c98b6b','#8a5a44','#f4f3f0','#dde86b','#a8533c','#6f86c9','#ec7c96','#2f3352','#c4643f','#e9c4a0','#f4f3f0'];
+  for(let y=42;y<78;y++){const tier=(y-42)%6===5;x.fillStyle=tier?'#171a30':'#2a2e4d';x.fillRect(0,y,W,1);if(tier)continue;for(let i=0;i<W;i++)if(rn()<.6){x.fillStyle=P[rn()*P.length|0];x.fillRect(i,y,1,1)}}
+  const dg=x.createLinearGradient(0,42,0,78);dg.addColorStop(0,'rgba(11,15,34,.62)');dg.addColorStop(1,'rgba(11,15,34,.12)');x.fillStyle=dg;x.fillRect(0,42,W,36);
+  const vg=x.createRadialGradient(cx,52,4,cx,52,W*.42);vg.addColorStop(0,'rgba(11,15,34,.62)');vg.addColorStop(1,'rgba(11,15,34,0)');x.fillStyle=vg;x.fillRect(0,0,W,84);
+  LX.forEach(lx=>{const g=x.createRadialGradient(lx,8,1,lx,8,34);g.addColorStop(0,'rgba(255,244,196,.5)');g.addColorStop(1,'rgba(255,244,196,0)');x.fillStyle=g;x.fillRect(lx-34,0,68,44);
+   x.fillStyle='#1a1d33';x.fillRect(lx-1,12,2,30);x.fillStyle='#2b2f4a';x.fillRect(lx-7,4,14,8);x.fillStyle='#fff4c4';for(let i=0;i<4;i++)for(let j=0;j<2;j++)x.fillRect(lx-6+i*3,5+j*3,2,2)});
+  x.fillStyle='#163f31';x.fillRect(0,78,W,1);x.fillStyle='#1e5a45';x.fillRect(0,79,W,4);x.fillStyle='#3d8a6c';for(let i=3;i<W;i+=16)x.fillRect(i,80,9,1);x.fillStyle='#f4f3f0';for(let i=9;i<W;i+=32)x.fillRect(i,81,3,1);
+  x.fillStyle='#a6532f';x.fillRect(0,83,W,TH-83);for(let i=0;i<W*3;i++){x.fillStyle=rn()<.5?'#97492a':'#b45f39';x.fillRect(rn()*W|0,83+(rn()*(TH-83)|0),1,1)}
+  const B=86,h0=W*.2,h1=W*.46,hw=y=>h0+(h1-h0)*(y-B)/(TH-B),sg=.8;
+  x.fillStyle='#c4643f';x.beginPath();x.moveTo(cx-h0,B);x.lineTo(cx+h0,B);x.lineTo(cx+h1,TH);x.lineTo(cx-h1,TH);x.closePath();x.fill();
+  for(let i=0;i<W*2;i++){const y=B+(rn()*(TH-B)|0),xx=cx+(rn()*2-1)*hw(y);x.fillStyle=rn()<.5?'#cd7049':'#b85a37';x.fillRect(xx|0,y,1,1)}
+  x.fillStyle='#f4ede0';const ln=(y,f)=>x.fillRect(Math.round(cx-hw(y)*f),y,Math.round(hw(y)*f*2),1);
+  ln(B,1);ln(91,sg);ln(108,sg);
+  for(let y=B;y<TH;y++){[-1,1].forEach(d=>{x.fillRect(Math.round(cx+d*hw(y)),y,1,1);x.fillRect(Math.round(cx+d*hw(y)*sg),y,1,1)})}
+  x.fillRect(Math.round(cx),91,1,5);x.fillRect(Math.round(cx),101,1,7);
+  const ny=97,nw=hw(ny)+3;x.fillStyle='rgba(17,17,18,.55)';x.fillRect(Math.round(cx-nw),ny,Math.round(nw*2),4);x.fillStyle='#f4f3f0';x.fillRect(Math.round(cx-nw),ny,Math.round(nw*2),1);x.fillStyle='#111112';x.fillRect(Math.round(cx-nw)-1,ny-1,2,6);x.fillRect(Math.round(cx+nw)-1,ny-1,2,6);
+  return true};
+ const paint=()=>{if(!TW)return;const x=tc.getContext('2d');x.drawImage(tb,0,0);if(!tvis||reduce.matches)return;for(let i=0;i<3;i++){const fx=Math.random()*TW|0,fy=43+(Math.random()*33|0);x.fillStyle='rgba(255,255,255,.45)';x.fillRect(fx-1,fy,3,1);x.fillRect(fx,fy-1,1,3);x.fillStyle='#fff';x.fillRect(fx,fy,1,1)}};
+ const fit=()=>{if(build())paint()};
+ if('ResizeObserver'in window)new ResizeObserver(fit).observe(box);else addEventListener('resize',fit);
+ if('IntersectionObserver'in window)new IntersectionObserver(es=>{tvis=es[0].isIntersecting;clearInterval(tint);if(tvis){fit();tint=setInterval(paint,260)}}).observe(box);else{tvis=true;fit()}
+}
 }
 
 const live=/(^|\.)kumkoon\.com$|github\.io$/.test(location.hostname);
