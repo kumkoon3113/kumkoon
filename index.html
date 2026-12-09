@@ -2051,9 +2051,9 @@ document.addEventListener('submit',e=>{const f=e.target.closest('#cform');if(!f)
 const cv=$('tsc'),g=cv.getContext('2d'),hero=$('top'),H=180;
 const NOW=new Date(),MO=NOW.getMonth()+1,SEA=MO>=3&&MO<=5?'spring':MO>=6&&MO<=8?'summer':MO>=9&&MO<=11?'autumn':'winter';
 const SEAKO={spring:'봄',summer:'여름',autumn:'가을',winter:'겨울'};
-/* Today's weather in Songdo (home) and Seongsu (work), from free Open-Meteo data; no location permission needed.
-   The sky follows where KUMKOON probably is: Seongsu on weekday office hours (KST), Songdo otherwise. */
-const WXP=[{n:'Songdo',ko:'송도(집)',lat:37.3826,lon:126.6563},{n:'Seongsu',ko:'성수(회사)',lat:37.5445,lon:127.056}];
+/* Today's weather in Incheon (home) and Seoul (work), shown as a small badge; free Open-Meteo data, no location permission needed.
+   A dot marks where KUMKOON probably is: Seoul on weekday office hours (KST), Incheon otherwise. The sky itself follows the season. */
+const WXP=[{n:'Incheon',ko:'인천(집)',lat:37.3826,lon:126.6563},{n:'Seoul',ko:'서울(회사)',lat:37.5445,lon:127.056}];
 const wxKind=c=>c===0?'clear':c<=2?'part':c===3?'cloud':c===45||c===48?'fog':(c>=51&&c<=67)||(c>=80&&c<=82)?'rain':(c>=71&&c<=77)||c===85||c===86?'snow':c>=95?'storm':'cloud';
 const WXKO={clear:'맑음',part:'구름 조금',cloud:'흐림',fog:'안개',rain:'비',snow:'눈',storm:'뇌우'};
 const WXI={clear:['...y....','.y.y.y..','..yyy...','yyyyyyy.','..yyy...','.y.y.y..','...y....','........'],
@@ -2065,10 +2065,8 @@ const WXI={clear:['...y....','.y.y.y..','..yyy...','yyyyyyy.','..yyy...','.y.y.y
  storm:['...ww...','..wwww..','.wwwwww.','wwwwwwww','....y...','...y....','..yyy...','...y....']};
 const kstNow=()=>new Date(Date.now()+(540+new Date().getTimezoneOffset())*60000);
 const atWork=()=>{const d=kstNow(),h=d.getHours()+d.getMinutes()/60,wd=d.getDay();return wd>=1&&wd<=5&&h>=8.5&&h<19};
-let WX=null;
-const wxApply=R=>{if(!Array.isArray(R)||R.length<2)return;const here=atWork()?1:0;WX={kind:R[here].kind,here};hero.dataset.wx=WX.kind;
- const box=$('twx');box.innerHTML=R.map((r,i)=>'<span class="wx'+(i===here?' here':'')+'" title="'+esc(WXP[i].ko+' '+WXKO[r.kind]+' '+r.t+'°C'+(i===here?', KUMKOON은 지금 여기':''))+'">'+pxc(WXI[r.kind],'','')+'<b>'+WXP[i].n+'</b><span class="tp">'+r.t+'°</span><small>'+WXKO[r.kind]+'</small></span>').join('');box.hidden=false;
- build();draw((performance.now()-t0)/1000)};
+const wxApply=R=>{if(!Array.isArray(R)||R.length<2)return;const here=atWork()?1:0;
+ const box=$('twx');box.innerHTML=R.map((r,i)=>'<span class="wx'+(i===here?' here':'')+'" title="'+esc(WXP[i].ko+' '+WXKO[r.kind]+' '+r.t+'°C'+(i===here?', KUMKOON은 지금 여기':''))+'">'+pxc(WXI[r.kind],'','')+'<b>'+WXP[i].n+'</b><span class="tp">'+r.t+'°</span><small>'+WXKO[r.kind]+'</small></span>').join('');box.hidden=false};
 const wxLoad=()=>{let c=null;try{c=JSON.parse(sessionStorage.getItem('kk-wx')||'null')}catch(e){}
  if(c&&Date.now()-c.at<20*60000){wxApply(c.R);return}
  fetch('https://api.open-meteo.com/v1/forecast?latitude='+WXP.map(p=>p.lat).join(',')+'&longitude='+WXP.map(p=>p.lon).join(',')+'&current=temperature_2m,weather_code&timezone=Asia%2FSeoul')
@@ -2084,15 +2082,14 @@ const build=()=>{
  let x=-4;while(x<W){const w=8+rnd()*16|0,h=22+rnd()*40|0;B.push({l:0,x,w,h,ant:rnd()<.12});x+=w+(rnd()*3|0)}P0=x+4;
  x=-6;while(x<W){const w=16+rnd()*26|0,h=12+rnd()*24|0,saw=rnd()<.45,ch=rnd()<.3;B.push({l:1,x,w,h,saw,ch});
   for(let wy=136-h+4;wy<132;wy+=5)for(let wx=x+3;wx<x+w-3;wx+=4)if(rnd()<.38)wins.push({x:wx,y:wy,on:rnd()<.7});x+=w+2+(rnd()*6|0)}P1=x+6;
- const n={snow:.42,rain:.5,none:0,winter:.3,spring:.16,summer:.07,autumn:.12}[fxMode()];
+ const n={winter:.62,spring:.16,summer:.07,autumn:.12}[SEA];
  fx=Array.from({length:Math.max(5,Math.round(W*n))},()=>({x:rnd()*W,y:rnd()*H,v:rnd(),a:rnd()*6.28,c:rnd()}));
 };
-const fxMode=()=>!WX?SEA:WX.kind==='rain'||WX.kind==='storm'?'rain':WX.kind==='snow'?'snow':SEA==='winter'?'none':SEA;
 const PETAL=['#f2b8c6','#e891a8'],LEAF=['#c97a62','#a8533c','#d9a441','#b8863b'];
-const weather=(t,ox)=>{const M=fxMode();
- if(M==='none')return;
- if(M==='rain'){g.fillStyle='rgba(176,196,226,.55)';fx.forEach(f=>{const y=(f.y+t*(110+f.v*60))%(H+6)-6,x=((f.x-t*18-ox)%W+W)%W;g.fillRect(x|0,y|0,1,3);g.fillRect((x|0)-1,(y|0)+3,1,2)});if(WX&&WX.kind==='storm'&&(t%7.3)<.14){g.fillStyle='rgba(235,238,255,.32)';g.fillRect(0,0,W,H)}return}
- if(M==='snow'||M==='winter'){g.fillStyle='rgba(244,243,240,.85)';fx.forEach(f=>{const y=(f.y+t*(6+f.v*10))%H,x=((f.x+Math.sin(t*.8+f.a)*4-ox)%W+W)%W,z=M==='snow'&&f.c>.7?2:1;g.fillRect(x|0,y|0,z,z)})}
+const weather=(t,ox)=>{const M=SEA;
+ if(M==='winter'){fx.forEach(f=>{const big=f.c>.72,y=(f.y+t*(big?13+f.v*8:6+f.v*7))%(H+3)-2,x=((f.x+t*(big?5:2.5)+Math.sin(t*.9+f.a)*(big?6:3)-ox*(big?1.25:.8))%W+W)%W|0;
+  if(big){g.fillStyle='rgba(250,250,252,.95)';g.fillRect(x,y|0,2,2);g.fillStyle='rgba(250,250,252,.45)';g.fillRect(x-1,(y|0)+0,1,2);g.fillRect(x+2,y|0,1,2);g.fillRect(x,(y|0)-1,2,1);g.fillRect(x,(y|0)+2,2,1)}
+  else{g.fillStyle='rgba(236,236,240,'+(.45+f.v*.4).toFixed(2)+')';g.fillRect(x,y|0,1,1)}})}
  else if(M==='spring')fx.forEach(f=>{const y=(f.y+t*(5+f.v*5))%H,x=((f.x+t*4+Math.sin(t*.9+f.a)*6-ox)%W+W)%W;g.fillStyle=PETAL[f.c<.5?0:1];g.fillRect(x|0,y|0,Math.sin(t*3+f.a)>0?2:1,1)})
  else if(M==='summer')fx.forEach(f=>{const x=((f.x+Math.sin(t*.3+f.a)*10-ox)%W+W)%W|0,y=(70+f.y*.45+Math.sin(t*.5+f.a*2)*6)|0,a=.5+.5*Math.sin(t*2+f.a*3);if(a<.15)return;g.fillStyle='rgba(221,232,107,'+a.toFixed(2)+')';g.fillRect(x,y,1,1);if(a>.7){g.fillStyle='rgba(221,232,107,'+(a*.35).toFixed(2)+')';g.fillRect(x-1,y,1,1);g.fillRect(x+1,y,1,1);g.fillRect(x,y-1,1,1);g.fillRect(x,y+1,1,1)}})
  else fx.forEach(f=>{const y=(f.y+t*(10+f.v*8))%H,x=((f.x+t*(8+f.c*6)+Math.sin(t*1.2+f.a)*5-ox)%(W+4)+W+4)%(W+4)-2,k=(t*4+f.a|0)%3;g.fillStyle=LEAF[(f.c*4)|0];g.fillRect(x|0,y|0,k===0?2:1,k===1?2:1)});
@@ -2104,20 +2101,19 @@ const wrap=(x,o,P,x0)=>((x-x0-o)%P+P)%P+x0;
 const spr=(p,x,y)=>{p.forEach((r,j)=>{for(let i=0;i<r.length;i++){const c=HEXC[r[i]];if(c){g.fillStyle=c;g.fillRect(x+i,y+j,1,1)}}})};
 const draw=t=>{
  let gr=g.createLinearGradient(0,0,0,140);gr.addColorStop(0,'#0c0c0e');gr.addColorStop(.55,'#17181c');gr.addColorStop(1,'#3a2f30');g.fillStyle=gr;g.fillRect(0,0,W,H);
- const K=WX?WX.kind:'clear',ov=K!=='clear'&&K!=='part',sk=K==='part'?.5:ov?0:1;
- if(sk)stars.forEach(s=>{const a=(.35+.65*Math.abs(Math.sin(t*.8+s.p)))*sk;g.fillStyle='rgba(244,243,240,'+a.toFixed(2)+')';g.fillRect(s.x,s.y,1,1);if(s.s&&a>.85){g.fillRect(s.x-1,s.y,3,1);g.fillRect(s.x,s.y-1,1,3)}});
- const mx=Math.round(W*(W<200?.72:.8)),my=W<200?46:30;if(!ov){g.fillStyle='#e8e6e1';for(let y=-8;y<=8;y++){const w=Math.round(Math.sqrt(64-y*y));g.fillRect(mx-w,my+y,w*2,1)}g.fillStyle='#c9c7c2';g.fillRect(mx-3,my-2,3,2);g.fillRect(mx+2,my+3,2,2);g.fillRect(mx-1,my+5,2,1)}
- if(ov){g.fillStyle=K==='fog'?'rgba(70,72,80,.55)':'rgba(38,40,47,.92)';for(let i=0;i<7;i++){const w=70+(i*37)%60,y=4+i*7,x=((t*(.6+i*.15)*3+i*97)%(W+w))-w;g.fillRect(Math.round(x),y,w,6);g.fillRect(Math.round(x)+10,y-3,w-24,3)}}
+ stars.forEach(s=>{const a=.35+.65*Math.abs(Math.sin(t*.8+s.p));g.fillStyle='rgba(244,243,240,'+a.toFixed(2)+')';g.fillRect(s.x,s.y,1,1);if(s.s&&a>.85){g.fillRect(s.x-1,s.y,3,1);g.fillRect(s.x,s.y-1,1,3)}});
+ const mx=Math.round(W*(W<200?.72:.8)),my=W<200?46:30;{g.fillStyle='#e8e6e1';for(let y=-8;y<=8;y++){const w=Math.round(Math.sqrt(64-y*y));g.fillRect(mx-w,my+y,w*2,1)}g.fillStyle='#c9c7c2';g.fillRect(mx-3,my-2,3,2);g.fillRect(mx+2,my+3,2,2);g.fillRect(mx-1,my+5,2,1)}
  g.fillStyle='rgba(44,45,51,.9)';[[18,.9,60],[44,.5,90],[70,.7,50]].forEach(([y,v,w],i)=>{const x=((t*v*3+i*137)%(W+w))-w;g.fillRect(Math.round(x),y,w,3);g.fillRect(Math.round(x)+8,y-2,w-20,2)});
  t=Math.max(0,t);if(pt<0)pt=t;const dt=Math.min(.1,Math.max(0,t-pt));pt=t;if(walking)wo+=dt*14;
  const o0=wo*.18,o1=wo*.45,twice=(x,P,w,f)=>{for(const xx of [x,x-P]){const r=Math.round(xx);if(r<=W&&r+w>=0)f(r)}};
- B.forEach(b=>{if(b.l!==0)return;twice(wrap(b.x,o0,P0,-4),P0,b.w,X=>{g.fillStyle='#25262c';g.fillRect(X,140-b.h,b.w,b.h);if(b.ant){g.fillRect(X+(b.w>>1),140-b.h-8,1,8);if(Math.sin(t*3)>0){g.fillStyle='#e5484d';g.fillRect(X+(b.w>>1),140-b.h-9,1,1)}}})});
- B.forEach(b=>{if(b.l!==1)return;twice(wrap(b.x,o1,P1,-6),P1,b.w,X=>{g.fillStyle='#3b2621';g.fillRect(X,140-b.h,b.w,b.h);if(b.saw){for(let x=X;x<X+b.w-1;x+=6)for(let k=1;k<6&&x+k<X+b.w;k++)g.fillRect(x+k,140-b.h-k,1,k)}if(b.ch){g.fillStyle='#2e1e1a';g.fillRect(X+b.w-6,140-b.h-14,3,14)}})});
+ B.forEach(b=>{if(b.l!==0)return;twice(wrap(b.x,o0,P0,-4),P0,b.w,X=>{g.fillStyle='#25262c';g.fillRect(X,140-b.h,b.w,b.h);if(SEA==='winter'){g.fillStyle='#8e8f99';g.fillRect(X,140-b.h,b.w,2)}g.fillStyle='#25262c';if(b.ant){g.fillRect(X+(b.w>>1),140-b.h-8,1,8);if(Math.sin(t*3)>0){g.fillStyle='#e5484d';g.fillRect(X+(b.w>>1),140-b.h-9,1,1)}}})});
+ B.forEach(b=>{if(b.l!==1)return;twice(wrap(b.x,o1,P1,-6),P1,b.w,X=>{g.fillStyle='#3b2621';g.fillRect(X,140-b.h,b.w,b.h);if(b.saw){for(let x=X;x<X+b.w-1;x+=6)for(let k=1;k<6&&x+k<X+b.w;k++)g.fillRect(x+k,140-b.h-k,1,k)}if(SEA==='winter'){g.fillStyle='#e4e4ea';if(b.saw){for(let x=X;x<X+b.w-1;x+=6)for(let k=1;k<6&&x+k<X+b.w;k++)g.fillRect(x+k,140-b.h-k,1,1)}else g.fillRect(X,140-b.h,b.w,2);g.fillStyle='#3b2621'}if(b.ch){g.fillStyle='#2e1e1a';g.fillRect(X+b.w-6,140-b.h-14,3,14)}})});
  wins.forEach((w,i)=>{const on=w.on!==(Math.sin(t*.25+i*1.7)>.985);g.fillStyle=on?'rgba(221,232,107,.75)':'#2a1c18';twice(wrap(w.x,o1,P1,-6),P1,2,X=>g.fillRect(X,w.y,2,2))});
  g.fillStyle='#1d1d20';g.fillRect(0,140,W,12);if(SEA==='winter'){g.fillStyle='#d9d7d2';g.fillRect(0,140,W,1)}
  g.fillStyle='#26262a';for(let x=-(wo%24);x<W;x+=24)g.fillRect(Math.round(x),142,1,10);
- g.fillStyle='#45444a';g.fillRect(0,152,W,H-152);g.fillStyle='#6b6a65';g.fillRect(0,152,W,1);g.fillStyle='#3a3a3f';for(let x=-(wo%14);x<W;x+=14)g.fillRect(Math.round(x),153,1,H-153);
- if(WX&&WX.kind==='fog'){g.fillStyle='rgba(150,152,162,.2)';g.fillRect(0,40,W,112)}
+ if(SEA==='winter'){g.fillStyle='#e7e7ec';g.fillRect(0,139,W,2);g.fillStyle='#c9cad3';g.fillRect(0,152,W,H-152);g.fillStyle='#f4f4f7';g.fillRect(0,152,W,2);g.fillStyle='#b9bac4';for(let x=-(wo%14);x<W;x+=14)g.fillRect(Math.round(x),156,1,H-156);
+  const fx0=Math.round(W*.16)+4;g.fillStyle='#9fa0ab';for(let i=0;i*5<Math.min(wo,W);i++){const x=Math.round(fx0-(wo%5)-i*5);if(x<-2)break;g.fillRect(x,i%2?157:159,2,1);g.fillRect(x+15,i%2?159:157,2,1)}}
+ else{g.fillStyle='#45444a';g.fillRect(0,152,W,H-152);g.fillStyle='#6b6a65';g.fillRect(0,152,W,1);g.fillStyle='#3a3a3f';for(let x=-(wo%14);x<W;x+=14)g.fillRect(Math.round(x),153,1,H-153)}
  const bx=Math.round(W*.16);
  if(walking){const f=(Math.floor(t*6)%4+4)%4,up=f%2?0:1;spr(KW[f],bx,136-up);spr(EW[(f+2)%4],bx+15,136-up)}
  else{const bob=Math.sin(t*4)>0?0:1;spr(KT,bx,136+bob);spr(SPRITE.E,bx+15,136+(1-bob))}
@@ -2135,11 +2131,11 @@ kick();
 /* prologue -> title -> menu */
 const pro=$('prologue'),lines=[...pro.querySelectorAll('p')],logo=$('tlogo'),skip=$('tskip');
 let phase='pro',timers=[],proT0=0;
-const toTitle=()=>{if(phase!=='pro')return;phase='title';walking=false;timers.forEach(clearTimeout);hero.classList.add('titled');skip.hidden=true;try{sessionStorage.setItem('kk-pro','1')}catch(e){}};
+const toTitle=()=>{if(phase!=='pro')return;phase='title';walking=SEA==='winter'&&!RMq();timers.forEach(clearTimeout);hero.classList.add('titled');skip.hidden=true;try{sessionStorage.setItem('kk-pro','1')}catch(e){}};
 let seen='';try{seen=sessionStorage.getItem('kk-pro')||''}catch(e){}
 const startPro=()=>{proT0=performance.now();phase='pro';timers.forEach(clearTimeout);timers=[];hero.classList.remove('titled','instant');skip.hidden=false;lines.forEach(p=>p.classList.remove('on'));walking=!RMq();kick();
  lines.forEach((p,i)=>timers.push(setTimeout(()=>p.classList.add('on'),500+i*1900)));timers.push(setTimeout(toTitle,500+lines.length*1900+1600))};
-if(seen||location.hash||RMq()){hero.classList.add('titled','instant');phase='title';skip.hidden=true}
+if(seen||location.hash||RMq()){hero.classList.add('titled','instant');phase='title';skip.hidden=true;walking=SEA==='winter'&&!RMq();if(walking)kick()}
 else startPro();
 skip.addEventListener('click',toTitle);
 window.kkSetPrologue=txt=>{const L=String(txt||'').split('\n').map(x=>x.trim()).filter(Boolean).slice(0,6);if(!L.length)return;
