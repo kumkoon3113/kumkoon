@@ -992,10 +992,13 @@ button.tcell:hover{background:#2e2f33}
 .tnotes{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 12px;align-items:baseline;font-size:14px;line-height:1.5}
 .tnotes b{font:400 10px/1.5 var(--pix);color:var(--brick);white-space:nowrap}
 .tnotes b.tw,.tnotes b.ti{color:var(--mut)}
-.tnotes b.hpl{color:#d0453a}
 .hpv{display:inline-flex;align-items:center;gap:8px;vertical-align:middle}
-.hpv i{font:400 11px/1 var(--pix);font-style:normal;color:var(--mut)}
-.tcard .hpv .hts svg{width:14px;height:14px}
+.hpv>i{font:400 11px/1 var(--pix);font-style:normal;color:var(--mut)}
+/* condition as an RPG HP gauge: 5 cells in a dark frame, green / yellow / red */
+.hpg{display:inline-flex;gap:2px;padding:2px;background:#26272b;border-radius:3px}
+.hpg b{width:16px;height:8px;background:#45464b}
+.hpg.hi b.f{background:#6cc24a}.hpg.mid b.f{background:#e3c13b}.hpg.lo b.f{background:#e5484d}
+.dl .hpg b{width:20px;height:10px}
 .tcard .tnotes{background:var(--bg);border-radius:6px;padding:10px 12px}
 /* season summary, under the diary */
 .tk2{font:400 10px/1 var(--pix);padding:4px 6px;border-radius:3px;background:var(--ink);color:var(--bg)}
@@ -1448,10 +1451,11 @@ const scoreboard=T=>{const S=sets(T.score);if(!S.length)return T.score?'<p class
  const us=['KUMKOON',T.partner].filter(Boolean).join(' / '),them=T.opponent||'상대';
  const row=(nm,me,w)=>'<div class="sbr"><span class="sw" aria-hidden="true">'+(w?'▶':'')+'</span><span class="nm">'+esc(nm)+'</span>'+S.map(s=>{const a=me?s[0]:s[1],b=me?s[1]:s[0];return '<span class="st2'+(a>b?' w':'')+'">'+a+(s[2]&&a<b?'<sup>'+esc(s[2])+'</sup>':'')+'</span>'}).join('')+'</div>';
  return '<div class="sb" style="--n:'+S.length+'" role="img" aria-label="'+esc(us+' 대 '+them+', '+T.score)+'">'+row(us,1,T.result==='win')+row(them,0,T.result==='loss')+'</div>'};
+const hpbar=n=>'<span class="hpg '+(n>=4?'hi':n===3?'mid':'lo')+'" role="img" aria-label="컨디션 '+n+'/5">'+[1,2,3,4,5].map(i=>'<b'+(i<=n?' class="f"':'')+'></b>').join('')+'</span>';
 const tnotes=t=>{const k=t.kind||'match',R=[],nm=isMatch(t)&&sets(t.score).length,n=Math.max(0,Math.min(5,+t.hp||0));
  if(t.partner&&!nm)R.push(['ti',k==='lesson'?'Coach':k==='practice'?'With':'Partner',esc(t.partner)]);
  if(t.opponent&&!nm)R.push(['ti','Vs',esc(t.opponent)]);
- if(n)R.push(['ti hpl','My HP','<span class="hpv" title="그날 내 컨디션 '+n+'/5">'+hearts(n)+'<i>'+n+'/5</i></span>']);
+ if(n)R.push(['ti','My HP','<span class="hpv" title="그날 내 컨디션 '+n+'/5">'+hpbar(n)+'<i>'+n+'/5</i></span>']);
  if(t.good)R.push(['','▲ Skill Up',esc(t.good)]);if(t.fix)R.push(['tw','▼ Weak Point',esc(t.fix)]);
  return R.length?'<div class="tnotes">'+R.map(r=>'<b'+(r[0]?' class="'+r[0]+'"':'')+'>'+r[1]+'</b><span>'+r[2]+'</span>').join('')+'</div>':''};
 const tmetaH=t=>{const k=t.kind||'match';return '<span class="tk2 '+k+'">'+tkd(k)[0]+'</span>'+(TR[t.result]?'<span class="tres r-'+t.result+'">'+TR[t.result]+'</span>':'')};
