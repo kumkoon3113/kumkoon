@@ -1172,7 +1172,7 @@ button.tcell:hover{background:#2e2f33}
 </style>
 <style>
 
-.pk{fill:var(--ink)}.py{fill:#dde86b}.pb{fill:var(--brick)}.pr{fill:#e5484d}.pg{fill:var(--mut)}.ps{fill:#f1c9a5}.ph{fill:#2b2320}.pm{fill:#c0605a}.pw{fill:#f4f3f0}.po{fill:#6b6a65}.pc0{fill:#26272b}.pe{fill:#26272b}.pq{fill:#f2a0a0}.pn{fill:#5a3a2e}.pv{fill:#ec7c96}.pz{fill:#cfdbe6}
+.pk{fill:var(--ink)}.py{fill:#dde86b}.pb{fill:var(--brick)}.pr{fill:#e5484d}.pg{fill:var(--mut)}.ps{fill:#f1c9a5}.ph{fill:#2b2320}.pm{fill:#c0605a}.pw{fill:#f4f3f0}.po{fill:#6b6a65}.pc0{fill:#26272b}.pe{fill:#26272b}.pq{fill:#f2a0a0}.pn{fill:#5a3a2e}.pv{fill:#ec7c96}.pz{fill:#cfdbe6}.pu{fill:#2f3b55}
 </style>
 <style>
 .about{background:var(--field)}
@@ -1499,11 +1499,11 @@ cam:['.ww.....','wwwwwwww','wwwkkwww','wwkyykww','wwkyykww','wwwkkwww','wwwwwwww
  phones:['..kkkk..','.k....k.','k......k','k......k','kkk..kkk','kyk..kyk','kyk..kyk','kkk..kkk'],
  star:['...yy...','...yy...','yyyyyyyy','.yyyyyy.','..yyyy..','.yyyyyy.','.yy..yy.','yy....yy'],
  coin:['..yyyy..','.yyyyyy.','yyyycyyy','yyyycyyy','yyyycyyy','yyyycyyy','.yyyyyy.','..yyyy..'],
- P1:['.....hhhhhh.h...','...hhhhhhhhhh...','..hhhhhhhhhhhh..','..hhhhhhhhhhhh..','..hhsssssshhhh..','..hssssssssssh..','..seeeeeeeeees..','.ssewlleewlless.','.ssellleellless.','..seeeeeeeeees..','...ssssssssss...','...ssssssmmss...','....ssssssss....','......ssss......','...oooooooooo...','..oooooooooooo..'],
+ P1:['.....hhhhhh.h...','...yyyyyyyyyy...','..yhhhhhhhhhhy..','..yhhhhhhhhhhy..','..yhsssssshhhy..','.eessssssssssee.','eyyeeeeeeeeeeyye','eyyewuueewuueyye','eyyeuuueeuuueyye','.eeeeeeeeeeeeee.','...ssssssssss...','...ssssssmmss...','....ssssssss....','......ssss......','...oooooooooo...','..oooooooooooo..'],
  P2:['.........vv.vv','....nnnnnvvrvv','..nnnnnnnvvnvv','.nnnnnnnnnnnn.','nnnnnnnnnnnnnn','nnnnnnnnnnnnnn','nnnssnnnnssnnn','nnssssssssssnn','nnssessssessnn','nnssessssessnn','nnqqssssssqqnn','nnssssmmssssnn','nnnssssssssnnn','nn.vvvvvvvv.nn','n..vvvvvvvv..n'],
  NOBODY:['..gggggg..','.gggggggg.','.gggggggg.','.gggggggg.','.gggggggg.','.gggggggg.','..gggggg..','...gggg...','..gggggg..','.gggggggg.']
 };
-const CL={k:'pk',y:'py',b:'pb',r:'pr',g:'pg',q:'pq',n:'pn',v:'pv',l:'pz',s:'ps',h:'ph',m:'pm',w:'pw',o:'po',c:'pc0',e:'pe'};
+const CL={u:'pu',k:'pk',y:'py',b:'pb',r:'pr',g:'pg',q:'pq',n:'pn',v:'pv',l:'pz',s:'ps',h:'ph',m:'pm',w:'pw',o:'po',c:'pc0',e:'pe'};
 const px=(name,label)=>{const p=PX[name]||PX.pen;return '<svg viewBox="0 0 '+p[0].length+' '+p.length+'" shape-rendering="crispEdges"'+(label?' role="img" aria-label="'+esc(label)+'"':' aria-hidden="true"')+'>'+p.map((r,y)=>[...r].map((ch,x)=>CL[ch]?'<rect class="'+CL[ch]+'" x="'+x+'" y="'+y+'" width="1" height="1"/>':'').join('')).join('')+'</svg>'};
 const fmt=d=>d?String(d).slice(0,10).replace(/-/g,'.'):'';
 const play='<span class="pi"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>';
@@ -1945,14 +1945,14 @@ document.addEventListener('click',e=>{
 
 $('lav').innerHTML=px('P1','');$('pdisc').innerHTML=px('disc','');
 $('sil').innerHTML=px('NOBODY','')+px('NOBODY','')+px('NOBODY','')+px('NOBODY','');
-{const HEX={s:'#f1c9a5',h:'#2b2320',e:'#26272b',w:'#f4f3f0',m:'#c0605a',l:'#cfdbe6',o:'#6b6a65'},pat=PX.P1;
+{const HEX={s:'#f1c9a5',h:'#2b2320',e:'#26272b',w:'#f4f3f0',m:'#c0605a',l:'#cfdbe6',o:'#6b6a65',y:'#dde86b',u:'#2f3b55'},pat=PX.P1;
  const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 18 18" shape-rendering="crispEdges">'+pat.map((r,y)=>[...r].map((ch,x)=>HEX[ch]?'<rect x="'+x+'" y="'+y+'" width="1" height="1" fill="'+HEX[ch]+'"/>':'').join('')).join('')+'</svg>';
  const ln=document.createElement('link');ln.rel='icon';ln.href='data:image/svg+xml,'+encodeURIComponent(svg);document.head.appendChild(ln)}
 
 /* Map: OpenStreetMap tiles drawn by Leaflet, SD party sprites that warp between places */
-const HEXC={k:'#26272b',y:'#dde86b',b:'#a8533c',r:'#e5484d',g:'#62615c',s:'#f1c9a5',h:'#2b2320',m:'#c0605a',w:'#f4f3f0',o:'#6b6a65',e:'#26272b',q:'#f2a0a0',n:'#5a3a2e',v:'#ec7c96',l:'#cfdbe6'};
+const HEXC={u:'#2f3b55',k:'#26272b',y:'#dde86b',b:'#a8533c',r:'#e5484d',g:'#62615c',s:'#f1c9a5',h:'#2b2320',m:'#c0605a',w:'#f4f3f0',o:'#6b6a65',e:'#26272b',q:'#f2a0a0',n:'#5a3a2e',v:'#ec7c96',l:'#cfdbe6'};
 const pxc=(p,cc,cls)=>'<svg'+(cls?' class="'+cls+'"':'')+' viewBox="0 0 '+p[0].length+' '+p.length+'" shape-rendering="crispEdges" aria-hidden="true">'+p.map((r,y)=>[...r].map((ch,x)=>{const f=ch==='c'?cc:HEXC[ch];return f?'<rect x="'+x+'" y="'+y+'" width="1" height="1" fill="'+f+'"/>':''}).join('')).join('')+'</svg>';
-const SPR={K:['....hhhh....','..hhhhhhhh..','.hhhhhhhhhh.','.hhsssssshh.','.seeeeeeees.','.sewleewles.','.seeesseees.','..sssmmsss..','...ssssss...','..bbbbbbbb..','.bbbbkkbbbb.','.sbbbkkbbbs.','..bbbbbbbb..','..kkk..kkk..','..kkk..kkk..','..hhh..hhh..'],
+const SPR={K:['....hhhh....','..yyyyyyyy..','.yhhhhhhhhy.','.yhsssssshy.','eyeeeeeeeeye','eyewueewueye','eyeeesseeeye','..sssmmsss..','...ssssss...','..bbbbbbbb..','.bbbbkkbbbb.','.sbbbkkbbbs.','..bbbbbbbb..','..kkk..kkk..','..kkk..kkk..','..hhh..hhh..'],
  E:['.......v.v..','...nnnnvrv..','..nnnnnnnn..','.nnnnnnnnnn.','.nnssssssnn.','.nssessessn.','.nqssssssqn.','.nsssmmsssn.','.nnssssssnn.','nn.yyyyyy.nn','n.syyyyyys.n','..yyyyyyyy..','.yyyyyyyyyy.','...ss..ss...','...ss..ss...','..vvv..vvv..']};
 const PIN=['..kkkkkk..','.kcccccck.','kccwwwwcck','kcwwwwwwck','kcwwwwwwck','kccwwwwcck','.kcccccck.','..kcccck..','...kcck...','....kk....'];
 const CUR=['w....','ww...','www..','wwww.','www..','ww...','w....'],CURK=CUR.map(r=>r.replace(/w/g,'k'));
@@ -2382,7 +2382,7 @@ hud.addEventListener('focusin',()=>hud.classList.remove('up'));
 /* Rally: a tiny co-op tennis game. kumkoon (left) times the swing, ENEE (right) always returns. */
 {
 const cv=$('rcv'),g=cv.getContext('2d'),el=$('rgame'),W=240,H=128,X1=28,X2=213,C=64,TOP=38,BOT=90;
-const HX={k:'#26272b',y:'#dde86b',b:'#a8533c',r:'#e5484d',g:'#62615c',s:'#f1c9a5',h:'#2b2320',m:'#c0605a',w:'#f4f3f0',o:'#6b6a65',c:'#26272b',e:'#26272b',q:'#f2a0a0',n:'#5a3a2e',v:'#ec7c96',l:'#cfdbe6'};
+const HX={u:'#2f3b55',k:'#26272b',y:'#dde86b',b:'#a8533c',r:'#e5484d',g:'#62615c',s:'#f1c9a5',h:'#2b2320',m:'#c0605a',w:'#f4f3f0',o:'#6b6a65',c:'#26272b',e:'#26272b',q:'#f2a0a0',n:'#5a3a2e',v:'#ec7c96',l:'#cfdbe6'};
 const mk=p=>{const c=document.createElement('canvas');c.width=p[0].length;c.height=p.length;const x=c.getContext('2d');p.forEach((r,j)=>[...r].forEach((ch,i)=>{if(HX[ch]){x.fillStyle=HX[ch];x.fillRect(i,j,1,1)}}));return c};
 const rot=(p,cw)=>{const h=p.length,w=p[0].length,o=[];for(let i=0;i<w;i++){let s='';for(let j=0;j<h;j++)s+=cw?p[h-1-j][i]:p[j][w-1-i];o.push(s)}return o};
 const RK=['.kkk.','klllk','klllk','klllk','.kkk.','..b..','..b..','..b..'],RE=RK.map(r=>r.replace(/k/g,'v').replace(/b/g,'n'));
