@@ -1059,8 +1059,7 @@ button.tcell:hover{background:#2e2f33}
 .hofl li.g3 .hr,.hofl li.g3 .hn,.hofl li.g3 .hs{color:#d39364}
 .hofl li.empty,.hofl li.empty .hs{color:#45464b}
 .hofl li.me{background:var(--ball)!important}.hofl li.me span{color:#26272b!important}
-.hofm{display:none;width:100%;min-height:40px;margin-top:6px;border:0;border-radius:4px;background:rgba(255,255,255,.05);color:#d2d0ca;font-size:13px;cursor:pointer}
-@media(max-width:1000px){.hof:not(.all) .hofl li:nth-child(n+6):not(.me){display:none}.hofm{display:block}}
+@media(max-width:1000px){.hofl li:nth-child(n+6):not(.me){display:none}}
 .hofn{margin:10px 4px 0;font-size:13px;line-height:1.55;color:#c4c2bc}
 .hofn b{color:var(--ball);font-weight:700}
 /* name entry after a ranked game, like an old arcade */
@@ -1142,7 +1141,6 @@ button.tcell:hover{background:#2e2f33}
           <section class="hof" aria-labelledby="hofh">
             <div class="hofh"><h4 id="hofh">Hall of Fame</h4><span id="hofsrc"></span></div>
             <ol class="hofl" id="hofl"></ol>
-            <button class="hofm" id="hofm" type="button" aria-expanded="false" aria-controls="hofl">6~10위 보기</button>
             <p class="hofn" id="hofn"></p>
           </section>
         </div>
@@ -2534,7 +2532,7 @@ $('rent').addEventListener('keydown',e=>{const k=e.key;
  else if(k==='ArrowUp'){entStep(ENT.cur,1)}else if(k==='ArrowDown'){entStep(ENT.cur,-1)}
  else if(k==='Enter'&&!e.target.closest('button')){entSubmit()}else if(k==='Escape'){entSkip()}else return;
  e.preventDefault();e.stopPropagation()});
-$('hofm').addEventListener('click',()=>{const h=$('hofm').closest('.hof'),on=!h.classList.contains('all');h.classList.toggle('all',on);$('hofm').setAttribute('aria-expanded',String(on));$('hofm').textContent=on?'접기':'6~10위 보기'});
+
 $('reok').addEventListener('click',entSubmit);$('resk').addEventListener('click',entSkip);
 /* KUMKOON OPEN title screen: a night stadium over a clay court, camera flashes in the crowd */
 {const tc=$('rtc'),box=$('rts'),tb=document.createElement('canvas'),TH=112;let TW=0,tvis=false,tint=0;
