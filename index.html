@@ -510,9 +510,16 @@ body.inroom #bgm.room.on{visibility:visible;position:static;height:auto;overflow
 .asb{position:relative;display:flex;align-items:center;background:#26272b;border-radius:999px;box-shadow:inset 0 0 0 1px #45464b}
 .asb:focus-within{box-shadow:inset 0 0 0 2px var(--ball)}
 .asi{position:absolute;left:16px;top:50%;width:18px;height:18px;margin-top:-9px;pointer-events:none}.asi svg{width:18px;height:18px;display:block}
-#aq{flex:1;min-width:0;height:48px;padding:0 16px 0 44px;border:0;background:none;color:#f2f1ee;font:16px/1.2 'IBM Plex Sans KR',system-ui,sans-serif;outline:none;-webkit-appearance:none;appearance:none}
-#aq::placeholder{color:#8f8d87}
-#aq::-webkit-search-cancel-button{display:none}
+.asb input{flex:1;min-width:0;height:48px;padding:0 16px 0 44px;border:0;background:none;color:#f2f1ee;font:16px/1.2 'IBM Plex Sans KR',system-ui,sans-serif;outline:none;-webkit-appearance:none;appearance:none}
+.asb input::placeholder{color:#8f8d87}
+.asb input::-webkit-search-cancel-button{display:none}
+/* the same search box in every room */
+.qbar{display:grid;gap:8px;margin:0 0 16px}
+.qbar .asn{margin:0 4px}
+#qsaves>.asn,#qitem>.asn,#qarena>.asn{color:var(--mut)}#qsaves>.asn b,#qitem>.asn b,#qarena>.asn b{color:var(--ink)}
+#qmap>.asn,#qbgm>.asn{color:#a9a7a1}#qmap>.asn b,#qbgm>.asn b{color:var(--ball)}
+.rwin .qbar{margin:4px 0 12px}
+.slots mark,.inv mark,.songs mark,.plist mark,#tlist mark{background:var(--ball);color:#26272b;border-radius:2px;padding:0 1px}
 .aqx{flex:none;height:36px;margin-right:6px;padding:0 14px;border:0;border-radius:999px;background:#3a3b40;color:#f2f1ee;font-size:13px;cursor:pointer}
 .amo{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.amo::-webkit-scrollbar{display:none}
 .amo button{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border:0;border-radius:999px;background:none;color:#d2d0ca;box-shadow:inset 0 0 0 1px #45464b;font:400 11px/1 var(--pix);cursor:pointer}
@@ -680,6 +687,7 @@ button.tcell:hover{background:#2e2f33}
       <h2>Save Point</h2>
       <p class="sub">슬롯을 누르면 그날의 세이브를 불러와요.</p>
     </div>
+    <div class="qbar" id="qsaves"><div class="asb"><span class="asi qi" aria-hidden="true"></span><input type="search" enterkeyhint="search" autocomplete="off" placeholder="세이브 검색: 가게 이름, 음식, 동네, 날짜 (예: 피자, 성수, 12월)" aria-label="세이브 검색"><button class="aqx" type="button" hidden>지우기</button></div><p class="asn" aria-live="polite" hidden></p></div>
     <div class="rw slw">
       <div class="slhd"><b>Load game</b><span id="slcount"></span></div>
       <ol class="slots" id="slots"></ol>
@@ -693,6 +701,7 @@ button.tcell:hover{background:#2e2f33}
       <h2>Item</h2>
       <p class="sub">살면서 손에 넣은 아이템들. 만족도가 곧 아이템 등급이에요.</p>
     </div>
+    <div class="qbar" id="qitem"><div class="asb"><span class="asi qi" aria-hidden="true"></span><input type="search" enterkeyhint="search" autocomplete="off" placeholder="아이템 검색: 이름, 한줄평, 종류 (예: 라켓, 이어폰)" aria-label="아이템 검색"><button class="aqx" type="button" hidden>지우기</button></div><p class="asn" aria-live="polite" hidden></p></div>
     <div class="ibar"><div class="tfil" id="ifil" role="group" aria-label="아이템 종류" hidden></div><span class="icnt" id="icnt"></span></div>
     <ul class="inv" id="inv"></ul>
     <p class="empty" id="iempty" hidden>첫 아이템을 기다리는 중이에요.</p>
@@ -707,7 +716,7 @@ button.tcell:hover{background:#2e2f33}
       <p class="sub">다녀온 맛집, 카페, 테니스장, 여행지. 장소를 고르면 KUMKOON이 그곳으로 워프해요. 도착해서 보기를 누르면 기록이 열려요.</p>
     </div>
     <div class="mg">
-      <div class="rwin"><h3>Places</h3><ul class="plist" id="plist"></ul><p class="empty" id="pempty" hidden style="color:#a9a7a1;padding:8px 10px">첫 장소를 찾아 떠날 준비 중이에요.</p></div>
+      <div class="rwin"><h3>Places</h3><div class="qbar" id="qmap"><div class="asb"><span class="asi qi" aria-hidden="true"></span><input type="search" enterkeyhint="search" autocomplete="off" placeholder="장소 검색: 가게 이름, 동네, 종류 (예: 피자, 성수)" aria-label="장소 검색"><button class="aqx" type="button" hidden>지우기</button></div><p class="asn" aria-live="polite" hidden></p></div><ul class="plist" id="plist"></ul><p class="empty" id="pempty" hidden style="color:#a9a7a1;padding:8px 10px">첫 장소를 찾아 떠날 준비 중이에요.</p></div>
       <div class="mapw"><div id="lmap" role="region" aria-label="다녀온 장소 지도"></div></div>
     </div>
   </div>
@@ -912,6 +921,7 @@ button.tcell:hover{background:#2e2f33}
       </div>
         </div>
         <div class="sndr">
+          <div class="qbar" id="qbgm"><div class="asb"><span class="asi qi" aria-hidden="true"></span><input type="search" enterkeyhint="search" autocomplete="off" placeholder="곡 검색: 제목, 아티스트, 메모" aria-label="곡 검색"><button class="aqx" type="button" hidden>지우기</button></div><p class="asn" aria-live="polite" hidden></p></div>
           <div class="jlist" id="songs"></div>
           <nav class="spg" id="spg" aria-label="트랙 페이지" hidden></nav>
         </div>
@@ -1108,6 +1118,7 @@ button.tcell:hover{background:#2e2f33}
     <div class="arena">
       <div class="amain" id="tennis">
         <div class="ahd"><h3>테니스 일지</h3><span id="atl"></span></div>
+        <div class="qbar" id="qarena"><div class="asb"><span class="asi qi" aria-hidden="true"></span><input type="search" enterkeyhint="search" autocomplete="off" placeholder="일지 검색: 상대, 장소, 메모, 날짜 (예: 레슨, 12월)" aria-label="테니스 일지 검색"><button class="aqx" type="button" hidden>지우기</button></div><p class="asn" aria-live="polite" hidden></p></div>
         <div class="tfil" id="tfil" role="group" aria-label="테니스 일지 종류" hidden></div>
         <div id="tlist"></div>
         <p class="empty" id="tempty" hidden>첫 테니스 일지를 준비하고 있어요.</p>
@@ -1556,10 +1567,10 @@ const code=i=>String.fromCharCode(65+Math.floor(i/9)%26)+(i%9+1);
 const appLinks=s=>{const q=[s.title,s.artist].filter(Boolean).join(' ');const L=[...APPS].sort((a,b)=>(b[0]===myApp)-(a[0]===myApp));return '<p>쓰는 앱을 고르면 그 앱에서 이 곡을 찾아줘요.</p>'+L.map(a=>'<a href="'+esc(a[2](q))+'" target="_blank" rel="noopener" data-app="'+a[0]+'"'+(a[0]===myApp?' class="mine"':'')+'>'+esc(a[1])+'</a>').join('')};
 let spage=0;const SPER=5;
 const renderSongs=()=>{
- const P=D.playlist||[],pages=Math.max(1,Math.ceil(P.length/SPER));spage=Math.max(0,Math.min(spage,pages-1));
- const PG=P.map((s,i)=>[s,i]).slice(spage*SPER,spage*SPER+SPER);
- $('songs').innerHTML='<ol class="songs">'+PG.map(([s,i])=>'<li class="js" data-i="'+i+'"><button class="jsb" type="button" data-song="pl" data-i="'+i+'" aria-label="'+esc(code(i)+', '+[s.title,s.artist].filter(Boolean).join(', ')+' 재생')+'"><span class="jcur" aria-hidden="true">'+pxc(CUR,'','')+'</span><span class="jc" aria-hidden="true">'+code(i)+'</span><span class="jt"><b>'+esc(s.title)+'</b>'+(s.artist?'<span class="ja">'+esc(s.artist)+'</span>':'')+(s.note?'<span class="jn">'+px('P1','')+'<span>'+esc(s.note)+'</span></span>':'')+(s.added?'<span class="jd">'+esc(fmt(s.added))+'</span>':'')+'</span><span class="jp" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg><span class="jeq"><i></i><i></i><i></i></span></span></button></li>').join('')+'</ol>';
- $('spg').hidden=pages<2;$('spg').innerHTML=pages<2?'':'<button type="button" data-sp="-1" aria-label="이전 트랙"'+(spage?'':' disabled')+'>'+CHL+'</button><span>Track '+String(spage*SPER+1).padStart(2,'0')+'–'+String(Math.min(P.length,spage*SPER+SPER)).padStart(2,'0')+' / '+String(P.length).padStart(2,'0')+'</span><button type="button" data-sp="1" aria-label="다음 트랙"'+(spage<pages-1?'':' disabled')+'>'+CHR+'</button>';
+ const P=D.playlist||[],T=qT('bgm'),F=P.map((s,i)=>[s,i]).filter(([s,i])=>qOk(T,[s.title,s.artist,s.note,code(i)],s.added)),pages=Math.max(1,Math.ceil(F.length/SPER));spage=Math.max(0,Math.min(spage,pages-1));
+ const PG=F.slice(spage*SPER,spage*SPER+SPER);qNote('bgm',F.length,'곡이');
+ $('songs').innerHTML='<ol class="songs">'+PG.map(([s,i])=>'<li class="js" data-i="'+i+'"><button class="jsb" type="button" data-song="pl" data-i="'+i+'" aria-label="'+esc(code(i)+', '+[s.title,s.artist].filter(Boolean).join(', ')+' 재생')+'"><span class="jcur" aria-hidden="true">'+pxc(CUR,'','')+'</span><span class="jc" aria-hidden="true">'+code(i)+'</span><span class="jt"><b>'+qH('bgm',s.title)+'</b>'+(s.artist?'<span class="ja">'+qH('bgm',s.artist)+'</span>':'')+(s.note?'<span class="jn">'+px('P1','')+'<span>'+esc(s.note)+'</span></span>':'')+(s.added?'<span class="jd">'+esc(fmt(s.added))+'</span>':'')+'</span><span class="jp" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg><span class="jeq"><i></i><i></i><i></i></span></span></button></li>').join('')+'</ol>';
+ $('spg').hidden=pages<2;$('spg').innerHTML=pages<2?'':'<button type="button" data-sp="-1" aria-label="이전 트랙"'+(spage?'':' disabled')+'>'+CHL+'</button><span>Track '+String(spage*SPER+1).padStart(2,'0')+'–'+String(Math.min(F.length,spage*SPER+SPER)).padStart(2,'0')+' / '+String(F.length).padStart(2,'0')+'</span><button type="button" data-sp="1" aria-label="다음 트랙"'+(spage<pages-1?'':' disabled')+'>'+CHR+'</button>';
  $('songs').closest('.jcard').hidden=!P.length;$('jcount').textContent=P.length?String(P.length).padStart(2,'0')+' tracks':'';$('sempty').hidden=!!P.length;
  if(!cur)cue();
  markOn();
@@ -1609,14 +1620,16 @@ const slotPer=()=>{const wide=innerWidth>=760,L=$('slots'),t=L&&L.getBoundingCli
 const slKind=x=>(x.t==='place'?[pkd(x.o.kind)[0],x.o.area]:[tl(tof(x.o)),x.o.area]).filter(Boolean).join(', ');
 const slot=x=>{const o=x.o,ph=sPhotos(x)[0];
  return '<li class="slot"><a class="slb" href="'+sHref(x)+'"><span class="slcur" aria-hidden="true">'+pxc(CUR,'','')+'</span><span class="slth">'+(ph?'<img src="'+esc(ph)+'" alt="" loading="lazy" decoding="async">':scene(scat(x),o.id))+'</span>'
-  +'<span class="sltx"><span class="slno">SAVE '+sno(x.n)+(x.d?'<time datetime="'+x.d+'">'+fmt(x.d)+'</time>':'')+'</span><b class="slt">'+esc(o.title||'')+'</b><span class="slm">'+party(o.with_enee)+sPin(x)+'<span>'+esc(slKind(x))+'</span></span></span></a></li>'};
-const renderSlots=keep=>{const S=saveItems(),first=slpage*(slper||1);slper=slotPer();if(keep)slpage=Math.floor(first/slper);
+  +'<span class="sltx"><span class="slno">SAVE '+sno(x.n)+(x.d?'<time datetime="'+x.d+'">'+fmt(x.d)+'</time>':'')+'</span><b class="slt">'+qH('saves',o.title||'')+'</b><span class="slm">'+party(o.with_enee)+sPin(x)+'<span>'+qH('saves',slKind(x))+'</span></span></span></a></li>'};
+const slList=()=>{const T=qT('saves'),S=saveItems();return T.length?S.filter(x=>{const o=x.o;return qOk(T,x.t==='place'?[o.title,pkd(o.kind)[0],o.area,o.summary,o.body]:[o.title,tl(tof(o)),o.area,o.body],x.d)}):S};
+const renderSlots=keep=>{const S=slList(),first=slpage*(slper||1);slper=slotPer();if(keep)slpage=Math.floor(first/slper);
  const pages=Math.max(1,Math.ceil(S.length/slper));slpage=Math.min(Math.max(0,slpage),pages-1);const P=S.slice(slpage*slper,slpage*slper+slper);
  $('slots').innerHTML=P.map(slot).join('')+Array(slper-P.length).fill('<li class="slot nodata" aria-hidden="true"><span class="slb">No data</span></li>').join('');
  const a=slpage*slper+1,z=Math.min(S.length,a+slper-1);
  $('slcount').textContent=S.length?(pages>1?a+'-'+z+' / ':'')+S.length+' saves':'';$('slpn').textContent='Page '+(slpage+1)+' / '+pages;$('slpg').hidden=pages<2;$('slprev').disabled=!slpage;$('slnext').disabled=slpage>=pages-1;
+ qNote('saves',S.length,'세이브가');
  $('sldots').innerHTML=pages<=10?Array.from({length:pages},(_,i)=>'<button type="button" data-slpg="'+i+'" aria-label="'+(i+1)+'페이지"'+(i===slpage?' aria-current="page"':'')+'><i></i></button>').join(''):''};
-const slGo=(d,to)=>{const S=saveItems(),n=to!=null?to:slpage+d;if(n===slpage||n<0||n*slper>=S.length)return;const dir=n>slpage?1:-1;slpage=n;renderSlots();
+const slGo=(d,to)=>{const S=slList(),n=to!=null?to:slpage+d;if(n===slpage||n<0||n*slper>=S.length)return;const dir=n>slpage?1:-1;slpage=n;renderSlots();
  const L=$('slots'),w=document.querySelector('.slw').getBoundingClientRect();if(w.top<64)scrollTo({top:scrollY+w.top-72,behavior:'smooth'});
  if(L.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches)L.animate([{opacity:0,transform:'translateX('+dir*22+'px)'},{opacity:1,transform:'none'}],{duration:200,easing:'ease-out'})};
 const party=w=>'<span class="spp" role="img" aria-label="'+(w?'KUMKOON과 ENEE':'KUMKOON')+'"><span>'+px('P1','')+'</span>'+(w?'<span class="e">'+px('P2','')+'</span>':'')+'</span>';
@@ -1760,7 +1773,7 @@ const renderWorld=()=>{const IL=[...(D.items||[])].sort((a,b)=>d10(b.date).local
   ['party','P1','Party','주인공과 파티원, 업적 진열장','주인공 소개, 파티원 2명, 업적 '+A.length+'개.']];
  $('wtiles').innerHTML=W.map(w=>'<a class="wt" href="#'+w[0]+'" data-room="'+w[0]+'"><span class="wti">'+pxc(PX[w[1]],'','')+'</span><span class="wtk">'+w[2]+'</span><b>'+w[3]+'</b><small>'+esc(w[4])+'</small><span class="wgo">'+pxc(CUR,'','')+'입장</span></a>').join('')};
 const tcard=t=>{const d=new Date(String(t.date).slice(0,10)+'T00:00:00'),ok=!isNaN(d),k=t.kind||'match',tx=textOf(t.body),ph=(t.photos||[]).filter(Boolean),we=ok&&(d.getDay()===0||d.getDay()===6);
- return '<li><a class="tcard" href="#tennis-'+esc(t.id)+'"><div class="tdate">'+(ok?'<b>'+String(d.getDate()).padStart(2,'0')+'</b><span'+(we?' class="we"':'')+'>'+DOW[d.getDay()]+'</span>':'')+'</div><div class="tbody"><div class="tmeta">'+tmetaH(t)+(t.place?'<span>'+esc(t.place)+'</span>':'')+(t.with_enee?p2b:'')+'<span class="cb" data-cid="'+pid('log','tennis-'+t.id)+'"></span></div><h3>'+esc(t.title)+'</h3>'+(isMatch(t)?scoreboard(t):'')+(tx?'<p class="tx">'+esc(tx)+'</p>':'')+tnotes(t)+(ph.length?'<div class="thumbs">'+ph.slice(0,4).map(s=>'<img src="'+esc(s)+'" alt="" loading="lazy" decoding="async">').join('')+'</div>':'')+'<span class="tgo">일지 읽기'+CHR+'</span></div></a></li>'};
+ return '<li><a class="tcard" href="#tennis-'+esc(t.id)+'"><div class="tdate">'+(ok?'<b>'+String(d.getDate()).padStart(2,'0')+'</b><span'+(we?' class="we"':'')+'>'+DOW[d.getDay()]+'</span>':'')+'</div><div class="tbody"><div class="tmeta">'+tmetaH(t)+(t.place?'<span>'+esc(t.place)+'</span>':'')+(t.with_enee?p2b:'')+'<span class="cb" data-cid="'+pid('log','tennis-'+t.id)+'"></span></div><h3>'+qH('arena',t.title)+'</h3>'+(isMatch(t)?scoreboard(t):'')+(tx?'<p class="tx">'+esc(tx)+'</p>':'')+tnotes(t)+(ph.length?'<div class="thumbs">'+ph.slice(0,4).map(s=>'<img src="'+esc(s)+'" alt="" loading="lazy" decoding="async">').join('')+'</div>':'')+'<span class="tgo">일지 읽기'+CHR+'</span></div></a></li>'};
 let tfilter='all',tpage=0;
 const TWIDE=matchMedia('(min-width:820px)'),tper=()=>TWIDE.matches?6:3;
 const renderTennis=()=>{
@@ -1768,13 +1781,13 @@ const renderTennis=()=>{
  const kinds=[...new Set(T.map(t=>t.kind||'match'))];
  $('tfil').hidden=kinds.length<2;
  $('tfil').innerHTML=['all',...Object.keys(TK).filter(k=>kinds.includes(k))].map(k=>'<button type="button" data-tf="'+k+'" aria-pressed="'+(tfilter===k)+'">'+(k==='all'?'전체':tkd(k)[1])+'</button>').join('');
- const L=T.filter(t=>tfilter==='all'||(t.kind||'match')===tfilter);
+ const L=T.filter(t=>(tfilter==='all'||(t.kind||'match')===tfilter)&&qOk(qT('arena'),[t.title,tkd(t.kind)[1],t.partner,t.opponent,t.place,t.score,t.good,t.fix,t.body,{win:'승리',loss:'패배',draw:'무승부'}[t.result]||''],t.date));qNote('arena',L.length,'일지가');
  const per=tper(),pages=Math.max(1,Math.ceil(L.length/per));tpage=Math.max(0,Math.min(tpage,pages-1));
  const mo=t=>String(t.date||'').slice(0,7).replace('-','.')||'-',MN={};L.forEach(t=>{MN[mo(t)]=(MN[mo(t)]||0)+1});
  const G=[];L.slice(tpage*per,tpage*per+per).forEach(t=>{const m=mo(t),g=G[G.length-1];if(g&&g.m===m)g.t.push(t);else G.push({m,t:[t]})});
  const gap=TWIDE.matches&&tpage===pages-1&&G.length&&G[G.length-1].t.length%2?'<li class="tph" aria-hidden="true"><span>No data</span><small>다음 일지를 기다리는 중</small></li>':'';
  $('tlist').innerHTML=G.map((g,j)=>'<div class="tgrp"><h3 class="tmh">'+esc(g.m)+'<small>'+MN[g.m]+'개</small></h3><ol class="tlist">'+g.t.map(tcard).join('')+(j===G.length-1?gap:'')+'</ol></div>').join('');
- $('tpg').hidden=pages<2;$('tpg').innerHTML=pages<2?'':'<button type="button" data-tp="-1"'+(tpage?'':' disabled')+'>'+CHL+'이전</button><span>Page '+(tpage+1)+' / '+pages+'</span><button type="button" data-tp="1"'+(tpage<pages-1?'':' disabled')+'>다음'+CHR+'</button>';$('tlist').hidden=!L.length;$('tempty').hidden=!!L.length;
+ $('tpg').hidden=pages<2;$('tpg').innerHTML=pages<2?'':'<button type="button" data-tp="-1"'+(tpage?'':' disabled')+'>'+CHL+'이전</button><span>Page '+(tpage+1)+' / '+pages+'</span><button type="button" data-tp="1"'+(tpage<pages-1?'':' disabled')+'>다음'+CHR+'</button>';$('tlist').hidden=!L.length;$('tempty').hidden=!!L.length||!!RQ.arena.trim();
  $('atl').textContent=T.length+'개';
 };
 const openTennis=id=>{
@@ -1821,6 +1834,15 @@ const achToks=q=>String(q||'').toLowerCase().trim().split(/\s+/).filter(Boolean)
 const achMatch=(a,T)=>{if(!T.length)return true;const h=achHay(a),hs=h.replace(/\s+/g,'');return T.every(t=>{const mm=t.match(/^(\d{1,2})월$/);if(mm){const d=d10(a.date);return !!d&&+d.slice(5,7)===+mm[1]}return h.includes(t)||hs.includes(t)})};
 const hl=(txt,T)=>{txt=String(txt||'');const W=T.filter(t=>!/^\d{1,2}월$/.test(t)&&!/^\d{4}([.\-/]\d{1,2})*$/.test(t));if(!W.length)return esc(txt);
  const re=new RegExp('('+W.map(t=>t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')','gi');return txt.split(re).map((p,i)=>i%2?'<mark>'+esc(p)+'</mark>':esc(p)).join('')};
+/* search in every room, the way achievements work: every word must match the title, the text, the place or the date */
+const RQ={saves:'',item:'',bgm:'',map:'',arena:''};
+const qTxt=v=>String(v||'').replace(/<[^>]+>/g,' ').replace(/&(nbsp|amp|lt|gt|quot|#\d+);/g,' ');
+const dHay=v=>{const d=d10(v);if(!d)return '';const [y,m,dd]=d.split('-'),M=+m,DD=+dd;return [d,d.replace(/-/g,'.'),y+'년 '+M+'월 '+DD+'일',y+'.'+M+'.'+DD,M+'월 '+DD+'일',M+'/'+DD,y+'.'+m,y+'년 '+M+'월'].join(' ')};
+const qOk=(T,parts,date)=>{if(!T.length)return true;const h=(parts.map(qTxt).join(' ')+' '+dHay(date)).toLowerCase(),hs=h.replace(/\s+/g,'');
+ return T.every(t=>{const mm=t.match(/^(\d{1,2})월$/);if(mm){const d=d10(date);return !!d&&+d.slice(5,7)===+mm[1]}return h.includes(t)||hs.includes(t)})};
+const qT=k=>achToks(RQ[k]);
+const qH=(k,txt)=>{const T=qT(k);return T.length?hl(txt,T):esc(txt||'')};
+const qNote=(k,n,what)=>{const p=document.querySelector('#q'+k+' .asn'),q=RQ[k].trim();if(!p)return;p.hidden=!q;if(q)p.innerHTML=n?'<b>'+esc(q)+'</b> 검색 결과 '+n+'개':'<b>'+esc(q)+'</b>에 맞는 '+what+' 없어요.'};
 const renderAchMonths=()=>{const C={};achSorted().forEach(a=>{const d=d10(a.date);if(d){const k=d.slice(0,7).replace('-','.');C[k]=(C[k]||0)+1}});const K=Object.keys(C);
  $('amo').hidden=K.length<2&&!achQ;$('amo').innerHTML=K.map(k=>'<button type="button" data-amo="'+k+'" aria-pressed="'+(achQ.trim()===k)+'">'+k+'<small>'+C[k]+'</small></button>').join('')};
 const achSearch=()=>{const T=achToks(achQ),on=!!T.length,W=achSorted();
@@ -1863,12 +1885,12 @@ const istars=n=>{n=Math.max(1,Math.min(5,+n||3));return '<span class="istars" ro
 let ifilter='all',ipage=0;
 const iper=()=>TWIDE.matches?12:6;
 const icard=it=>{const r=rarOf(it),n=Math.max(1,Math.min(5,+it.rating||3)),ph=(it.photos||[]).filter(Boolean),K=itk(it.kind);
- return '<li><a class="ic r'+n+'" href="#item-'+esc(it.id)+'" style="--rc:'+r[1]+'"><div class="iph">'+(ph[0]?'<img src="'+esc(ph[0])+'" alt="" loading="lazy" decoding="async">':pxc(PX[K[1]],'',''))+'</div><span class="irr">'+r[0]+'</span><b>'+esc(it.title)+'</b><small><span>'+esc(K[0])+'</span>'+(it.date?'<span>'+esc(fmt(it.date).slice(5))+'</span>':'')+istat(it)+(it.with_enee?'<span class="p2b" style="padding:1px 6px 1px 1px"><span class="av" style="width:18px;height:18px">'+px('P2','')+'</span>P2</span>':'')+'<span class="cb" data-cid="'+pid('quest',it.id)+'"></span></small></a></li>'};
+ return '<li><a class="ic r'+n+'" href="#item-'+esc(it.id)+'" style="--rc:'+r[1]+'"><div class="iph">'+(ph[0]?'<img src="'+esc(ph[0])+'" alt="" loading="lazy" decoding="async">':pxc(PX[K[1]],'',''))+'</div><span class="irr">'+r[0]+'</span><b>'+qH('item',it.title)+'</b><small><span>'+esc(K[0])+'</span>'+(it.date?'<span>'+esc(fmt(it.date).slice(5))+'</span>':'')+istat(it)+(it.with_enee?'<span class="p2b" style="padding:1px 6px 1px 1px"><span class="av" style="width:18px;height:18px">'+px('P2','')+'</span>P2</span>':'')+'<span class="cb" data-cid="'+pid('quest',it.id)+'"></span></small></a></li>'};
 const renderItems=()=>{const I=[...(D.items||[])].sort((a,b)=>d10(b.date).localeCompare(d10(a.date)));
  const kinds=[...new Set(I.map(i=>ITK[i.kind]?i.kind:'consumable'))];if(ifilter!=='all'&&!kinds.includes(ifilter))ifilter='all';
  $('ifil').hidden=kinds.length<2;$('ifil').innerHTML=['all',...Object.keys(ITK).filter(k=>kinds.includes(k))].map(k=>'<button type="button" data-if="'+k+'" aria-pressed="'+(ifilter===k)+'">'+(k==='all'?'전체':ITK[k][0])+'</button>').join('');
- const L=I.filter(i=>ifilter==='all'||(ITK[i.kind]?i.kind:'consumable')===ifilter),per=iper(),pages=Math.max(1,Math.ceil(L.length/per));ipage=Math.max(0,Math.min(ipage,pages-1));
- $('inv').innerHTML=L.slice(ipage*per,ipage*per+per).map(icard).join('');$('inv').hidden=!L.length;$('iempty').hidden=!!L.length;
+ const L=I.filter(i=>(ifilter==='all'||(ITK[i.kind]?i.kind:'consumable')===ifilter)&&qOk(qT('item'),[i.title,i.summary,i.body,itk(i.kind)[0]],i.date)),per=iper(),pages=Math.max(1,Math.ceil(L.length/per));ipage=Math.max(0,Math.min(ipage,pages-1));
+ $('inv').innerHTML=L.slice(ipage*per,ipage*per+per).map(icard).join('');$('inv').hidden=!L.length;$('iempty').hidden=!!L.length||!!RQ.item.trim();qNote('item',L.length,'아이템이');
  $('icnt').textContent=I.length?'Items '+sno(I.length):'';
  $('ipg').hidden=pages<2;$('ipg').innerHTML=pages<2?'':'<button type="button" data-ip="-1"'+(ipage?'':' disabled')+'>'+CHL+'이전</button><span>Page '+(ipage+1)+' / '+pages+'</span><button type="button" data-ip="1"'+(ipage<pages-1?'':' disabled')+'>다음'+CHR+'</button>';
  $('rlg').innerHTML=I.length?RAR.slice(1).map((r,i)=>'<span style="--rc:'+r[1]+'"><i></i>'+(i+1)+' '+r[0]+'</span>').join(''):''};
@@ -1893,7 +1915,7 @@ const tapeLabel=(c,s)=>{$('lcode').textContent=c;$('ltitle').textContent=s.title
 function cue(){const P=D.playlist||[];if(P.length)tapeLabel('A1',P[0]);else{tapeLabel('A1',{title:'곧 좋아하는 곡들로 채울게요'});listenBar(null)}}
 const say=m=>{$('npm').textContent=m||'';$('npm').hidden=!m;if(m&&cdpOn&&room!=='bgm')toast(m)};
 const blocked='이 화면에서는 유튜브 재생이 막혀 있어요. kumkoon.com에서는 재생돼요.';
-function markOn(){if(cur&&cur.src==='pl'&&Math.floor(cur.i/SPER)!==spage){spage=Math.floor(cur.i/SPER);renderSongs();return}document.querySelectorAll('.js').forEach(li=>li.classList.toggle('on',!!cur&&cur.src==='pl'&&+li.dataset.i===cur.i));renderOnair()}
+function markOn(){if(cur&&cur.src==='pl'&&!RQ.bgm.trim()&&Math.floor(cur.i/SPER)!==spage){spage=Math.floor(cur.i/SPER);renderSongs();return}document.querySelectorAll('.js').forEach(li=>li.classList.toggle('on',!!cur&&cur.src==='pl'&&+li.dataset.i===cur.i));renderOnair()}
 const setNow=s=>{cdpNow(s);$('npl').textContent='Now playing';$('nps').textContent=s.title||'그날의 곡';$('npa').textContent=s.artist||'';tapeLabel(cur&&cur.src==='pl'?code(cur.i):'★',s);markOn()};
 const loadYT=()=>new Promise(res=>{if(window.YT&&YT.Player){res();return}if(ytFail){res();return}const prev=window.onYouTubeIframeAPIReady;window.onYouTubeIframeAPIReady=()=>{prev&&prev();res()};const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=()=>{ytFail=true;res()};document.head.appendChild(s);setTimeout(()=>{if(!(window.YT&&YT.Player)){ytFail=true;res()}},8000)});
 const makePlayer=id=>new Promise(res=>{if(yt||ytFail||!(window.YT&&YT.Player)){res();return}
@@ -1919,6 +1941,12 @@ $('npn').addEventListener('click',next);
 $('aq').addEventListener('input',e=>{achQ=e.target.value;achSearch()});
 $('aq').addEventListener('keydown',e=>{if(e.key==='Escape'&&achQ){e.preventDefault();e.stopPropagation();achQ='';$('aq').value='';achSearch()}});
 $('aqx').addEventListener('click',()=>{achQ='';$('aq').value='';achSearch();$('aq').focus()});
+const qWire=(k,go)=>{const B=$('q'+k);if(!B)return;const I=B.querySelector('input'),X=B.querySelector('.aqx');
+ const run=()=>{RQ[k]=I.value;X.hidden=!I.value;go()};
+ I.addEventListener('input',run);
+ I.addEventListener('keydown',e=>{if(e.key==='Escape'&&I.value){e.preventDefault();e.stopPropagation();I.value='';run()}});
+ X.addEventListener('click',()=>{I.value='';run();I.focus()})};
+qWire('saves',()=>{slpage=0;renderSlots()});qWire('item',()=>{ipage=0;renderItems()});qWire('bgm',()=>{spage=0;renderSongs()});qWire('map',()=>renderPlaces());qWire('arena',()=>{tpage=0;renderTennis()});
 $('amo').addEventListener('click',e=>{const b=e.target.closest('[data-amo]');if(!b)return;achQ=achQ.trim()===b.dataset.amo?'':b.dataset.amo;$('aq').value=achQ;achSearch()});
 $('alog').addEventListener('click',e=>{const b=e.target.closest('[data-ach]');if(!b)return;achSel=+b.dataset.ach;const keep=achQ;renderWins();achQ=keep;achSearch();const sp=document.querySelector('.spot');sp&&sp.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})});
 $('winlist').addEventListener('click',e=>{const b=e.target.closest('[data-ach]');if(!b)return;achSel=+b.dataset.ach;renderWins();const sp=document.querySelector('.spot');if(sp&&sp.getBoundingClientRect().top<70)sp.scrollIntoView({behavior:'smooth',block:'start'});const f=document.querySelector('[data-ach="'+achSel+'"]');f&&f.focus({preventScroll:true})});
@@ -1970,9 +1998,9 @@ const mpHash=P=>P.src==='log'?'log-'+P.lid:'place-'+P.id;
 const RM=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 let LM=null,LMreq=false,LMready=false,mks={},sK=null,sE=null,here='',busy=false,pend='';
 const renderPlaces=()=>{
- const P=MPall().sort((a,b)=>(b.d||'').localeCompare(a.d||''));
- $('plist').innerHTML=P.map(p=>'<li><button class="pli" type="button" data-place="'+esc(p.id)+'" aria-current="'+(p.id===here)+'"><span class="cur">'+pxc(CUR,'','')+'</span>'+pxc(PIN,pkd(p.kind)[1],'pin')+'<span><b>'+esc(p.title)+'</b><small>'+esc([pkd(p.kind)[0],p.area,p.src==='log'?'일상 스냅':''].filter(Boolean).join(', '))+(p.ll?'':' (지도 위치 없음)')+'<span class="cb" data-cid="'+(p.src==='log'?pid('log',p.lid):pid('place',p.id))+'"></span></small></span></button></li>').join('');
- $('plist').hidden=!P.length;$('pempty').hidden=!!P.length;
+ const T=qT('map'),P=MPall().filter(p=>qOk(T,[p.title,pkd(p.kind)[0],p.area,p.summary,p.body,p.src==='log'?'일상 스냅':''],p.d)).sort((a,b)=>(b.d||'').localeCompare(a.d||''));qNote('map',P.length,'장소가');
+ $('plist').innerHTML=P.map(p=>'<li><button class="pli" type="button" data-place="'+esc(p.id)+'" aria-current="'+(p.id===here)+'"><span class="cur">'+pxc(CUR,'','')+'</span>'+pxc(PIN,pkd(p.kind)[1],'pin')+'<span><b>'+qH('map',p.title)+'</b><small>'+qH('map',[pkd(p.kind)[0],p.area,p.src==='log'?'일상 스냅':''].filter(Boolean).join(', '))+(p.ll?'':' (지도 위치 없음)')+'<span class="cb" data-cid="'+(p.src==='log'?pid('log',p.lid):pid('place',p.id))+'"></span></small></span></button></li>').join('');
+ $('plist').hidden=!P.length;$('pempty').hidden=!!P.length||!!RQ.map.trim();
  if(LMready)drawMarkers();
 };
 const loadLeaflet=()=>new Promise((res,rej)=>{if(window.L){res();return}const c=document.createElement('link');c.rel='stylesheet';c.href='/vendor/leaflet/leaflet.css';document.head.appendChild(c);const s=document.createElement('script');s.src='/vendor/leaflet/leaflet.js';s.onload=()=>res();s.onerror=rej;document.head.appendChild(s)});
@@ -2095,7 +2123,7 @@ document.addEventListener('click',e=>{
  if(room&&!DLGH.test(h)){e.preventDefault();const id=h.slice(1);leaveRoom(()=>{const t=id&&id!=='top'?$(id):null;if(t)t.scrollIntoView({block:'start'});else scrollTo(0,0)})}
 });
 document.querySelectorAll('.rcur').forEach(x=>x.innerHTML=pxc(x.classList.contains('fy')?CUR.map(r=>r.replace(/w/g,'y')):CUR,'',''));
-document.querySelectorAll('.aico').forEach(x=>x.innerHTML=pxc(PX.racket,'',''));{const B=$('cwnv').querySelectorAll('button');B[0].innerHTML=CHL;B[1].innerHTML=CHR}$('rta1').innerHTML=pxc(PX.P1,'','');$('asi').innerHTML=pxc(['.kkkk...','k....k..','k....k..','k....k..','k....k..','.kkkk...','.....kk.','......kk'].map(r=>r.replace(/k/g,'w')),'','');$('rta2').innerHTML=pxc(PX.P2,'','');
+document.querySelectorAll('.aico').forEach(x=>x.innerHTML=pxc(PX.racket,'',''));{const B=$('cwnv').querySelectorAll('button');B[0].innerHTML=CHL;B[1].innerHTML=CHR}$('rta1').innerHTML=pxc(PX.P1,'','');$('asi').innerHTML=pxc(['.kkkk...','k....k..','k....k..','k....k..','k....k..','.kkkk...','.....kk.','......kk'].map(r=>r.replace(/k/g,'w')),'','');document.querySelectorAll('.qi').forEach(x=>x.innerHTML=$('asi').innerHTML);$('rta2').innerHTML=pxc(PX.P2,'','');
 TWIDE.addEventListener('change',()=>{tpage=0;ipage=0;renderTennis();renderItems();badges()});
 document.querySelectorAll('.rcur2').forEach(x=>x.innerHTML=pxc(CUR,'',''));
 /* music plays in the BGM room, or anywhere once the CDP is equipped (the player then floats in its mini window); it is never hidden while playing */
