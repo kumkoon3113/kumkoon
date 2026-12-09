@@ -183,6 +183,19 @@ body.inroom .room.on{display:block;min-height:calc(100svh - var(--hud) - var(--n
 .fmore{display:block;width:100%;min-height:46px;margin-top:12px;border-radius:6px;border:1px dashed color-mix(in srgb,var(--ink) 35%,transparent);background:none;font:400 12px/1 var(--pix)}
 .fmore:hover{border-style:solid}
 a.fmore{display:grid;place-items:center;color:inherit;text-decoration:none}
+/* home: the way into all saves, styled as an RPG command window */
+#svmore{display:flex;align-items:center;justify-content:center;gap:14px;min-height:68px;margin-top:18px;padding:10px 18px;border:0;border-radius:8px;background:#111112;color:#f2f1ee;box-shadow:inset 0 0 0 3px #111112,inset 0 0 0 5px #d2d0ca,0 4px 0 color-mix(in srgb,var(--ink) 30%,transparent);transition:background-color .15s}
+#svmore[hidden]{display:none}
+#svmore .lgc svg{width:9px;height:13px;display:block;animation:blink 1s steps(1) infinite}
+#svmore .lgl{display:grid;gap:5px;text-align:left}
+#svmore small{font:400 10px/1 var(--pix);color:var(--ball)}
+#svmore b{font-size:17px;line-height:1.2}
+#svmore .lgn{font:400 11px/1 var(--pix);background:var(--ball);color:#26272b;padding:5px 8px;border-radius:3px}
+#svmore>svg{width:22px;height:22px;color:var(--ball)}
+#svmore:hover{background:#26272b}
+#svmore:active{transform:translateY(2px)}
+#svmore:focus-visible{outline:3px solid var(--brick);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){#svmore .lgc svg{animation:none}}
 .fb{display:grid;gap:10px;padding:12px 18px 0;text-decoration:none}
 .fb h3{margin:0;font:800 clamp(21px,2.4vw,26px)/1.2 var(--disp);font-stretch:80%}
 .fb:hover h3{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
@@ -1522,7 +1535,7 @@ const svCard=(x,first)=>{const o=x.o,href=sHref(x),tx=x.t==='place'?(o.summary||
 const renderSave=()=>{const S=saveItems();
  $('svcount').textContent=S.length?sno(S.length)+' saves':'';
  $('svgrid').innerHTML=S.slice(0,SVHOME).map((x,i)=>svCard(x,i===0)).join('');
- $('svmore').textContent='모든 세이브 보기 ('+S.length+')';
+ $('svmore').innerHTML='<span class="lgc">'+pxc(CUR,'','')+'</span><span class="lgl"><small>Load game</small><b>모든 세이브 보기</b></span><span class="lgn">'+sno(S.length)+' saves</span>'+CHR;
  renderSlots();
  $('svgrid').hidden=!S.length;$('svmore').hidden=!S.length;$('svempty').hidden=!!S.length;
  wireStrips()};
