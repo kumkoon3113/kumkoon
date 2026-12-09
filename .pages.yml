@@ -369,6 +369,10 @@ content:
         label: 한 줄 소개
         description: 타이틀 화면 KUMKOON 로고 아래에 보여요.
         type: string
+      - name: prologue
+        label: 프롤로그
+        description: 타이틀 화면 맨 처음에 한 줄씩 나타나는 이야기예요. 한 줄에 한 문장씩, 최대 6줄. 맨 앞의 '서기 2026년 겨울.'은 방문한 날짜에 맞춰 자동으로 붙어요.
+        type: text
       - name: intro
         label: 상태창 소개
         description: 첫 화면 상태창 맨 위에 'About'으로 보여요. 누구의 사이트인지 한 줄로 적어주세요. 비워두면 숨겨요.
