@@ -3,7 +3,7 @@ layout: null
 permalink: /data.json
 ---
 {%- assign logs = site.logs | sort: "date" | reverse -%}
-{%- assign quests = site.quests | sort: "date" | reverse -%}
+{%- assign items = site.items | sort: "date" | reverse -%}
 {%- assign tennis = site.tennis | sort: "date" | reverse -%}
 {%- assign places = site.places | sort: "date" | reverse -%}
 {
@@ -45,19 +45,18 @@ permalink: /data.json
     }{% unless forloop.last %},{% endunless %}
   {%- endfor %}
   ],
-  "quests": [
-  {%- for p in quests %}
+  "items": [
+  {%- for p in items %}
     {
       "id": {{ p.id | split: "/" | last | jsonify }},
       "title": {{ p.title | jsonify }},
-      "kind": {{ p.kind | default: "etc" | jsonify }},
-      "status": {{ p.status | default: "playing" | jsonify }},
-      "date": {{ p.date | date: "%Y-%m-%d" | jsonify }},
-      "cleared": {{ p.cleared | date: "%Y-%m-%d" | jsonify }},
-      "rating": {{ p.rating | default: 0 | jsonify }},
+      "kind": {{ p.kind | default: "consumable" | jsonify }},
+      "rating": {{ p.rating | default: 3 | jsonify }},
       "summary": {{ p.summary | jsonify }},
+      "date": {{ p.date | date: "%Y-%m-%d" | jsonify }},
+      "photos": {{ p.photos | jsonify }},
+      "status": {{ p.status | default: "none" | jsonify }},
       "with_enee": {{ p.with_enee | default: false | jsonify }},
-      "cover": {{ p.cover | jsonify }},
       "body": {{ p.content | markdownify | jsonify }}
     }{% unless forloop.last %},{% endunless %}
   {%- endfor %}

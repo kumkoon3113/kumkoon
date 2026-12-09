@@ -16,7 +16,7 @@
    PICTURE the seasonal rooftop title scene; photos lead each log card
    COLOUR Seongsu concrete greys, charcoal ink, red-brick accent, a small optic-yellow ball
    TYPE Archivo condensed with Black Han Sans for titles, IBM Plex Sans KR for text, Silkscreen for pixel bits
-   LAYOUT menu bar; title screen; status window; save point (logs and tennis entries as save slots); quest board; BGM album wall; world entrances; rooms (Arena, Map, BGM boombox, Party) open behind the dungeon wipe; music plays in the BGM room only */
+   LAYOUT menu bar; title screen; status window; save point (logs and tennis entries as save slots); BGM album wall; world entrances; rooms (Arena, Map, BGM boombox, Party) open behind the dungeon wipe; music plays in the BGM room only */
 :root{color-scheme:light dark;--bg:light-dark(#ecebe8,#1b1b1a);--ink:light-dark(#26272b,#e8e6e1);--mut:light-dark(#62615c,#a3a19b);--line:light-dark(#d5d3ce,#34332f);--field:light-dark(#c9c7c2,#2a2a28);--card:light-dark(#f5f4f1,#242422);--brick:light-dark(#a8533c,#c97a62);--deep:light-dark(#2e2f33,#111112);--ball:#dde86b;--disp:'Archivo','Black Han Sans',sans-serif;--pix:'Silkscreen',monospace;--hud:56px;--npb:0px}
 @media(max-width:960px){:root{--hud:52px}}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -117,7 +117,7 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
 <nav class="mbar" id="mbar" aria-label="주요 메뉴">
   <div class="wrap">
     <a class="logo" href="#top" aria-label="KUMKOON 홈" title="홈"><span id="lav" aria-hidden="true"></span><span class="lgt">KUMKOON</span></a>
-    <div class="links" id="links"><a href="#saves" data-room="saves">Saves</a><a href="#arena" data-room="arena">Arena</a><a href="#map" data-room="map">Map</a><a href="#bgm" data-room="bgm">BGM</a><a href="#party" data-room="party">Party</a></div>
+    <div class="links" id="links"><a href="#saves" data-room="saves">Saves</a><a href="#arena" data-room="arena">Arena</a><a href="#map" data-room="map">Map</a><a href="#item" data-room="item">Item</a><a href="#bgm" data-room="bgm">BGM</a><a href="#party" data-room="party">Party</a></div>
   </div>
 </nav>
 <header class="hero ttl" id="top">
@@ -138,7 +138,6 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
       <ul class="tmenu" id="tmenu" hidden>
         <li><button type="button" data-go="new"><span class="tc" id="tc1"></span><b>New game</b><small>주인공 소개부터</small></button></li>
         <li><button type="button" data-go="cont"><span class="tc"></span><b>Continue</b><small>마지막 세이브 불러오기</small></button></li>
-        <li id="tmq" hidden><button type="button" data-go="quest"><span class="tc"></span><b>Quest</b><small>진행 중인 퀘스트</small></button></li>
         <li><button type="button" data-go="bgm"><span class="tc"></span><b>BGM</b><small>붐박스로 가기</small></button></li>
         <li><button type="button" data-go="pro"><span class="tc"></span><b>Prologue</b><small>오프닝 다시 보기</small></button></li>
         <li class="tmxl"><button class="tmx" id="tmx" type="button" aria-label="메뉴 닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="square"/></svg></button></li>
@@ -176,7 +175,7 @@ body.inroom .room.on{display:block;min-height:calc(100svh - var(--hud) - var(--n
 .rexit:hover{background:#3a3b40}
 .rcur svg{width:7px;height:10px;display:block;transform:scaleX(-1)}
 
-/* Home sections: status window, save point, quest board, world entrances */
+/* Home sections: status window, save point, world entrances */
 .hsec{padding-block:clamp(32px,4.4vw,60px)}
 .hhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 16px;margin-bottom:18px}
 .hk{font:400 11px/1 var(--pix);color:var(--mut)}
@@ -221,6 +220,33 @@ a.fmore{display:grid;place-items:center;color:inherit;text-decoration:none}
 .sts dt{font:400 11px/1 var(--pix);color:#a9a7a1}
 .sts dd{margin:0;font:800 24px/1 var(--disp);font-stretch:80%;color:#f2f1ee}
 .sts dd small{font-size:.6em;color:#a9a7a1;margin-left:2px}
+/* ITEM: an inventory where satisfaction is the item's rarity */
+.itm{background:var(--field)}
+.ibar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;margin-bottom:18px}.ibar .tfil{margin:0}
+.icnt{font:400 11px/1 var(--pix);color:var(--mut)}
+.inv{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
+.ic{position:relative;display:grid;gap:6px;height:100%;padding:8px 8px 12px;border-radius:8px;background:var(--card);color:inherit;text-decoration:none;box-shadow:inset 0 0 0 2px var(--rc),0 3px 0 color-mix(in srgb,var(--rc) 45%,transparent);overflow:hidden}
+.ic:hover{box-shadow:inset 0 0 0 3px var(--rc),0 3px 0 color-mix(in srgb,var(--rc) 45%,transparent)}
+.ic:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.iph{position:relative;aspect-ratio:1;border-radius:5px;overflow:hidden;background:color-mix(in srgb,var(--rc) 16%,var(--field));display:grid;place-items:center;container-type:inline-size}
+.iph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.iph svg{width:40cqw;height:40cqw}
+.irr{font:400 10px/1 var(--pix);color:var(--rc);letter-spacing:.04em;padding:0 2px}
+.ic b{font-size:15px;line-height:1.35;padding:0 2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ic small{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;padding:0 2px;font-size:12px;color:var(--mut)}
+.ic small .st{font-size:9px;padding:3px 5px}
+.ic .cb{margin-left:0}
+.ic.r5::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.35) 50%,transparent 60%);transform:translateX(-110%);animation:lgshine 4.5s ease-in-out 1s infinite;pointer-events:none}
+@keyframes lgshine{0%,70%{transform:translateX(-110%)}100%{transform:translateX(110%)}}
+@media(prefers-reduced-motion:reduce){.ic.r5::after{animation:none;display:none}}
+.rlg{display:flex;flex-wrap:wrap;gap:6px 14px;margin:20px 0 0;font:400 10px/1 var(--pix);color:var(--mut)}
+.rlg span{display:inline-flex;align-items:center;gap:6px}.rlg i{width:10px;height:10px;border-radius:2px;background:var(--rc)}
+@media(max-width:600px){.inv{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.ic b{font-size:14px}}
+/* item window */
+.ith{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:10px 12px;border-radius:6px;background:color-mix(in srgb,var(--rc) 14%,var(--card));box-shadow:inset 0 0 0 2px var(--rc);font-size:13px;color:var(--mut)}
+.ith .irr{font-size:12px;padding:0}
+.istars{display:flex;gap:3px}.istars svg{width:20px;height:20px}
+.dl .iquote{margin:0;padding:2px 0 2px 14px;border-left:3px solid var(--rc);font-size:17px;line-height:1.6;border-radius:0}
 /* status intro: who is playing, one line, with a way into the Party room */
 .sti{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;padding:2px 10px 14px;border-bottom:1px dashed #3a3b40}
 .stl{font:400 11px/1 var(--pix);color:var(--ball)}
@@ -408,27 +434,11 @@ a.slb:hover .slcur,a.slb:focus-visible .slcur{opacity:1}
 /* the BGM room stays laid out but invisible elsewhere, so a playing video can float as a mini player */
 #bgm.room{display:block;visibility:hidden;position:absolute;left:0;top:0;width:100%;height:0;overflow:hidden;pointer-events:none}
 body.inroom #bgm.room.on{visibility:visible;position:static;height:auto;overflow:visible;pointer-events:auto;min-height:calc(100svh - var(--hud) - var(--npb))}
-/* quest board */
-.qst{background:var(--field)}
-.qcols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px clamp(20px,3vw,40px);align-items:start}
-.qh{display:flex;align-items:baseline;gap:10px;margin:0 0 14px;padding-bottom:10px;border-bottom:2px solid var(--ink);font-size:18px}
-.qh span{font:400 13px/1 var(--pix);color:var(--mut)}
-.ql{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.qr{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;align-items:start;background:var(--card);border-radius:6px;padding:14px;text-decoration:none}
-.qr:hover{outline:2px solid var(--ink);outline-offset:-2px}
-.qr .sq{border-radius:4px;background:var(--field)}
-.qr .sq .pk{fill:var(--ink)}
-.qr .pxph svg{width:56cqw;height:56cqw}
-.qi{display:grid;gap:5px}
-.qm{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font-size:13px;color:var(--mut)}
-.qi b{font-size:17px;line-height:1.35}
-.qi small{font-size:14px;color:var(--mut);line-height:1.45}
-@media(max-width:760px){.qcols{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:440px){.qr{grid-template-columns:56px minmax(0,1fr);gap:12px;padding:12px}.qi b{font-size:16px}}
 /* world entrances */
 .wld{background:var(--deep);color:#f2f1ee}
 .wld .sub{color:#c4c2bc}
-.wtiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.wtiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
 .wt{display:grid;grid-template-columns:52px minmax(0,1fr);gap:6px 16px;align-content:start;padding:20px 18px;border-radius:6px;background:#111112;box-shadow:inset 0 0 0 3px #111112,inset 0 0 0 5px #d2d0ca;color:#f2f1ee;text-decoration:none}
 .wt:hover,.wt:focus-visible{box-shadow:inset 0 0 0 3px #111112,inset 0 0 0 5px var(--ball);outline:none}
 .wti{grid-row:1/5;width:52px;height:52px;border-radius:6px;background:#f4f3f0;display:grid;place-items:center}
@@ -531,15 +541,6 @@ button.tcell:hover{background:#2e2f33}
     <p class="empty" id="svempty" hidden>첫 세이브를 기다리는 중이에요.</p>
   </div>
 </section>
-<section class="band hsec qst homeonly" id="quest" hidden>
-  <div class="wrap">
-    <div class="hhead"><h2>Quest</h2><p class="sub">보고, 읽고, 플레이한 것들의 진행 기록이에요. 끝까지 가면 클리어!</p></div>
-    <div class="qcols">
-      <div><h3 class="qh">진행 중 <span id="qn1"></span></h3><ul class="ql" id="qnow"></ul><p class="empty" id="qnowe" hidden>지금은 쉬어가는 중이에요.</p></div>
-      <div><h3 class="qh">클리어 <span id="qn2"></span></h3><ul class="ql" id="qdone"></ul><p class="empty" id="qdonee" hidden>첫 클리어를 기다리는 중이에요.</p><button class="fmore" id="qmore" type="button" hidden>클리어 더 보기</button></div>
-    </div>
-  </div>
-</section>
 <section class="band hsec wallb homeonly" id="music">
   <div class="wrap mwrap">
     <div class="mside">
@@ -638,6 +639,20 @@ button.tcell:hover{background:#2e2f33}
       <ol class="slots" id="slots"></ol>
       <div class="slpg" id="slpg"><button type="button" class="slk" id="slprev" aria-label="이전 페이지"></button><div class="slpi"><span id="slpn" aria-live="polite"></span><span class="sldots" id="sldots"></span></div><button type="button" class="slk nx" id="slnext" aria-label="다음 페이지"></button></div>
     </div>
+  </div>
+</section>
+<section class="band itm room" id="item" data-room="item">
+  <div class="wrap">
+    <div class="rbar"><button class="rexit" type="button" data-exit><span class="rcur"></span>돌아가기</button></div>
+    <div class="shead">
+      <h2>Item</h2>
+      <p class="sub">살면서 손에 넣은 아이템들. 만족도가 곧 아이템 등급이에요.</p>
+    </div>
+    <div class="ibar"><div class="tfil" id="ifil" role="group" aria-label="아이템 종류" hidden></div><span class="icnt" id="icnt"></span></div>
+    <ul class="inv" id="inv"></ul>
+    <p class="empty" id="iempty" hidden>첫 아이템을 기다리는 중이에요.</p>
+    <nav class="tpg" id="ipg" aria-label="아이템 페이지" hidden></nav>
+    <p class="rlg" id="rlg"></p>
   </div>
 </section>
 <section class="band mapb room" id="map" data-room="map">
@@ -1218,7 +1233,6 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const TOPIC={tennis:['테니스','ball'],food:['맛집과 카페','cup'],trip:['여행','pin'],music:['음악','disc'],game:['게임','pad'],daily:['일상','pen']};
 const tl=t=>(TOPIC[t]||TOPIC.daily)[0];
 const ALB=['tennis','food','trip','daily'],tof=l=>ALB.includes(l.topic)?l.topic:'daily';
-const KIND={movie:['영화','film'],series:['드라마·시리즈','tv'],book:['책','book'],game:['게임','pad'],etc:['기타','star']},kd=k=>KIND[k]||KIND.etc;
 const STAT={playing:'In progress',paused:'Paused',clear:'Clear!'},STK={playing:'진행 중',paused:'잠시 멈춤',clear:'클리어'};
 const safe=u=>/^https?:\/\//i.test(String(u||''))?String(u):'#';
 const PX={
@@ -1237,6 +1251,8 @@ const PX={
  tv:['..k..k..','...kk...','kkkkkkkk','kllllllk','kllllllk','kllllllk','kkkkkkkk','.k....k.'],
 cam:['.ww.....','wwwwwwww','wwwkkwww','wwkyykww','wwkyykww','wwwkkwww','wwwwwwww','........'],
  box:['....y..y....','.....yy.....','kkkkkyykkkkk','kkkkkyykkkkk','.oooooooooo.','.oooowwoooo.','.ooowoowooo.','.oooooowooo.','.ooooowoooo.','.oooooooooo.','.ooooowoooo.','.oooooooooo.'],
+ shirt:['.kk..kk.','kbbkkbbk','kbbbbbbk','.kbbbbk.','.kbbbbk.','.kbbbbk.','.kbbbbk.','.kkkkkk.'],
+ phones:['..kkkk..','.k....k.','k......k','k......k','kkk..kkk','kyk..kyk','kyk..kyk','kkk..kkk'],
  star:['...yy...','...yy...','yyyyyyyy','.yyyyyy.','..yyyy..','.yyyyyy.','.yy..yy.','yy....yy'],
  coin:['..yyyy..','.yyyyyy.','yyyycyyy','yyyycyyy','yyyycyyy','yyyycyyy','.yyyyyy.','..yyyy..'],
  P1:['.....hhhhhh.h...','...hhhhhhhhhh...','..hhhhhhhhhhhh..','..hhhhhhhhhhhh..','..hhsssssshhhh..','..hssssssssssh..','..seeeeeeeeees..','.ssewlleewlless.','.ssellleellless.','..seeeeeeeeees..','...ssssssssss...','...ssssssmmss...','....ssssssss....','......ssss......','...oooooooooo...','..oooooooooooo..'],
@@ -1260,10 +1276,12 @@ const DEMO={
   {id:'demo-1',title:'퇴근길 플레이리스트',date:'2026-11-08',topic:'music',with_enee:false,cover:'',photos:[],song_title:'',song_link:'',body:'<p>성수에서 집까지, 오늘은 붐뱁만.</p>'}
  ],
  playlist:[{title:'Accordion',artist:'Madvillain',link:'',note:'출근길 고정곡',added:'2026-12-08'},{title:'Electric Relaxation',artist:'A Tribe Called Quest',link:'',note:'',added:''},{title:'Shook Ones, Pt. II',artist:'Mobb Deep',link:'',note:'테니스 치러 가는 길',added:'2026-11-30'}],
- quests:[
-  {id:'demo-q1',title:'엘든 링',kind:'game',status:'playing',date:'2026-11-20',cleared:'',rating:0,summary:'퇴근 후 30분씩, 아직 첫 보스에서 막힘',with_enee:false,cover:'',body:'<p><b>11.20</b> 시작. 캐릭터 만드는 데만 40분.</p><p><b>12.02</b> 첫 보스 7트째.</p>'},
-  {id:'demo-q2',title:'테니스 이너 게임',kind:'book',status:'clear',date:'2026-10-02',cleared:'2026-11-15',rating:4,summary:'레슨 받기 전에 한 챕터씩',with_enee:false,cover:'',body:'<p>머리로 치지 말고 공을 보라는 얘기를 이렇게 길게 할 수 있다니. 근데 효과는 있었다.</p>'},
-  {id:'demo-q3',title:'퍼펙트 데이즈',kind:'movie',status:'clear',date:'2026-11-29',cleared:'2026-11-29',rating:5,summary:'둘 다 엔딩 크레딧까지 앉아 있었던 영화',with_enee:true,cover:'',body:'<p>보고 나서 성수까지 걸어갔다.</p>'}
+ items:[
+  {id:'demo-i1',title:'새 테니스 라켓',kind:'weapon',rating:5,summary:'스윙이 가벼워져서 백핸드가 덜 늦는다. 진작 바꿀걸.',date:'2026-12-07',photos:[],status:'none',with_enee:false,body:''},
+  {id:'demo-i2',title:'클레이 코트화',kind:'armor',rating:4,summary:'미끄러져도 버텨준다. 디자인은 좀 아쉬움.',date:'2026-11-30',photos:[],status:'none',with_enee:false,body:''},
+  {id:'demo-i3',title:'엘든 링',kind:'record',rating:3,summary:'퇴근 후 30분씩, 아직 첫 보스에서 막힘',date:'2026-11-20',photos:[],status:'playing',with_enee:false,body:''},
+  {id:'demo-i4',title:'편의점 신상 커피',kind:'consumable',rating:1,summary:'다시는 안 산다.',date:'2026-12-03',photos:[],status:'none',with_enee:true,body:''},
+  {id:'demo-i5',title:'노이즈캔슬링 이어폰',kind:'tool',rating:4,summary:'M6724 출근길이 조용해졌다.',date:'2026-12-08',photos:[],status:'none',with_enee:false,body:''}
  ],
  tennis:[
   {id:'demo-t3',title:'일요일 아침 복식, 3세트 접전',date:'2026-12-06',kind:'match',result:'win',score:'6-4 3-6 10-8',partner:'ENEE',opponent:'클럽 형님 팀',place:'송도 코트',with_enee:true,hp:'4',good:'백핸드 다운더라인 두 번 성공',fix:'세컨드 서브 더블폴트',photos:[],video:'',body:'<p>2세트에서 서브가 무너졌는데 ENEE가 네트에서 다 막아줬다. 매치 타이브레이크 8-8에서 리턴이 라인에 꽂혔을 때 둘이 소리 질렀다.</p>'},
@@ -1280,12 +1298,10 @@ const DEMO={
  about:{headline:'매일 조금씩 레벨업하는 일상 RPG',intro:'테니스 치고 힙합 듣는 40대 플레이어, 그리고 Player 2 ENEE의 일상 기록.',body:'KUMKOON은 제 닉네임이에요.\n성수로 출근하는 40대 마케터가 사소한 하루를 남기는 곳이에요.',instagram:''}
 };
 
-let D={logs:[],tennis:[],places:[],quests:[],mystery:[],playlist:[],achievements:[],about:{}};
+let D={logs:[],tennis:[],places:[],items:[],playlist:[],achievements:[],about:{}};
 
 const renderHero=()=>{$('tsub').textContent=(D.about||{}).headline||''};
 const hearts=n=>{n=Math.max(0,Math.min(5,+n||0));return n?'<span class="hts" role="img" aria-label="하트 '+n+'개">'+[1,2,3,4,5].map(i=>px(i<=n?'heart':'heartg','')).join('')+'</span>':''};
-const qdates=Q=>{const a=fmt(Q.date),b=fmt(Q.cleared);return esc(a&&b&&a!==b?a+' ~ '+b:(b||a))};
-const qmedia=Q=>'<div class="sq">'+(Q.cover?'<img src="'+esc(Q.cover)+'" alt="" loading="lazy" decoding="async">':'<div class="pxph">'+px(kd(Q.kind)[1],'')+'</div>')+'</div>';
 const plat=u=>{u=String(u||'');if(/youtube\.com|youtu\.be/i.test(u)){const tall=/\/shorts\//i.test(u);return{k:'yt',name:tall?'Shorts':'YouTube',id:ytId(u),tall}}
  const m=u.match(/instagram\.com\/(?:[A-Za-z0-9_.]+\/)?(p|reels?|tv)\/([A-Za-z0-9_-]+)/i);if(m)return{k:'ig',name:m[1].toLowerCase()==='p'?'Instagram':'Reels',perm:'https://www.instagram.com/'+(m[1].toLowerCase()==='p'?'p':'reel')+'/'+m[2]+'/'};
  if(/instagram\.com/i.test(u))return{k:'ig',name:'Instagram'};
@@ -1313,7 +1329,7 @@ const scoreboard=T=>{const S=sets(T.score);if(!S.length)return T.score?'<p class
  return '<div class="sb" style="--n:'+S.length+'" role="img" aria-label="'+esc(us+' 대 '+them+', '+T.score)+'">'+row(us,1,T.result==='win')+row(them,0,T.result==='loss')+'</div>'};
 const tnotes=t=>(t.good||t.fix)?'<div class="tnotes">'+(t.good?'<b>▲ Skill Up</b><span>'+esc(t.good)+'</span>':'')+(t.fix?'<b class="tw">▼ Weak Point</b><span>'+esc(t.fix)+'</span>':'')+'</div>':'';
 const tmetaH=t=>{const k=t.kind||'match';return '<span class="tk2 '+k+'">'+tkd(k)[0]+'</span>'+(TR[t.result]?'<span class="tres r-'+t.result+'">'+TR[t.result]+'</span>':'')};
-/* Home: status window, save point, quest board, world entrances */
+/* Home: status window, save point, world entrances */
 const d10=v=>{const m=String(v||'').match(/\d{4}-\d{2}-\d{2}/);return m?m[0]:''};
 const sno=n=>String(n).padStart(2,'0');
 const CHL='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>',CHR=CHL.replace('M15 5l-7 7 7 7','M9 5l7 7-7 7');
@@ -1350,7 +1366,7 @@ const renderSlots=keep=>{const S=saveItems(),first=slpage*(slper||1);slper=slotP
  $('sldots').innerHTML=pages<=10?Array.from({length:pages},(_,i)=>'<button type="button" data-slpg="'+i+'" aria-label="'+(i+1)+'페이지"'+(i===slpage?' aria-current="page"':'')+'><i></i></button>').join(''):''};
 const slGo=(d,to)=>{const S=saveItems(),n=to!=null?to:slpage+d;if(n===slpage||n<0||n*slper>=S.length)return;const dir=n>slpage?1:-1;slpage=n;renderSlots();
  const L=$('slots'),w=document.querySelector('.slw').getBoundingClientRect();if(w.top<64)scrollTo({top:scrollY+w.top-72,behavior:'smooth'});
- if(L.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches)L.animate([{opacity:0,transform:'translateX('+dir*22+'px)'},{opacity:1,transform:'none'}],{duration:200,easing:'ease-out'})};let qshow=3;
+ if(L.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches)L.animate([{opacity:0,transform:'translateX('+dir*22+'px)'},{opacity:1,transform:'none'}],{duration:200,easing:'ease-out'})};
 const party=w=>'<span class="spp" role="img" aria-label="'+(w?'KUMKOON과 ENEE':'KUMKOON')+'"><span>'+px('P1','')+'</span>'+(w?'<span class="e">'+px('P2','')+'</span>':'')+'</span>';
 const sHref=x=>'#'+x.t+'-'+esc(x.o.id);
 const sCid=x=>x.t==='tennis'?pid('log','tennis-'+x.o.id):x.t==='place'?pid('place',x.o.id):pid('log',x.o.id);
@@ -1435,19 +1451,13 @@ const renderSave=()=>{const S=saveItems();
  $('svgrid').hidden=!S.length;$('svmore').hidden=!S.length;$('svempty').hidden=!!S.length;
  wireStrips()};
 const latestAch=()=>[...(D.achievements||[])].map((a,i)=>({...a,i})).sort((p,q)=>d10(q.date).localeCompare(d10(p.date))||q.i-p.i)[0];
-const renderStatus=()=>{const S=saveItems(),Q=D.quests||[],A=D.achievements||[],a=latestAch();
- const st=[['Saves',S.length],['Quests',Q.length?Q.filter(q=>q.status!=='clear').length+'<small>/'+Q.length+'</small>':'-'],['Trophies',A.length],['Travelers',ST.total?num(ST.total,4):'-']];
+const renderStatus=()=>{const S=saveItems(),IT=D.items||[],A=D.achievements||[],a=latestAch();
+ const st=[['Saves',S.length],['Items',IT.length||'-'],['Trophies',A.length],['Travelers',ST.total?num(ST.total,4):'-']];
  const it=String((D.about||{}).intro||'').trim();
  $('stw').innerHTML=(it?'<div class="sti"><span class="stl">About</span><p>'+esc(it)+'</p><a class="stgo" href="#party">캐릭터 정보'+CHR+'</a></div>':'')+'<div class="stp"><h3>Party</h3><div class="pm"><span class="pp">'+px('P1','')+'</span><span><b>KUMKOON</b><small>Lv.313, ISTP</small></span></div><div class="pm"><span class="pp p2">'+px('P2','')+'</span><span><b>ENEE</b><small>Lv.??, ESFJ</small></span></div></div>'
   +'<dl class="sts">'+st.map(s=>'<div><dt>'+s[0]+'</dt><dd>'+s[1]+'</dd></div>').join('')+'</dl>'
   +(a?'<a class="stach" href="#wins"><span class="wb">'+px(PX[a.icon]?a.icon:'trophy','')+'</span><span class="wu">Achievement unlocked'+(a.date?' '+esc(fmt(a.date)):'')+'</span><b>'+esc(a.title)+'</b><small><span class="stk">칭호 '+rankOf(A.length).name+'</span><span class="stg">업적 '+A.length+'개 모두 보기'+CHR+'</span></small>'+(achNew(a)?'<span class="nt">New</span>':'')+'</a>'
      :'<div class="stach none"><span class="wb">'+px('trophy','')+'</span><span class="wu">Achievement</span><b>첫 업적을 기다리는 중이에요</b></div>')};
-const qrow=Q=>'<li><a class="qr" href="#quest-'+esc(Q.id)+'">'+qmedia(Q)+'<div class="qi"><span class="qm"><span class="st '+esc(STAT[Q.status]?Q.status:'playing')+'">'+(STAT[Q.status]||STAT.playing)+'</span><span>'+esc(kd(Q.kind)[0])+'</span>'+(Q.with_enee?p2b:'')+'<span class="cb" data-cid="'+pid('quest',Q.id)+'"></span></span><b>'+esc(Q.title)+'</b>'+(Q.summary?'<small>'+esc(Q.summary)+'</small>':'')+(Q.status==='clear'?hearts(Q.rating):'')+'<span class="qm">'+qdates(Q)+'</span></div></a></li>';
-const renderQuests=()=>{const Q=D.quests||[],now=Q.filter(q=>q.status!=='clear'),done=Q.filter(q=>q.status==='clear').sort((a,b)=>d10(b.cleared||b.date).localeCompare(d10(a.cleared||a.date)));
- $('quest').hidden=!Q.length;const mq=$('tmq');if(mq)mq.hidden=!Q.length;
- $('qnow').innerHTML=now.map(qrow).join('');$('qdone').innerHTML=done.slice(0,qshow).map(qrow).join('');
- $('qn1').textContent=now.length?sno(now.length):'';$('qn2').textContent=done.length?sno(done.length):'';
- $('qnow').hidden=!now.length;$('qnowe').hidden=!!now.length;$('qdone').hidden=!done.length;$('qdonee').hidden=!!done.length;$('qmore').hidden=done.length<=qshow};
 const ytThumb=link=>{const id=ytId(link);return id?'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg':''};
 /* Official album art and album info from the iTunes Search API, matched by the title and artist entered in the CMS (JSONP, cached per song for 30 days) */
 const ART={};let jpn=0;
@@ -1476,10 +1486,11 @@ const renderOnair=()=>{const A=wallList(),box=$('onair');if(!box)return;
   +Array(9-W.length).fill('<li class="cwe" aria-hidden="true">'+pxc(PX.disc,'','')+'</li>').join('')+'</ul>';
  $('cwf').innerHTML='<button class="load" type="button" data-oaplay="'+A[0].i+'">'+pxc(CUR,'','')+'붐박스에서 듣기</button>'+(A.length>9?'<span class="cwm">나머지 '+(A.length-9)+'곡은 붐박스 방에 있어요.</span>':'');
  fillArt(box)};
-const renderWorld=()=>{let best=0;try{best=+localStorage.getItem('kk-rally-best')||0}catch(e){}
+const renderWorld=()=>{const IL=[...(D.items||[])].sort((a,b)=>d10(b.date).localeCompare(d10(a.date)));let best=0;try{best=+localStorage.getItem('kk-rally-best')||0}catch(e){}
  const T=D.tennis||[],MP=MPall().sort((a,b)=>(b.d||'').localeCompare(a.d||'')),A=D.achievements||[];
  const W=[['arena','racket','Arena','테니스 일지와 ENEE와의 랠리','일지 '+T.length+'개'+(T[0]?', 최근 '+T[0].title:'')+'. Rally 최고 '+sno(best)+'.'],
   ['map','pin','Map','다녀온 맛집과 장소들','장소 '+MP.length+'곳'+(MP[0]?', 최근 '+MP[0].title:'')+'.'],
+  ['item','box','Item','인벤토리: 산 것, 즐긴 것','아이템 '+(D.items||[]).length+'개'+(IL[0]?', 최근 '+IL[0].title:'')+'.'],
   ['party','P1','Party','주인공과 파티원, 업적 진열장','주인공 소개, 파티원 2명, 업적 '+A.length+'개.'],
   ['bgm','disc','BGM','사운드 룸의 붐박스','트랙 '+(D.playlist||[]).length+'곡'+(wallList()[0]?', 최근 '+wallList()[0].s.title:'')+'.']];
  $('wtiles').innerHTML=W.map(w=>'<a class="wt" href="#'+w[0]+'" data-room="'+w[0]+'"><span class="wti">'+pxc(PX[w[1]],'','')+'</span><span class="wtk">'+w[2]+'</span><b>'+w[3]+'</b><small>'+esc(w[4])+'</small><span class="wgo">'+pxc(CUR,'','')+'입장</span></a>').join('')};
@@ -1575,17 +1586,35 @@ const openLog=id=>{
  showDlg('log');
 };
 const showDlg=k=>{dlg.dataset.kind=k;if(!dlg.open){try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}}wireStrips()};
-const openQuest=id=>{
- const Q=(D.quests||[]).find(q=>String(q.id)===id);if(!Q)return;
- $('dbody').innerHTML='<div class="meta"><span class="st '+esc(STAT[Q.status]?Q.status:'playing')+'">'+(STAT[Q.status]||STAT.playing)+'</span><span>'+esc(kd(Q.kind)[0])+', '+esc(STK[Q.status]||STK.playing)+'</span>'+(Q.with_enee?p2b:'')+'<span>'+qdates(Q)+'</span></div><h2 id="dtitle">'+esc(Q.title)+'</h2>'+(Q.cover?'<div class="gal one"><img src="'+esc(Q.cover)+'" alt=""></div>':'')+(Q.summary?'<p class="dnote">'+esc(Q.summary)+'</p>':'')+(Q.status==='clear'?hearts(Q.rating):'')+'<div class="body">'+clean(Q.body)+'</div>';
- social(pid('quest',Q.id));
- showDlg('quest');
-};
 let igReq=false;
 const igProcess=()=>{if(window.instgrm&&instgrm.Embeds)instgrm.Embeds.process();else if(!igReq){igReq=true;const sc=document.createElement('script');sc.async=true;sc.src='https://www.instagram.com/embed.js';sc.onload=()=>{window.instgrm&&instgrm.Embeds.process()};document.body.appendChild(sc)}};
-const openFromHash=()=>{const h=decodeURIComponent(location.hash||'');if(h.startsWith('#log-'))openLog(h.slice(5));else if(h.startsWith('#quest-'))openQuest(h.slice(7));else if(h.startsWith('#place-'))openPlace(h.slice(7));else if(h.startsWith('#tennis-'))openTennis(h.slice(8));else if(dlg.open&&dlg.dataset.kind!=='box')dlg.close()};
+const openFromHash=()=>{const h=decodeURIComponent(location.hash||'');if(h.startsWith('#log-'))openLog(h.slice(5));else if(h.startsWith('#item-'))openItem(h.slice(6));else if(h.startsWith('#place-'))openPlace(h.slice(7));else if(h.startsWith('#tennis-'))openTennis(h.slice(8));else if(dlg.open&&dlg.dataset.kind!=='box')dlg.close()};
 let hofHook=()=>{};
-const renderAll=()=>{hofHook();renderHero();renderStatus();renderSave();renderQuests();renderOnair();renderWorld();renderTennis();renderPlaces();renderSongs();renderParty();renderWins();renderAbout();badges();renderCounter();route();if(room&&pendSub&&$(pendSub))$(pendSub).scrollIntoView({block:'start'})};
+/* ITEM: rarity from satisfaction, RPG kinds, an inventory grid with pages, and an item window */
+const RAR=[null,['Common','#8f8d87'],['Uncommon','#6f9a3a'],['Rare','#3f7fd0'],['Epic','#8a5ad0'],['Legendary','#d89a1c']];
+const rarOf=it=>RAR[Math.max(1,Math.min(5,+it.rating||3))];
+const ITK={weapon:['무기','racket'],armor:['장비','shirt'],tool:['도구','phones'],consumable:['소모품','cup'],record:['기록물','book']},itk=k=>ITK[k]||ITK.consumable;
+const istat=it=>it.kind==='record'&&STAT[it.status]?'<span class="st '+esc(it.status)+'">'+STAT[it.status]+'</span>':'';
+const istars=n=>{n=Math.max(1,Math.min(5,+n||3));return '<span class="istars" role="img" aria-label="만족도 별 '+n+'개">'+[1,2,3,4,5].map(i=>i<=n?pxc(PX.star,'',''):pxc(PX.star.map(r=>r.replace(/y/g,'g')),'','')).join('')+'</span>'};
+let ifilter='all',ipage=0;
+const iper=()=>TWIDE.matches?12:6;
+const icard=it=>{const r=rarOf(it),n=Math.max(1,Math.min(5,+it.rating||3)),ph=(it.photos||[]).filter(Boolean),K=itk(it.kind);
+ return '<li><a class="ic r'+n+'" href="#item-'+esc(it.id)+'" style="--rc:'+r[1]+'"><div class="iph">'+(ph[0]?'<img src="'+esc(ph[0])+'" alt="" loading="lazy" decoding="async">':pxc(PX[K[1]],'',''))+'</div><span class="irr">'+r[0]+'</span><b>'+esc(it.title)+'</b><small><span>'+esc(K[0])+'</span>'+(it.date?'<span>'+esc(fmt(it.date).slice(5))+'</span>':'')+istat(it)+(it.with_enee?'<span class="p2b" style="padding:1px 6px 1px 1px"><span class="av" style="width:18px;height:18px">'+px('P2','')+'</span>P2</span>':'')+'<span class="cb" data-cid="'+pid('quest',it.id)+'"></span></small></a></li>'};
+const renderItems=()=>{const I=[...(D.items||[])].sort((a,b)=>d10(b.date).localeCompare(d10(a.date)));
+ const kinds=[...new Set(I.map(i=>ITK[i.kind]?i.kind:'consumable'))];if(ifilter!=='all'&&!kinds.includes(ifilter))ifilter='all';
+ $('ifil').hidden=kinds.length<2;$('ifil').innerHTML=['all',...Object.keys(ITK).filter(k=>kinds.includes(k))].map(k=>'<button type="button" data-if="'+k+'" aria-pressed="'+(ifilter===k)+'">'+(k==='all'?'전체':ITK[k][0])+'</button>').join('');
+ const L=I.filter(i=>ifilter==='all'||(ITK[i.kind]?i.kind:'consumable')===ifilter),per=iper(),pages=Math.max(1,Math.ceil(L.length/per));ipage=Math.max(0,Math.min(ipage,pages-1));
+ $('inv').innerHTML=L.slice(ipage*per,ipage*per+per).map(icard).join('');$('inv').hidden=!L.length;$('iempty').hidden=!!L.length;
+ $('icnt').textContent=I.length?'Items '+sno(I.length):'';
+ $('ipg').hidden=pages<2;$('ipg').innerHTML=pages<2?'':'<button type="button" data-ip="-1"'+(ipage?'':' disabled')+'>'+CHL+'이전</button><span>Page '+(ipage+1)+' / '+pages+'</span><button type="button" data-ip="1"'+(ipage<pages-1?'':' disabled')+'>다음'+CHR+'</button>';
+ $('rlg').innerHTML=I.length?RAR.slice(1).map((r,i)=>'<span style="--rc:'+r[1]+'"><i></i>'+(i+1)+' '+r[0]+'</span>').join(''):''};
+const openItem=id=>{const it=(D.items||[]).find(x=>String(x.id)===id);if(!it)return;const r=rarOf(it),K=itk(it.kind),ph=(it.photos||[]).filter(Boolean);
+ $('dbody').innerHTML='<div class="ith" style="--rc:'+r[1]+'"><span class="irr">'+r[0]+'</span><span>'+esc(K[0])+'</span>'+(it.date?'<span>'+esc(fmt(it.date))+' 획득</span>':'')+istat(it)+(it.with_enee?p2b:'')+'</div>'
+  +'<h2 id="dtitle">'+esc(it.title)+'</h2>'+istars(it.rating)
+  +(it.summary?'<p class="iquote" style="--rc:'+r[1]+'">'+esc(it.summary)+'</p>':'')+dgal(ph)+'<div class="body">'+clean(it.body)+'</div>';
+ social(pid('quest',it.id));
+ showDlg('item')};
+const renderAll=()=>{hofHook();renderHero();renderStatus();renderSave();renderItems();renderOnair();renderWorld();renderTennis();renderPlaces();renderSongs();renderParty();renderWins();renderAbout();badges();renderCounter();route();if(room&&pendSub&&$(pendSub))$(pendSub).scrollIntoView({block:'start'})};
 $('dclose').addEventListener('click',()=>dlg.close());
 dlg.addEventListener('close',()=>{$('dbody').innerHTML='';dlg.dataset.kind='';if(DLGH.test(location.hash))history.replaceState(room?{room}:null,'',room?'#'+room:location.pathname+location.search)});
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
@@ -1640,9 +1669,10 @@ document.addEventListener('click',e=>{
  if(b){if(b.dataset.song==='pl'){const i=+b.dataset.i;playSong(D.playlist[i],{src:'pl',i})}else{const L=D.logs.find(l=>String(l.id)===b.dataset.id);if(L){const s={title:L.song_title,artist:'',link:L.song_link};playSong(s,{src:'log',song:s})}}return}
  const ab=e.target.closest('.appb');if(ab){const box=$(ab.getAttribute('aria-controls')),open=ab.getAttribute('aria-expanded')!=='true';if(open){const li=ab.closest('.js');box.innerHTML=appLinks(D.playlist[+li.dataset.i]||{})}ab.setAttribute('aria-expanded',open);box.hidden=!open;return}
  const ap=e.target.closest('.apps a,.lapps a');if(ap){myApp=ap.dataset.app;try{localStorage.setItem('kk-app',myApp)}catch(err){}setTimeout(()=>listenBar(lsong),0);return}
+ const iff=e.target.closest('[data-if]');if(iff){ifilter=iff.dataset.if;ipage=0;renderItems();badges();return}
+ const ipb=e.target.closest('[data-ip]');if(ipb){if(ipb.disabled)return;ipage+=+ipb.dataset.ip;renderItems();badges();$('item').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});return}
  const tf=e.target.closest('[data-tf]');if(tf){tfilter=tf.dataset.tf;tpage=0;renderTennis();badges();return}
  const tp=e.target.closest('[data-tp]');if(tp){if(tp.disabled)return;tpage+=+tp.dataset.tp;renderTennis();badges();$('tennis').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});return}
- if(e.target.closest('#qmore')){qshow+=3;renderQuests();badges();return}
  const pl=e.target.closest('[data-place]');if(pl){openMapPlace(pl.dataset.place);return}
  const gp=e.target.closest('[data-goplace]');if(gp){const id=gp.dataset.goplace;if(dlg.open)dlg.close();enterRoom('map',()=>warpTo(id));return}
 });
@@ -1760,8 +1790,8 @@ const openPlace=id=>{
 if('IntersectionObserver'in window)new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();initMap()}},{rootMargin:'400px'}).observe($('map'));else initMap();
 
 /* Rooms: Save Point (all saves), Map, Rally and Party open as their own screens behind the dungeon transition. The home is the title, the log feed and the BGM deck. */
-const ROOMS={saves:['Load game','Save Point'],arena:['Tennis court','Arena'],map:['World map','Map'],bgm:['Sound room','BGM'],party:['Status','Party']},RA={about:'party',wins:'party',rally:'arena',tennis:'arena',playlist:'bgm'};
-const DLGH=/^#(log|quest|place|tennis)-/;
+const ROOMS={saves:['Load game','Save Point'],arena:['Tennis court','Arena'],map:['World map','Map'],item:['Inventory','Item'],bgm:['Sound room','BGM'],party:['Status','Party']},RA={about:'party',wins:'party',rally:'arena',tennis:'arena',playlist:'bgm'};
+const DLGH=/^#(log|item|place|tennis)-/;
 const roomOf=h=>{h=String(h||'').replace(/^#/,'');return ROOMS[h]?h:RA[h]||''};
 let room='',homeY=0,routed=false,pendSub='',onRoom=()=>{};
 const applyRoom=r=>{
@@ -1796,7 +1826,7 @@ document.addEventListener('click',e=>{
 });
 document.querySelectorAll('.rcur').forEach(x=>x.innerHTML=pxc(CUR,'',''));
 document.querySelectorAll('.aico').forEach(x=>x.innerHTML=pxc(PX.racket,'',''));$('rta1').innerHTML=pxc(PX.P1,'','');$('asi').innerHTML=pxc(['.kkkk...','k....k..','k....k..','k....k..','k....k..','.kkkk...','.....kk.','......kk'].map(r=>r.replace(/k/g,'w')),'','');$('rta2').innerHTML=pxc(PX.P2,'','');
-TWIDE.addEventListener('change',()=>{tpage=0;renderTennis();badges()});
+TWIDE.addEventListener('change',()=>{tpage=0;ipage=0;renderTennis();renderItems();badges()});
 document.querySelectorAll('.rcur2').forEach(x=>x.innerHTML=pxc(CUR,'',''));
 /* music plays in the BGM room only: leaving the room pauses it, so the YouTube player is never hidden while playing */
 document.addEventListener('click',e=>{
@@ -1962,7 +1992,6 @@ menu.addEventListener('keydown',e=>{const b=[...menu.querySelectorAll('button')]
 menu.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;const go=b.dataset.go,sm={behavior:RMq()?'auto':'smooth'};
  if(go==='new')enterRoom('party');
  else if(go==='cont'){const x=saveItems()[0];if(x)location.hash=x.t+'-'+x.o.id;else $('save').scrollIntoView(sm)}
- else if(go==='quest')$('quest').scrollIntoView(sm);
  else if(go==='bgm')enterRoom('bgm');
  else if(go==='pro'){menu.hidden=true;ps.hidden=false;scrollTo(0,0);startPro();skip.focus()}});
 }
@@ -2171,7 +2200,7 @@ $('rtp').addEventListener('click',()=>{el.scrollIntoView({block:'center',behavio
 const live=/(^|\.)kumkoon\.com$|github\.io$/.test(location.hostname);
 renderAll();
 fetch('/data.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(String(r.status));return r.json()}).then(j=>{
- D={logs:Array.isArray(j.logs)?j.logs:[],tennis:Array.isArray(j.tennis)?j.tennis:[],places:Array.isArray(j.places)?j.places:[],quests:Array.isArray(j.quests)?j.quests:[],mystery:Array.isArray(j.mystery)?j.mystery:[],playlist:Array.isArray(j.playlist)?j.playlist:[],achievements:Array.isArray(j.achievements)?j.achievements:[],about:j.about||{}};
+ D={logs:Array.isArray(j.logs)?j.logs:[],tennis:Array.isArray(j.tennis)?j.tennis:[],places:Array.isArray(j.places)?j.places:[],items:Array.isArray(j.items)?j.items:[],playlist:Array.isArray(j.playlist)?j.playlist:[],achievements:Array.isArray(j.achievements)?j.achievements:[],about:j.about||{}};
  renderAll();boot();
  if(D.playlist.length){const id=ytId(D.playlist[0].link);if(id)loadYT().then(()=>makePlayer(id))}
 }).catch(()=>{if(!live){D=DEMO;$('demo').hidden=false;renderAll()}});

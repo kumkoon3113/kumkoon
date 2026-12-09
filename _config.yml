@@ -7,7 +7,7 @@ collections:
     output: false
   tennis:
     output: false
-  quests:
+  items:
     output: false
   places:
     output: false

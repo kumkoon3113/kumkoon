@@ -161,13 +161,13 @@ content:
         description: 유튜브나 인스타그램 공유 링크를 붙여주세요.
         type: string
 
-  - name: quests
-    label: Quest
+  - name: items
+    label: ITEM
     type: collection
-    path: _quests
+    path: _items
     filename: '{year}-{month}-{day}-{hour}{minute}{second}.md'
     view:
-      fields: [title, kind, status]
+      fields: [title, kind, rating]
       primary: title
       sort: [date, title]
       default:
@@ -175,70 +175,66 @@ content:
         order: desc
     fields:
       - name: title
-        label: 제목
+        label: 아이템 이름
         type: string
         required: true
       - name: kind
         label: 종류
         type: select
-        default: game
+        default: consumable
         options:
           values:
-            - { value: movie, label: 영화 }
-            - { value: series, label: 드라마·시리즈 }
-            - { value: book, label: 책 }
-            - { value: game, label: 게임 }
-            - { value: etc, label: 기타 }
-      - name: status
-        label: 상태
+            - { value: weapon, label: 무기 (테니스·운동 장비) }
+            - { value: armor, label: 장비 (옷·신발·가방) }
+            - { value: tool, label: 도구 (전자기기·오디오·생활도구) }
+            - { value: consumable, label: 소모품 (음식·음료·생활용품) }
+            - { value: record, label: 기록물 (게임·영화·책) }
+      - name: rating
+        label: 만족도
+        description: 별 개수가 아이템 등급이 돼요. 1 Common, 2 Uncommon, 3 Rare, 4 Epic, 5 Legendary
         type: select
-        default: playing
+        default: "3"
         options:
           values:
-            - { value: playing, label: 진행 중 }
-            - { value: paused, label: 잠시 멈춤 }
-            - { value: clear, label: 클리어 }
+            - { value: "1", label: ★ Common }
+            - { value: "2", label: ★★ Uncommon }
+            - { value: "3", label: ★★★ Rare }
+            - { value: "4", label: ★★★★ Epic }
+            - { value: "5", label: ★★★★★ Legendary }
+      - name: summary
+        label: 한 줄 리뷰
+        description: 아이템 설명처럼 짧게. 카드에도 보여요.
+        type: string
       - name: date
-        label: 시작한 날짜
+        label: 획득일
         type: date
         required: true
         options:
           format: yyyy-MM-dd
-      - name: cleared
-        label: 클리어한 날짜
-        description: 다 보거나 끝냈을 때 넣어주세요.
-        type: date
-        default: ""
+      - name: photos
+        label: 사진
+        description: 첫 장이 카드에 보여요. 최대 6장. 아이폰 사진은 JPG로 올려주세요(HEIC는 안 돼요). 비워두면 도트 아이콘이 들어가요.
+        type: image
         options:
-          format: yyyy-MM-dd
-      - name: rating
-        label: 평점
-        description: 클리어하고 나서 하트로 매겨요.
+          multiple: { max: 6 }
+      - name: status
+        label: 진행 상태 (기록물만)
+        description: 게임·영화·책일 때만 골라주세요.
         type: select
-        default: "0"
+        default: none
         options:
           values:
-            - { value: "0", label: 아직 없음 }
-            - { value: "1", label: 하트 1개 }
-            - { value: "2", label: 하트 2개 }
-            - { value: "3", label: 하트 3개 }
-            - { value: "4", label: 하트 4개 }
-            - { value: "5", label: 하트 5개 }
-      - name: summary
-        label: 한 줄 코멘트
-        type: string
+            - { value: none, label: 표시 안 함 }
+            - { value: playing, label: 진행 중 }
+            - { value: clear, label: 클리어 }
       - name: with_enee
         label: ENEE와 함께
-        description: 같이 봤거나 같이 했으면 체크하세요.
+        description: 같이 쓰거나 같이 즐겼으면 체크하세요.
         type: boolean
         default: false
-      - name: cover
-        label: 대표 이미지
-        description: 직접 찍은 사진을 추천해요(책상 위의 책, 게임 화면 등). 비워두면 도트 아이콘이 들어가요.
-        type: image
       - name: body
-        label: 진행 기록과 리뷰
-        description: 날짜별로 이어서 쓰다가, 다 끝나면 리뷰를 남겨요.
+        label: 자세한 리뷰 (선택)
+        description: 길게 쓰고 싶은 날만 써요.
         type: rich-text
 
   - name: places
