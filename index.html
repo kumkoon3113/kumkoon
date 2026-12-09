@@ -126,7 +126,7 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
   <div class="tin">
   <div class="tstage">
     <div class="prologue" id="prologue" aria-hidden="true">
-      <p>서기 2026년 겨울.</p>
+      <p>오늘은 2026년 12월 9일.</p>
       <p>출근길은 길고, 테니스 코트는 언제나 멀었다.</p>
       <p>그래도 한 플레이어는 매일 작은 경험치를 모으기로 했다.</p>
       <p>곁에는 교체할 수 없는 Player 2와 함께.</p>
@@ -2041,7 +2041,7 @@ document.addEventListener('submit',e=>{const f=e.target.closest('#cform');if(!f)
 const cv=$('tsc'),g=cv.getContext('2d'),hero=$('top'),H=180;
 const NOW=new Date(),MO=NOW.getMonth()+1,SEA=MO>=3&&MO<=5?'spring':MO>=6&&MO<=8?'summer':MO>=9&&MO<=11?'autumn':'winter';
 const SEAKO={spring:'봄',summer:'여름',autumn:'가을',winter:'겨울'};
-$('prologue').querySelector('p').textContent='서기 '+NOW.getFullYear()+'년 '+SEAKO[SEA]+'.';
+$('prologue').querySelector('p').textContent='오늘은 '+NOW.getFullYear()+'년 '+(NOW.getMonth()+1)+'월 '+NOW.getDate()+'일.';
 hero.dataset.season=SEA;
 let W=320,seed=7,B=[],stars=[],fx=[],wins=[],P0=320,P1=320,walking=false,wo=0,pt=-1;
 const rnd=()=>(seed=seed*16807%2147483647)/2147483647;

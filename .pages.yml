@@ -371,7 +371,7 @@ content:
         type: string
       - name: prologue
         label: 프롤로그
-        description: 타이틀 화면 맨 처음에 한 줄씩 나타나는 이야기예요. 한 줄에 한 문장씩, 최대 6줄. 맨 앞의 '서기 2026년 겨울.'은 방문한 날짜에 맞춰 자동으로 붙어요.
+        description: 타이틀 화면 맨 처음에 한 줄씩 나타나는 이야기예요. 한 줄에 한 문장씩, 최대 6줄. 맨 앞의 '오늘은 2026년 12월 9일.'은 방문한 날짜로 자동으로 붙어요.
         type: text
       - name: intro
         label: 상태창 소개
