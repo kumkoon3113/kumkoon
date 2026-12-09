@@ -932,13 +932,13 @@ button.tcell:hover{background:#2e2f33}
             </div>
             <div class="tv"><div class="pbox"><div id="ytp"></div><div class="poster" id="poster"><div><span id="pdisc"></span>카세트의 PLAY 키를 누르면 A1부터 재생돼요</div></div></div><div class="cdpph" id="cdpph"><span class="cdpphi" id="cdpphi"></span><b>CDP로 듣는 중</b><small>화면 구석의 미니 플레이어에서 재생되고 있어요.</small><button type="button" data-cdpback>붐박스로 돌리기</button></div></div>
             <div class="listen" id="listen"><span class="lt">Listen on</span><div class="lapps" id="lapps"></div></div>
-            <button class="cdpb" id="cdpb" type="button" data-cdpgo></button>
           </div>
           <div class="spk" aria-hidden="true"></div>
         </div>
       </div>
     </div>
     </div>
+    <section class="cdq" id="cdq" aria-label="CDP 장착"></section>
     </div>
     <p class="empty" id="sempty" hidden>곧 좋아하는 곡들로 채울게요.</p>
   </div>
@@ -1382,13 +1382,34 @@ body.cdpon .cdpph{display:grid}
 .cdpph b{font-size:16px;color:#f2f1ee}.cdpph small{font-size:13px;color:#a9a7a1}
 .cdpph button{margin-top:4px;min-height:40px;padding:0 16px;border:0;border-radius:999px;background:var(--ball);color:#26272b;font:700 14px/1 'IBM Plex Sans KR',sans-serif;cursor:pointer}
 @media(max-width:560px){.cdpph{aspect-ratio:auto;height:max(210px,56vw)}}
-/* "equip" button under Listen on */
-.cdpb{display:flex;align-items:center;gap:12px;width:100%;min-height:54px;padding:6px 16px 6px 8px;border:0;border-radius:999px;background:#2e2f33;color:#f2f1ee;text-align:left;cursor:pointer;box-shadow:inset 0 2px 0 rgba(0,0,0,.25)}
-.cdpb:hover{background:#3a3b40}
-.cdpb .cdpbi{width:40px;height:40px;flex:none;border-radius:50%;background:#1d1d20;display:grid;place-items:center}.cdpb .cdpbi svg{width:30px;height:30px;display:block}
-.cdpb .cdpbl{flex:1;display:grid;gap:3px;min-width:0}
-.cdpb b{font-size:15px;color:var(--ball)}.cdpb small{font-size:12px;color:#a9a7a1}
-.cdpb>svg{width:18px;height:18px;color:var(--ball);flex:none}
+/* BGM room: the equip card under the stage, a call to set off with the music */
+.cdq{position:relative;margin-top:22px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"s t b";align-items:center;gap:18px clamp(18px,3vw,34px);padding:clamp(22px,3vw,32px) clamp(18px,3.4vw,40px);border-radius:8px;color:#f2f1ee;overflow:hidden;
+ background:radial-gradient(circle,rgba(221,232,107,.6) 0 1px,transparent 1.6px) 13px 21px/97px 83px,radial-gradient(circle,rgba(255,255,255,.35) 0 1px,transparent 1.6px) 61px 47px/131px 71px,radial-gradient(circle,rgba(255,255,255,.22) 0 1px,transparent 1.6px) 37px 9px/173px 109px,linear-gradient(180deg,#0b0f22,#1a2347);
+ box-shadow:inset 0 0 0 3px #0b0f22,inset 0 0 0 5px var(--ball),0 6px 0 color-mix(in srgb,var(--ink) 22%,transparent)}
+.cdqs{grid-area:s;display:flex;gap:12px}
+.cdqsl{position:relative;display:grid;justify-items:center;gap:8px}
+.cdqsl i{width:clamp(64px,8vw,84px);aspect-ratio:1;display:grid;place-items:center;border-radius:6px;background:#111112;box-shadow:inset 0 0 0 2px #3a3b40}
+.cdqsl i svg{width:72%;height:72%;display:block}
+.cdqsl small{font:400 10px/1 var(--pix);color:#a9a7a1;text-transform:uppercase}
+.cdqsl.eq i{box-shadow:inset 0 0 0 2px var(--ball),0 0 18px rgba(221,232,107,.35)}
+.cdqsl.eq::after{content:"E";position:absolute;top:-7px;right:-7px;width:22px;height:22px;display:grid;place-items:center;border-radius:3px;background:var(--ball);color:#26272b;font:400 12px/1 var(--pix)}
+.cdqt{grid-area:t;display:grid;gap:8px;min-width:0}
+.cdqk{font:400 11px/1 var(--pix);color:var(--ball)}
+.cdqt h3{margin:0;font:800 clamp(24px,2.8vw,32px)/1.15 var(--disp);font-stretch:80%}
+.cdqt p{margin:0;font-size:15px;line-height:1.55;color:#c8c6c0;max-width:46ch}
+.cdqgo{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.cdqgo a{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 14px;border-radius:999px;background:#111112;color:#f2f1ee;font:400 12px/1 var(--pix);text-decoration:none;box-shadow:inset 0 0 0 1px #3a3b40}
+.cdqgo a::before{content:"▶";font-size:9px;color:var(--ball)}
+.cdqgo a:hover{background:#26272b;color:var(--ball)}
+.cdqb{grid-area:b;display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:62px;padding:0 28px 0 22px;border:0;border-radius:6px;background:var(--ball);color:#26272b;font:800 19px/1 'IBM Plex Sans KR',sans-serif;white-space:nowrap;cursor:pointer;box-shadow:0 5px 0 #9aa53a,inset 0 2px 0 rgba(255,255,255,.5);transition:transform .1s,box-shadow .1s}
+.cdqb:hover{transform:translateY(-2px);box-shadow:0 7px 0 #9aa53a,inset 0 2px 0 rgba(255,255,255,.5)}
+.cdqb:active{transform:translateY(4px);box-shadow:0 1px 0 #9aa53a}
+.cdqb:focus-visible{outline:3px solid #f2f1ee;outline-offset:4px}
+.cdqc svg{width:10px;height:15px;display:block;animation:blink 1s steps(1) infinite}
+.cdqb.off{background:none;color:#f2f1ee;font-size:16px;box-shadow:inset 0 0 0 2px #55565b}
+.cdqb.off:hover{transform:none;box-shadow:inset 0 0 0 2px var(--ball);color:var(--ball)}
+@media(max-width:820px){.cdq{grid-template-columns:minmax(0,1fr);grid-template-areas:"t" "s" "b"}.cdqb{width:100%}}
+@media(prefers-reduced-motion:reduce){.cdqc svg{animation:none}}
 .lgbtn+.lgbtn{margin-top:10px}
 .lgbtn .lgi svg{width:30px;height:30px;display:block}
 /* equip scene, told to the visitor: a CD drops into the player, then the headphones are equipped */
@@ -2100,7 +2121,12 @@ function cdpRows(open){const R=[];for(let y=0;y<24;y++){let r='';for(let x=0;x<2
 const HEADPH=['................','................','.....kkkkkk.....','...kkyyyyyykk...','..kyykkkkkkyyk..','.kyk........kyk.','.kyk........kyk.','kyk..........kyk','kyk..........kyk','kkk..........kkk','kbbk........kbbk','kbbbk......kbbbk','kbbbk......kbbbk','kbbbk......kbbbk','kbbk........kbbk','.kk..........kk.'];
 function cdpGoBtn(){const eq=document.body.classList.contains('cdpon');return '<button class="lgbtn" type="button" data-cdpgo><span class="lgi">'+pxc(cdRows(),'','')+'</span><span class="lgl"><small>'+(eq?'Equipped':'Portable')+'</small><b>'+(eq?'CDP 해제하기':'CDP 장착하고 둘러보기')+'</b></span><span class="lgn">'+(eq?'On':'Equip')+'</span>'+CHR+'</button>'}
 function cdpNow(s){$('cdpcode').textContent=cur&&cur.src==='pl'?code(cur.i):'★';$('cdpt').textContent=s.title||'그날의 곡';$('cdpar').textContent=s.artist||'';$('cdptm').textContent=''}
-const cdpLabels=()=>{const eq=cdpOn;$('cdpb').innerHTML='<span class="cdpbi">'+pxc(cdRows(),'','')+'</span><span class="cdpbl"><b>'+(eq?'CDP 해제하기':'CDP 장착하고 둘러보기')+'</b><small>'+(eq?'붐박스로 돌아와서 들어요':'음악을 들으면서 다른 방도 구경해요')+'</small></span>'+CHR;
+const cdpLabels=()=>{const eq=cdpOn,sl=(sp,n)=>'<span class="cdqsl'+(eq?' eq':'')+'"><i>'+pxc(sp,'','')+'</i><small>'+n+'</small></span>';
+ $('cdq').innerHTML='<div class="cdqs">'+sl(cdpRows(false),'Hand')+sl(HEADPH,'Head')+'</div>'
+  +'<div class="cdqt"><span class="cdqk">'+(eq?'Equipped':'Portable mode')+'</span><h3>'+(eq?'장착 완료! 어디로 떠날까요?':'BGM 챙겨서 모험 떠나기')+'</h3>'
+  +'<p>'+(eq?'화면 구석의 미니 플레이어로 듣고 있어요. 어느 방에 가도 음악은 계속돼요.':'CD 플레이어와 헤드폰을 장착하면 Saves, Arena, Map 어디를 돌아다녀도 음악이 따라와요.')+'</p>'
+  +(eq?'<nav class="cdqgo" aria-label="다음 목적지">'+[['saves','Saves'],['arena','Arena'],['map','Map'],['item','Item'],['party','Party']].map(r=>'<a href="#'+r[0]+'" data-room="'+r[0]+'">'+r[1]+'</a>').join('')+'</nav>':'')+'</div>'
+  +'<button class="cdqb'+(eq?' off':'')+'" type="button" data-cdpgo>'+(eq?'해제하고 붐박스로 듣기':'<span class="cdqc">'+pxc(CUR.map(r=>r.replace(/w/g,'k')),'','')+'</span>장착하고 떠나기')+'</button>';
  const g=document.querySelector('#cwf [data-cdpgo]');if(g)g.outerHTML=cdpGoBtn()};
 const cdpSet=v=>{cdpOn=v;cdpMin=false;const B=document.body;B.classList.toggle('cdpon',v);B.classList.remove('cdpmin');$('cdp').hidden=!v;$('cdpill').hidden=true;cdpLabels();setIcon()};
 const cdpExpand=keep=>{cdpMin=false;document.body.classList.remove('cdpmin');$('cdp').hidden=false;$('cdpill').hidden=true;if(!keep&&!on)toggle()};
