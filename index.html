@@ -137,7 +137,7 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
 <nav class="mbar" id="mbar" aria-label="주요 메뉴">
   <div class="wrap">
     <a class="logo" href="#top" aria-label="KUMKOON 홈" title="홈"><span id="lav" aria-hidden="true"></span><span class="lgt">KUMKOON</span></a>
-    <div class="links" id="links"><a href="#saves" data-room="saves">Saves</a><a href="#arena" data-room="arena">Arena</a><a href="#map" data-room="map">Map</a><a href="#item" data-room="item">Item</a><a href="#bgm" data-room="bgm">BGM</a><a href="#party" data-room="party">Party</a></div>
+    <div class="links" id="links"><a href="#saves" data-room="saves">Saves</a><a href="#item" data-room="item">Item</a><a href="#bgm" data-room="bgm">BGM</a><a href="#map" data-room="map">Map</a><a href="#arena" data-room="arena">Arena</a><a href="#party" data-room="party">Party</a></div>
     <button class="lmore" id="lmore" type="button" aria-label="메뉴 더 보기" hidden></button>
   </div>
 </nav>
@@ -1749,11 +1749,11 @@ const renderOnair=()=>{const A=wallList(),box=$('onair');if(!box)return;
  fillArt(box)};
 const renderWorld=()=>{const IL=[...(D.items||[])].sort((a,b)=>d10(b.date).localeCompare(d10(a.date)));let best=0;try{best=+localStorage.getItem('kk-rally-best')||0}catch(e){}
  const T=D.tennis||[],MP=MPall().sort((a,b)=>(b.d||'').localeCompare(a.d||'')),A=D.achievements||[];
- const W=[['arena','racket','Arena','테니스 일지와 ENEE와의 랠리','일지 '+T.length+'개'+(T[0]?', 최근 '+T[0].title:'')+'. Rally 최고 '+sno(best)+'.'],
+ const W=[['item','box','Item','인벤토리: 산 것, 즐긴 것','아이템 '+(D.items||[]).length+'개'+(IL[0]?', 최근 '+IL[0].title:'')+'.'],
+  ['bgm','disc','BGM','사운드 룸의 붐박스','트랙 '+(D.playlist||[]).length+'곡'+(wallList()[0]?', 최근 '+wallList()[0].s.title:'')+'.'],
   ['map','pin','Map','다녀온 맛집과 장소들','장소 '+MP.length+'곳'+(MP[0]?', 최근 '+MP[0].title:'')+'.'],
-  ['item','box','Item','인벤토리: 산 것, 즐긴 것','아이템 '+(D.items||[]).length+'개'+(IL[0]?', 최근 '+IL[0].title:'')+'.'],
-  ['party','P1','Party','주인공과 파티원, 업적 진열장','주인공 소개, 파티원 2명, 업적 '+A.length+'개.'],
-  ['bgm','disc','BGM','사운드 룸의 붐박스','트랙 '+(D.playlist||[]).length+'곡'+(wallList()[0]?', 최근 '+wallList()[0].s.title:'')+'.']];
+  ['arena','racket','Arena','테니스 일지와 ENEE와의 랠리','일지 '+T.length+'개'+(T[0]?', 최근 '+T[0].title:'')+'. Rally 최고 '+sno(best)+'.'],
+  ['party','P1','Party','주인공과 파티원, 업적 진열장','주인공 소개, 파티원 2명, 업적 '+A.length+'개.']];
  $('wtiles').innerHTML=W.map(w=>'<a class="wt" href="#'+w[0]+'" data-room="'+w[0]+'"><span class="wti">'+pxc(PX[w[1]],'','')+'</span><span class="wtk">'+w[2]+'</span><b>'+w[3]+'</b><small>'+esc(w[4])+'</small><span class="wgo">'+pxc(CUR,'','')+'입장</span></a>').join('')};
 const tcard=t=>{const d=new Date(String(t.date).slice(0,10)+'T00:00:00'),ok=!isNaN(d),k=t.kind||'match',tx=textOf(t.body),ph=(t.photos||[]).filter(Boolean),we=ok&&(d.getDay()===0||d.getDay()===6);
  return '<li><a class="tcard" href="#tennis-'+esc(t.id)+'"><div class="tdate">'+(ok?'<b>'+String(d.getDate()).padStart(2,'0')+'</b><span'+(we?' class="we"':'')+'>'+DOW[d.getDay()]+'</span>':'')+'</div><div class="tbody"><div class="tmeta">'+tmetaH(t)+(t.place?'<span>'+esc(t.place)+'</span>':'')+(t.with_enee?p2b:'')+'<span class="cb" data-cid="'+pid('log','tennis-'+t.id)+'"></span></div><h3>'+esc(t.title)+'</h3>'+(isMatch(t)?scoreboard(t):'')+(tx?'<p class="tx">'+esc(tx)+'</p>':'')+tnotes(t)+(ph.length?'<div class="thumbs">'+ph.slice(0,4).map(s=>'<img src="'+esc(s)+'" alt="" loading="lazy" decoding="async">').join('')+'</div>':'')+'<span class="tgo">일지 읽기'+CHR+'</span></div></a></li>'};
@@ -2120,7 +2120,7 @@ const cdpLabels=()=>{const eq=cdpOn,sl=(sp,n)=>'<span class="cdqsl'+(eq?' eq':''
  $('cdq').innerHTML='<div class="cdqs">'+sl(cdpRows(false),'Hand')+sl(HEADPH,'Head')+'</div>'
   +'<div class="cdqt"><span class="cdqk">'+(eq?'Equipped':'Portable mode')+'</span><h3>'+(eq?'장착 완료! 어디로 떠날까요?':'BGM 챙겨서 모험 떠나기')+'</h3>'
   +'<p>'+(eq?'화면 구석의 미니 플레이어로 듣고 있어요. 어느 방에 가도 음악은 계속돼요.':'CD 플레이어와 헤드폰을 장착하면 Saves, Arena, Map 어디를 돌아다녀도 음악이 따라와요.')+'</p>'
-  +(eq?'<nav class="cdqgo" aria-label="다음 목적지">'+[['saves','Saves'],['arena','Arena'],['map','Map'],['item','Item'],['party','Party']].map(r=>'<a href="#'+r[0]+'" data-room="'+r[0]+'">'+r[1]+'</a>').join('')+'</nav>':'')+'</div>'
+  +(eq?'<nav class="cdqgo" aria-label="다음 목적지">'+[['saves','Saves'],['item','Item'],['map','Map'],['arena','Arena'],['party','Party']].map(r=>'<a href="#'+r[0]+'" data-room="'+r[0]+'">'+r[1]+'</a>').join('')+'</nav>':'')+'</div>'
   +'<button class="cdqb'+(eq?' off':'')+'" type="button" data-cdpgo>'+(eq?'해제하고 붐박스로 듣기':'<span class="cdqc">'+pxc(CUR.map(r=>r.replace(/w/g,'k')),'','')+'</span>장착하고 떠나기')+'</button>';
  const g=document.querySelector('#cwf [data-cdpgo]');if(g)g.outerHTML=cdpGoBtn()};
 const cdpSet=v=>{cdpOn=v;cdpMin=false;const B=document.body;B.classList.toggle('cdpon',v);B.classList.remove('cdpmin');$('cdp').hidden=!v;$('cdpill').hidden=true;cdpLabels();setIcon()};
