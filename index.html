@@ -811,28 +811,14 @@ button.tcell:hover{background:#2e2f33}
 .room>.band:first-child{padding-top:clamp(18px,2.6vw,32px)}
 .room h2:focus{outline:none}
 .aico{display:inline-block;width:.72em;height:.72em;margin-right:.16em;vertical-align:-.02em}.aico svg{width:100%;height:100%;display:block}
-/* Arena: pick a mode first — the diary or the rally with ENEE */
-.amode,.tns .apan{max-width:880px}
-.amode{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 24px}
-.amb{position:relative;display:flex;align-items:center;gap:12px;min-height:76px;padding:12px 14px;border:0;border-radius:8px;background:var(--card);color:var(--ink);text-align:left;cursor:pointer;box-shadow:inset 0 0 0 1px var(--line),0 3px 0 color-mix(in srgb,var(--ink) 18%,transparent)}
-.amb:hover{box-shadow:inset 0 0 0 2px var(--ink),0 3px 0 color-mix(in srgb,var(--ink) 18%,transparent)}
-.amb:active{transform:translateY(2px);box-shadow:inset 0 0 0 1px var(--line)}
-.amb[aria-selected=true]{background:#111112;color:#f2f1ee;box-shadow:inset 0 0 0 3px #111112,inset 0 0 0 5px var(--ball),0 3px 0 #0b0b0c}
-.amb:focus-visible{outline:3px solid var(--brick);outline-offset:3px}
-.ami{flex:none;width:46px;height:46px;border-radius:6px;background:var(--field);display:grid;place-items:center}
-.ami svg{width:30px;height:30px;display:block}
-.amb[aria-selected=true] .ami{background:#2e2f33}
-.amt{min-width:0}
-.amt b{display:block;font-size:16px;line-height:1.25}
-.amt small{display:block;margin-top:5px;font:400 11px/1.2 var(--pix);color:var(--mut)}
-.amb[aria-selected=true] .amt small{color:var(--ball)}
-.amp{position:absolute;top:-9px;right:10px;font:400 10px/1 var(--pix);background:var(--brick);color:#fff;padding:5px 8px;border-radius:3px;box-shadow:0 2px 0 rgba(17,17,18,.25)}
-.amb[aria-selected=true] .amp{display:none}
-.amb.rl .ami svg{animation:hop 1.1s ease-in-out infinite}
-.amb.rl[aria-selected=true] .ami svg{animation:none}
-@keyframes hop{0%,100%{transform:translateY(3px)}45%{transform:translateY(-6px)}}
-@media(prefers-reduced-motion:reduce){.amb.rl .ami svg{animation:none}}
-@media(max-width:480px){.amode{gap:10px}.amb{gap:10px;padding:12px 10px;min-height:70px}.ami{width:40px;height:40px}.ami svg{width:26px;height:26px}.amt b{font-size:15px}}
+/* Arena: the diary on the left, the rally cabinet on the right; full width like the other rooms */
+.arena{display:grid;grid-template-columns:minmax(0,1fr) minmax(380px,460px);grid-template-areas:"main side";gap:28px;align-items:start}
+.amain{grid-area:main;min-width:0}
+.aside{grid-area:side;position:sticky;top:calc(var(--hud) + 16px)}
+.ahd{display:flex;align-items:baseline;gap:12px;margin:0 0 16px}
+.ahd h3{margin:0;font:800 clamp(24px,2.6vw,30px)/1.1 var(--disp);font-stretch:80%}
+.ahd span{font:400 11px/1 var(--pix);color:var(--mut)}
+@media(max-width:1000px){.arena{grid-template-columns:minmax(0,1fr);grid-template-areas:"side" "main";gap:32px}.aside{position:static}}
 /* diary: grouped by month, one card per remembered day */
 .tfil{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
 .tfil button{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-size:14px}
@@ -893,16 +879,20 @@ button.tcell:hover{background:#2e2f33}
 </style>
 
 <style>
-.rly{background:#111112;color:#f2f1ee;border-radius:8px;padding:clamp(20px,3vw,32px);box-shadow:inset 0 0 0 3px #111112,inset 0 0 0 5px #d2d0ca}
-.rly .h3{color:var(--ball)}
-@media(max-width:480px){.rly{padding:20px 16px}}
-.rg{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);grid-template-areas:"t g" "x g";grid-template-rows:auto 1fr;gap:0 clamp(24px,4vw,56px);align-items:start}
-.rt{grid-area:t}.rx{grid-area:x}.rgw{grid-area:g}
-.rly .sub{margin:14px 0 0;color:#c4c2bc;max-width:40ch}
-.tips{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:10px;font-size:15px;color:#d2d0ca;max-width:40ch}
-.tips li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:12px;align-items:start}
-.tips svg{width:18px;height:18px;margin-top:3px}
-.sfx{margin-top:22px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid #55565b;background:none;color:#f2f1ee;font-size:14px}
+.rly{background:#111112;color:#f2f1ee;border-radius:8px;padding:18px 20px 20px;box-shadow:inset 0 0 0 3px #111112,inset 0 0 0 5px #d2d0ca}
+.rlh{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 10px}
+.rlk{font:400 11px/1 var(--pix);color:var(--ball)}
+.rlt{display:flex;align-items:center;gap:10px;margin:0;font:800 clamp(24px,2.6vw,30px)/1.1 var(--disp);font-stretch:80%;color:#f2f1ee}
+.rli{flex:none;width:34px;height:34px;border-radius:6px;background:#2e2f33;display:grid;place-items:center}
+.rli svg{width:24px;height:24px;display:block;animation:bounce 1.1s ease-in-out infinite}
+@keyframes bounce{0%,100%{transform:translateY(3px)}45%{transform:translateY(-5px)}}
+@media(prefers-reduced-motion:reduce){.rli svg{animation:none}}
+.rly .sub{margin:8px 0 16px;color:#c4c2bc;font-size:14px;line-height:1.55}
+.tips{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:8px;font-size:13px;line-height:1.5;color:#d2d0ca}
+.tips li{display:grid;grid-template-columns:16px minmax(0,1fr);gap:10px;align-items:start}
+.tips svg{width:16px;height:16px;margin-top:2px}
+.sfx{min-height:36px;padding:0 14px;border-radius:999px;border:1px solid #55565b;background:none;color:#f2f1ee;font-size:13px}
+@media(max-width:480px){.rly{padding:16px 14px 18px}}
 .hud{display:flex;justify-content:space-between;gap:12px;font:400 clamp(13px,1.4vw,16px)/1 var(--pix);color:var(--ball);padding:0 2px 12px}
 .hud .bst{color:#d2d0ca}
 .rgame{position:relative;border-radius:4px;overflow:hidden;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
@@ -914,7 +904,6 @@ button.tcell:hover{background:#2e2f33}
 .pop.y{color:var(--ball)}
 .pop.big{font-size:clamp(18px,3.2vw,32px)}
 @keyframes pop{to{opacity:0;transform:translate(-50%,-190%)}}
-@media(max-width:860px){.rg{grid-template-columns:minmax(0,1fr);grid-template-areas:"t" "g" "x";grid-template-rows:auto}.rgw{margin-top:24px}.rly .sub,.tips{max-width:56ch}}
 </style>
 <div class="room" id="arena" data-room="arena">
 <section class="band tns">
@@ -924,34 +913,29 @@ button.tcell:hover{background:#2e2f33}
       <h2><span class="aico" aria-hidden="true"></span>Arena</h2>
       <p class="sub">테니스 코트. 기억에 남는 날의 일지를 남기고, ENEE와 랠리 한 판도 할 수 있어요.</p>
     </div>
-    <div class="amode" id="amode" role="tablist" aria-label="Arena 메뉴">
-      <button class="amb" type="button" role="tab" id="at-log" aria-controls="tennis" aria-selected="true" data-at="log"><span class="ami" id="ami-log"></span><span class="amt"><b>테니스 일지</b><small id="atl">일지 0개</small></span></button>
-      <button class="amb rl" type="button" role="tab" id="at-rally" aria-controls="rally" aria-selected="false" tabindex="-1" data-at="rally"><span class="ami" id="ami-rly"></span><span class="amt"><b>ENEE와 랠리</b><small id="atr">BEST 00</small></span><span class="amp" aria-hidden="true">Play</span></button>
-    </div>
-    <div class="apan" id="tennis" role="tabpanel" aria-labelledby="at-log">
-      <div class="tfil" id="tfil" role="group" aria-label="테니스 일지 종류" hidden></div>
-      <div id="tlist"></div>
-      <p class="empty" id="tempty" hidden>첫 테니스 일지를 준비하고 있어요.</p>
-      <div class="tsum" id="tsum" hidden><h3 class="tsh">기록 요약</h3><div class="tstats" id="tstats"></div></div>
-    </div>
-    <div class="apan rly" id="rally" role="tabpanel" aria-labelledby="at-rally" hidden>
-  <div class="rg">
-    <div class="rt">
-      <h3 class="h3">Rally</h3>
-      <p class="sub">ENEE와 랠리를 이어가 보세요. 왼쪽이 KUMKOON이에요. 공이 앞으로 오면 화면을 탭하거나 스페이스바를 누르세요.</p>
-    </div>
-    <div class="rx">
-      <ul class="tips" id="tips"></ul>
-      <button class="sfx" id="sfx" type="button">효과음 꺼짐</button>
-    </div>
-    <div class="rgw">
-      <div class="hud" aria-hidden="true"><span id="rnow">RALLY 00</span><span class="bst" id="rbest">BEST 00</span></div>
-      <div class="rgame" id="rgame" role="button" tabindex="0" aria-label="랠리 미니게임. 탭하거나 스페이스바를 누르면 공을 쳐요.">
-        <canvas id="rcv" width="240" height="128"></canvas>
-        <div class="rmsg" id="rmsg" aria-live="polite"><span class="blink">Tap to serve</span></div>
+    <div class="arena">
+      <div class="amain" id="tennis">
+        <div class="ahd"><h3>테니스 일지</h3><span id="atl"></span></div>
+        <div class="tfil" id="tfil" role="group" aria-label="테니스 일지 종류" hidden></div>
+        <div id="tlist"></div>
+        <p class="empty" id="tempty" hidden>첫 테니스 일지를 준비하고 있어요.</p>
+        <div class="tsum" id="tsum" hidden><h3 class="tsh">기록 요약</h3><div class="tstats" id="tstats"></div></div>
       </div>
-    </div>
-  </div>
+      <aside class="aside" aria-label="미니게임">
+        <div class="rly" id="rally">
+          <div class="rlh"><span class="rlk">Mini game</span><button class="sfx" id="sfx" type="button">효과음 꺼짐</button></div>
+          <h3 class="rlt"><span class="rli" id="ami-rly" aria-hidden="true"></span>ENEE와 랠리</h3>
+          <p class="sub">왼쪽이 KUMKOON. 공이 내 앞으로 오면 화면을 탭하거나 스페이스바를 누르세요.</p>
+          <div class="rgw">
+            <div class="hud" aria-hidden="true"><span id="rnow">RALLY 00</span><span class="bst" id="rbest">BEST 00</span></div>
+            <div class="rgame" id="rgame" role="button" tabindex="0" aria-label="랠리 미니게임. 탭하거나 스페이스바를 누르면 공을 쳐요.">
+              <canvas id="rcv" width="240" height="128"></canvas>
+              <div class="rmsg" id="rmsg" aria-live="polite"><span class="blink">Tap to serve</span></div>
+            </div>
+          </div>
+          <ul class="tips" id="tips"></ul>
+        </div>
+      </aside>
     </div>
   </div>
 </section>
@@ -1432,7 +1416,7 @@ const renderTennis=()=>{
  const L=T.filter(t=>tfilter==='all'||(t.kind||'match')===tfilter);
  const G=[];L.forEach(t=>{const m=String(t.date||'').slice(0,7).replace('-','.')||'-';const g=G[G.length-1];if(g&&g.m===m)g.t.push(t);else G.push({m,t:[t]})});
  $('tlist').innerHTML=G.map(g=>'<div class="tgrp"><h3 class="tmh">'+esc(g.m)+'<small>'+g.t.length+'개</small></h3><ol class="tlist">'+g.t.map(tcard).join('')+'</ol></div>').join('');$('tlist').hidden=!L.length;$('tempty').hidden=!!L.length;
- $('atl').textContent='일지 '+T.length+'개';
+ $('atl').textContent=T.length+'개';
 };
 const openTennis=id=>{
  const t=(D.tennis||[]).find(x=>String(x.id)===id);if(!t)return;
@@ -1689,7 +1673,7 @@ const applyRoom=r=>{
  document.querySelectorAll('.room').forEach(x=>x.classList.toggle('on',x.dataset.room===r));
  document.querySelectorAll('.car[data-n]').forEach(c=>c._upd&&c._upd());
  if(r){scrollTo(0,0);if(r==='saves')renderSlots(true);if(r==='map'){initMap();if(LM)LM.invalidateSize()}const h=document.querySelector('#'+r+' h2');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}
-  const sub=location.hash.slice(1);pendSub=sub&&sub!==r&&RA[sub]===r&&$(sub)?sub:'';if(r==='arena'){arenaTab(pendSub==='rally'?'rally':'log',1);pendSub=''}if(pendSub)$(pendSub).scrollIntoView({block:'start'})}
+  const sub=location.hash.slice(1);pendSub=sub&&sub!==r&&RA[sub]===r&&$(sub)?sub:'';if(pendSub)$(pendSub).scrollIntoView({block:'start'})}
  else{pendSub='';renderWorld();badges();scrollTo(0,homeY)}
 };
 const goRoom=(r,after,instant)=>{
@@ -1700,12 +1684,7 @@ const goRoom=(r,after,instant)=>{
  const swap=()=>{applyRoom(r);after&&after()};
  if(instant)swap();else if(r)dungeon(ROOMS[r][1],ROOMS[r][0]+' / Enter',swap);else dungeon('','',swap,true);
 };
-const enterRoom=(r,after,hh)=>{const sub=hh&&RA[hh.slice(1)]===r?hh.slice(1):'',t='#'+(sub||r);if(location.hash!==t)history.pushState({room:r},'',t);if(sub&&r===room){if(r==='arena'){arenaTab(sub==='rally'?'rally':'log',1);scrollTo({top:0,behavior:'smooth'});return}$(sub)&&$(sub).scrollIntoView({block:'start',behavior:'smooth'});return}goRoom(r,after)};
-/* Arena tabs: the diary is the default, the rally is one tap away */
-const arenaTab=(t,keep)=>{const r=t==='rally',a=$('at-log'),b=$('at-rally');a.setAttribute('aria-selected',!r);b.setAttribute('aria-selected',r);a.tabIndex=r?-1:0;b.tabIndex=r?0:-1;$('tennis').hidden=r;$('rally').hidden=!r;
- if(!keep&&room==='arena'){const h=r?'#rally':'#arena';if(location.hash!==h)history.replaceState(history.state,'',h)}};
-$('amode').addEventListener('click',e=>{const b=e.target.closest('[data-at]');if(b)arenaTab(b.dataset.at)});
-$('amode').addEventListener('keydown',e=>{if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;e.preventDefault();const r=$('at-rally').getAttribute('aria-selected')!=='true';arenaTab(r?'rally':'log');$(r?'at-rally':'at-log').focus()});
+const enterRoom=(r,after,hh)=>{const sub=hh&&RA[hh.slice(1)]===r?hh.slice(1):'',t='#'+(sub||r);if(location.hash!==t)history.pushState({room:r},'',t);if(sub&&r===room){$(sub)&&$(sub).scrollIntoView({block:'start',behavior:'smooth'});return}goRoom(r,after)};
 const leaveRoom=after=>{history.pushState(null,'',location.pathname+location.search);goRoom('',after)};
 const route=()=>{const h=location.hash;if(!DLGH.test(h)){const r=roomOf(h);if(r!==room)goRoom(r,null,!routed)}routed=true;openFromHash()};
 try{history.scrollRestoration='manual'}catch(e){}
@@ -1720,7 +1699,7 @@ document.addEventListener('click',e=>{
  if(room&&!DLGH.test(h)){e.preventDefault();const id=h.slice(1);leaveRoom(()=>{const t=id&&id!=='top'?$(id):null;if(t)t.scrollIntoView({block:'start'});else scrollTo(0,0)})}
 });
 document.querySelectorAll('.rcur').forEach(x=>x.innerHTML=pxc(CUR,'',''));
-document.querySelectorAll('.aico').forEach(x=>x.innerHTML=pxc(PX.racket,'',''));$('ami-log').innerHTML=pxc(PX.book,'','');$('ami-rly').innerHTML=pxc(PX.ball,'','');
+document.querySelectorAll('.aico').forEach(x=>x.innerHTML=pxc(PX.racket,'',''));$('ami-rly').innerHTML=pxc(PX.ball,'','');
 document.querySelectorAll('.rcur2').forEach(x=>x.innerHTML=pxc(CUR,'',''));
 /* music plays in the BGM room only: leaving the room pauses it, so the YouTube player is never hidden while playing */
 document.addEventListener('click',e=>{
@@ -1909,7 +1888,7 @@ try{G.best=+localStorage.getItem('kk-rally-best')||0;sfx=localStorage.getItem('k
 /*hook*/
 const rand=(a,b)=>a+Math.random()*(b-a);
 const pad=n=>String(n).padStart(2,'0');
-const hud=()=>{$('rnow').textContent='RALLY '+pad(G.rally);$('rbest').textContent='BEST '+pad(G.best);$('atr').textContent=G.best?'BEST '+pad(G.best):'한 판 하기'};
+const hud=()=>{$('rnow').textContent='RALLY '+pad(G.rally);$('rbest').textContent='BEST '+pad(G.best)};
 const msg=h=>{$('rmsg').innerHTML=h;$('rmsg').hidden=!h};
 const pop=(t,x,y,c)=>{const e=document.createElement('span');e.className='pop'+(c?' '+c:'');e.textContent=t;e.style.left=(x/W*100)+'%';e.style.top=(y/H*100)+'%';el.appendChild(e);setTimeout(()=>e.remove(),800)};
 let ac=null;
