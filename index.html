@@ -686,7 +686,7 @@ button.tcell:hover{background:#2e2f33}
     <div class="rbar"><button class="rexit" type="button" data-exit><span class="rcur"></span>돌아가기</button></div>
     <div class="shead">
       <h2>Map</h2>
-      <p class="sub">다녀온 맛집, 카페, 테니스장, 여행지. 목록이나 지도 핀을 누르면 그곳 기록이 바로 열려요.</p>
+      <p class="sub">다녀온 맛집, 카페, 테니스장, 여행지. 장소를 고르면 KUMKOON이 그곳으로 워프해요. 도착해서 보기를 누르면 기록이 열려요.</p>
     </div>
     <div class="mg">
       <div class="rwin"><h3>Places</h3><ul class="plist" id="plist"></ul><p class="empty" id="pempty" hidden style="color:#a9a7a1;padding:8px 10px">첫 장소를 찾아 떠날 준비 중이에요.</p></div>
@@ -1790,6 +1790,7 @@ document.addEventListener('click',e=>{
  const tf=e.target.closest('[data-tf]');if(tf){tfilter=tf.dataset.tf;tpage=0;renderTennis();badges();return}
  const tp=e.target.closest('[data-tp]');if(tp){if(tp.disabled)return;tpage+=+tp.dataset.tp;renderTennis();badges();$('tennis').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});return}
  const pl=e.target.closest('[data-place]');if(pl){openMapPlace(pl.dataset.place);return}
+ const mv=e.target.closest('[data-mview]');if(mv){const P=MPall().find(p=>p.id===mv.dataset.mview);if(P){LM&&LM.closePopup();location.hash=mpHash(P)}return}
  const gp=e.target.closest('[data-goplace]');if(gp){const id=gp.dataset.goplace;if(dlg.open)dlg.close();enterRoom('map',()=>warpTo(id));return}
 });
 
@@ -1861,20 +1862,25 @@ const drawMarkers=first=>{
 };
 const fitAll=()=>{const P=PL();if(!P.length)return;LM.closePopup();if(P.length>1)LM.flyToBounds(P.map(p=>p.ll),{padding:[48,48],maxZoom:15,duration:RM()?.01:.8});else LM.flyTo(P[0].ll,15,{duration:RM()?.01:.8})};
 /* Picking a place opens its record straight away, like every other room; the party stands at that spot behind the post */
+/* Picking a place warps the party there; on arrival a dialogue box offers '보기', which opens the record as a popup */
 const openMapPlace=id=>{const P=MPall().find(p=>p.id===id);if(!P)return;
- if(LMready&&P.ll&&PL().find(p=>p.id===id)){LM.closePopup();partyAt(P);LM.setView(P.ll,Math.max(LM.getZoom(),15),{animate:false})}
- location.hash=mpHash(P)};
+ if(!PL().find(p=>p.id===id)){location.hash=mpHash(P);return}
+ const w=document.querySelector('.mapw');if(w){const r=w.getBoundingClientRect();if(r.bottom<80||r.top>innerHeight-80)w.scrollIntoView({behavior:RM()?'auto':'smooth',block:'center'})}
+ warpTo(id)};
+const arrive=P=>{
+ L.popup({className:'rpgpop',offset:[0,-28],autoPanPadding:[24,24],maxWidth:260}).setLatLng(P.ll).setContent('<span class="pk2">'+(PKE[P.kind]||PKE.etc)+'</span><b>'+esc(P.title)+'</b>'+(P.summary?'<p>'+esc(P.summary)+'</p>':'<p>'+esc([pkd(P.kind)[0],P.area].filter(Boolean).join(', '))+'</p>')+'<button class="enter" type="button" data-mview="'+esc(P.id)+'">'+pxc(CURK,'','')+'보기</button>').openOn(LM);
+ const b=document.querySelector('.rpgpop [data-mview]');b&&b.focus({preventScroll:true})};
 function warpTo(id){
  const P=PL().find(p=>p.id===id);if(!P)return;
  if(!LMready){pend=id;initMap();return}
  if(busy)return;
- if(here===id){LM.flyTo(P.ll,Math.max(LM.getZoom(),15),{duration:RM()?0:.6});return}
+ if(here===id){LM.flyTo(P.ll,Math.max(LM.getZoom(),15),{duration:RM()?0:.6});arrive(P);return}
  busy=true;LM.closePopup();
  const k=spEl(sK),e=spEl(sE),eOn=!e.classList.contains('gone'),rm=RM();
  const land=()=>{let done=false;const fin=()=>{if(done)return;done=true;
    partyAt(P);
    if(!rm){k.classList.add('in');if(P.with_enee)e.classList.add('in')}
-   setTimeout(()=>{k.classList.remove('in');e.classList.remove('in');busy=false},rm?0:470)};
+   setTimeout(()=>{k.classList.remove('in');e.classList.remove('in');busy=false;arrive(P)},rm?0:470)};
   LM.once('moveend',fin);setTimeout(fin,2200);
   LM.flyTo(P.ll,Math.max(LM.getZoom(),15),{duration:rm?.01:1.1})};
  if(rm){land();return}
