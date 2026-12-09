@@ -1364,6 +1364,9 @@ dialog::backdrop{background:rgba(20,20,22,.7)}
 /* the player itself: lifted out of the boombox into the window's screen */
 body.cdpon .pbox{position:fixed;right:calc(var(--cdx) + 10px);bottom:calc(var(--cdy) + 58px);width:calc(var(--cdw) - 20px);height:200px;aspect-ratio:auto;border-radius:2px;z-index:1100;visibility:visible;pointer-events:auto}
 body.cdpon .poster{display:none}
+/* the stage isolates its own layers; while the CDP is out, the player must sit above the page, so drop that isolation (the idle EQ bars that relied on it are hidden) */
+body.cdpon .stage{isolation:auto}
+body.cdpon .eqw{display:none}
 body.cdpon.cdpmin .pbox{visibility:hidden;right:auto;left:-9999px}
 /* outside the BGM room the room stays alive (so the player keeps playing) but takes no space */
 body.cdpon:not(.inroom) #bgm,body.cdpon #bgm:not(.on){display:block;position:absolute;left:0;top:0;width:1px;height:1px;min-height:0;overflow:hidden;visibility:hidden;pointer-events:none;z-index:1100}
