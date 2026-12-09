@@ -16,7 +16,7 @@
    PICTURE the seasonal rooftop title scene; photos lead each log card
    COLOUR Seongsu concrete greys, charcoal ink, red-brick accent, a small optic-yellow ball
    TYPE Archivo condensed with Black Han Sans for titles, IBM Plex Sans KR for text, Silkscreen for pixel bits
-   LAYOUT menu bar; title screen; status window; save point (logs and tennis entries as save slots); quest board; mystery boxes; BGM album wall; world entrances; rooms (Arena, Map, BGM boombox, Party) open behind the dungeon wipe; music plays in the BGM room only */
+   LAYOUT menu bar; title screen; status window; save point (logs and tennis entries as save slots); quest board; BGM album wall; world entrances; rooms (Arena, Map, BGM boombox, Party) open behind the dungeon wipe; music plays in the BGM room only */
 :root{color-scheme:light dark;--bg:light-dark(#ecebe8,#1b1b1a);--ink:light-dark(#26272b,#e8e6e1);--mut:light-dark(#62615c,#a3a19b);--line:light-dark(#d5d3ce,#34332f);--field:light-dark(#c9c7c2,#2a2a28);--card:light-dark(#f5f4f1,#242422);--brick:light-dark(#a8533c,#c97a62);--deep:light-dark(#2e2f33,#111112);--ball:#dde86b;--disp:'Archivo','Black Han Sans',sans-serif;--pix:'Silkscreen',monospace;--hud:56px;--npb:0px}
 @media(max-width:960px){:root{--hud:52px}}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -176,7 +176,7 @@ body.inroom .room.on{display:block;min-height:calc(100svh - var(--hud) - var(--n
 .rexit:hover{background:#3a3b40}
 .rcur svg{width:7px;height:10px;display:block;transform:scaleX(-1)}
 
-/* Home sections: status window, save point, quest board, mystery box, world entrances */
+/* Home sections: status window, save point, quest board, world entrances */
 .hsec{padding-block:clamp(32px,4.4vw,60px)}
 .hhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 16px;margin-bottom:18px}
 .hk{font:400 11px/1 var(--pix);color:var(--mut)}
@@ -425,18 +425,6 @@ body.inroom #bgm.room.on{visibility:visible;position:static;height:auto;overflow
 .qi small{font-size:14px;color:var(--mut);line-height:1.45}
 @media(max-width:760px){.qcols{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:440px){.qr{grid-template-columns:56px minmax(0,1fr);gap:12px;padding:12px}.qi b{font-size:16px}}
-/* mystery box */
-.boxes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2vw,24px)}
-.mbx{display:grid;gap:8px;align-content:start;background:none;border:0;padding:0;text-align:left}
-.mbp{aspect-ratio:4/3;border-radius:4px;background:var(--field);display:grid;place-items:center;container-type:inline-size}
-.mbp svg{width:42cqw;height:42cqw;transition:transform .15s}
-@media(hover:hover){.mbx:hover .mbp svg{transform:translateY(-4px) rotate(-4deg)}}
-.mbx.shake .mbp svg{animation:shake .32s}
-.mb-yt .po{fill:var(--brick)}.mb-ig .po{fill:#ec7c96}
-.mbx b{font-size:16px;line-height:1.4}
-.mbx small{font-size:13px;color:var(--mut)}
-@media(max-width:900px){.boxes{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:600px){.boxes{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px}.mbx b{font-size:15px}}
 /* world entrances */
 .wld{background:var(--deep);color:#f2f1ee}
 .wld .sub{color:#c4c2bc}
@@ -550,13 +538,6 @@ button.tcell:hover{background:#2e2f33}
       <div><h3 class="qh">진행 중 <span id="qn1"></span></h3><ul class="ql" id="qnow"></ul><p class="empty" id="qnowe" hidden>지금은 쉬어가는 중이에요.</p></div>
       <div><h3 class="qh">클리어 <span id="qn2"></span></h3><ul class="ql" id="qdone"></ul><p class="empty" id="qdonee" hidden>첫 클리어를 기다리는 중이에요.</p><button class="fmore" id="qmore" type="button" hidden>클리어 더 보기</button></div>
     </div>
-  </div>
-</section>
-<section class="band hsec homeonly" id="box" hidden>
-  <div class="wrap">
-    <div class="hhead"><h2>Mystery Box</h2><p class="sub">요즘 재밌게 본 영상과 게시물을 상자에 담아뒀어요. 열어보기 전엔 뭐가 들었는지 몰라요.</p></div>
-    <div class="boxes" id="boxes"></div>
-    <button class="fmore" id="boxmore" type="button" hidden>상자 더 보기</button>
   </div>
 </section>
 <section class="band hsec wallb homeonly" id="music">
@@ -1295,11 +1276,6 @@ const DEMO={
   {id:'demo-p2',title:'송도 테니스장',kind:'tennis',area:'송도',coords:'37.3891, 126.6436',gmap:'',summary:'일요일 아침 7시 고정',date:'2026-10-05',with_enee:true,photos:[],body:''},
   {id:'demo-p3',title:'을지로 노포 국밥',kind:'food',area:'을지로',coords:'37.5662, 126.9916',gmap:'',summary:'퇴근길 혼밥 성지',date:'2026-09-12',with_enee:false,photos:[],body:''}
  ],
- mystery:[
-  {link:'https://www.youtube.com/',note:'테니스 치는 사람이면 무조건 웃는 영상',title:'',date:'2026-12-01'},
-  {link:'https://www.instagram.com/',note:'성수 새 카페 후보',title:'',date:'2026-12-03'},
-  {link:'https://www.youtube.com/shorts/',note:'ENEE가 10번 돌려본 쇼츠',title:'',date:'2026-12-05'}
- ],
  achievements:[{title:'처음으로 ENEE한테 한 세트 따냄',date:'2026-11-30',note:'타이브레이크 끝에',icon:'trophy'},{title:'성수 카페 도장 깨기 시작',date:'',note:'',icon:'cup'}],
  about:{headline:'매일 조금씩 레벨업하는 일상 RPG',intro:'테니스 치고 힙합 듣는 40대 플레이어, 그리고 Player 2 ENEE의 일상 기록.',body:'KUMKOON은 제 닉네임이에요.\n성수로 출근하는 40대 마케터가 사소한 하루를 남기는 곳이에요.',instagram:''}
 };
@@ -1337,7 +1313,7 @@ const scoreboard=T=>{const S=sets(T.score);if(!S.length)return T.score?'<p class
  return '<div class="sb" style="--n:'+S.length+'" role="img" aria-label="'+esc(us+' 대 '+them+', '+T.score)+'">'+row(us,1,T.result==='win')+row(them,0,T.result==='loss')+'</div>'};
 const tnotes=t=>(t.good||t.fix)?'<div class="tnotes">'+(t.good?'<b>▲ Skill Up</b><span>'+esc(t.good)+'</span>':'')+(t.fix?'<b class="tw">▼ Weak Point</b><span>'+esc(t.fix)+'</span>':'')+'</div>':'';
 const tmetaH=t=>{const k=t.kind||'match';return '<span class="tk2 '+k+'">'+tkd(k)[0]+'</span>'+(TR[t.result]?'<span class="tres r-'+t.result+'">'+TR[t.result]+'</span>':'')};
-/* Home: status window, save point, quest board, mystery box, world entrances */
+/* Home: status window, save point, quest board, world entrances */
 const d10=v=>{const m=String(v||'').match(/\d{4}-\d{2}-\d{2}/);return m?m[0]:''};
 const sno=n=>String(n).padStart(2,'0');
 const CHL='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>',CHR=CHL.replace('M15 5l-7 7 7 7','M9 5l7 7-7 7');
@@ -1374,7 +1350,7 @@ const renderSlots=keep=>{const S=saveItems(),first=slpage*(slper||1);slper=slotP
  $('sldots').innerHTML=pages<=10?Array.from({length:pages},(_,i)=>'<button type="button" data-slpg="'+i+'" aria-label="'+(i+1)+'페이지"'+(i===slpage?' aria-current="page"':'')+'><i></i></button>').join(''):''};
 const slGo=(d,to)=>{const S=saveItems(),n=to!=null?to:slpage+d;if(n===slpage||n<0||n*slper>=S.length)return;const dir=n>slpage?1:-1;slpage=n;renderSlots();
  const L=$('slots'),w=document.querySelector('.slw').getBoundingClientRect();if(w.top<64)scrollTo({top:scrollY+w.top-72,behavior:'smooth'});
- if(L.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches)L.animate([{opacity:0,transform:'translateX('+dir*22+'px)'},{opacity:1,transform:'none'}],{duration:200,easing:'ease-out'})};let qshow=3,bxshow=4;
+ if(L.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches)L.animate([{opacity:0,transform:'translateX('+dir*22+'px)'},{opacity:1,transform:'none'}],{duration:200,easing:'ease-out'})};let qshow=3;
 const party=w=>'<span class="spp" role="img" aria-label="'+(w?'KUMKOON과 ENEE':'KUMKOON')+'"><span>'+px('P1','')+'</span>'+(w?'<span class="e">'+px('P2','')+'</span>':'')+'</span>';
 const sHref=x=>'#'+x.t+'-'+esc(x.o.id);
 const sCid=x=>x.t==='tennis'?pid('log','tennis-'+x.o.id):x.t==='place'?pid('place',x.o.id):pid('log',x.o.id);
@@ -1472,10 +1448,6 @@ const renderQuests=()=>{const Q=D.quests||[],now=Q.filter(q=>q.status!=='clear')
  $('qnow').innerHTML=now.map(qrow).join('');$('qdone').innerHTML=done.slice(0,qshow).map(qrow).join('');
  $('qn1').textContent=now.length?sno(now.length):'';$('qn2').textContent=done.length?sno(done.length):'';
  $('qnow').hidden=!now.length;$('qnowe').hidden=!!now.length;$('qdone').hidden=!done.length;$('qdonee').hidden=!!done.length;$('qmore').hidden=done.length<=qshow};
-const renderBoxes=()=>{const B=[...(D.mystery||[])].map((b,i)=>({...b,i})).sort((p,q)=>d10(q.date).localeCompare(d10(p.date))||q.i-p.i);
- $('box').hidden=!B.length;
- $('boxes').innerHTML=B.slice(0,bxshow).map(b=>{const P=plat(b.link);return '<button class="mbx mb-'+P.k+'" type="button" data-box="'+b.i+'"><span class="mbp">'+px('box','')+'</span><span class="mbt">'+esc(P.name)+'</span><b>'+esc(b.note||b.title||'무엇이 들었을까요?')+'</b><small>'+(b.date?esc(fmt(b.date)):'')+'<span class="cb" data-cid="'+pid('box',b.link)+'"></span></small></button>'}).join('');
- $('boxmore').hidden=B.length<=bxshow};
 const ytThumb=link=>{const id=ytId(link);return id?'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg':''};
 /* Official album art and album info from the iTunes Search API, matched by the title and artist entered in the CMS (JSONP, cached per song for 30 days) */
 const ART={};let jpn=0;
@@ -1611,20 +1583,9 @@ const openQuest=id=>{
 };
 let igReq=false;
 const igProcess=()=>{if(window.instgrm&&instgrm.Embeds)instgrm.Embeds.process();else if(!igReq){igReq=true;const sc=document.createElement('script');sc.async=true;sc.src='https://www.instagram.com/embed.js';sc.onload=()=>{window.instgrm&&instgrm.Embeds.process()};document.body.appendChild(sc)}};
-const openBox=i=>{
- const b=(D.mystery||[])[i];if(!b)return;const P=plat(b.link),url=safe(b.link);
- let emb='';
- if(P.k==='yt'&&P.id)emb='<div class="emb'+(P.tall?' tall':'')+'"><iframe src="https://www.youtube-nocookie.com/embed/'+esc(P.id)+'?rel=0&playsinline=1" title="'+esc(b.title||P.name)+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>';
- else if(P.k==='ig'&&P.perm)emb='<div class="igw"><blockquote class="instagram-media" data-instgrm-permalink="'+esc(P.perm)+'" data-instgrm-version="14"><a href="'+esc(P.perm)+'" target="_blank" rel="noopener">Instagram에서 보기</a></blockquote></div>';
- $('dbody').innerHTML='<div class="meta"><span class="mbt">'+esc(P.name)+'</span>'+(b.date?'<span>'+esc(fmt(b.date))+'</span>':'')+'</div><h2 id="dtitle">'+esc(b.title||b.note||'Mystery Box')+'</h2>'+(b.title&&b.note?'<p class="dnote">'+esc(b.note)+'</p>':'')+emb+(url!=='#'?'<div><a class="btn" href="'+esc(url)+'" target="_blank" rel="noopener"><span class="pi">+</span><span><b>원본에서 보기</b><small>'+esc(P.name)+'</small></span></a></div>':'');
- if(on&&yt&&ytReady)yt.pauseVideo();
- social(pid('box',b.link));
- showDlg('box');
- if(P.k==='ig'&&P.perm)igProcess();
-};
 const openFromHash=()=>{const h=decodeURIComponent(location.hash||'');if(h.startsWith('#log-'))openLog(h.slice(5));else if(h.startsWith('#quest-'))openQuest(h.slice(7));else if(h.startsWith('#place-'))openPlace(h.slice(7));else if(h.startsWith('#tennis-'))openTennis(h.slice(8));else if(dlg.open&&dlg.dataset.kind!=='box')dlg.close()};
 let hofHook=()=>{};
-const renderAll=()=>{hofHook();renderHero();renderStatus();renderSave();renderQuests();renderBoxes();renderOnair();renderWorld();renderTennis();renderPlaces();renderSongs();renderParty();renderWins();renderAbout();badges();renderCounter();route();if(room&&pendSub&&$(pendSub))$(pendSub).scrollIntoView({block:'start'})};
+const renderAll=()=>{hofHook();renderHero();renderStatus();renderSave();renderQuests();renderOnair();renderWorld();renderTennis();renderPlaces();renderSongs();renderParty();renderWins();renderAbout();badges();renderCounter();route();if(room&&pendSub&&$(pendSub))$(pendSub).scrollIntoView({block:'start'})};
 $('dclose').addEventListener('click',()=>dlg.close());
 dlg.addEventListener('close',()=>{$('dbody').innerHTML='';dlg.dataset.kind='';if(DLGH.test(location.hash))history.replaceState(room?{room}:null,'',room?'#'+room:location.pathname+location.search)});
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
@@ -1682,10 +1643,8 @@ document.addEventListener('click',e=>{
  const tf=e.target.closest('[data-tf]');if(tf){tfilter=tf.dataset.tf;tpage=0;renderTennis();badges();return}
  const tp=e.target.closest('[data-tp]');if(tp){if(tp.disabled)return;tpage+=+tp.dataset.tp;renderTennis();badges();$('tennis').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});return}
  if(e.target.closest('#qmore')){qshow+=3;renderQuests();badges();return}
- if(e.target.closest('#boxmore')){bxshow+=4;renderBoxes();badges();return}
  const pl=e.target.closest('[data-place]');if(pl){openMapPlace(pl.dataset.place);return}
  const gp=e.target.closest('[data-goplace]');if(gp){const id=gp.dataset.goplace;if(dlg.open)dlg.close();enterRoom('map',()=>warpTo(id));return}
- const bx=e.target.closest('[data-box]');if(bx){bx.classList.add('shake');setTimeout(()=>{bx.classList.remove('shake');openBox(+bx.dataset.box)},matchMedia('(prefers-reduced-motion: reduce)').matches?0:300);return}
 });
 
 $('lav').innerHTML=px('P1','');$('pdisc').innerHTML=px('disc','');

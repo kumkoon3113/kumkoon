@@ -299,32 +299,6 @@ content:
         label: 기록
         type: rich-text
 
-  - name: mystery
-    label: Mystery Box
-    type: file
-    path: _data/mystery.yml
-    list: true
-    fields:
-      - name: link
-        label: 링크
-        description: 유튜브, 쇼츠, 인스타그램 게시물이나 릴스 등의 공유 링크를 붙여주세요.
-        type: string
-        required: true
-      - name: note
-        label: 한 줄 소개
-        description: 상자 겉면에 보이는 글이에요. 새로 추가한 상자가 맨 앞에 보여요.
-        type: string
-      - name: title
-        label: 제목
-        description: 상자를 열었을 때 보이는 제목이에요. 비워도 돼요.
-        type: string
-      - name: date
-        label: 날짜
-        type: date
-        default: ""
-        options:
-          format: yyyy-MM-dd
-
   - name: playlist
     label: 플레이리스트
     type: file

@@ -79,7 +79,6 @@ permalink: /data.json
     }{% unless forloop.last %},{% endunless %}
   {%- endfor %}
   ],
-  "mystery": {{ site.data.mystery | jsonify }},
   "playlist": {{ site.data.playlist | jsonify }},
   "achievements": {{ site.data.achievements | jsonify }},
   "about": {{ site.data.about | jsonify }}
