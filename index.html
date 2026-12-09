@@ -1914,7 +1914,7 @@ $('dclose').addEventListener('click',()=>dlg.close());
 dlg.addEventListener('close',()=>{$('dbody').innerHTML='';dlg.dataset.kind='';if(DLGH.test(location.hash))history.replaceState(room?{room}:null,'',room?'#'+room:location.pathname+location.search)});
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 
-const np=$('np');let on=false,yt=null,ytReady=false,ytFail=false,curId='',cur=null,cdpOn=false,cdpMin=false;
+const np=$('np');let on=false,yt=null,ytReady=false,ytFail=false,curId='',cur=null,cdpOn=false,cdpMin=false,leftBgm=0;
 const PAUSE='M7 5h4v14H7zM13 5h4v14h-4z',PLAY='M8 5v14l11-7z';
 const setIcon=()=>{$('npi').setAttribute('d',on?PAUSE:PLAY);$('npb').setAttribute('aria-label',on?'일시정지':'재생');np.classList.toggle('on',on);$('kplay').setAttribute('aria-pressed',on);$('kpause').setAttribute('aria-pressed',!on&&!!cur);$('bb').classList.toggle('on',on&&!cdpOn);$('stage').classList.toggle('on',on&&!cdpOn);$('plw').classList.toggle('on',on);$('tape').classList.toggle('on',on&&!cdpOn);document.dispatchEvent(new Event('kk-play'))};
 let lsong=null;
@@ -2112,7 +2112,7 @@ const applyRoom=r=>{
 const goRoom=(r,after,instant)=>{
  if(r===room){after&&after();return}
  if(!room)homeY=scrollY;
- if(room==='bgm'&&!cdpOn&&on&&ytReady&&yt)yt.pauseVideo();
+ if(room==='bgm'&&!cdpOn&&on&&ytReady&&yt){yt.pauseVideo();leftBgm=Date.now()}
  room=r;document.body.dataset.room=r;onRoom();
  const swap=()=>{applyRoom(r);after&&after()};
  if(instant)swap();else if(r)dungeon(ROOMS[r][1],ROOMS[r][0],swap);else dungeon('','',swap,true);
@@ -2140,7 +2140,7 @@ document.addEventListener('click',e=>{
  const cn=e.target.closest('[data-cwn]');if(cn){const u=document.querySelector('#onair .cw');if(u)u.scrollBy({left:+cn.dataset.cwn*u.clientWidth*.8,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});return}
  const oa=e.target.closest('[data-oaplay]');if(oa){const i=+oa.dataset.oaplay;
   if(cdpOn&&oa.id!=='oaplay'){if(cdpMin)cdpExpand(true);playSong(D.playlist[i],{src:'pl',i});return}
-  if(cdpOn){cdpSet(false);enterRoom('bgm',()=>{if(!on)toggle()});return}
+  if(cdpOn){enterRoom('bgm',()=>{if(!on)toggle()});cdpSet(false);return}
   enterRoom('bgm',()=>playSong(D.playlist[i],{src:'pl',i}));return}});
 
 /* CDP (portable mode) */
@@ -2167,7 +2167,7 @@ const cdpLabels=()=>{const eq=cdpOn,sl=(sp,n)=>'<span class="cdqsl'+(eq?' eq':''
 const cdpSet=v=>{cdpOn=v;cdpMin=false;const B=document.body;B.classList.toggle('cdpon',v);B.classList.remove('cdpmin');$('cdp').hidden=!v;$('cdpill').hidden=true;cdpLabels();setIcon()};
 const cdpExpand=keep=>{cdpMin=false;document.body.classList.remove('cdpmin');$('cdp').hidden=false;$('cdpill').hidden=true;if(!keep&&!on)toggle()};
 const cdpFold=()=>{if(on&&ytReady&&yt)yt.pauseVideo();cdpMin=true;document.body.classList.add('cdpmin');$('cdp').hidden=true;$('cdpill').hidden=false};
-const cdpEject=()=>{if(on&&ytReady&&yt)yt.pauseVideo();cdpSet(false);toast('CDP를 해제했어요')};
+const cdpEject=()=>{if(on&&ytReady&&yt){yt.pauseVideo();leftBgm=Date.now()}cdpSet(false);toast('CDP를 해제했어요')};
 let cdpEnd=null;
 const cdpAnim=()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches){toast('당신은 CD 플레이어와 헤드폰을 장착했다!');return}
  const A=$('cdpa'),T=$('cdpat'),msg='당신은 CD 플레이어와 헤드폰을 장착했다!',tm=[];let k=0,ti=0;
@@ -2189,7 +2189,10 @@ $('cdpa').addEventListener('click',()=>cdpEnd&&cdpEnd());
 addEventListener('keydown',e=>{if(e.key==='Escape'&&cdpEnd){e.preventDefault();cdpEnd()}});
 $('cdpfold').addEventListener('click',cdpFold);$('cdpej').addEventListener('click',cdpEject);$('cdpill').addEventListener('click',()=>cdpExpand());
 $('cdpp').addEventListener('click',toggle);$('cdpprev').addEventListener('click',prev);$('cdpnext').addEventListener('click',next);
-document.addEventListener('kk-play',()=>{$('cdp').classList.toggle('on',on);$('cdppi').setAttribute('d',on?PAUSE:PLAY);$('cdpp').setAttribute('aria-label',on?'일시정지':'재생');if(on&&cdpMin)cdpExpand(true)});
+document.addEventListener('kk-play',()=>{$('cdp').classList.toggle('on',on);$('cdppi').setAttribute('d',on?PAUSE:PLAY);$('cdpp').setAttribute('aria-label',on?'일시정지':'재생');if(on&&cdpMin)cdpExpand(true);cdpGuard()});
+/* music can start again without a tap on the page: the phone's media controls, earbuds reconnecting, or the browser waking a tab. Outside the BGM room the player would then play unseen, so the CD player is equipped and the mini window shown */
+function cdpGuard(){if(!on||cdpOn||room==='bgm')return;if(Date.now()-leftBgm<2500){if(ytReady&&yt)yt.pauseVideo();return}cdpSet(true);toast('음악이 다시 재생돼서 미니 플레이어를 열었어요')}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)cdpGuard()});
 document.addEventListener('click',e=>{
  if(e.target.closest('[data-cdpgo]')){if(!cdpOn)cdpGo();else if(room==='bgm')cdpSet(false);else cdpEject();return}
  if(e.target.closest('[data-cdpback]')){cdpSet(false);return}});
