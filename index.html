@@ -2316,7 +2316,11 @@ let raf=0,vis=true,t0=performance.now(),lastDraw=0;
 const loop=ts=>{raf=0;if(ts-lastDraw>32){draw((ts-t0)/1000);lastDraw=ts}if(vis&&!RMq())raf=requestAnimationFrame(loop)};
 const kick=()=>{if(!raf)raf=requestAnimationFrame(loop)};
 build();draw(0);wxLoad();
-addEventListener('resize',()=>{build();draw((performance.now()-t0)/1000)});
+/* rebuild whenever the title box changes size, not only on window resize: web fonts and the prologue text arriving can make it taller, and the scene would otherwise stay cropped (the party sitting too low) until the next resize */
+{let rq=0;const fit=()=>{rq=0;const r=hero.getBoundingClientRect(),w=Math.max(80,Math.min(520,Math.round(H*r.width/Math.max(1,r.height))));if(w===W&&cv.width===W)return;build();draw((performance.now()-t0)/1000)};
+ const ask=()=>{if(!rq)rq=requestAnimationFrame(fit)};
+ if('ResizeObserver'in window)new ResizeObserver(ask).observe(hero);addEventListener('resize',ask);
+ document.fonts&&document.fonts.ready.then(ask)}
 if('IntersectionObserver'in window)new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis)kick()}).observe(hero);
 kick();
 
