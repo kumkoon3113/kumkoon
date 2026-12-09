@@ -1020,9 +1020,6 @@ button.tcell:hover{background:#2e2f33}
 .rtv i{font:400 11px/1 var(--pix);font-style:normal;color:var(--ball)}
 .rta{width:30px;height:30px;border-radius:4px;background:#2e2f33;display:grid;place-items:center;box-shadow:0 0 0 2px #111112}.rta.p2{background:var(--ball)}
 .rta svg{width:22px;height:22px}
-.rtp{margin-top:2px;min-height:40px;padding:0 18px;border:0;background:rgba(17,17,18,.55);box-shadow:inset 0 0 0 1px rgba(242,241,238,.25);border-radius:4px;color:#d2d0ca;font:400 clamp(13px,1.4vw,16px)/1 var(--pix);cursor:pointer}
-.rtp:hover{background:#111112}
-.rtp:focus-visible{outline:3px solid var(--ball);outline-offset:2px}
 @media(prefers-reduced-motion:reduce){.rtn{animation:none}}
 .rtn span{display:inline-block}
 @media(max-width:819px){.rts{aspect-ratio:4/3.6}.rtt{gap:7px;bottom:17%}.rtn{font-size:17cqw;line-height:.86}.rtn span{display:block}}
@@ -1110,7 +1107,6 @@ button.tcell:hover{background:#2e2f33}
             <h3 class="rtn"><span>KUMKOON</span> <span>OPEN</span></h3>
             <span class="rtk2">Rally Championship 2026</span>
             <span class="rtv"><span class="rta" id="rta1"></span>KUMKOON<i>VS</i>ENEE<span class="rta p2" id="rta2"></span></span>
-            <button class="rtp" id="rtp" type="button">Press start</button>
           </div>
         </div>
         <div class="rplay">
@@ -2328,8 +2324,6 @@ $('rent').addEventListener('keydown',e=>{const k=e.key;
  e.preventDefault();e.stopPropagation()});
 $('hofm').addEventListener('click',()=>{const h=$('hofm').closest('.hof'),on=!h.classList.contains('all');h.classList.toggle('all',on);$('hofm').setAttribute('aria-expanded',String(on));$('hofm').textContent=on?'접기':'6~10위 보기'});
 $('reok').addEventListener('click',entSubmit);$('resk').addEventListener('click',entSkip);
-/* Press start on the title screen: bring the court into view and serve */
-$('rtp').addEventListener('click',()=>{el.scrollIntoView({block:'center',behavior:reduce.matches?'auto':'smooth'});setTimeout(()=>{el.focus({preventScroll:true});if(G.mode==='attract')start()},reduce.matches?0:500)});
 /* KUMKOON OPEN title screen: a night stadium over a clay court, camera flashes in the crowd */
 {const tc=$('rtc'),box=$('rts'),tb=document.createElement('canvas'),TH=112;let TW=0,tvis=false,tint=0;
  const hx=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),mix=(a,b,t)=>'rgb('+a.map((v,i)=>Math.round(v+(b[i]-v)*t)).join(',')+')';
