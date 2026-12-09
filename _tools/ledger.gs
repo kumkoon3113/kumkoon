@@ -7,6 +7,7 @@
  *               reply 칸에 적은 글은 kumkoon(P1)의 답글로 보여요.
  *  - plays    : 게시글별 조회수
  *  - stats    : 전체 플레이어 수, 날짜별 방문 수
+ *  - scores   : Arena 랠리 미니게임 명예의 전당. hidden 칸에 아무 글자나 적으면 순위표에서 빠져요.
  *
  * 새 댓글이 달리면 이 시트 주인에게 메일로 알려줘요. 끄려면 NOTIFY를 false로 바꾸세요.
  */
@@ -23,7 +24,8 @@ function tab_(name, headers) {
 function comments_() { return tab_('comments', ['time', 'post', 'name', 'message', 'player', 'hidden', 'reply']); }
 function plays_() { return tab_('plays', ['post', 'count']); }
 function stats_() { return tab_('stats', ['key', 'value']); }
-function setup() { comments_(); plays_(); stats_(); }
+function scores_() { return tab_('scores', ['time', 'name', 'rally', 'player', 'hidden']); }
+function setup() { comments_(); plays_(); stats_(); scores_(); }
 
 function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
 function today_() { return Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd'); }
@@ -107,12 +109,47 @@ function comment_(d) {
   return res;
 }
 
+/* Rally hall of fame: 3-letter arcade names, top 10 by rally count (ties: the earlier record wins) */
+function topScores_(n) {
+  const v = scores_().getDataRange().getValues(), list = [];
+  for (let i = 1; i < v.length; i++) {
+    const r = v[i];
+    if (!r[1] || String(r[4]).trim()) continue;
+    list.push({ n: String(r[1]), s: Number(r[2]) || 0, p: Number(r[3]) || 0, t: r[0] instanceof Date ? r[0].toISOString() : String(r[0]) });
+  }
+  list.sort((a, b) => b.s - a.s || (a.t < b.t ? -1 : a.t > b.t ? 1 : 0));
+  return { top: list.slice(0, n || 10), plays: list.length };
+}
+function score_(d) {
+  const name = String(d.name || '').toUpperCase().trim();
+  const s = Math.floor(Number(d.s)), ms = Number(d.ms) || 0;
+  if (d.hp) return { ok: false, err: 'bot' };
+  if (!/^[A-Z0-9]{1,3}$/.test(name)) return { ok: false, err: 'name' };
+  if (!(s >= 1 && s <= 999)) return { ok: false, err: 'score' };
+  if (ms < s * 500 || ms > 3600000) return { ok: false, err: 'score' };
+  const cache = CacheService.getScriptCache();
+  const pnum = Number(d.p) || 0;
+  const slowKey = 'rslow:' + (pnum || name);
+  if (cache.get(slowKey)) return { ok: false, err: 'slow' };
+  const hour = Number(cache.get('rhour') || 0);
+  if (hour >= 120) return { ok: false, err: 'slow' };
+  const t = new Date();
+  locked_(() => { scores_().appendRow([t, name, s, pnum, '']); });
+  cache.put(slowKey, '1', 8);
+  cache.put('rhour', String(hour + 1), 3600);
+  const res = topScores_(10);
+  res.ok = true;
+  res.t = t.toISOString();
+  return res;
+}
+
 function doGet(e) {
   const p = (e && e.parameter) || {};
   try {
     if (p.a === 'boot') return out_(boot_(p));
     if (p.a === 'view') return out_(view_(p));
     if (p.a === 'comments') return out_({ ok: true, list: listFor_(String(p.id || '')) });
+    if (p.a === 'scores') { const r = topScores_(10); r.ok = true; return out_(r); }
     return out_({ ok: true, hello: 'kumkoon arcade ledger' });
   } catch (err) { return out_({ ok: false, err: 'server' }); }
 }
@@ -121,6 +158,7 @@ function doPost(e) {
   try { d = JSON.parse(e.postData.contents); } catch (x) {}
   try {
     if (d.a === 'comment') return out_(comment_(d));
+    if (d.a === 'score') return out_(score_(d));
     return out_({ ok: false, err: 'unknown' });
   } catch (err) { return out_({ ok: false, err: 'server' }); }
 }

@@ -871,6 +871,8 @@ button.tcell:hover{background:#2e2f33}
 .tbody h3{margin:0;font:800 clamp(21px,2.3vw,25px)/1.2 var(--disp);font-stretch:80%}
 .tx{margin:0;font-size:15px;line-height:1.6;color:var(--mut);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .thumbs{display:flex;gap:6px}.thumbs img{width:56px;height:56px;object-fit:cover;border-radius:4px}
+.tph{display:grid;place-content:center;justify-items:center;gap:8px;min-height:180px;border-radius:8px;outline:1px dashed color-mix(in srgb,var(--ink) 25%,transparent);outline-offset:-1px;color:var(--mut);text-align:center}
+.tph span{font:400 11px/1 var(--pix)}.tph small{font-size:13px}
 .tgo{justify-self:end;display:inline-flex;align-items:center;gap:0;font-size:13px;font-weight:700;color:var(--brick)}
 .tgo svg{width:16px;height:16px}
 @media(max-width:560px){.tcard{grid-template-columns:54px minmax(0,1fr)}.tdate{padding:18px 2px}.tdate b{font-size:26px}.tbody{padding:14px 14px 12px}}
@@ -880,17 +882,6 @@ button.tcell:hover{background:#2e2f33}
 .tnotes b.tw{color:var(--mut)}
 .tcard .tnotes{background:var(--bg);border-radius:6px;padding:10px 12px}
 /* season summary, under the diary */
-.tsum{margin:0}
-.tsh{margin:0 0 12px;font:400 12px/1 var(--pix);color:var(--mut);font-weight:400}
-.tstats{display:grid;grid-template-columns:repeat(var(--c,4),minmax(0,1fr));gap:1px;background:var(--line);border-radius:8px;overflow:hidden;outline:1px solid var(--line)}
-.tstat{background:var(--card);padding:14px 16px;display:grid;gap:6px;align-content:start}
-.tstat span{font:400 11px/1 var(--pix);color:var(--mut)}
-.tstat b{font:800 clamp(22px,2.4vw,28px)/1 var(--disp);font-stretch:80%}
-.tstat b small{font-size:.55em;color:var(--mut);font-weight:700;margin-left:4px}
-.tstat.hi{background:var(--deep);color:#f2f1ee}.tstat.hi span{color:var(--ball)}
-.tstat b.twp{font-size:clamp(17px,1.8vw,20px);line-height:1.3;font-stretch:normal}
-.tstat em{font-style:normal;font-size:13px;line-height:1.45;color:var(--mut)}
-.tstat.hi em{color:#c4c2bc}
 .tk2{font:400 10px/1 var(--pix);padding:4px 6px;border-radius:3px;background:var(--ink);color:var(--bg)}
 .tk2.lesson{background:var(--brick);color:#fff}.tk2.practice{background:var(--mut);color:var(--bg)}.tk2.tourney{background:var(--ball);color:#26272b}
 .tres{font:400 11px/1 var(--pix);padding:4px 6px;border-radius:3px}
@@ -906,7 +897,6 @@ button.tcell:hover{background:#2e2f33}
 .sbraw{font:600 15px/1.4 'IBM Plex Sans KR',sans-serif}
 .dl .sb{margin-top:2px}
 .dl .tnotes{font-size:15px}
-@media(max-width:860px){.tstats{grid-template-columns:repeat(2,minmax(0,1fr))}.tstat:last-child:nth-child(odd){grid-column:1/-1}}
 </style>
 
 <style>
@@ -929,13 +919,51 @@ button.tcell:hover{background:#2e2f33}
 .rtn span{display:inline-block}
 @media(max-width:819px){.rts{aspect-ratio:4/3.6}.rtt{gap:7px;bottom:17%}.rtn{font-size:17cqw;line-height:.86}.rtn span{display:block}}
 /* the game */
-.rgw{max-width:760px;margin:20px auto 4px;padding:0 4px}
-.rft{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:12px 24px;margin-top:16px}
+.rplay{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,340px);gap:24px;align-items:start;margin:20px 8px 4px}
+@media(max-width:1000px){.rplay{grid-template-columns:minmax(0,1fr)}}
+.rgw{position:relative;min-width:0}
+/* hall of fame: arcade high score table */
+.hof{background:#18181a;border-radius:6px;box-shadow:inset 0 0 0 1px #3a3b40;padding:14px 12px 12px}
+.hofh{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0 4px 10px}
+.hofh h4{margin:0;font:400 13px/1 var(--pix);color:var(--ball);letter-spacing:.04em}
+.hofh span{font-size:12px;color:#8f8d87}
+.hofl{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.hofl li{display:grid;grid-template-columns:44px minmax(0,1fr) auto 42px;align-items:center;gap:8px;min-height:30px;padding:0 8px;border-radius:3px;font:400 13px/1 var(--pix);color:#d2d0ca}
+.hofl li:nth-child(odd){background:rgba(255,255,255,.035)}
+.hofl .hr{color:#8f8d87}.hofl .hn{letter-spacing:.12em}
+.hofl .hs{color:#f2f1ee;text-align:right}
+.hofl .hd{font-size:10px;color:#6b6a65;text-align:right}
+.hofl li.g1 .hr,.hofl li.g1 .hn,.hofl li.g1 .hs{color:#f2c94c}
+.hofl li.g2 .hr,.hofl li.g2 .hn,.hofl li.g2 .hs{color:#d8dce3}
+.hofl li.g3 .hr,.hofl li.g3 .hn,.hofl li.g3 .hs{color:#d39364}
+.hofl li.empty,.hofl li.empty .hs{color:#45464b}
+.hofl li.me{background:var(--ball)!important}.hofl li.me span{color:#26272b!important}
+.hofn{margin:10px 4px 0;font-size:13px;line-height:1.55;color:#c4c2bc}
+.hofn b{color:var(--ball);font-weight:700}
+/* name entry after a ranked game, like an old arcade */
+.rent{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:10px;border-radius:4px;background:rgba(11,11,12,.92);text-align:center}
+.rent:focus{outline:none}
+.rek{font:400 clamp(12px,1.6vw,16px)/1.25 var(--pix);color:var(--ball)}
+.rek small{display:block;margin-top:5px;font:600 12px/1.3 'IBM Plex Sans KR',system-ui,sans-serif;color:#c4c2bc}
+.rel{display:flex;gap:10px}
+.rlc{display:grid;grid-template-rows:24px 44px 24px;justify-items:center}
+.rlc button{display:grid;place-items:center;width:46px;height:24px;border:0;padding:0;background:none;color:#8f8d87;cursor:pointer}
+.rlc button svg{width:14px;height:9px}
+.rlc button:hover{color:var(--ball)}
+.rlc b{display:grid;place-items:center;width:46px;height:44px;border-radius:4px;background:#26272b;font:400 26px/1 var(--pix);color:#f2f1ee;box-shadow:inset 0 0 0 2px #45464b;cursor:pointer}
+.rlc.on b{color:var(--ball);box-shadow:inset 0 0 0 2px var(--ball)}
+.rlc.on button{color:#f2f1ee}
+.reb{display:flex;align-items:center;gap:6px}
+.reok{min-height:40px;padding:0 22px;border:0;border-radius:999px;background:var(--ball);color:#26272b;font-size:14px;font-weight:700;cursor:pointer}
+.reok[disabled]{opacity:.6;cursor:default}
+.resk{min-height:40px;padding:0 12px;border:0;background:none;color:#a9a7a1;font-size:13px;cursor:pointer}
+@media(max-width:480px){.rek small{display:none}.rent{gap:6px}}
+.rft{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:12px 24px;margin:18px 12px 8px}
 .tips{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 24px;flex:1 1 520px;font-size:13px;line-height:1.5;color:#d2d0ca}
 .tips li{display:grid;grid-template-columns:16px minmax(0,1fr);gap:10px;align-items:start}
 .tips svg{width:16px;height:16px;margin-top:2px}
 .sfx{flex:none;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid #55565b;background:none;color:#f2f1ee;font-size:13px}
-@media(max-width:640px){.rly{padding:8px}.rgw{margin-top:14px;padding:0 6px 6px}.tips{grid-template-columns:minmax(0,1fr);flex-basis:100%}}
+@media(max-width:640px){.rly{padding:8px}.rplay{margin:14px 6px 4px}.rft{margin:16px 6px 6px}.tips{grid-template-columns:minmax(0,1fr);flex-basis:100%}}
 .hud{display:flex;justify-content:space-between;gap:12px;font:400 clamp(13px,1.4vw,16px)/1 var(--pix);color:var(--ball);padding:0 2px 12px}
 .hud .bst{color:#d2d0ca}
 .rgame{position:relative;border-radius:4px;overflow:hidden;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
@@ -975,16 +1003,27 @@ button.tcell:hover{background:#2e2f33}
             <button class="rtp" id="rtp" type="button"><span class="blink">Press start</span></button>
           </div>
         </div>
-        <div class="rgw">
-          <div class="hud" aria-hidden="true"><span id="rnow">RALLY 00</span><span class="bst" id="rbest">BEST 00</span></div>
-          <div class="rgame" id="rgame" role="button" tabindex="0" aria-label="랠리 미니게임. 탭하거나 스페이스바를 누르면 공을 쳐요.">
-            <canvas id="rcv" width="240" height="128"></canvas>
-            <div class="rmsg" id="rmsg" aria-live="polite"><span class="blink">Tap to serve</span></div>
+        <div class="rplay">
+          <div class="rgw">
+            <div class="hud" aria-hidden="true"><span id="rnow">RALLY 00</span><span class="bst" id="rbest">BEST 00</span></div>
+            <div class="rgame" id="rgame" role="button" tabindex="0" aria-label="랠리 미니게임. 탭하거나 스페이스바를 누르면 공을 쳐요.">
+              <canvas id="rcv" width="240" height="128"></canvas>
+              <div class="rmsg" id="rmsg" aria-live="polite"><span class="blink">Tap to serve</span></div>
+            </div>
+            <div class="rent" id="rent" role="dialog" aria-labelledby="rek" tabindex="-1" hidden>
+              <span class="rek" id="rek"></span>
+              <div class="rel" id="rel"></div>
+              <div class="reb"><button class="reok" id="reok" type="button">등록</button><button class="resk" id="resk" type="button">건너뛰기</button></div>
+            </div>
           </div>
-          <div class="rft"><ul class="tips" id="tips"></ul><button class="sfx" id="sfx" type="button">효과음 꺼짐</button></div>
+          <section class="hof" aria-labelledby="hofh">
+            <div class="hofh"><h4 id="hofh">Hall of Fame</h4><span id="hofsrc"></span></div>
+            <ol class="hofl" id="hofl"></ol>
+            <p class="hofn" id="hofn"></p>
+          </section>
         </div>
+        <div class="rft"><ul class="tips" id="tips"></ul><button class="sfx" id="sfx" type="button">효과음 꺼짐</button></div>
       </div>
-      <div class="tsum" id="tsum" hidden><h3 class="tsh">기록 요약</h3><div class="tstats" id="tstats"></div></div>
     </div>
   </div>
 </section>
@@ -1274,18 +1313,6 @@ const scoreboard=T=>{const S=sets(T.score);if(!S.length)return T.score?'<p class
  return '<div class="sb" style="--n:'+S.length+'" role="img" aria-label="'+esc(us+' 대 '+them+', '+T.score)+'">'+row(us,1,T.result==='win')+row(them,0,T.result==='loss')+'</div>'};
 const tnotes=t=>(t.good||t.fix)?'<div class="tnotes">'+(t.good?'<b>▲ Skill Up</b><span>'+esc(t.good)+'</span>':'')+(t.fix?'<b class="tw">▼ Weak Point</b><span>'+esc(t.fix)+'</span>':'')+'</div>':'';
 const tmetaH=t=>{const k=t.kind||'match';return '<span class="tk2 '+k+'">'+tkd(k)[0]+'</span>'+(TR[t.result]?'<span class="tres r-'+t.result+'">'+TR[t.result]+'</span>':'')};
-/* Arena board: only numbers that grow when an entry is written, so sparse logging still reads right */
-const renderTStats=show=>{
- const T=D.tennis||[],el=$('tstats');$('tsum').hidden=!(show&&T.length);if($('tsum').hidden)return;
- const sk=T.filter(t=>t.good),wk=T.find(t=>t.fix);
- const M=T.filter(t=>isMatch(t)&&['win','loss','draw'].includes(t.result)),w=M.filter(t=>t.result==='win').length,l=M.filter(t=>t.result==='loss').length,dr=M.filter(t=>t.result==='draw').length;
- const tile=x=>'<div class="tstat'+(x.hi?' hi':'')+'"><span>'+x.k+'</span><b'+(x.txt?' class="twp"':'')+'>'+x.v+'</b>'+(x.n?'<em>'+x.n+'</em>':'')+'</div>';
- const X=[{k:'Entries',v:T.length+'<small>개</small>',n:'지금까지 쓴 테니스 일지'},
-  {k:'Skill Up',v:sk.length+'<small>개</small>',n:sk[0]?'최근: '+esc(sk[0].good):'첫 스킬을 기다리는 중이에요',hi:1},
-  M.length&&{k:'Record',v:w+'<small>승</small> '+l+'<small>패</small>'+(dr?' '+dr+'<small>무</small>':''),n:'일지에 적은 경기만 세요'},
-  wk&&{k:'Weak Point',v:esc(wk.fix),n:esc(fmt(wk.date))+' 일지에서',txt:1}].filter(Boolean);
- el.style.setProperty('--c',X.length);el.innerHTML=X.map(tile).join('');
-};
 /* Home: status window, save point, quest board, mystery box, world entrances */
 const d10=v=>{const m=String(v||'').match(/\d{4}-\d{2}-\d{2}/);return m?m[0]:''};
 const sno=n=>String(n).padStart(2,'0');
@@ -1465,7 +1492,7 @@ const tcard=t=>{const d=new Date(String(t.date).slice(0,10)+'T00:00:00'),ok=!isN
 let tfilter='all',tpage=0;
 const TWIDE=matchMedia('(min-width:820px)'),tper=()=>TWIDE.matches?6:3;
 const renderTennis=()=>{
- const T=D.tennis||[];renderTStats(true);
+ const T=D.tennis||[];
  const kinds=[...new Set(T.map(t=>t.kind||'match'))];
  $('tfil').hidden=kinds.length<2;
  $('tfil').innerHTML=['all',...Object.keys(TK).filter(k=>kinds.includes(k))].map(k=>'<button type="button" data-tf="'+k+'" aria-pressed="'+(tfilter===k)+'">'+(k==='all'?'전체':tkd(k)[1])+'</button>').join('');
@@ -1473,7 +1500,8 @@ const renderTennis=()=>{
  const per=tper(),pages=Math.max(1,Math.ceil(L.length/per));tpage=Math.max(0,Math.min(tpage,pages-1));
  const mo=t=>String(t.date||'').slice(0,7).replace('-','.')||'-',MN={};L.forEach(t=>{MN[mo(t)]=(MN[mo(t)]||0)+1});
  const G=[];L.slice(tpage*per,tpage*per+per).forEach(t=>{const m=mo(t),g=G[G.length-1];if(g&&g.m===m)g.t.push(t);else G.push({m,t:[t]})});
- $('tlist').innerHTML=G.map(g=>'<div class="tgrp"><h3 class="tmh">'+esc(g.m)+'<small>'+MN[g.m]+'개</small></h3><ol class="tlist">'+g.t.map(tcard).join('')+'</ol></div>').join('');
+ const gap=TWIDE.matches&&tpage===pages-1&&G.length&&G[G.length-1].t.length%2?'<li class="tph" aria-hidden="true"><span>No data</span><small>다음 일지를 기다리는 중</small></li>':'';
+ $('tlist').innerHTML=G.map((g,j)=>'<div class="tgrp"><h3 class="tmh">'+esc(g.m)+'<small>'+MN[g.m]+'개</small></h3><ol class="tlist">'+g.t.map(tcard).join('')+(j===G.length-1?gap:'')+'</ol></div>').join('');
  $('tpg').hidden=pages<2;$('tpg').innerHTML=pages<2?'':'<button type="button" data-tp="-1"'+(tpage?'':' disabled')+'>'+CHL+'이전</button><span>Page '+(tpage+1)+' / '+pages+'</span><button type="button" data-tp="1"'+(tpage<pages-1?'':' disabled')+'>다음'+CHR+'</button>';$('tlist').hidden=!L.length;$('tempty').hidden=!!L.length;
  $('atl').textContent=T.length+'개';
 };
@@ -1571,7 +1599,8 @@ const openBox=i=>{
  if(P.k==='ig'&&P.perm)igProcess();
 };
 const openFromHash=()=>{const h=decodeURIComponent(location.hash||'');if(h.startsWith('#log-'))openLog(h.slice(5));else if(h.startsWith('#quest-'))openQuest(h.slice(7));else if(h.startsWith('#place-'))openPlace(h.slice(7));else if(h.startsWith('#tennis-'))openTennis(h.slice(8));else if(dlg.open&&dlg.dataset.kind!=='box')dlg.close()};
-const renderAll=()=>{renderHero();renderStatus();renderSave();renderQuests();renderBoxes();renderOnair();renderWorld();renderTennis();renderPlaces();renderSongs();renderParty();renderWins();renderAbout();badges();renderCounter();route();if(room&&pendSub&&$(pendSub))$(pendSub).scrollIntoView({block:'start'})};
+let hofHook=()=>{};
+const renderAll=()=>{hofHook();renderHero();renderStatus();renderSave();renderQuests();renderBoxes();renderOnair();renderWorld();renderTennis();renderPlaces();renderSongs();renderParty();renderWins();renderAbout();badges();renderCounter();route();if(room&&pendSub&&$(pendSub))$(pendSub).scrollIntoView({block:'start'})};
 $('dclose').addEventListener('click',()=>dlg.close());
 dlg.addEventListener('close',()=>{$('dbody').innerHTML='';dlg.dataset.kind='';if(DLGH.test(location.hash))history.replaceState(room?{room}:null,'',room?'#'+room:location.pathname+location.search)});
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
@@ -1999,9 +2028,11 @@ const p1Hit=P=>{const t=P.s<1?(P.s-1)/.14:(P.s-1)/.16,side=G.p1.y>=C?1:-1,nice=M
  if([10,20,30,50,100].includes(G.rally)){pop(G.rally+' Rally!',W/2,50,'big y');setTimeout(()=>beep(1175,.12),90)}};
 const miss=()=>{G.mode='over';beep(330,.35,'square',90);pop('Miss',X1+10,G.p1.y-12);
  const nb=G.rally>G.best&&G.rally>0;if(nb){G.best=G.rally;try{localStorage.setItem('kk-rally-best',G.best)}catch(e){}}
- setTimeout(()=>{hud();G.mode='attract';G.b=null;msg('<b>Rally '+G.rally+'</b>'+(nb?'<small>New best!</small>':'')+'<span class="blink">Tap to play again</span>');kick()},1100)};
-const start=()=>{G.mode='play';G.rally=0;hud();msg('');G.p1.sw=.16;G.p1.cd=.25;beep(880,.05);shot('R',X1,G.p1.y,rand(TOP,BOT),1.05,.68,16);kick()};
+ const ms=performance.now()-(G.t0||0);
+ setTimeout(()=>{hud();G.b=null;if(hofQualifies(G.rally)){G.mode='entry';msg('');openEntry(G.rally,ms,nb);return}G.mode='attract';msg('<b>Rally '+G.rally+'</b>'+(nb?'<small>New best!</small>':'')+'<span class="blink">Tap to play again</span>');kick()},1100)};
+const start=()=>{G.mode='play';G.rally=0;G.t0=performance.now();hud();msg('');G.p1.sw=.16;G.p1.cd=.25;beep(880,.05);shot('R',X1,G.p1.y,rand(TOP,BOT),1.05,.68,16);kick()};
 const act=()=>{
+ if(G.mode==='entry')return;
  if(G.mode==='attract'){start();return}
  if(G.mode!=='play'||G.p1.cd>0)return;
  G.p1.sw=.16;G.p1.cd=.26;
@@ -2038,6 +2069,57 @@ const sb=$('sfx'),sfxUI=()=>{sb.textContent='효과음 '+(sfx?'켜짐':'꺼짐')
 sb.addEventListener('click',()=>{sfx=!sfx;sfxUI();try{localStorage.setItem('kk-sfx',sfx?'on':'off')}catch(e){}});
 $('tips').innerHTML=[['racket','왼쪽이 KUMKOON. 공이 내 앞으로 오면 탭하거나 스페이스바!'],['ball','일찍 치면 크로스, 늦게 치면 다운더라인으로 가요.'],['star','타이밍이 딱 맞으면 Nice! 공이 더 빠르게 날아가요.'],['heart','랠리가 길어질수록 공이 빨라져요.']].map(t=>'<li>'+px(t[0],'')+'<span>'+t[1]+'</span></li>').join('');
 sfxUI();hud();draw();
+/* Hall of fame: arcade high scores, shared through the ledger once it knows 'scores', otherwise kept on this device */
+const HOF={list:[],shared:false,at:0,src:null,mine:null};
+const AZ='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+const ORD=n=>n+((n%100>10&&n%100<14)?'TH':(['TH','ST','ND','RD'][n%10]||'TH'));
+const kday=t=>{const d=new Date(t);return isNaN(d)?'':new Date(d.getTime()+9*36e5).toISOString().slice(5,10).replace('-','.')};
+const hofLocal=()=>{try{const L=JSON.parse(localStorage.getItem('kk-hof')||'[]');return Array.isArray(L)?L:[]}catch(e){return []}};
+const hofSort=L=>L.sort((a,b)=>b.s-a.s||String(a.t).localeCompare(String(b.t)));
+const hofIsMine=x=>!!HOF.mine&&x.n===HOF.mine.n&&x.s===HOF.mine.s&&Math.abs(Date.parse(x.t)-Date.parse(HOF.mine.t))<15000;
+const hofQualifies=n=>{const L=HOF.list;return n>0&&(L.length<10||n>L[9].s)};
+const renderHof=()=>{const L=HOF.list;
+ $('hofsrc').textContent=HOF.shared?'모두의 랠리 TOP 10':'이 기기 랠리 TOP 10';
+ $('hofl').innerHTML=Array.from({length:10},(_,i)=>{const e=L[i];if(!e)return '<li class="empty"><span class="hr">'+ORD(i+1)+'</span><span class="hn">---</span><span class="hs">000</span><span class="hd"></span></li>';
+  return '<li class="'+(i<3?'g'+(i+1):'')+(hofIsMine(e)?' me':'')+'"><span class="hr">'+ORD(i+1)+'</span><span class="hn">'+esc(e.n)+'</span><span class="hs">'+String(e.s).padStart(3,'0')+'</span><span class="hd">'+esc(kday(e.t))+'</span></li>'}).join('');
+ const t=L[0];
+ $('hofn').innerHTML=t?'1위 <b>'+esc(t.n)+'</b>의 <b>'+t.s+'</b>랠리에 도전해 보세요. '+(L.length<10?'지금은 1랠리만 넘겨도 이름을 올릴 수 있어요.':'TOP 10에 들려면 <b>'+(L[9].s+1)+'</b>랠리 이상!'):'아직 아무도 없어요. 첫 번째로 이름을 올려 보세요!'};
+const loadHof=force=>{const ok=ledgerOK();if(!force&&HOF.src===ok&&Date.now()-HOF.at<45000)return;HOF.src=ok;HOF.at=Date.now();
+ const local=()=>{HOF.shared=false;HOF.list=hofSort(hofLocal()).slice(0,10);renderHof()};
+ if(!ok){local();return}
+ api({a:'scores'}).then(r=>{if(r&&r.ok&&Array.isArray(r.top)){HOF.shared=true;HOF.list=r.top;renderHof()}else local()}).catch(()=>{HOF.at=0;local()})};
+hofHook=()=>{if(room==='arena')loadHof()};
+if('IntersectionObserver'in window)new IntersectionObserver(es=>{if(es[0].isIntersecting)loadHof()}).observe($('rally'));
+loadHof(true);
+const ENT={s:0,ms:0,nb:false,ch:['A','A','A'],cur:0,busy:false};
+const UPV='<svg viewBox="0 0 14 9" aria-hidden="true"><path d="M0 9L7 0l7 9z" fill="currentColor"/></svg>',DNV='<svg viewBox="0 0 14 9" aria-hidden="true"><path d="M0 0l7 9 7-9z" fill="currentColor"/></svg>';
+const entR=()=>{$('rel').innerHTML=ENT.ch.map((c,i)=>'<div class="rlc'+(i===ENT.cur?' on':'')+'"><button type="button" data-rl="'+i+'" data-d="1" aria-label="'+(i+1)+'번째 글자 앞으로">'+UPV+'</button><b data-rc="'+i+'" aria-label="'+(i+1)+'번째 글자 '+c+'">'+c+'</b><button type="button" data-rl="'+i+'" data-d="-1" aria-label="'+(i+1)+'번째 글자 뒤로">'+DNV+'</button></div>').join('')};
+const openEntry=(s,ms,nb)=>{let ini='';try{ini=localStorage.getItem('kk-ini')||''}catch(e){}
+ ENT.s=s;ENT.ms=ms;ENT.nb=nb;ENT.cur=0;ENT.busy=false;ENT.ch=(/^[A-Z0-9]{3}$/.test(ini)?ini:'AAA').split('');
+ const r=HOF.list.filter(x=>x.s>=s).length+1;
+ $('rek').innerHTML='Rally '+s+' · '+ORD(r)+' place!<small>이름 세 글자를 골라 명예의 전당에 올리세요</small>';
+ $('reok').disabled=false;entR();$('rent').hidden=false;$('rent').focus({preventScroll:true})};
+const entDone=h=>{$('rent').hidden=true;G.mode='attract';msg(h+'<span class="blink">Tap to play again</span>');kick();el.focus({preventScroll:true})};
+const entSkip=()=>entDone('<b>Rally '+ENT.s+'</b>'+(ENT.nb?'<small>New best!</small>':''));
+const entSubmit=()=>{if(ENT.busy)return;ENT.busy=true;$('reok').disabled=true;
+ const name=ENT.ch.join(''),e={n:name,s:ENT.s,t:new Date().toISOString()};try{localStorage.setItem('kk-ini',name)}catch(x){}
+ const fin=()=>{renderHof();const r=HOF.list.findIndex(hofIsMine)+1;entDone('<b>'+(r?ORD(r)+' place':'Rally '+ENT.s)+'</b><small>'+esc(name)+' · '+ENT.s+' rally</small>')};
+ const local=()=>{const L=hofSort(hofLocal().concat(e)).slice(0,10);try{localStorage.setItem('kk-hof',JSON.stringify(L))}catch(x){}HOF.shared=false;HOF.list=L;HOF.mine=e;fin()};
+ if(!ledgerOK()){local();return}
+ apiPost({a:'score',name,s:ENT.s,ms:Math.round(ENT.ms),p:me.p||0}).then(r=>{
+  if(r&&r.ok&&Array.isArray(r.top)){HOF.shared=true;HOF.list=r.top;HOF.at=Date.now();HOF.mine={n:name,s:ENT.s,t:r.t||e.t};fin()}
+  else if(!r||r.err==='unknown')local();
+  else entDone('<b>Rally '+ENT.s+'</b><small>'+(r.err==='slow'?'잠시 후 다시 등록해 주세요':'기록을 등록하지 못했어요')+'</small>')}).catch(local)};
+const entStep=(i,d)=>{const c=ENT.ch[i];ENT.ch[i]=AZ[(AZ.indexOf(c)+d+AZ.length)%AZ.length];ENT.cur=i;entR()};
+$('rent').addEventListener('click',e=>{const b=e.target.closest('[data-rl]');if(b){entStep(+b.dataset.rl,+b.dataset.d);return}const c=e.target.closest('[data-rc]');if(c){ENT.cur=+c.dataset.rc;entR()}});
+$('rent').addEventListener('keydown',e=>{const k=e.key;
+ if(/^[a-z0-9]$/i.test(k)){ENT.ch[ENT.cur]=k.toUpperCase();ENT.cur=Math.min(2,ENT.cur+1);entR()}
+ else if(k==='Backspace'||k==='ArrowLeft'){ENT.cur=Math.max(0,ENT.cur-1);entR()}
+ else if(k==='ArrowRight'){ENT.cur=Math.min(2,ENT.cur+1);entR()}
+ else if(k==='ArrowUp'){entStep(ENT.cur,1)}else if(k==='ArrowDown'){entStep(ENT.cur,-1)}
+ else if(k==='Enter'&&!e.target.closest('button')){entSubmit()}else if(k==='Escape'){entSkip()}else return;
+ e.preventDefault();e.stopPropagation()});
+$('reok').addEventListener('click',entSubmit);$('resk').addEventListener('click',entSkip);
 /* Press start on the title screen: bring the court into view and serve */
 $('rtp').addEventListener('click',()=>{el.scrollIntoView({block:'center',behavior:reduce.matches?'auto':'smooth'});setTimeout(()=>{el.focus({preventScroll:true});if(G.mode==='attract')start()},reduce.matches?0:500)});
 /* KUMKOON OPEN title screen: a night stadium over a clay court, camera flashes in the crowd */
