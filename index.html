@@ -2398,15 +2398,20 @@ const bg=document.createElement('canvas');bg.width=W;bg.height=H;
 
 const G={mode:'attract',rally:0,best:0,t:0,b:null,p1:{y:C,ty:C,sw:0,cd:0},p2:{y:C,ty:C,sw:0,cd:0}};
 let sfx=false;
-try{G.best=+localStorage.getItem('kk-rally-best')||0;sfx=localStorage.getItem('kk-sfx')==='on'}catch(e){}
+try{G.best=+localStorage.getItem('kk-rally-best')||0;sfx=localStorage.getItem('kk-sfx')!=='off'}catch(e){}
 /*hook*/
 const rand=(a,b)=>a+Math.random()*(b-a);
 const pad=n=>String(n).padStart(2,'0');
 const hud=()=>{$('rnow').textContent='RALLY '+pad(G.rally);$('rbest').textContent='BEST '+pad(G.best)};
 const msg=h=>{$('rmsg').innerHTML=h;$('rmsg').hidden=!h};
 const pop=(t,x,y,c)=>{const e=document.createElement('span');e.className='pop'+(c?' '+c:'');e.textContent=t;e.style.left=(x/W*100)+'%';e.style.top=(y/H*100)+'%';el.appendChild(e);setTimeout(()=>e.remove(),800)};
-let ac=null;
-const beep=(f,d,type,f2)=>{if(!sfx||G.mode==='attract')return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();const o=ac.createOscillator(),v=ac.createGain(),t=ac.currentTime;o.type=type||'square';o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);v.gain.setValueAtTime(.045,t);v.gain.exponentialRampToValueAtTime(.0005,t+d);o.connect(v);v.connect(ac.destination);o.start(t);o.stop(t+d+.02)}catch(e){}};
+/* sound: one shared context behind a compressor, unlocked on the first tap, so the blips are loud enough on a phone speaker and the first one is not lost */
+let ac=null,mg=null;
+const actx=()=>{try{if(!ac){const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;ac=new A();mg=ac.createGain();mg.gain.value=1;const cp=ac.createDynamicsCompressor();cp.threshold.value=-14;cp.ratio.value=4;mg.connect(cp);cp.connect(ac.destination)}if(ac.state!=='running')ac.resume().catch(()=>{})}catch(e){ac=null}return ac};
+const unlock=()=>{if(!sfx)return;const a=actx();if(!a)return;try{const s=a.createBufferSource();s.buffer=a.createBuffer(1,1,22050);s.connect(a.destination);s.start(0)}catch(e){}};
+const VOL={square:.16,triangle:.36,sine:.32};
+const tone=(f,d,type,f2,at)=>{const a=actx();if(!a)return;const go=()=>{try{type=type||'square';d=Math.max(d,.07);const o=a.createOscillator(),v=a.createGain(),t=a.currentTime+.005+(at||0);o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);v.gain.setValueAtTime(.0001,t);v.gain.exponentialRampToValueAtTime(VOL[type]||.16,t+.006);v.gain.exponentialRampToValueAtTime(.0005,t+d);o.connect(v);v.connect(mg);o.start(t);o.stop(t+d+.03)}catch(e){}};if(a.state==='running')go();else a.resume().then(go).catch(()=>{})};
+const beep=(f,d,type,f2)=>{if(!sfx||G.mode==='attract')return;tone(f,d,type,f2)};
 
 const speed=()=>Math.max(.52,1.2*Math.pow(.97,G.rally));
 const shot=(to,x0,y0,y1,dur,bb,hh)=>{G.b={to,x0,y0,x1:to==='R'?X2:X1,y1,dur,bb,hh,e:0,sw:0};const rc=to==='R'?G.p2:G.p1,ht=to==='R'?G.p1:G.p2;rc.ty=y1;ht.ty=C+rand(-8,8)};
@@ -2465,7 +2470,8 @@ el.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)r
 el.addEventListener('click',e=>{if(G.mode!=='play'||e.detail===0)act()});
 el.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();if(!e.repeat)act()}});
 const sb=$('sfx'),sfxUI=()=>{sb.textContent='효과음 '+(sfx?'켜짐':'꺼짐')};
-sb.addEventListener('click',()=>{sfx=!sfx;sfxUI();try{localStorage.setItem('kk-sfx',sfx?'on':'off')}catch(e){}});
+sb.addEventListener('click',()=>{sfx=!sfx;sfxUI();try{localStorage.setItem('kk-sfx',sfx?'on':'off')}catch(e){}if(sfx){unlock();tone(784,.08);tone(1175,.12,'square',0,.09)}});
+el.addEventListener('pointerdown',unlock);el.addEventListener('keydown',unlock);
 $('tips').innerHTML=[['racket','왼쪽이 KUMKOON. 공이 내 앞으로 오면 탭하거나 스페이스바!'],['ball','일찍 치면 크로스, 늦게 치면 다운더라인으로 가요.'],['star','타이밍이 딱 맞으면 Nice! 공이 더 빠르게 날아가요.'],['heart','랠리가 길어질수록 공이 빨라져요.']].map(t=>'<li>'+px(t[0],'')+'<span>'+t[1]+'</span></li>').join('');
 sfxUI();hud();draw();
 /* Hall of fame: arcade high scores, shared through the ledger once it knows 'scores', otherwise kept on this device */
