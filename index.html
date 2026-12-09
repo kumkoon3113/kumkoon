@@ -450,6 +450,9 @@ a.slb:hover .slcur,a.slb:focus-visible .slcur{opacity:1}
  .cw li.cwe{aspect-ratio:1}
  .cw li.cwe:nth-child(n+7){display:none}
  .cwc{display:grid}
+ .cw{cursor:grab}
+ .cw.drag{cursor:grabbing;scroll-snap-type:none;user-select:none}
+ .cw.drag .cwt{pointer-events:none}
 }
 .cwf .load{margin-left:0}
 .cwm{font-size:14px;color:var(--mut)}
@@ -1583,6 +1586,13 @@ const cwNav=()=>{const u=document.querySelector('#onair .cw'),n=$('cwnv');if(!u|
  n.hidden=!(wide&&over);if(n.hidden)return;const [p,q]=n.querySelectorAll('button');p.disabled=u.scrollLeft<=2;q.disabled=u.scrollLeft>=u.scrollWidth-u.clientWidth-2;
  if(!u._nv){u._nv=1;u.addEventListener('scroll',()=>requestAnimationFrame(cwNav),{passive:true})}};
 addEventListener('resize',()=>cwNav());
+/* PC: grab the cover row with the mouse and drag it sideways; a drag never counts as a click on a cover */
+{let dn=null,moved=false;const oa=$('onair');
+ oa.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0)return;const u=e.target.closest('.cw');if(!u||u.scrollWidth<=u.clientWidth+4)return;dn={u,x:e.clientX,l:u.scrollLeft};moved=false});
+ addEventListener('pointermove',e=>{if(!dn)return;const dx=e.clientX-dn.x;if(!moved&&Math.abs(dx)>6){moved=true;dn.u.classList.add('drag')}if(moved){dn.u.scrollLeft=dn.l-dx;e.preventDefault()}});
+ addEventListener('pointerup',()=>{if(!dn)return;const u=dn.u;dn=null;if(moved){u.classList.remove('drag');const w=u.querySelector('li');if(w){const step=w.getBoundingClientRect().width+14;u.scrollTo({left:Math.round(u.scrollLeft/step)*step,behavior:'smooth'})}}});
+ oa.addEventListener('click',e=>{if(moved){e.preventDefault();e.stopPropagation();moved=false}},true);
+ oa.addEventListener('dragstart',e=>e.preventDefault())}
 const renderOnair=()=>{const A=wallList(),box=$('onair');if(!box)return;
  $('wallcount').textContent=A.length?sno(A.length)+' tracks':'';$('wallempty').hidden=!!A.length;box.hidden=!A.length;$('cwf').hidden=!A.length;if(!A.length){box.innerHTML='';return}
  const W=A,nm=x=>(x.s.title||'')+(x.s.artist?' – '+x.s.artist:'');
