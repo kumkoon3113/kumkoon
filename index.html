@@ -1171,6 +1171,31 @@ dialog::backdrop{background:rgba(20,20,22,.7)}
 .cerr{margin:0;font-size:14px;color:var(--brick)}.cerr:empty{display:none}
 .cb{display:inline-flex;align-items:center;gap:4px;margin-left:6px;font:400 11px/1 var(--pix);color:var(--mut)}.cb:empty{display:none}
 .cb svg{width:12px;height:12px}
+.cb i{display:inline-flex;align-items:center;gap:3px;font-style:normal}.cb i+i{margin-left:6px}
+/* reactions + folded comment form */
+.rxn{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.rxb{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 16px;border:0;border-radius:999px;background:var(--bg);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line),0 2px 0 var(--line);font-size:14px;font-weight:700;cursor:pointer;transition:transform .12s}
+.rxb svg{width:18px;height:18px}
+.rxb span{white-space:nowrap}
+.rx-gg span,.rx-exp span{font:400 12px/1 var(--pix)}
+.rxb b{font:400 12px/1 var(--pix);color:var(--mut)}
+.rxb:hover{box-shadow:inset 0 0 0 2px var(--ink),0 2px 0 var(--line)}
+.rxb:active{transform:translateY(2px)}
+.rxb[aria-pressed=true]{background:var(--ball);color:#26272b;box-shadow:inset 0 0 0 2px #26272b,0 2px 0 #26272b}.rxb[aria-pressed=true] b{color:#26272b}
+.rxb.pop{animation:rxpop .35s ease-out}
+@keyframes rxpop{40%{transform:scale(1.12)}}
+@media(prefers-reduced-motion:reduce){.rxb.pop{animation:none}}
+.chd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;margin:0 0 12px}
+.chd h3{margin:0}
+.copen{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border:0;border-radius:999px;background:var(--ink);color:var(--bg);font-size:14px;font-weight:700;cursor:pointer}
+.copen svg{width:14px;height:14px}
+.cme{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:0;font-size:14px;color:var(--mut)}
+.cme .cav{width:28px;height:28px}.cme .cav svg{width:24px;height:24px}
+.cme b{color:var(--ink)}
+.cchg{min-height:32px;padding:0 10px;border:0;background:none;color:var(--brick);font-size:13px;text-decoration:underline;cursor:pointer}
+.cbt{display:inline-flex;gap:6px}
+.cfa .ccl{background:none;color:var(--mut);padding:0 14px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:30;transform:translateX(-50%);background:var(--deep);color:var(--ball);font:400 14px/1 var(--pix);padding:14px 18px;border-radius:4px;box-shadow:inset 0 0 0 2px var(--deep),inset 0 0 0 4px #d2d0ca;white-space:nowrap;animation:tin .3s ease-out}
 .toast.bye{opacity:0;transition:opacity .5s}
 @keyframes tin{from{transform:translate(-50%,12px);opacity:0}}
@@ -1838,25 +1863,54 @@ const AVC=['#a8533c','#ec7c96','#c9b23a','#5a3a2e','#6b6a65','#2e2f33','#7a8a5a'
 const avatar=s=>{const h=parseInt(hid(s),36),c=AVC[h%AVC.length];let r='';for(let y=0;y<5;y++)for(let x=0;x<3;x++)if((h>>>(y*3+x))&1){r+='<rect x="'+x+'" y="'+y+'" width="1" height="1"/>';if(x<2)r+='<rect x="'+(4-x)+'" y="'+y+'" width="1" height="1"/>'}return '<svg viewBox="-1 -1 7 7" shape-rendering="crispEdges" aria-hidden="true" fill="'+c+'">'+r+'</svg>'};
 const toast=t=>{const e=document.createElement('div');e.className='toast';e.setAttribute('role','status');e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.classList.add('bye'),2800);setTimeout(()=>e.remove(),3400)};
 const renderCounter=()=>{if($('stw'))renderStatus();const c=$('ctr');if(!c)return;if(!ledgerOK()||!ST.total){c.hidden=true;return}c.hidden=false;c.innerHTML='<span>Travelers <b>'+num(ST.total,6)+'</b></span><span>Today <b>'+num(ST.today,3)+'</b></span>'+(me.p?'<span>You <b>'+pn(me.p)+'</b></span>':'')};
-const badges=()=>{document.querySelectorAll('[data-cid]').forEach(e=>{const n=ST.cc[e.dataset.cid]||0;e.innerHTML=n?pxc(['.kkkkk.','kwwwwwk','kwwwwwk','kwwwwwk','.kkkkk.','.kk....','k......'],'')+n:'';e.title=n?'한마디 '+n+'개':''})};
+const badges=()=>{const RC=ST.rc||{};document.querySelectorAll('[data-cid]').forEach(e=>{const n=ST.cc[e.dataset.cid]||0,h=RC[e.dataset.cid]||0;e.innerHTML=(h?'<i>'+px('heart','')+h+'</i>':'')+(n?'<i>'+pxc(['.kkkkk.','kwwwwwk','kwwwwwk','kwwwwwk','.kkkkk.','.kk....','k......'],'')+n+'</i>':'');e.title=[h?'반응 '+h+'개':'',n?'한마디 '+n+'개':''].filter(Boolean).join(', ')})};
 const boot=()=>{if(booted||!ledgerOK())return;booted=true;
  const hello=ls('kk-hello')!==kst(),first=!me.p;
  api({a:'boot',hello:hello?1:0,first:hello&&first?1:0}).then(r=>{if(!r||!r.ok)return;
-  ST={total:r.total||0,today:r.today||0,cc:r.cc||{},plays:r.plays||{}};
+  ST={total:r.total||0,today:r.today||0,cc:r.cc||{},plays:r.plays||{},rc:r.rc||{}};
   if(r.pnum){me.p=r.pnum;ls('kk-pnum',String(r.pnum))}
   if(hello){ls('kk-hello',kst());toast(r.pnum?'Traveler '+r.pnum.toLocaleString()+' arrived!':'Welcome back, Traveler '+me.p)}
   renderCounter();badges()}).catch(()=>{booted=false})};
 const cItem=c=>'<li><span class="cav">'+avatar(c.n+c.p)+'</span><div><span class="cwho"><b>'+esc(c.n)+'</b><span class="cp">'+pn(c.p)+'</span><time>'+esc(fmt(c.t).slice(2))+'</time></span><p>'+esc(c.m)+'</p>'+(c.r?'<div class="crep"><span class="cav p1">'+px('P1','')+'</span><div><span class="cwho"><b>KUMKOON</b><span class="cp me">P1</span></span><p>'+esc(c.r)+'</p></div></div>':'')+'</div></li>';
-const cList=(L)=>{const l=$('clist');if(!l)return;l.innerHTML=L.length?L.map(cItem).join(''):'<li class="cnone">아직 한마디가 없어요. 첫 여행자가 되어 주세요.</li>';const n=$('ccount');if(n)n.textContent=L.length?String(L.length).padStart(2,'0'):''};
+const cList=(L)=>{const l=$('clist');if(!l)return;l.innerHTML=L.length?L.map(cItem).join(''):'<li class="cnone">아직 한마디가 없어요. 반응만 눌러도 좋아요.</li>';const n=$('ccount');if(n)n.textContent=L.length?String(L.length).padStart(2,'0'):''};
 function social(id){
  if(!ledgerOK())return;
  const m=$('dbody').querySelector('.meta');
  if(m)m.insertAdjacentHTML('beforeend','<span class="plays" id="dplays">'+(ST.plays[id]?ST.plays[id]+' visits':'')+'</span>');
- $('dbody').insertAdjacentHTML('beforeend','<section class="cmt" aria-labelledby="ch"><h3 id="ch">여행자의 한마디 <span id="ccount"></span></h3><ol class="clist" id="clist"><li class="cnone">불러오는 중이에요.</li></ol><form class="cform" id="cform" data-post="'+esc(id)+'" novalidate><div class="crow"><label><span>닉네임</span><input name="nick" maxlength="16" autocomplete="nickname" value="'+esc(me.name)+'"></label></div><label><span>한마디</span><textarea name="msg" maxlength="300" rows="3"></textarea></label><input class="hp" name="web" tabindex="-1" autocomplete="off" aria-hidden="true"><div class="cfa"><small>로그인 없이 닉네임과 한마디만 남아요.'+(me.p?' '+pn(me.p)+' 여행자로 남아요.':'')+'</small><button type="submit">남기기</button></div><p class="cerr" id="cerr" role="alert"></p></form></section>');
- api({a:'comments',id}).then(r=>{if(r&&r.ok&&$('cform')&&$('cform').dataset.post===id){cList(r.list||[])}}).catch(()=>{const l=$('clist');if(l)l.innerHTML='<li class="cnone">한마디를 불러오지 못했어요.</li>'});
+ $('dbody').insertAdjacentHTML('beforeend','<section class="cmt" aria-labelledby="ch">'
+  +'<div class="rxn" id="rxn" role="group" aria-label="이 기록에 반응하기" data-post="'+esc(id)+'" hidden></div>'
+  +'<div class="chd"><h3 id="ch">여행자의 한마디 <span id="ccount"></span></h3><button class="copen" id="copen" type="button" aria-expanded="false" aria-controls="cform">'+pxc(PEN,'currentColor','')+'한마디 남기기</button></div>'
+  +'<ol class="clist" id="clist"><li class="cnone">불러오는 중이에요.</li></ol>'
+  +'<form class="cform" id="cform" data-post="'+esc(id)+'" novalidate hidden>'
+  +'<p class="cme" id="cme"'+(me.name?'':' hidden')+'><span class="cav">'+avatar(me.name+me.p)+'</span><span><b>'+esc(me.name)+'</b>(으)로 남겨요</span><button type="button" class="cchg" id="cchg">닉네임 바꾸기</button></p>'
+  +'<div class="crow" id="crow"'+(me.name?' hidden':'')+'><label><span>닉네임</span><input name="nick" maxlength="16" autocomplete="nickname" value="'+esc(me.name)+'"></label></div>'
+  +'<label><span class="sr">한마디</span><textarea name="msg" maxlength="300" rows="2" placeholder="짧게 한마디 남겨 주세요"></textarea></label><input class="hp" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">'
+  +'<div class="cfa"><small>로그인 없이 남아요</small><span class="cbt"><button type="button" class="ccl" id="ccl">취소</button><button type="submit">남기기</button></span></div><p class="cerr" id="cerr" role="alert"></p></form></section>');
+ api({a:'comments',id}).then(r=>{if(r&&r.ok&&$('cform')&&$('cform').dataset.post===id){cList(r.list||[]);if(r.rx)rxRender(id,r.rx)}}).catch(()=>{const l=$('clist');if(l)l.innerHTML='<li class="cnone">한마디를 불러오지 못했어요.</li>'});
  const vk='kk-v-'+id;
  if(ls(vk)!==kst()){api({a:'view',id}).then(r=>{if(r&&r.ok){ST.plays[id]=r.plays;ls(vk,kst());const d=$('dplays');if(d)d.textContent=r.plays+' visits'}}).catch(()=>{})}
 }
+/* One-tap reactions (heart, GG, Nice shot, +EXP): tap to add, tap again to take it back. Shown once the ledger knows them. */
+const PEN=['......cc','.....cyc','....cyc.','...cyc..','..cyc...','.ccc....','.cc.....','c.......'];
+const RX=[['heart','좋아요','heart'],['gg','GG',''],['nice','Nice shot','ball'],['exp','+1 EXP','star']];
+const rxMine=()=>{try{const o=JSON.parse(ls('kk-rx')||'{}');return o&&typeof o==='object'?o:{}}catch(e){return {}}};
+let RXN={};
+const rxRender=(id,cnt)=>{const box=$('rxn');if(!box||box.dataset.post!==id)return;RXN=Object.assign({},cnt);const mine=rxMine()[id]||[];
+ box.innerHTML=RX.map(([k,lb,ic])=>'<button type="button" class="rxb rx-'+k+'" data-rx="'+k+'" aria-pressed="'+mine.includes(k)+'" aria-label="'+lb+' '+(RXN[k]||0)+'">'+(ic?px(ic,''):'')+'<span>'+lb+'</span>'+(RXN[k]?'<b>'+RXN[k]+'</b>':'')+'</button>').join('');box.hidden=false};
+const rxTotal=o=>RX.reduce((n,[k])=>n+(+o[k]||0),0);
+document.addEventListener('click',e=>{
+ const b=e.target.closest('.rxb');if(b){const box=b.closest('.rxn'),id=box.dataset.post,k=b.dataset.rx,M=rxMine(),L=M[id]||[],on=!L.includes(k);
+  M[id]=on?L.concat(k):L.filter(x=>x!==k);if(!M[id].length)delete M[id];ls('kk-rx',JSON.stringify(M));
+  RXN[k]=Math.max(0,(+RXN[k]||0)+(on?1:-1));rxRender(id,RXN);if(on){const nb=$('rxn').querySelector('[data-rx="'+k+'"]');nb&&nb.classList.add('pop')}
+  ST.rc=ST.rc||{};ST.rc[id]=rxTotal(RXN);badges();
+  apiPost({a:'react',id,r:k,on:on?1:-1,p:me.p||0}).then(r=>{if(r&&r.ok&&r.rx){rxRender(id,r.rx);ST.rc[id]=rxTotal(r.rx);badges()}}).catch(()=>{});return}
+ if(e.target.closest('#copen')){cFold(false);return}
+ if(e.target.closest('#ccl')){cFold(true);return}
+ if(e.target.closest('#cchg')){$('cme').hidden=true;$('crow').hidden=false;const n=$('cform').nick;n.focus();n.select();return}
+});
+const cMe=()=>{const c=$('cme'),r=$('crow');if(!c||!r)return;c.hidden=!me.name;r.hidden=!!me.name;if(me.name)c.innerHTML='<span class="cav">'+avatar(me.name+me.p)+'</span><span><b>'+esc(me.name)+'</b>(으)로 남겨요</span><button type="button" class="cchg" id="cchg">닉네임 바꾸기</button>'};
+const cFold=fold=>{const f=$('cform'),o=$('copen');if(!f||!o)return;f.hidden=fold;o.hidden=!fold;o.setAttribute('aria-expanded',String(!fold));
+ if(!fold){const t=me.name?f.msg:f.nick;t.focus();f.scrollIntoView({block:'nearest',behavior:'smooth'})}else{$('cerr').textContent='';o.focus({preventScroll:true})}};
 const CERR={name:'그 닉네임은 쓸 수 없어요. 다른 닉네임을 써주세요.',link:'링크는 남길 수 없어요.',slow:'조금 있다가 다시 남겨주세요.',len:'닉네임은 16자, 한마디는 300자까지 쓸 수 있어요.',bot:'다시 시도해 주세요.'};
 document.addEventListener('submit',e=>{const f=e.target.closest('#cform');if(!f)return;e.preventDefault();
  const name=f.nick.value.trim(),msg=f.msg.value.trim(),err=$('cerr'),btn=f.querySelector('button');
@@ -1865,7 +1919,7 @@ document.addEventListener('submit',e=>{const f=e.target.closest('#cform');if(!f)
  apiPost({a:'comment',id:f.dataset.post,name,msg,p:me.p,hp:f.web.value}).then(r=>{
   if(!r||!r.ok){err.textContent=CERR[r&&r.err]||'지금은 남길 수 없어요. 잠시 후 다시 시도해 주세요.';return}
   if(r.pnum){me.p=r.pnum;ls('kk-pnum',String(r.pnum))}
-  me.name=name;ls('kk-name',name);f.msg.value='';
+  me.name=name;ls('kk-name',name);f.msg.value='';cMe();cFold(true);
   cList(r.list||[]);ST.cc[f.dataset.post]=(r.list||[]).length;badges();renderCounter();
  }).catch(()=>{err.textContent='지금은 남길 수 없어요. 잠시 후 다시 시도해 주세요.'}).finally(()=>{btn.disabled=false;btn.textContent='남기기'})});
 

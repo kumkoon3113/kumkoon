@@ -8,6 +8,7 @@
  *  - plays    : 게시글별 조회수
  *  - stats    : 전체 플레이어 수, 날짜별 방문 수
  *  - scores   : Arena 랠리 미니게임 명예의 전당. hidden 칸에 아무 글자나 적으면 순위표에서 빠져요.
+ *  - reactions: 게시글별 반응 버튼(하트, GG, Nice shot, +EXP) 숫자. key는 '게시글|반응' 모양이에요.
  *
  * 새 댓글이 달리면 이 시트 주인에게 메일로 알려줘요. 끄려면 NOTIFY를 false로 바꾸세요.
  */
@@ -25,7 +26,8 @@ function comments_() { return tab_('comments', ['time', 'post', 'name', 'message
 function plays_() { return tab_('plays', ['post', 'count']); }
 function stats_() { return tab_('stats', ['key', 'value']); }
 function scores_() { return tab_('scores', ['time', 'name', 'rally', 'player', 'hidden']); }
-function setup() { comments_(); plays_(); stats_(); scores_(); }
+function reactions_() { return tab_('reactions', ['key', 'count']); }
+function setup() { comments_(); plays_(); stats_(); scores_(); reactions_(); }
 
 function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
 function today_() { return Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd'); }
@@ -73,7 +75,33 @@ function boot_(p) {
   res.plays = {};
   const pm = readMap_(plays_());
   Object.keys(pm).forEach(k => { res.plays[k] = pm[k].value; });
+  res.rc = {};
+  const rm = readMap_(reactions_());
+  Object.keys(rm).forEach(k => { const post = k.split('|')[0]; if (rm[k].value > 0) res.rc[post] = (res.rc[post] || 0) + rm[k].value; });
   return res;
+}
+/* One-tap reactions: tap to add, tap again to take it back */
+const REACTS = ['heart', 'gg', 'nice', 'exp'];
+function reactionsFor_(id) {
+  const rm = readMap_(reactions_()), o = {};
+  REACTS.forEach(r => { const v = rm[id + '|' + r]; o[r] = v ? Math.max(0, v.value) : 0; });
+  return o;
+}
+function react_(d) {
+  const id = String(d.id || '').slice(0, 80), r = String(d.r || ''), by = Number(d.on) === -1 ? -1 : 1;
+  if (!/^(log|quest|place|box):[\w.-]+$/.test(id) || REACTS.indexOf(r) < 0) return { ok: false, err: 'id' };
+  const cache = CacheService.getScriptCache();
+  const k = 'rx:' + (Number(d.p) || 'anon') + ':' + id + ':' + r;
+  if (cache.get(k)) return { ok: false, err: 'slow' };
+  const hour = Number(cache.get('rxhour') || 0);
+  if (hour >= 600) return { ok: false, err: 'slow' };
+  locked_(() => {
+    const sh = reactions_(), key = id + '|' + r, n = bump_(sh, key, by);
+    if (n < 0) { const m = readMap_(sh); sh.getRange(m[key].row, 2).setValue(0); }
+  });
+  cache.put(k, '1', 2);
+  cache.put('rxhour', String(hour + 1), 3600);
+  return { ok: true, rx: reactionsFor_(id) };
 }
 function view_(p) {
   const id = String(p.id || '').slice(0, 80);
@@ -148,7 +176,7 @@ function doGet(e) {
   try {
     if (p.a === 'boot') return out_(boot_(p));
     if (p.a === 'view') return out_(view_(p));
-    if (p.a === 'comments') return out_({ ok: true, list: listFor_(String(p.id || '')) });
+    if (p.a === 'comments') { const id = String(p.id || ''); return out_({ ok: true, list: listFor_(id), rx: reactionsFor_(id) }); }
     if (p.a === 'scores') { const r = topScores_(10); r.ok = true; return out_(r); }
     return out_({ ok: true, hello: 'kumkoon arcade ledger' });
   } catch (err) { return out_({ ok: false, err: 'server' }); }
@@ -159,6 +187,7 @@ function doPost(e) {
   try {
     if (d.a === 'comment') return out_(comment_(d));
     if (d.a === 'score') return out_(score_(d));
+    if (d.a === 'react') return out_(react_(d));
     return out_({ ok: false, err: 'unknown' });
   } catch (err) { return out_({ ok: false, err: 'server' }); }
 }
