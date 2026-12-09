@@ -189,12 +189,9 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
 .room{display:none}
 body.inroom #top,body.inroom .homeonly{display:none}
 body.inroom .room.on{display:block;min-height:calc(100svh - var(--hud) - var(--npb))}
-.rbar{display:flex;align-items:center;gap:12px;margin:0 0 clamp(16px,2.4vw,24px)}
 .room.band{padding-top:clamp(18px,2.6vw,32px)}
 .room .mapw{min-height:max(420px,calc(100svh - var(--hud) - var(--npb) - 250px))}
 @media(max-width:860px){.room .mapw{min-height:0}}
-.rexit{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 18px 0 14px;border-radius:4px;border:0;background:var(--deep);color:#f2f1ee;font:400 13px/1 var(--pix)}
-.rexit:hover{background:#3a3b40}
 .rcur svg{width:7px;height:10px;display:block;transform:scaleX(-1)}
 
 /* Home sections: status window, save point, world entrances */
@@ -603,7 +600,7 @@ button.tcell:hover{background:#2e2f33}
 </section>
 <section class="band hsec wld homeonly" id="world">
   <div class="wrap">
-    <div class="hhead"><h2>World</h2><p class="sub">들어가면 화면이 바뀌어요. 다 둘러봤으면 돌아가기로 나오면 돼요.</p></div>
+    <div class="hhead"><h2>World</h2><p class="sub">들어가면 화면이 바뀌어요. 다 둘러봤으면 로고를 누르거나 맨 아래 돌아가기로 나오면 돼요.</p></div>
     <div class="wtiles" id="wtiles"></div>
   </div>
 </section>
@@ -679,7 +676,6 @@ button.tcell:hover{background:#2e2f33}
 </style>
 <section class="band svr room" id="saves" data-room="saves">
   <div class="wrap">
-    <div class="rbar"><button class="rexit" type="button" data-exit><span class="rcur"></span>돌아가기</button></div>
     <div class="shead">
       <h2>Save Point</h2>
       <p class="sub">슬롯을 누르면 그날의 세이브를 불러와요.</p>
@@ -693,7 +689,6 @@ button.tcell:hover{background:#2e2f33}
 </section>
 <section class="band itm room" id="item" data-room="item">
   <div class="wrap">
-    <div class="rbar"><button class="rexit" type="button" data-exit><span class="rcur"></span>돌아가기</button></div>
     <div class="shead">
       <h2>Item</h2>
       <p class="sub">살면서 손에 넣은 아이템들. 만족도가 곧 아이템 등급이에요.</p>
@@ -707,7 +702,6 @@ button.tcell:hover{background:#2e2f33}
 </section>
 <section class="band mapb room" id="map" data-room="map">
   <div class="wrap">
-    <div class="rbar"><button class="rexit" type="button" data-exit><span class="rcur"></span>돌아가기</button></div>
     <div class="shead">
       <h2>Map</h2>
       <p class="sub">다녀온 맛집, 카페, 테니스장, 여행지. 장소를 고르면 KUMKOON이 그곳으로 워프해요. 도착해서 보기를 누르면 기록이 열려요.</p>
@@ -897,7 +891,6 @@ button.tcell:hover{background:#2e2f33}
 <div class="room" id="bgm" data-room="bgm">
 <section class="band pl-band" id="playlist">
   <div class="wrap">
-    <div class="rbar"><button class="rexit" type="button" data-exit><span class="rcur"></span>돌아가기</button></div>
     <div class="shead">
       <h2>BGM</h2>
       <p class="sub">요즘 꽂힌 곡들이에요. 곡을 누르면 붐박스에서 재생되고, 아래 아이콘을 누르면 내가 쓰는 앱에서 들을 수 있어요.</p>
@@ -1098,7 +1091,6 @@ button.tcell:hover{background:#2e2f33}
 <div class="room" id="arena" data-room="arena">
 <section class="band tns">
   <div class="wrap">
-    <div class="rbar"><button class="rexit" type="button" data-exit><span class="rcur"></span>돌아가기</button></div>
     <div class="shead">
       <h2><span class="aico" aria-hidden="true"></span>Arena</h2>
       <p class="sub">테니스 코트. 기억에 남는 날의 일지를 남기고, ENEE와 랠리 한 판도 할 수 있어요.</p>
@@ -1191,10 +1183,14 @@ button.tcell:hover{background:#2e2f33}
 .foot{background:var(--deep);color:#d2d0ca;font-size:14px;padding-block:28px}
 .fw{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px}
 .fw a{color:#f2f1ee}
+.fexit{display:none;align-items:center;gap:10px;flex-basis:100%;min-height:44px;margin:-8px 0 4px;color:#f2f1ee;font:400 13px/1 var(--pix);text-decoration:none}
+body.inroom .fexit{display:flex}
+.fexit .rcur svg{width:7px;height:10px}
+.fexit:hover,.fexit:focus-visible{color:var(--ball)}
+.fexit:hover .rcur,.fexit:focus-visible .rcur{animation:blink 1s steps(1) infinite}
 </style>
 <section class="band about room" id="party" data-room="party">
   <div class="wrap">
-    <div class="rbar"><button class="rexit" type="button" data-exit><span class="rcur"></span>돌아가기</button></div>
     <div class="shead">
       <h2>Party</h2>
       <p class="sub">KUMKOON의 파티를 소개합니다. Player 2 ENEE는 고정 멤버라 교체할 수 없습니다.</p>
@@ -1222,7 +1218,7 @@ button.tcell:hover{background:#2e2f33}
   </div>
 </section>
 <footer class="foot band">
-  <div class="wrap fw"><span>© 2026 KUMKOON</span><span class="ctr" id="ctr" hidden></span><span class="sns" id="fig"></span></div>
+  <div class="wrap fw"><a class="fexit" href="#top" data-exit><span class="rcur fy"></span>타이틀로 돌아가기</a><span>© 2026 KUMKOON</span><span class="ctr" id="ctr" hidden></span><span class="sns" id="fig"></span></div>
 </footer>
 
 <style>
@@ -1966,7 +1962,7 @@ document.addEventListener('click',e=>{
  if(r){e.preventDefault();enterRoom(r,null,h);return}
  if(room&&!DLGH.test(h)){e.preventDefault();const id=h.slice(1);leaveRoom(()=>{const t=id&&id!=='top'?$(id):null;if(t)t.scrollIntoView({block:'start'});else scrollTo(0,0)})}
 });
-document.querySelectorAll('.rcur').forEach(x=>x.innerHTML=pxc(CUR,'',''));
+document.querySelectorAll('.rcur').forEach(x=>x.innerHTML=pxc(x.classList.contains('fy')?CUR.map(r=>r.replace(/w/g,'y')):CUR,'',''));
 document.querySelectorAll('.aico').forEach(x=>x.innerHTML=pxc(PX.racket,'',''));{const B=$('cwnv').querySelectorAll('button');B[0].innerHTML=CHL;B[1].innerHTML=CHR}$('rta1').innerHTML=pxc(PX.P1,'','');$('asi').innerHTML=pxc(['.kkkk...','k....k..','k....k..','k....k..','k....k..','.kkkk...','.....kk.','......kk'].map(r=>r.replace(/k/g,'w')),'','');$('rta2').innerHTML=pxc(PX.P2,'','');
 TWIDE.addEventListener('change',()=>{tpage=0;ipage=0;renderTennis();renderItems();badges()});
 document.querySelectorAll('.rcur2').forEach(x=>x.innerHTML=pxc(CUR,'',''));
