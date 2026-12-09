@@ -1391,7 +1391,7 @@ body.cdpon .cdpph{display:grid}
 .cdpb>svg{width:18px;height:18px;color:var(--ball);flex:none}
 .lgbtn+.lgbtn{margin-top:10px}
 .lgbtn .lgi svg{width:30px;height:30px;display:block}
-/* equip scene: CD drops into the player, headphones drop onto KUMKOON */
+/* equip scene, told to the visitor: a CD drops into the player, then the headphones are equipped */
 .cdpa{position:fixed;inset:0;z-index:1500;display:grid;place-items:center;padding:16px;background:rgba(12,12,14,.55);cursor:pointer}
 .cdpaw{width:min(440px,100%);background:#111112;color:#f2f1ee;border-radius:8px;padding:26px 22px 18px;box-shadow:inset 0 0 0 3px #111112,inset 0 0 0 5px #d2d0ca;animation:cdpwin .2s steps(3)}
 @keyframes cdpwin{from{transform:scale(.85);opacity:0}}
@@ -1400,7 +1400,8 @@ body.cdpon .cdpph{display:grid}
 .cdpap{width:clamp(96px,28vw,120px);aspect-ratio:1}
 .cdpav{width:clamp(72px,21vw,88px);aspect-ratio:1}
 .cdpap svg,.cdpav svg{width:100%;height:100%;display:block}
-.cdpo,.cdpcl,.cdpad,.cdpah,#cdpav{position:absolute;inset:0}
+.cdpo,.cdpcl,.cdpad,.cdpah{position:absolute;inset:0}
+.cdpaq{display:block;margin:-10px 0 14px;font:400 11px/1 var(--pix);color:var(--ball)}
 .cdpcl{opacity:0}
 .cdpad{left:16.7%;top:12.5%;width:66.7%;height:66.7%;transform:translateY(-118%);transition:transform .55s cubic-bezier(.55,0,.9,.4)}
 .cdpad svg{animation:spin .5s steps(8) infinite}
@@ -1430,10 +1431,11 @@ body.cdpon .cdpph{display:grid}
 <button class="cdpill" id="cdpill" type="button" aria-label="CDP 펼치고 이어 듣기" hidden><span id="cdpilld"></span><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></i></button>
 <div class="cdpa" id="cdpa" hidden>
   <div class="cdpaw">
+    <span class="cdpaq" aria-hidden="true">Equip</span>
     <div class="cdpas" aria-hidden="true">
       <div class="cdpap"><span class="cdpo" id="cdpao"></span><span class="cdpcl" id="cdpacl"></span><span class="cdpad" id="cdpad"></span></div>
       <span class="cdpcab"></span>
-      <div class="cdpav"><span id="cdpav"></span><span class="cdpah" id="cdpah"></span></div>
+      <div class="cdpav"><span class="cdpah" id="cdpah"></span></div>
     </div>
     <p class="cdpatx" role="status"><span id="cdpat"></span><i aria-hidden="true">▼</i></p>
   </div>
@@ -2095,7 +2097,7 @@ function cdpRows(open){const R=[];for(let y=0;y<24;y++){let r='';for(let x=0;x<2
  if(y>=19&&y<=21&&x>=2&&x<=8){r+=(y===20&&x>=3&&x<=7)?'y':'k';continue}
  if(y===20&&(x===16||x===18||x===20)){r+='b';continue}
  r+='l'}R.push(r)}return R}
-const PHONES=['....kkkkkkkk....','..kkyyyyyyyykk..','.ky..........yk.','.ky..........yk.','ky............yk','kk............kk','kyk..........kyk','kyk..........kyk','kyk..........kyk','kkk..........kkk','................','................','................','................','................','................'];
+const HEADPH=['................','................','.....kkkkkk.....','...kkyyyyyykk...','..kyykkkkkkyyk..','.kyk........kyk.','.kyk........kyk.','kyk..........kyk','kyk..........kyk','kkk..........kkk','kbbk........kbbk','kbbbk......kbbbk','kbbbk......kbbbk','kbbbk......kbbbk','kbbk........kbbk','.kk..........kk.'];
 function cdpGoBtn(){const eq=document.body.classList.contains('cdpon');return '<button class="lgbtn" type="button" data-cdpgo><span class="lgi">'+pxc(cdRows(),'','')+'</span><span class="lgl"><small>'+(eq?'Equipped':'Portable')+'</small><b>'+(eq?'CDP 해제하기':'CDP 장착하고 둘러보기')+'</b></span><span class="lgn">'+(eq?'On':'Equip')+'</span>'+CHR+'</button>'}
 function cdpNow(s){$('cdpcode').textContent=cur&&cur.src==='pl'?code(cur.i):'★';$('cdpt').textContent=s.title||'그날의 곡';$('cdpar').textContent=s.artist||'';$('cdptm').textContent=''}
 const cdpLabels=()=>{const eq=cdpOn;$('cdpb').innerHTML='<span class="cdpbi">'+pxc(cdRows(),'','')+'</span><span class="cdpbl"><b>'+(eq?'CDP 해제하기':'CDP 장착하고 둘러보기')+'</b><small>'+(eq?'붐박스로 돌아와서 들어요':'음악을 들으면서 다른 방도 구경해요')+'</small></span>'+CHR;
@@ -2105,8 +2107,8 @@ const cdpExpand=keep=>{cdpMin=false;document.body.classList.remove('cdpmin');$('
 const cdpFold=()=>{if(on&&ytReady&&yt)yt.pauseVideo();cdpMin=true;document.body.classList.add('cdpmin');$('cdp').hidden=true;$('cdpill').hidden=false};
 const cdpEject=()=>{if(on&&ytReady&&yt)yt.pauseVideo();cdpSet(false);toast('CDP를 해제했어요')};
 let cdpEnd=null;
-const cdpAnim=()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches){toast('KUMKOON은(는) CDP를 장착했다!');return}
- const A=$('cdpa'),T=$('cdpat'),msg='KUMKOON은(는) CDP를 장착했다!',tm=[];let k=0,ti=0;
+const cdpAnim=()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches){toast('당신은 CD 플레이어와 헤드폰을 장착했다!');return}
+ const A=$('cdpa'),T=$('cdpat'),msg='당신은 CD 플레이어와 헤드폰을 장착했다!',tm=[];let k=0,ti=0;
  A.className='cdpa';A.hidden=false;T.textContent='';
  const at=(ms,f)=>tm.push(setTimeout(f,ms));
  cdpEnd=()=>{tm.forEach(clearTimeout);clearInterval(ti);A.hidden=true;A.className='cdpa';cdpEnd=null};
@@ -2118,7 +2120,7 @@ const cdpGo=()=>{const P=D.playlist||[];if(!P.length){toast('곧 좋아하는 �
  if(!on){if(cur)toggle();else playSong(P[0],{src:'pl',i:0})}
  if(first)cdpAnim()};
 $('cdpao').innerHTML=pxc(cdpRows(true),'','');$('cdpacl').innerHTML=pxc(cdpRows(false),'','');$('cdpad').innerHTML=pxc(cdRows(),'','');
-$('cdpav').innerHTML=pxc(PX.P1,'','');$('cdpah').innerHTML=pxc(PHONES,'','');
+$('cdpah').innerHTML=pxc(HEADPH,'','');
 $('cdpd').innerHTML=pxc(cdRows(),'','');$('cdpilld').innerHTML=pxc(cdRows(),'','');$('cdpphi').innerHTML=pxc(cdpRows(false),'','');
 cdpLabels();
 $('cdpa').addEventListener('click',()=>cdpEnd&&cdpEnd());
