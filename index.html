@@ -1930,7 +1930,7 @@ const goRoom=(r,after,instant)=>{
  if(room==='bgm'&&on&&ytReady&&yt)yt.pauseVideo();
  room=r;document.body.dataset.room=r;onRoom();
  const swap=()=>{applyRoom(r);after&&after()};
- if(instant)swap();else if(r)dungeon(ROOMS[r][1],ROOMS[r][0]+' / Enter',swap);else dungeon('','',swap,true);
+ if(instant)swap();else if(r)dungeon(ROOMS[r][1],ROOMS[r][0],swap);else dungeon('','',swap,true);
 };
 const enterRoom=(r,after,hh)=>{const sub=hh&&RA[hh.slice(1)]===r?hh.slice(1):'',t='#'+(sub||r);if(location.hash!==t)history.pushState({room:r},'',t);if(sub&&r===room){$(sub)&&$(sub).scrollIntoView({block:'start',behavior:'smooth'});return}goRoom(r,after)};
 const leaveRoom=after=>{history.pushState(null,'',location.pathname+location.search);goRoom('',after)};
