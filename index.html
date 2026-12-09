@@ -956,6 +956,7 @@ button.tcell:hover{background:#2e2f33}
 .ahd{display:flex;align-items:baseline;gap:12px;margin:0 0 16px}
 .ahd h3{margin:0;font:800 clamp(24px,2.6vw,30px)/1.1 var(--disp);font-stretch:80%}
 .ahd span{font:400 11px/1 var(--pix);color:var(--mut)}
+.agm{min-width:0;border-top:2px solid color-mix(in srgb,var(--ink) 14%,transparent);padding-top:clamp(32px,4vw,48px)}
 @media(min-width:820px){.tlist{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* pager */
 .tpg{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:22px}
@@ -1109,7 +1110,9 @@ button.tcell:hover{background:#2e2f33}
         <p class="empty" id="tempty" hidden>첫 테니스 일지를 준비하고 있어요.</p>
         <nav class="tpg" id="tpg" aria-label="테니스 일지 페이지" hidden></nav>
       </div>
-      <div class="rly" id="rally">
+      <div class="agm" id="rally">
+        <div class="ahd"><h3>테니스 미니 게임</h3><span>ENEE와 랠리 대결</span></div>
+      <div class="rly">
         <div class="rts" id="rts">
           <canvas id="rtc" aria-hidden="true"></canvas>
           <div class="rtt">
@@ -1140,6 +1143,7 @@ button.tcell:hover{background:#2e2f33}
           </section>
         </div>
         <div class="rft"><ul class="tips" id="tips"></ul><button class="sfx" id="sfx" type="button">효과음 꺼짐</button></div>
+      </div>
       </div>
     </div>
   </div>
