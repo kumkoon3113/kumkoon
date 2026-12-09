@@ -183,19 +183,19 @@ body.inroom .room.on{display:block;min-height:calc(100svh - var(--hud) - var(--n
 .fmore{display:block;width:100%;min-height:46px;margin-top:12px;border-radius:6px;border:1px dashed color-mix(in srgb,var(--ink) 35%,transparent);background:none;font:400 12px/1 var(--pix)}
 .fmore:hover{border-style:solid}
 a.fmore{display:grid;place-items:center;color:inherit;text-decoration:none}
-/* home: the way into all saves, styled as an RPG command window */
-#svmore{display:flex;align-items:center;justify-content:center;gap:14px;min-height:68px;margin-top:18px;padding:10px 18px;border:0;border-radius:8px;background:#111112;color:#f2f1ee;box-shadow:inset 0 0 0 3px #111112,inset 0 0 0 5px #d2d0ca,0 4px 0 color-mix(in srgb,var(--ink) 30%,transparent);transition:background-color .15s}
-#svmore[hidden]{display:none}
-#svmore .lgc svg{width:9px;height:13px;display:block;animation:blink 1s steps(1) infinite}
-#svmore .lgl{display:grid;gap:5px;text-align:left}
-#svmore small{font:400 10px/1 var(--pix);color:var(--ball)}
-#svmore b{font-size:17px;line-height:1.2}
-#svmore .lgn{font:400 11px/1 var(--pix);background:var(--ball);color:#26272b;padding:5px 8px;border-radius:3px}
-#svmore>svg{width:22px;height:22px;color:var(--ball)}
-#svmore:hover{background:#26272b}
-#svmore:active{transform:translateY(2px)}
-#svmore:focus-visible{outline:3px solid var(--brick);outline-offset:3px}
-@media(prefers-reduced-motion:reduce){#svmore .lgc svg{animation:none}}
+/* home: RPG command-window buttons (all saves, sound room) */
+button.lgbtn,a.lgbtn{display:flex;width:100%;font:inherit;cursor:pointer;align-items:center;justify-content:center;gap:14px;min-height:68px;margin-top:18px;padding:10px 18px;border:0;border-radius:8px;background:#111112;color:#f2f1ee;box-shadow:inset 0 0 0 3px #111112,inset 0 0 0 5px #d2d0ca,0 4px 0 color-mix(in srgb,var(--ink) 30%,transparent);transition:background-color .15s}
+.lgbtn[hidden],a.lgbtn[hidden]{display:none}
+.lgbtn .lgc svg{width:9px;height:13px;display:block;animation:blink 1s steps(1) infinite}
+.lgbtn .lgl{display:grid;gap:5px;text-align:left}
+.lgbtn small{font:400 10px/1 var(--pix);color:var(--ball)}
+.lgbtn b{font-size:17px;line-height:1.2}
+.lgbtn .lgn{font:400 11px/1 var(--pix);background:var(--ball);color:#26272b;padding:5px 8px;border-radius:3px}
+.lgbtn>svg{width:22px;height:22px;color:var(--ball)}
+.lgbtn:hover{background:#26272b}
+.lgbtn:active{transform:translateY(2px)}
+.lgbtn:focus-visible{outline:3px solid var(--brick);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.lgbtn .lgc svg{animation:none}}
 .fb{display:grid;gap:10px;padding:12px 18px 0;text-decoration:none}
 .fb h3{margin:0;font:800 clamp(21px,2.4vw,26px)/1.2 var(--disp);font-stretch:80%}
 .fb:hover h3{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
@@ -432,14 +432,24 @@ a.slb:hover .slcur,a.slb:focus-visible .slcur{opacity:1}
 .mwrap{display:flex;flex-direction:column}
 .mside{display:contents}
 .mside .hhead{order:1}#onair{order:2}#wallempty{order:2}.cwf{order:3}
-.cwf{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:20px}
+.cwf{display:block;margin-top:20px}
+.cwc{display:none;gap:3px;margin-top:9px;padding:0 2px}
+.cwc b{font-size:14px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cwc small{font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cwnv{display:flex;gap:6px;margin-left:auto;align-self:center}.cwnv[hidden]{display:none}
+.cwnv button{display:grid;place-items:center;width:44px;height:40px;border:0;border-radius:4px;background:#111112;color:var(--ball);cursor:pointer}
+.cwnv button svg{width:20px;height:20px}
+.cwnv button[disabled]{background:color-mix(in srgb,var(--ink) 12%,transparent);color:var(--mut);cursor:default}
+@media(max-width:899px){.cw li:nth-child(n+10){display:none}}
 .cwf[hidden]{display:none}
 @media(min-width:900px){
- .mwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,500px);gap:clamp(40px,6vw,96px);align-items:stretch}
- .mside{display:flex;flex-direction:column}
- .mside .hhead .sub{flex:1 1 100%;margin-top:6px;max-width:34ch}
- .cwf{margin-top:auto}
- #wallempty{grid-column:2}
+ .cw{display:flex;max-width:none;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:6px 2px 4px;margin:0 -2px}
+ .cw::-webkit-scrollbar{display:none}
+ .cw li{flex:0 0 calc((100% - 70px)/6);aspect-ratio:auto;scroll-snap-align:start}
+ .cw .cwt{aspect-ratio:1;height:auto}
+ .cw li.cwe{aspect-ratio:1}
+ .cw li.cwe:nth-child(n+7){display:none}
+ .cwc{display:grid}
 }
 .cwf .load{margin-left:0}
 .cwm{font-size:14px;color:var(--mut)}
@@ -550,14 +560,14 @@ button.tcell:hover{background:#2e2f33}
   <div class="wrap">
     <div class="hhead"><h2>Save Point</h2><span class="hk" id="svcount"></span><p class="sub">그날그날의 일상 스냅을 세이브해 두는 곳이에요. 맛집, 카페, 여행, 평범한 하루까지 사진으로 남겨요.</p></div>
     <ol class="svgrid" id="svgrid"></ol>
-    <a class="fmore" id="svmore" href="#saves" hidden>모든 세이브 보기</a>
+    <a class="fmore lgbtn" id="svmore" href="#saves" hidden>모든 세이브 보기</a>
     <p class="empty" id="svempty" hidden>첫 세이브를 기다리는 중이에요.</p>
   </div>
 </section>
 <section class="band hsec wallb homeonly" id="music">
   <div class="wrap mwrap">
     <div class="mside">
-      <div class="hhead"><h2>BGM</h2><span class="hk" id="wallcount"></span><p class="sub">요즘 꽂힌 곡들이에요. 커버를 누르면 붐박스 방에서 그 곡이 재생돼요.</p></div>
+      <div class="hhead"><h2>BGM</h2><span class="hk" id="wallcount"></span><p class="sub">요즘 꽂힌 곡들이에요. 커버를 누르면 붐박스 방에서 그 곡이 재생돼요.</p><div class="cwnv" id="cwnv" hidden><button type="button" data-cwn="-1" aria-label="앞 곡들 보기"></button><button type="button" data-cwn="1" aria-label="뒤 곡들 보기"></button></div></div>
       <div class="cwf" id="cwf"></div>
     </div>
     <div id="onair"></div>
@@ -1568,12 +1578,18 @@ const fillArt=root=>{root.querySelectorAll('[data-art]').forEach(el=>{const i=+e
  lookupArt(s).then(v=>{if(!v||!v.art||!el.isConnected)return;const im=new Image();im.alt='';im.decoding='async';im.onload=()=>{el.querySelectorAll(':scope>svg').forEach(x=>x.remove());el.prepend(im);el.classList.add('has')};im.src=v.art})})};
 const wallList=()=>(D.playlist||[]).map((s,i)=>({s,i})).sort((a,b)=>d10(b.s.added).localeCompare(d10(a.s.added))||b.i-a.i);
 /* Home BGM: the newest nine covers in a 3x3 wall; empty slots wait to be filled */
+/* PC: one scrolling row of covers with arrows in the header */
+const cwNav=()=>{const u=document.querySelector('#onair .cw'),n=$('cwnv');if(!u||!n)return;const wide=matchMedia('(min-width:900px)').matches,over=u.scrollWidth>u.clientWidth+4;
+ n.hidden=!(wide&&over);if(n.hidden)return;const [p,q]=n.querySelectorAll('button');p.disabled=u.scrollLeft<=2;q.disabled=u.scrollLeft>=u.scrollWidth-u.clientWidth-2;
+ if(!u._nv){u._nv=1;u.addEventListener('scroll',()=>requestAnimationFrame(cwNav),{passive:true})}};
+addEventListener('resize',()=>cwNav());
 const renderOnair=()=>{const A=wallList(),box=$('onair');if(!box)return;
  $('wallcount').textContent=A.length?sno(A.length)+' tracks':'';$('wallempty').hidden=!!A.length;box.hidden=!A.length;$('cwf').hidden=!A.length;if(!A.length){box.innerHTML='';return}
- const W=A.slice(0,9),nm=x=>(x.s.title||'')+(x.s.artist?' – '+x.s.artist:'');
- box.innerHTML='<ul class="cw">'+W.map(x=>'<li><button class="cwt" type="button" data-oaplay="'+x.i+'" data-art="'+x.i+'" aria-label="'+esc(nm(x)+', 붐박스에서 듣기')+'" title="'+esc(nm(x))+'">'+scene('vinyl',x.s.title||x.i)+'<span class="cwp">'+pxc(CUR,'','')+'</span></button></li>').join('')
-  +Array(9-W.length).fill('<li class="cwe" aria-hidden="true">'+pxc(PX.disc,'','')+'</li>').join('')+'</ul>';
- $('cwf').innerHTML='<button class="load" type="button" data-oaplay="'+A[0].i+'">'+pxc(CUR,'','')+'붐박스에서 듣기</button>'+(A.length>9?'<span class="cwm">나머지 '+(A.length-9)+'곡은 붐박스 방에 있어요.</span>':'');
+ const W=A,nm=x=>(x.s.title||'')+(x.s.artist?' – '+x.s.artist:'');
+ box.innerHTML='<ul class="cw">'+W.map(x=>'<li><button class="cwt" type="button" data-oaplay="'+x.i+'" data-art="'+x.i+'" aria-label="'+esc(nm(x)+', 붐박스에서 듣기')+'" title="'+esc(nm(x))+'">'+scene('vinyl',x.s.title||x.i)+'<span class="cwp">'+pxc(CUR,'','')+'</span></button><span class="cwc"><b>'+esc(x.s.title||'')+'</b><small>'+esc(x.s.artist||'')+'</small></span></li>').join('')
+  +Array(Math.max(0,9-W.length)).fill('<li class="cwe" aria-hidden="true">'+pxc(PX.disc,'','')+'</li>').join('')+'</ul>';
+ $('cwf').innerHTML='<button class="lgbtn" id="oaplay" type="button" data-oaplay="'+A[0].i+'"><span class="lgc">'+pxc(CUR,'','')+'</span><span class="lgl"><small>Sound room</small><b>붐박스에서 듣기</b></span><span class="lgn">'+sno(A.length)+' tracks</span>'+CHR+'</button>';
+ cwNav();
  fillArt(box)};
 const renderWorld=()=>{const IL=[...(D.items||[])].sort((a,b)=>d10(b.date).localeCompare(d10(a.date)));let best=0;try{best=+localStorage.getItem('kk-rally-best')||0}catch(e){}
  const T=D.tennis||[],MP=MPall().sort((a,b)=>(b.d||'').localeCompare(a.d||'')),A=D.achievements||[];
@@ -1915,11 +1931,12 @@ document.addEventListener('click',e=>{
  if(room&&!DLGH.test(h)){e.preventDefault();const id=h.slice(1);leaveRoom(()=>{const t=id&&id!=='top'?$(id):null;if(t)t.scrollIntoView({block:'start'});else scrollTo(0,0)})}
 });
 document.querySelectorAll('.rcur').forEach(x=>x.innerHTML=pxc(CUR,'',''));
-document.querySelectorAll('.aico').forEach(x=>x.innerHTML=pxc(PX.racket,'',''));$('rta1').innerHTML=pxc(PX.P1,'','');$('asi').innerHTML=pxc(['.kkkk...','k....k..','k....k..','k....k..','k....k..','.kkkk...','.....kk.','......kk'].map(r=>r.replace(/k/g,'w')),'','');$('rta2').innerHTML=pxc(PX.P2,'','');
+document.querySelectorAll('.aico').forEach(x=>x.innerHTML=pxc(PX.racket,'',''));{const B=$('cwnv').querySelectorAll('button');B[0].innerHTML=CHL;B[1].innerHTML=CHR}$('rta1').innerHTML=pxc(PX.P1,'','');$('asi').innerHTML=pxc(['.kkkk...','k....k..','k....k..','k....k..','k....k..','.kkkk...','.....kk.','......kk'].map(r=>r.replace(/k/g,'w')),'','');$('rta2').innerHTML=pxc(PX.P2,'','');
 TWIDE.addEventListener('change',()=>{tpage=0;ipage=0;renderTennis();renderItems();badges()});
 document.querySelectorAll('.rcur2').forEach(x=>x.innerHTML=pxc(CUR,'',''));
 /* music plays in the BGM room only: leaving the room pauses it, so the YouTube player is never hidden while playing */
 document.addEventListener('click',e=>{
+ const cn=e.target.closest('[data-cwn]');if(cn){const u=document.querySelector('#onair .cw');if(u)u.scrollBy({left:+cn.dataset.cwn*u.clientWidth*.8,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});return}
  const oa=e.target.closest('[data-oaplay]');if(oa){const i=+oa.dataset.oaplay;enterRoom('bgm',()=>playSong(D.playlist[i],{src:'pl',i}));return}});
 
 /* Players and comments: a Google Sheet ledger behind an Apps Script web app (address set in About) */
