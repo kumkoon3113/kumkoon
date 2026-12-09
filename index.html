@@ -1351,30 +1351,38 @@ dialog::backdrop{background:rgba(20,20,22,.7)}
 .npm{flex:1 1 100%;margin:0;font-size:13px;color:#d2d0ca}
 #np{display:none}
 /* CDP: portable mode. The boombox's own YouTube player becomes a fixed mini window (200px tall, the YouTube minimum), so music follows you through every room */
-:root{--cdw:376px;--cdx:16px;--cdy:calc(16px + env(safe-area-inset-bottom,0px));--cdH:294px}
-@media(max-width:600px){:root{--cdw:calc(100vw - 16px);--cdx:8px;--cdy:calc(8px + env(safe-area-inset-bottom,0px))}}
-.cdp{position:fixed;right:var(--cdx);bottom:var(--cdy);width:var(--cdw);z-index:1090;display:grid;grid-template-rows:36px 200px 58px;pointer-events:none;color:#f2f1ee;filter:drop-shadow(0 10px 22px rgba(0,0,0,.4))}
-.cdph{pointer-events:auto;display:flex;align-items:center;gap:8px;padding:0 4px 0 10px;background:#1d1d20;border-radius:10px 10px 0 0;box-shadow:inset 0 2px 0 #3a3b40}
-.cdpcode{font:400 11px/1 var(--pix);background:var(--ball);color:#26272b;padding:4px 6px;border-radius:3px}
-.cdpbr{flex:1;font:400 11px/1 var(--pix);color:#d2d0ca;white-space:nowrap}.cdpbr small{color:#8f8d87;font-size:10px}
-.cdpx{width:34px;height:32px;border:0;border-radius:4px;background:none;color:#d2d0ca;display:grid;place-items:center;cursor:pointer}
-.cdpx svg{width:18px;height:18px}.cdpx:hover{background:#2e2f33;color:var(--ball)}
-.cdpv{border-inline:10px solid #1d1d20}
-.cdpc{pointer-events:auto;display:flex;align-items:center;gap:8px;padding:0 10px;background:#1d1d20;border-radius:0 0 10px 10px}
+:root{--cdw:376px;--cdx:16px;--cdy:calc(16px + env(safe-area-inset-bottom,0px));--cdH:336px}
+@media(max-width:600px){:root{--cdw:min(320px,calc(100vw - 28px));--cdx:14px;--cdy:calc(10px + env(safe-area-inset-bottom,0px))}}
+/* a yellow portable player wearing headphones, so it reads as its own little device on any background */
+.cdp{position:fixed;right:var(--cdx);bottom:var(--cdy);width:var(--cdw);z-index:1090;display:grid;grid-template-rows:36px 200px 58px;pointer-events:none;color:#26272b;filter:drop-shadow(0 14px 26px rgba(0,0,0,.5))}
+.cdpband{position:absolute;left:2px;right:2px;top:-42px;height:58px;border:8px solid #26272b;border-bottom:0;border-radius:50% 50% 0 0/100% 100% 0 0;pointer-events:none}
+.cdpband::before{content:"";position:absolute;inset:-6px -6px 0;border:4px solid var(--ball);border-bottom:0;border-radius:inherit}
+.cdpcup{position:absolute;top:-2px;width:22px;height:48px;border-radius:9px;background:#26272b;pointer-events:none}
+.cdpcup::after{content:"";position:absolute;top:6px;bottom:6px;width:7px;border-radius:4px;background:#a8533c}
+.cdpcup.l{left:-12px}.cdpcup.l::after{right:3px}.cdpcup.r{right:-12px}.cdpcup.r::after{left:3px}
+.cdph{pointer-events:auto;display:flex;align-items:center;gap:8px;padding:0 14px 0 18px;background:var(--ball);border-radius:12px 12px 0 0;box-shadow:inset 0 3px 0 rgba(255,255,255,.45)}
+.cdpcode{font:400 11px/1 var(--pix);background:#26272b;color:var(--ball);padding:4px 6px;border-radius:3px}
+.cdpbr{flex:1;min-width:0;overflow:hidden;font:400 11px/1 var(--pix);color:#26272b;white-space:nowrap}.cdpbr small{color:#5d6328;font-size:10px}
+.cdpbr i{margin-left:10px;font:400 10px/1 var(--pix);font-style:normal;color:#26272b}
+@media(max-width:600px){.cdpbr small{display:none}}
+.cdpx{width:32px;height:32px;flex:none;border:0;border-radius:4px;background:none;color:#26272b;display:grid;place-items:center;cursor:pointer}
+.cdpx svg{width:18px;height:18px}.cdpx:hover{background:rgba(38,39,43,.14)}
+.cdpv{border-inline:10px solid var(--ball)}
+.cdpc{pointer-events:auto;display:flex;align-items:center;gap:7px;padding:0 10px;background:var(--ball);border-radius:0 0 12px 12px;box-shadow:inset 0 -3px 0 rgba(0,0,0,.12)}
 .cdpd{width:34px;height:34px;flex:none}.cdpd svg{width:100%;height:100%;display:block}
 .cdp.on .cdpd svg{animation:spin 1.6s linear infinite}
 .cdpt{flex:1;display:grid;gap:3px;min-width:0;line-height:1.2}
-.cdpt b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cdpt small{display:flex;gap:8px;font-size:12px;color:#a9a7a1;white-space:nowrap;overflow:hidden}
-.cdpt small span{overflow:hidden;text-overflow:ellipsis}.cdpt i{font:400 10px/1.4 var(--pix);font-style:normal;color:var(--ball)}
-.cdpk{width:38px;height:38px;flex:none;border:0;border-radius:50%;background:#3a3b40;color:#f2f1ee;display:grid;place-items:center;cursor:pointer}
-.cdpk svg{width:16px;height:16px}.cdpk:hover{background:#4a4b50}
-.cdpkp{background:var(--ball);color:#26272b}.cdpkp:hover{background:#eef39a}
-.cdpill{position:fixed;right:var(--cdx);bottom:var(--cdy);z-index:1090;width:62px;height:62px;border:0;border-radius:50%;background:#1d1d20;display:grid;place-items:center;cursor:pointer;box-shadow:0 0 0 2px #111112,0 0 0 4px #d2d0ca,0 8px 20px rgba(0,0,0,.35)}
+.cdpt b{font-size:14px;color:#26272b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cdpt small{display:flex;gap:8px;font-size:12px;color:#5d6328;white-space:nowrap;overflow:hidden}
+.cdpt small span{overflow:hidden;text-overflow:ellipsis}.cdpt i{font:400 10px/1.4 var(--pix);font-style:normal;color:#26272b}
+.cdpk{width:36px;height:36px;flex:none;border:0;border-radius:50%;background:rgba(38,39,43,.14);color:#26272b;display:grid;place-items:center;cursor:pointer}
+.cdpk svg{width:16px;height:16px}.cdpk:hover{background:rgba(38,39,43,.26)}
+.cdpkp{width:40px;height:40px;background:#26272b;color:var(--ball)}.cdpkp:hover{background:#3a3b40}
+.cdpill{position:fixed;right:var(--cdx);bottom:var(--cdy);z-index:1090;width:62px;height:62px;border:0;border-radius:50%;background:var(--ball);display:grid;place-items:center;cursor:pointer;box-shadow:0 0 0 2px #111112,0 0 0 4px #d2d0ca,0 8px 20px rgba(0,0,0,.35)}
 .cdpill>span svg{width:42px;height:42px;display:block}
-.cdpill i{position:absolute;right:-2px;bottom:-2px;width:24px;height:24px;border-radius:50%;background:var(--ball);color:#26272b;display:grid;place-items:center}.cdpill i svg{width:13px;height:13px}
+.cdpill i{position:absolute;right:-2px;bottom:-2px;width:24px;height:24px;border-radius:50%;background:#26272b;color:var(--ball);display:grid;place-items:center}.cdpill i svg{width:13px;height:13px}
 /* the player itself: lifted out of the boombox into the window's screen */
-body.cdpon .pbox{position:fixed;right:calc(var(--cdx) + 10px);bottom:calc(var(--cdy) + 58px);width:calc(var(--cdw) - 20px);height:200px;aspect-ratio:auto;border-radius:2px;z-index:1100;visibility:visible;pointer-events:auto}
+body.cdpon .pbox{position:fixed;right:calc(var(--cdx) + 10px);bottom:calc(var(--cdy) + 58px);width:calc(var(--cdw) - 20px);height:200px;aspect-ratio:auto;border-radius:3px;box-shadow:0 0 0 3px #26272b;z-index:1100;visibility:visible;pointer-events:auto}
 body.cdpon .poster{display:none}
 /* the stage isolates its own layers; while the CDP is out, the player must sit above the page, so drop that isolation (the idle EQ bars that relied on it are hidden) */
 body.cdpon .stage{isolation:auto}
@@ -1451,11 +1459,12 @@ body.cdpon .cdpph{display:grid}
 .bbm{margin:0;padding:10px 14px;border-radius:8px;background:#1d1d20;color:#f2d08a;font-size:13px;line-height:1.5}
 </style>
 <div class="cdp" id="cdp" role="region" aria-label="CDP 미니 플레이어" hidden>
-  <div class="cdph"><span class="cdpcode" id="cdpcode">A1</span><span class="cdpbr">KK-P1 <small>Portable</small></span>
+  <span class="cdpband" aria-hidden="true"></span><span class="cdpcup l" aria-hidden="true"></span><span class="cdpcup r" aria-hidden="true"></span>
+  <div class="cdph"><span class="cdpcode" id="cdpcode">A1</span><span class="cdpbr">KK-P1 <small>Portable</small><i id="cdptm"></i></span>
     <button class="cdpx" id="cdpfold" type="button" aria-label="접기 (음악이 멈춰요)" title="접기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16h14v3H5z" fill="currentColor"/></svg></button>
     <button class="cdpx" id="cdpej" type="button" aria-label="CDP 해제" title="해제"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5l7 8H5zM5 16h14v3H5z" fill="currentColor"/></svg></button></div>
   <div class="cdpv"></div>
-  <div class="cdpc"><span class="cdpd" id="cdpd" aria-hidden="true"></span><span class="cdpt"><b id="cdpt">재생 대기 중</b><small><span id="cdpar"></span><i id="cdptm"></i></small></span>
+  <div class="cdpc"><span class="cdpd" id="cdpd" aria-hidden="true"></span><span class="cdpt"><b id="cdpt">재생 대기 중</b><small><span id="cdpar"></span></small></span>
     <button class="cdpk" id="cdpprev" type="button" aria-label="이전 곡"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 6v12l-8-6zM20 6v12l-8-6z" fill="currentColor"/></svg></button>
     <button class="cdpk cdpkp" id="cdpp" type="button" aria-label="재생"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="cdppi" d="M8 5v14l11-7z" fill="currentColor"/></svg></button>
     <button class="cdpk" id="cdpnext" type="button" aria-label="다음 곡"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 6v12l8-6zM4 6v12l8-6z" fill="currentColor"/></svg></button></div>
