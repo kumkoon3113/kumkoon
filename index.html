@@ -1037,8 +1037,11 @@ button.tcell:hover{background:#2e2f33}
 .rtn span{display:inline-block}
 @media(max-width:819px){.rts{aspect-ratio:4/3.6}.rtt{gap:7px;bottom:17%}.rtn{font-size:17cqw;line-height:.86}.rtn span{display:block}}
 /* the game */
-.rplay{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,340px);gap:24px;align-items:start;margin:20px 8px 4px}
-@media(max-width:1000px){.rplay{grid-template-columns:minmax(0,1fr)}}
+.rplay{display:grid;grid-template-columns:minmax(0,400px) minmax(280px,420px);justify-content:center;gap:28px;align-items:start;margin:20px 8px 4px}
+@media(max-width:1000px){.rplay{grid-template-columns:minmax(0,1fr)}.rgw{width:100%;max-width:420px;justify-self:center}}
+/* the whole game box (score bar included) takes the tap */
+.rgw{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+.rgw .rent{cursor:auto;-webkit-user-select:auto;user-select:auto}
 .rgw{position:relative;min-width:0}
 /* hall of fame: arcade high score table */
 .hof{background:#18181a;border-radius:6px;box-shadow:inset 0 0 0 1px #3a3b40;padding:14px 12px 12px}
@@ -1088,7 +1091,7 @@ button.tcell:hover{background:#2e2f33}
 .hud .bst{color:#d2d0ca}
 .rgame{position:relative;border-radius:4px;overflow:hidden;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
 .rgame:focus-visible{outline:3px solid var(--ball);outline-offset:3px}
-.rgame canvas{display:block;width:100%;height:auto;aspect-ratio:240/128;image-rendering:pixelated}
+.rgame canvas{display:block;width:100%;height:auto;aspect-ratio:120/168;image-rendering:pixelated}
 .rmsg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;gap:6px;justify-items:center;background:rgba(17,17,18,.84);color:var(--ball);font:400 clamp(13px,2vw,20px)/1.2 var(--pix);padding:12px 18px;border-radius:4px;text-align:center;pointer-events:none;white-space:nowrap}
 .rmsg b{font-weight:400;color:#f4f3f0}.rmsg small{font-size:.75em;color:#f2a0a0}
 .pop{position:absolute;transform:translate(-50%,-100%);font:400 clamp(11px,1.6vw,17px)/1 var(--pix);color:#f4f3f0;text-shadow:0 2px 0 #26272b;pointer-events:none;white-space:nowrap;animation:pop .75s ease-out forwards}
@@ -1127,7 +1130,7 @@ button.tcell:hover{background:#2e2f33}
           <div class="rgw">
             <div class="hud" aria-hidden="true"><span id="rnow">RALLY 00</span><span class="bst" id="rbest">BEST 00</span></div>
             <div class="rgame" id="rgame" role="button" tabindex="0" aria-label="랠리 미니게임. 탭하거나 스페이스바를 누르면 공을 쳐요.">
-              <canvas id="rcv" width="240" height="128"></canvas>
+              <canvas id="rcv" width="120" height="168"></canvas>
               <div class="rmsg" id="rmsg" aria-live="polite"><span class="blink">Tap to serve</span></div>
             </div>
             <div class="rent" id="rent" role="dialog" aria-labelledby="rek" tabindex="-1" hidden>
@@ -2380,21 +2383,26 @@ hud.addEventListener('focusin',()=>hud.classList.remove('up'));
 /* Rally: a tiny co-op tennis game. kumkoon (left) times the swing, ENEE (right) always returns. */
 {
 const cv=$('rcv'),g=cv.getContext('2d'),el=$('rgame'),W=240,H=128,X1=28,X2=213,C=64,TOP=38,BOT=90;
+/* the court is drawn upright (KUMKOON at the bottom, ENEE at the top); the rally logic keeps its old across-the-screen units and sx/sy map them */
+const VW=120,VH=168,sx=y=>60+(y-C)*1.05,sy=x=>25+(208-x)*124/176;
 const HX={u:'#2f3b55',k:'#26272b',y:'#dde86b',b:'#a8533c',r:'#e5484d',g:'#62615c',s:'#f1c9a5',h:'#2b2320',m:'#c0605a',w:'#f4f3f0',o:'#6b6a65',c:'#26272b',e:'#26272b',q:'#f2a0a0',n:'#5a3a2e',v:'#ec7c96',l:'#cfdbe6'};
 const mk=p=>{const c=document.createElement('canvas');c.width=p[0].length;c.height=p.length;const x=c.getContext('2d');p.forEach((r,j)=>[...r].forEach((ch,i)=>{if(HX[ch]){x.fillStyle=HX[ch];x.fillRect(i,j,1,1)}}));return c};
 const rot=(p,cw)=>{const h=p.length,w=p[0].length,o=[];for(let i=0;i<w;i++){let s='';for(let j=0;j<h;j++)s+=cw?p[h-1-j][i]:p[j][w-1-i];o.push(s)}return o};
 const RK=['.kkk.','klllk','klllk','klllk','.kkk.','..b..','..b..','..b..'],RE=RK.map(r=>r.replace(/k/g,'v').replace(/b/g,'n'));
 const S={p1:mk(PX.P1),p2:mk(PX.P2),r1:mk(RK),r1s:mk(rot(RK,1)),r2:mk(RE),r2s:mk(rot(RE,0)),ball:mk(['.yy.','yyyy','yyyy','.yy.'])};
-const bg=document.createElement('canvas');bg.width=W;bg.height=H;
+const bg=document.createElement('canvas');bg.width=VW;bg.height=VH;
 {const x=bg.getContext('2d');let sd=11;const rn=()=>(sd=sd*16807%2147483647)/2147483647;
- x.fillStyle='#9a968f';x.fillRect(0,0,W,H);
- x.fillStyle='#b4b0a8';x.fillRect(32,24,176,80);
- for(let i=0;i<700;i++){x.fillStyle=rn()<.5?'rgba(255,255,255,.1)':'rgba(38,39,43,.08)';x.fillRect(rn()*W|0,rn()*H|0,1,1)}
+ const L=sx(24),Rr=sx(104),T=sy(208),B=sy(32),hl=(a,b,y)=>x.fillRect(Math.round(a),Math.round(y),Math.round(b-a)+1,1),vl=(a,y0,y1)=>x.fillRect(Math.round(a),Math.round(y0),1,Math.round(y1-y0)+1);
+ x.fillStyle='#9a968f';x.fillRect(0,0,VW,VH);
+ x.fillStyle='#b4b0a8';x.fillRect(L,T,Rr-L,B-T);
+ for(let i=0;i<700;i++){x.fillStyle=rn()<.5?'rgba(255,255,255,.1)':'rgba(38,39,43,.08)';x.fillRect(rn()*VW|0,rn()*VH|0,1,1)}
  x.fillStyle='#f4f3f0';
- [[32,24,176,1],[32,103,176,1],[32,24,1,80],[207,24,1,80],[32,34,176,1],[32,93,176,1],[73,34,1,60],[167,34,1,60],[73,64,95,1],[33,64,3,1],[204,64,3,1]].forEach(r=>x.fillRect(r[0],r[1],r[2],r[3]));
- x.fillStyle='rgba(38,39,43,.3)';x.fillRect(121,22,2,84);
- x.fillStyle='#f4f3f0';x.fillRect(120,22,1,84);
- x.fillStyle='#26272b';x.fillRect(119,19,3,3);x.fillRect(119,106,3,3)}
+ hl(L,Rr,T);hl(L,Rr,B);vl(L,T,B);vl(Rr,T,B);vl(sx(34),T,B);vl(sx(93),T,B);
+ hl(sx(34),sx(93),sy(167));hl(sx(34),sx(93),sy(73));vl(sx(64),sy(167),sy(73));vl(sx(64),T,T+2);vl(sx(64),B-2,B);
+ const ny=Math.round(sy(120));
+ x.fillStyle='rgba(38,39,43,.3)';x.fillRect(L-3,ny+1,Rr-L+6,2);
+ x.fillStyle='#f4f3f0';x.fillRect(L-3,ny,Rr-L+6,1);
+ x.fillStyle='#26272b';x.fillRect(L-6,ny-1,3,3);x.fillRect(Rr+3,ny-1,3,3)}
 
 const G={mode:'attract',rally:0,best:0,t:0,b:null,p1:{y:C,ty:C,sw:0,cd:0},p2:{y:C,ty:C,sw:0,cd:0}};
 let sfx=false;
@@ -2404,7 +2412,7 @@ const rand=(a,b)=>a+Math.random()*(b-a);
 const pad=n=>String(n).padStart(2,'0');
 const hud=()=>{$('rnow').textContent='RALLY '+pad(G.rally);$('rbest').textContent='BEST '+pad(G.best)};
 const msg=h=>{$('rmsg').innerHTML=h;$('rmsg').hidden=!h};
-const pop=(t,x,y,c)=>{const e=document.createElement('span');e.className='pop'+(c?' '+c:'');e.textContent=t;e.style.left=(x/W*100)+'%';e.style.top=(y/H*100)+'%';el.appendChild(e);setTimeout(()=>e.remove(),800)};
+const pop=(t,x,y,c)=>{const e=document.createElement('span');e.className='pop'+(c?' '+c:'');e.textContent=t;e.style.left=(sx(y)/VW*100)+'%';e.style.top=(sy(x)/VH*100)+'%';el.appendChild(e);setTimeout(()=>e.remove(),800)};
 /* sound: one shared context behind a compressor, unlocked on the first tap, so the blips are loud enough on a phone speaker and the first one is not lost */
 let ac=null,mg=null;
 const actx=()=>{try{if(!ac){const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;ac=new A();mg=ac.createGain();mg.gain.value=1;const cp=ac.createDynamicsCompressor();cp.threshold.value=-14;cp.ratio.value=4;mg.connect(cp);cp.connect(ac.destination)}if(ac.state!=='running')ac.resume().catch(()=>{})}catch(e){ac=null}return ac};
@@ -2429,7 +2437,7 @@ const p1Hit=P=>{const t=P.s<1?(P.s-1)/.14:(P.s-1)/.16,side=G.p1.y>=C?1:-1,nice=M
  shot('R',P.x,P.y,y1,speed()*(nice?.66:.82),.72,nice?9:14);
  beep(nice?988:784,.06);
  pop(label,X1+14,G.p1.y-12,nice?'y':'');
- if([10,20,30,50,100].includes(G.rally)){pop(G.rally+' Rally!',W/2,50,'big y');setTimeout(()=>beep(1175,.12),90)}};
+ if([10,20,30,50,100].includes(G.rally)){pop(G.rally+' Rally!',W/2,C,'big y');setTimeout(()=>beep(1175,.12),90)}};
 const miss=()=>{G.mode='over';beep(330,.35,'square',90);pop('Miss',X1+10,G.p1.y-12);
  const nb=G.rally>G.best&&G.rally>0;if(nb){G.best=G.rally;try{localStorage.setItem('kk-rally-best',G.best)}catch(e){}}
  const ms=performance.now()-(G.t0||0);
@@ -2453,12 +2461,13 @@ const upd=dt=>{G.t+=dt;
  else if(G.mode==='play'&&P.s>1.16)miss()};
 const draw=()=>{
  g.drawImage(bg,0,0);
- const y1=Math.round(G.p1.y),y2=Math.round(G.p2.y);
- g.fillStyle='rgba(38,39,43,.25)';g.fillRect(8,y1+8,12,2);g.fillRect(222,y2+7,12,2);
- g.drawImage(S.p1,6,y1-8);g.drawImage(S.p2,221,y2-8);
- if(G.p1.sw>0)g.drawImage(S.r1s,22,y1-4);else g.drawImage(S.r1,22,y1-8);
- if(G.p2.sw>0)g.drawImage(S.r2s,212,y2-4);else g.drawImage(S.r2,215,y2-8);
- const b=G.b;if(b){const P=pos(b);if(P.x>-6&&P.x<W+6){const x=Math.round(P.x),y=Math.round(P.y);g.fillStyle='rgba(38,39,43,.4)';g.fillRect(x-2,y,4,2);g.drawImage(S.ball,x-2,Math.round(P.y-P.z)-3)}}};
+ const a=Math.round(sx(G.p1.y)),ay=Math.round(sy(X1)),c=Math.round(sx(G.p2.y)),cy=Math.round(sy(X2));
+ g.fillStyle='rgba(38,39,43,.25)';g.fillRect(a-16,ay+4,14,2);g.fillRect(c+3,cy+5,12,2);
+ g.drawImage(S.p2,c+2,cy-10);
+ if(G.p2.sw>0)g.drawImage(S.r2s,c-7,cy-1);else g.drawImage(S.r2,c-3,cy-6);
+ g.drawImage(S.p1,a-17,ay-12);
+ if(G.p1.sw>0)g.drawImage(S.r1s,a-2,ay-8);else g.drawImage(S.r1,a,ay-8);
+ const b=G.b;if(b){const P=pos(b),X=Math.round(sx(P.y)),Y=Math.round(sy(P.x));if(Y>-8&&Y<VH+8){g.fillStyle='rgba(38,39,43,.4)';g.fillRect(X-2,Y,4,2);g.drawImage(S.ball,X-2,Math.round(Y-P.z)-3)}}};
 
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 let raf=0,last=0,vis=false;
@@ -2466,13 +2475,14 @@ const frame=ts=>{raf=0;const dt=last?Math.min(.05,(ts-last)/1000):0;last=ts;upd(
 function kick(){if(!raf){last=0;raf=requestAnimationFrame(frame)}}
 if('IntersectionObserver'in window)new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis)kick()}).observe(el);else{vis=true;kick()}
 
-el.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)return;if(G.mode==='play')act()});
-el.addEventListener('click',e=>{if(G.mode!=='play'||e.detail===0)act()});
+const zone=el.closest('.rgw')||el,inEntry=e=>e.target.closest&&e.target.closest('#rent');
+zone.addEventListener('pointerdown',e=>{if(inEntry(e)||(e.pointerType==='mouse'&&e.button!==0))return;unlock();if(G.mode==='play')act()});
+zone.addEventListener('click',e=>{if(inEntry(e))return;if(G.mode!=='play'||e.detail===0)act()});
 el.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();if(!e.repeat)act()}});
 const sb=$('sfx'),sfxUI=()=>{sb.textContent='효과음 '+(sfx?'켜짐':'꺼짐')};
 sb.addEventListener('click',()=>{sfx=!sfx;sfxUI();try{localStorage.setItem('kk-sfx',sfx?'on':'off')}catch(e){}if(sfx){unlock();tone(784,.08);tone(1175,.12,'square',0,.09)}});
 el.addEventListener('pointerdown',unlock);el.addEventListener('keydown',unlock);
-$('tips').innerHTML=[['racket','왼쪽이 KUMKOON. 공이 내 앞으로 오면 탭하거나 스페이스바!'],['ball','일찍 치면 크로스, 늦게 치면 다운더라인으로 가요.'],['star','타이밍이 딱 맞으면 Nice! 공이 더 빠르게 날아가요.'],['heart','랠리가 길어질수록 공이 빨라져요.']].map(t=>'<li>'+px(t[0],'')+'<span>'+t[1]+'</span></li>').join('');
+$('tips').innerHTML=[['racket','아래쪽이 KUMKOON. 공이 내 앞으로 오면 게임 화면 아무 데나 탭하거나 스페이스바!'],['ball','일찍 치면 크로스, 늦게 치면 다운더라인으로 가요.'],['star','타이밍이 딱 맞으면 Nice! 공이 더 빠르게 날아가요.'],['heart','랠리가 길어질수록 공이 빨라져요.']].map(t=>'<li>'+px(t[0],'')+'<span>'+t[1]+'</span></li>').join('');
 sfxUI();hud();draw();
 /* Hall of fame: arcade high scores, shared through the ledger once it knows 'scores', otherwise kept on this device */
 const HOF={list:[],shared:false,at:0,src:null,mine:null};
