@@ -66,6 +66,17 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
  .links.fl.fr{-webkit-mask-image:linear-gradient(90deg,transparent,#000 36px calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,transparent,#000 36px calc(100% - 36px),transparent)}
  .links a{font-size:12px;padding:0 5px 0 13px}
  .links .hc{left:5px;width:6px;height:9px;margin-top:-4.5px}
+ .mbar .wrap{position:relative}
+ .lmore{position:absolute;right:0;top:50%;width:28px;height:40px;margin-top:-20px;border:0;padding:0;background:linear-gradient(90deg,rgba(12,12,14,0),#0c0c0e 40%);display:grid;place-items:center end;cursor:pointer}
+ .lmore[hidden]{display:none}
+ .lmore svg{width:7px;height:11px;display:block;animation:blink 1s steps(1) infinite}
+}
+@media(prefers-reduced-motion:reduce){.lmore svg{animation:none}}
+@media(max-width:400px){
+ .mbar .wrap{gap:4px}
+ .mbar .logo{width:36px}
+ .links a{font-size:11px;padding:0 4px 0 10px}
+ .links .hc{left:3px;width:5px;height:8px;margin-top:-4px}
 }
 .hero.ttl{position:relative;min-height:max(440px,calc(100svh - var(--hud) - var(--npb) - 64px));background:#0c0c0e;color:#f2f1ee;padding-top:8px;overflow:hidden;display:flex;flex-direction:column}
 #tsc{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;image-rendering:pixelated;opacity:.7;transition:opacity 1.8s}
@@ -127,6 +138,7 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
   <div class="wrap">
     <a class="logo" href="#top" aria-label="KUMKOON 홈" title="홈"><span id="lav" aria-hidden="true"></span><span class="lgt">KUMKOON</span></a>
     <div class="links" id="links"><a href="#saves" data-room="saves">Saves</a><a href="#arena" data-room="arena">Arena</a><a href="#map" data-room="map">Map</a><a href="#item" data-room="item">Item</a><a href="#bgm" data-room="bgm">BGM</a><a href="#party" data-room="party">Party</a></div>
+    <button class="lmore" id="lmore" type="button" aria-label="메뉴 더 보기" hidden></button>
   </div>
 </nav>
 <header class="hero ttl" id="top">
@@ -2164,7 +2176,8 @@ menu.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)re
 const hud=$('mbar'),lk=$('links'),A=[...lk.querySelectorAll('a')],RMh=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const cur=pxc(CUR.map(r=>r.replace(/w/g,'c')),'currentColor','');
 A.forEach(a=>a.insertAdjacentHTML('afterbegin','<span class="hc" aria-hidden="true">'+cur+'</span>'));
-const fades=()=>{const m=lk.scrollWidth-lk.clientWidth;lk.classList.toggle('fl',lk.scrollLeft>2);lk.classList.toggle('fr',m>2&&lk.scrollLeft<m-2)};
+const fades=()=>{const m=lk.scrollWidth-lk.clientWidth;lk.classList.toggle('fl',lk.scrollLeft>2);lk.classList.toggle('fr',m>2&&lk.scrollLeft<m-2);$('lmore').hidden=!(m>2&&lk.scrollLeft<m-2)};
+$('lmore').innerHTML=pxc(CUR.map(r=>r.replace(/w/g,'y')),'','');$('lmore').addEventListener('click',()=>lk.scrollBy({left:lk.clientWidth*.6,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));
 lk.addEventListener('scroll',fades,{passive:true});addEventListener('resize',fades);fades();
 let hold=0;
 const mark=id=>{A.forEach(a=>{const on=a.getAttribute('href')==='#'+id;if(on)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
