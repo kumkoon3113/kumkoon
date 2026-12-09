@@ -1164,9 +1164,6 @@ button.tcell:hover{background:#2e2f33}
 .pc.p2{background:var(--deep);color:#f2f1ee;outline:3px solid var(--ball);outline-offset:-3px}
 .pc.p2 .por{background:var(--ball)}
 .pc.p2 .pl1{color:var(--ball)}.pc.p2 .cls{color:#b5b3ad}
-.npcs{margin-top:12px;border:2px dashed color-mix(in srgb,var(--ink) 35%,transparent);border-radius:6px;padding:18px 20px;display:flex;align-items:center;flex-wrap:wrap;gap:12px 24px}
-.sil{display:flex;gap:10px}.sil svg{width:40px;height:40px}
-.npcs b{display:block}.npcs span{font-size:13px;color:var(--mut)}
 @media(max-width:860px){.pt{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:440px){.pc{padding:16px;gap:12px 16px;align-items:start}.por{width:84px;height:84px}.por svg{width:64px;height:64px}.pc b{font-size:20px;margin-top:6px}.pc p{font-size:14px}}
 </style>
@@ -1207,7 +1204,6 @@ body.inroom .fexit{display:flex}
       <p class="sub">KUMKOON의 파티를 소개합니다. Player 2 ENEE는 고정 멤버라 교체할 수 없습니다.</p>
     </div>
     <div class="pt" id="pt"></div>
-    <div class="npcs"><div class="sil" id="sil"></div><div><b>동료 자리</b><span>아직 비어 있어요. 새로운 사람이 등장하면 도트 초상화와 함께 여기에 합류해요.</span></div></div>
     <div class="blk" id="wins">
       <div class="achp">
         <div class="achh"><h3 class="h3">Achievements</h3><span id="wcount"></span><p>대단하진 않지만 기억하고 싶은 사소한 업적들.</p></div>
@@ -1944,7 +1940,6 @@ document.addEventListener('click',e=>{
 });
 
 $('lav').innerHTML=px('P1','');$('pdisc').innerHTML=px('disc','');
-$('sil').innerHTML=px('NOBODY','')+px('NOBODY','')+px('NOBODY','')+px('NOBODY','');
 {const HEX={s:'#f1c9a5',h:'#2b2320',e:'#26272b',w:'#f4f3f0',m:'#c0605a',l:'#cfdbe6',o:'#6b6a65',y:'#dde86b',u:'#2f3b55'},pat=PX.P1;
  const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 18 18" shape-rendering="crispEdges">'+pat.map((r,y)=>[...r].map((ch,x)=>HEX[ch]?'<rect x="'+x+'" y="'+y+'" width="1" height="1" fill="'+HEX[ch]+'"/>':'').join('')).join('')+'</svg>';
  const ln=document.createElement('link');ln.rel='icon';ln.href='data:image/svg+xml,'+encodeURIComponent(svg);document.head.appendChild(ln)}
