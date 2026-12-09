@@ -930,8 +930,9 @@ button.tcell:hover{background:#2e2f33}
             <div class="lcd">
               <div class="lrow"><span class="lcode" id="lcode">A1</span><span class="ltxt"><b id="ltitle">곧 좋아하는 곡들로 채울게요</b><span id="lartist"></span></span><span class="ltime"><span id="tcur">0:00</span> / <span id="tdur">0:00</span></span></div>
             </div>
-            <div class="tv"><div class="pbox"><div id="ytp"></div><div class="poster" id="poster"><div><span id="pdisc"></span>카세트의 PLAY 키를 누르면 A1부터 재생돼요</div></div></div></div>
+            <div class="tv"><div class="pbox"><div id="ytp"></div><div class="poster" id="poster"><div><span id="pdisc"></span>카세트의 PLAY 키를 누르면 A1부터 재생돼요</div></div></div><div class="cdpph" id="cdpph"><span class="cdpphi" id="cdpphi"></span><b>CDP로 듣는 중</b><small>화면 구석의 미니 플레이어에서 재생되고 있어요.</small><button type="button" data-cdpback>붐박스로 돌리기</button></div></div>
             <div class="listen" id="listen"><span class="lt">Listen on</span><div class="lapps" id="lapps"></div></div>
+            <button class="cdpb" id="cdpb" type="button" data-cdpgo></button>
           </div>
           <div class="spk" aria-hidden="true"></div>
         </div>
@@ -1341,8 +1342,102 @@ dialog::backdrop{background:rgba(20,20,22,.7)}
 .npn{background:#3a3b40;color:#f2f1ee;width:40px;height:40px}
 .npm{flex:1 1 100%;margin:0;font-size:13px;color:#d2d0ca}
 #np{display:none}
+/* CDP: portable mode. The boombox's own YouTube player becomes a fixed mini window (200px tall, the YouTube minimum), so music follows you through every room */
+:root{--cdw:376px;--cdx:16px;--cdy:calc(16px + env(safe-area-inset-bottom,0px));--cdH:294px}
+@media(max-width:600px){:root{--cdw:calc(100vw - 16px);--cdx:8px;--cdy:calc(8px + env(safe-area-inset-bottom,0px))}}
+.cdp{position:fixed;right:var(--cdx);bottom:var(--cdy);width:var(--cdw);z-index:1090;display:grid;grid-template-rows:36px 200px 58px;pointer-events:none;color:#f2f1ee;filter:drop-shadow(0 10px 22px rgba(0,0,0,.4))}
+.cdph{pointer-events:auto;display:flex;align-items:center;gap:8px;padding:0 4px 0 10px;background:#1d1d20;border-radius:10px 10px 0 0;box-shadow:inset 0 2px 0 #3a3b40}
+.cdpcode{font:400 11px/1 var(--pix);background:var(--ball);color:#26272b;padding:4px 6px;border-radius:3px}
+.cdpbr{flex:1;font:400 11px/1 var(--pix);color:#d2d0ca;white-space:nowrap}.cdpbr small{color:#8f8d87;font-size:10px}
+.cdpx{width:34px;height:32px;border:0;border-radius:4px;background:none;color:#d2d0ca;display:grid;place-items:center;cursor:pointer}
+.cdpx svg{width:18px;height:18px}.cdpx:hover{background:#2e2f33;color:var(--ball)}
+.cdpv{border-inline:10px solid #1d1d20}
+.cdpc{pointer-events:auto;display:flex;align-items:center;gap:8px;padding:0 10px;background:#1d1d20;border-radius:0 0 10px 10px}
+.cdpd{width:34px;height:34px;flex:none}.cdpd svg{width:100%;height:100%;display:block}
+.cdp.on .cdpd svg{animation:spin 1.6s linear infinite}
+.cdpt{flex:1;display:grid;gap:3px;min-width:0;line-height:1.2}
+.cdpt b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cdpt small{display:flex;gap:8px;font-size:12px;color:#a9a7a1;white-space:nowrap;overflow:hidden}
+.cdpt small span{overflow:hidden;text-overflow:ellipsis}.cdpt i{font:400 10px/1.4 var(--pix);font-style:normal;color:var(--ball)}
+.cdpk{width:38px;height:38px;flex:none;border:0;border-radius:50%;background:#3a3b40;color:#f2f1ee;display:grid;place-items:center;cursor:pointer}
+.cdpk svg{width:16px;height:16px}.cdpk:hover{background:#4a4b50}
+.cdpkp{background:var(--ball);color:#26272b}.cdpkp:hover{background:#eef39a}
+.cdpill{position:fixed;right:var(--cdx);bottom:var(--cdy);z-index:1090;width:62px;height:62px;border:0;border-radius:50%;background:#1d1d20;display:grid;place-items:center;cursor:pointer;box-shadow:0 0 0 2px #111112,0 0 0 4px #d2d0ca,0 8px 20px rgba(0,0,0,.35)}
+.cdpill>span svg{width:42px;height:42px;display:block}
+.cdpill i{position:absolute;right:-2px;bottom:-2px;width:24px;height:24px;border-radius:50%;background:var(--ball);color:#26272b;display:grid;place-items:center}.cdpill i svg{width:13px;height:13px}
+/* the player itself: lifted out of the boombox into the window's screen */
+body.cdpon .pbox{position:fixed;right:calc(var(--cdx) + 10px);bottom:calc(var(--cdy) + 58px);width:calc(var(--cdw) - 20px);height:200px;aspect-ratio:auto;border-radius:2px;z-index:1100;visibility:visible;pointer-events:auto}
+body.cdpon .poster{display:none}
+body.cdpon.cdpmin .pbox{visibility:hidden;right:auto;left:-9999px}
+/* outside the BGM room the room stays alive (so the player keeps playing) but takes no space */
+body.cdpon:not(.inroom) #bgm,body.cdpon #bgm:not(.on){display:block;position:absolute;left:0;top:0;width:1px;height:1px;min-height:0;overflow:hidden;visibility:hidden;pointer-events:none;z-index:1100}
+body.cdpon:not(.cdpmin){padding-bottom:calc(var(--cdH) + var(--cdy) + 12px)}
+body.cdpon:not(.cdpmin) .toast{bottom:calc(var(--cdH) + var(--cdy) + 12px)}
+body.cdpon:not(.cdpmin) .slpg{bottom:calc(var(--cdH) + var(--cdy))}
+.toast{z-index:1150}
+/* the boombox screen while the CD player is equipped */
+.cdpph{display:none;aspect-ratio:16/9;place-items:center;align-content:center;gap:8px;padding:16px;border-radius:6px;background:#1b1b1d;color:#d2d0ca;text-align:center}
+body.cdpon .cdpph{display:grid}
+.cdpphi svg{width:64px;height:64px;display:block}
+.cdpph b{font-size:16px;color:#f2f1ee}.cdpph small{font-size:13px;color:#a9a7a1}
+.cdpph button{margin-top:4px;min-height:40px;padding:0 16px;border:0;border-radius:999px;background:var(--ball);color:#26272b;font:700 14px/1 'IBM Plex Sans KR',sans-serif;cursor:pointer}
+@media(max-width:560px){.cdpph{aspect-ratio:auto;height:max(210px,56vw)}}
+/* "equip" button under Listen on */
+.cdpb{display:flex;align-items:center;gap:12px;width:100%;min-height:54px;padding:6px 16px 6px 8px;border:0;border-radius:999px;background:#2e2f33;color:#f2f1ee;text-align:left;cursor:pointer;box-shadow:inset 0 2px 0 rgba(0,0,0,.25)}
+.cdpb:hover{background:#3a3b40}
+.cdpb .cdpbi{width:40px;height:40px;flex:none;border-radius:50%;background:#1d1d20;display:grid;place-items:center}.cdpb .cdpbi svg{width:30px;height:30px;display:block}
+.cdpb .cdpbl{flex:1;display:grid;gap:3px;min-width:0}
+.cdpb b{font-size:15px;color:var(--ball)}.cdpb small{font-size:12px;color:#a9a7a1}
+.cdpb>svg{width:18px;height:18px;color:var(--ball);flex:none}
+.lgbtn+.lgbtn{margin-top:10px}
+.lgbtn .lgi svg{width:30px;height:30px;display:block}
+/* equip scene: CD drops into the player, headphones drop onto KUMKOON */
+.cdpa{position:fixed;inset:0;z-index:1500;display:grid;place-items:center;padding:16px;background:rgba(12,12,14,.55);cursor:pointer}
+.cdpaw{width:min(440px,100%);background:#111112;color:#f2f1ee;border-radius:8px;padding:26px 22px 18px;box-shadow:inset 0 0 0 3px #111112,inset 0 0 0 5px #d2d0ca;animation:cdpwin .2s steps(3)}
+@keyframes cdpwin{from{transform:scale(.85);opacity:0}}
+.cdpas{display:flex;align-items:flex-end;justify-content:center;gap:clamp(10px,4vw,22px);height:clamp(100px,30vw,124px)}
+.cdpap,.cdpav{position:relative;flex:none}
+.cdpap{width:clamp(96px,28vw,120px);aspect-ratio:1}
+.cdpav{width:clamp(72px,21vw,88px);aspect-ratio:1}
+.cdpap svg,.cdpav svg{width:100%;height:100%;display:block}
+.cdpo,.cdpcl,.cdpad,.cdpah,#cdpav{position:absolute;inset:0}
+.cdpcl{opacity:0}
+.cdpad{left:16.7%;top:12.5%;width:66.7%;height:66.7%;transform:translateY(-118%);transition:transform .55s cubic-bezier(.55,0,.9,.4)}
+.cdpad svg{animation:spin .5s steps(8) infinite}
+.cdpa.s1 .cdpad{transform:none}
+.cdpa.s2 .cdpad{opacity:0}.cdpa.s2 .cdpo{opacity:0}.cdpa.s2 .cdpcl{opacity:1}
+.cdpa.s2 .cdpap{animation:cdpk .18s steps(2)}
+@keyframes cdpk{50%{transform:translateY(3px)}}
+.cdpah{opacity:0;transform:translateY(-60%)}
+.cdpa.s3 .cdpah{opacity:1;transform:none;transition:transform .3s cubic-bezier(.3,1.6,.6,1),opacity .1s}
+.cdpcab{align-self:center;width:clamp(28px,8vw,48px);border-top:4px dotted var(--ball);transform:scaleX(0);transform-origin:0 50%;margin-bottom:8%}
+.cdpa.s3 .cdpcab{transform:none;transition:transform .25s steps(4)}
+.cdpatx{min-height:2.9em;margin:18px 2px 0;font:600 clamp(16px,4.4vw,18px)/1.45 'IBM Plex Sans KR',sans-serif}
+.cdpatx i{display:none;margin-left:6px;font-style:normal;font-size:12px;color:var(--ball);animation:blink 1s steps(1) infinite}
+.cdpa.s5 .cdpatx i{display:inline}
 .bbm{margin:0;padding:10px 14px;border-radius:8px;background:#1d1d20;color:#f2d08a;font-size:13px;line-height:1.5}
 </style>
+<div class="cdp" id="cdp" role="region" aria-label="CDP 미니 플레이어" hidden>
+  <div class="cdph"><span class="cdpcode" id="cdpcode">A1</span><span class="cdpbr">KK-P1 <small>Portable</small></span>
+    <button class="cdpx" id="cdpfold" type="button" aria-label="접기 (음악이 멈춰요)" title="접기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16h14v3H5z" fill="currentColor"/></svg></button>
+    <button class="cdpx" id="cdpej" type="button" aria-label="CDP 해제" title="해제"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5l7 8H5zM5 16h14v3H5z" fill="currentColor"/></svg></button></div>
+  <div class="cdpv"></div>
+  <div class="cdpc"><span class="cdpd" id="cdpd" aria-hidden="true"></span><span class="cdpt"><b id="cdpt">재생 대기 중</b><small><span id="cdpar"></span><i id="cdptm"></i></small></span>
+    <button class="cdpk" id="cdpprev" type="button" aria-label="이전 곡"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 6v12l-8-6zM20 6v12l-8-6z" fill="currentColor"/></svg></button>
+    <button class="cdpk cdpkp" id="cdpp" type="button" aria-label="재생"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="cdppi" d="M8 5v14l11-7z" fill="currentColor"/></svg></button>
+    <button class="cdpk" id="cdpnext" type="button" aria-label="다음 곡"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 6v12l8-6zM4 6v12l8-6z" fill="currentColor"/></svg></button></div>
+</div>
+<button class="cdpill" id="cdpill" type="button" aria-label="CDP 펼치고 이어 듣기" hidden><span id="cdpilld"></span><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></i></button>
+<div class="cdpa" id="cdpa" hidden>
+  <div class="cdpaw">
+    <div class="cdpas" aria-hidden="true">
+      <div class="cdpap"><span class="cdpo" id="cdpao"></span><span class="cdpcl" id="cdpacl"></span><span class="cdpad" id="cdpad"></span></div>
+      <span class="cdpcab"></span>
+      <div class="cdpav"><span id="cdpav"></span><span class="cdpah" id="cdpah"></span></div>
+    </div>
+    <p class="cdpatx" role="status"><span id="cdpat"></span><i aria-hidden="true">▼</i></p>
+  </div>
+</div>
 <div class="np" id="np" role="region" aria-label="지금 재생 중">
   <div class="npw">
     <span class="disc" aria-hidden="true"></span>
@@ -1630,7 +1725,7 @@ const renderOnair=()=>{const A=wallList(),box=$('onair');if(!box)return;
  const W=A,nm=x=>(x.s.title||'')+(x.s.artist?' – '+x.s.artist:'');
  box.innerHTML='<ul class="cw">'+W.map(x=>'<li><button class="cwt" type="button" data-oaplay="'+x.i+'" data-art="'+x.i+'" aria-label="'+esc(nm(x)+', 붐박스에서 듣기')+'" title="'+esc(nm(x))+'">'+scene('vinyl',x.s.title||x.i)+'<span class="cwp">'+pxc(CUR,'','')+'</span></button><span class="cwc"><b>'+esc(x.s.title||'')+'</b><small>'+esc(x.s.artist||'')+'</small></span></li>').join('')
   +Array(Math.max(0,9-W.length)).fill('<li class="cwe" aria-hidden="true">'+pxc(PX.disc,'','')+'</li>').join('')+'</ul>';
- $('cwf').innerHTML='<button class="lgbtn" id="oaplay" type="button" data-oaplay="'+A[0].i+'"><span class="lgc">'+pxc(CUR,'','')+'</span><span class="lgl"><small>Sound room</small><b>붐박스에서 듣기</b></span><span class="lgn">'+sno(A.length)+' tracks</span>'+CHR+'</button>';
+ $('cwf').innerHTML='<button class="lgbtn" id="oaplay" type="button" data-oaplay="'+A[0].i+'"><span class="lgc">'+pxc(CUR,'','')+'</span><span class="lgl"><small>Sound room</small><b>붐박스에서 듣기</b></span><span class="lgn">'+sno(A.length)+' tracks</span>'+CHR+'</button>'+cdpGoBtn();
  cwNav();
  fillArt(box)};
 const renderWorld=()=>{const IL=[...(D.items||[])].sort((a,b)=>d10(b.date).localeCompare(d10(a.date)));let best=0;try{best=+localStorage.getItem('kk-rally-best')||0}catch(e){}
@@ -1765,18 +1860,18 @@ $('dclose').addEventListener('click',()=>dlg.close());
 dlg.addEventListener('close',()=>{$('dbody').innerHTML='';dlg.dataset.kind='';if(DLGH.test(location.hash))history.replaceState(room?{room}:null,'',room?'#'+room:location.pathname+location.search)});
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 
-const np=$('np');let on=false,yt=null,ytReady=false,ytFail=false,curId='',cur=null;
+const np=$('np');let on=false,yt=null,ytReady=false,ytFail=false,curId='',cur=null,cdpOn=false,cdpMin=false;
 const PAUSE='M7 5h4v14H7zM13 5h4v14h-4z',PLAY='M8 5v14l11-7z';
-const setIcon=()=>{$('npi').setAttribute('d',on?PAUSE:PLAY);$('npb').setAttribute('aria-label',on?'일시정지':'재생');np.classList.toggle('on',on);$('kplay').setAttribute('aria-pressed',on);$('kpause').setAttribute('aria-pressed',!on&&!!cur);$('bb').classList.toggle('on',on);$('stage').classList.toggle('on',on);$('plw').classList.toggle('on',on);$('tape').classList.toggle('on',on);document.dispatchEvent(new Event('kk-play'))};
+const setIcon=()=>{$('npi').setAttribute('d',on?PAUSE:PLAY);$('npb').setAttribute('aria-label',on?'일시정지':'재생');np.classList.toggle('on',on);$('kplay').setAttribute('aria-pressed',on);$('kpause').setAttribute('aria-pressed',!on&&!!cur);$('bb').classList.toggle('on',on&&!cdpOn);$('stage').classList.toggle('on',on&&!cdpOn);$('plw').classList.toggle('on',on);$('tape').classList.toggle('on',on&&!cdpOn);document.dispatchEvent(new Event('kk-play'))};
 let lsong=null;
 const FAV={spotify:'open.spotify.com',apple:'music.apple.com',ytm:'music.youtube.com',melon:'www.melon.com',tidal:'tidal.com'},ABBR={spotify:'S',apple:'A',ytm:'YT',melon:'멜',tidal:'T'};
 const listenBar=s=>{lsong=s;const box=$('listen');if(!s||!s.title){box.hidden=true;return}box.hidden=false;const q=[s.title,s.artist].filter(Boolean).join(' ');$('lapps').innerHTML=APPS.map(a=>'<a class="lic'+(a[0]===myApp?' mine':'')+'" href="'+esc(a[2](q))+'" target="_blank" rel="noopener" data-app="'+a[0]+'" title="'+esc(a[1])+'에서 듣기" aria-label="'+esc(a[1])+'에서 듣기"><img src="https://www.google.com/s2/favicons?domain='+FAV[a[0]]+'&amp;sz=64" alt="" width="22" height="22" loading="lazy" onerror="this.remove()"><span aria-hidden="true">'+ABBR[a[0]]+'</span></a>').join('')};
 const tapeLabel=(c,s)=>{$('lcode').textContent=c;$('ltitle').textContent=s.title||'그날의 곡';$('lartist').textContent=s.artist||'';$('tside').textContent=c;$('ttitle').textContent=s.title||'그날의 곡';$('tart').textContent=s.artist||'';listenBar(s.link!==undefined||s.artist!==undefined?s:null)};
 function cue(){const P=D.playlist||[];if(P.length)tapeLabel('A1',P[0]);else{tapeLabel('A1',{title:'곧 좋아하는 곡들로 채울게요'});listenBar(null)}}
-const say=m=>{$('npm').textContent=m||'';$('npm').hidden=!m};
+const say=m=>{$('npm').textContent=m||'';$('npm').hidden=!m;if(m&&cdpOn&&room!=='bgm')toast(m)};
 const blocked='이 화면에서는 유튜브 재생이 막혀 있어요. kumkoon.com에서는 재생돼요.';
 function markOn(){if(cur&&cur.src==='pl'&&Math.floor(cur.i/SPER)!==spage){spage=Math.floor(cur.i/SPER);renderSongs();return}document.querySelectorAll('.js').forEach(li=>li.classList.toggle('on',!!cur&&cur.src==='pl'&&+li.dataset.i===cur.i));renderOnair()}
-const setNow=s=>{$('npl').textContent='Now playing';$('nps').textContent=s.title||'그날의 곡';$('npa').textContent=s.artist||'';tapeLabel(cur&&cur.src==='pl'?code(cur.i):'★',s);markOn()};
+const setNow=s=>{cdpNow(s);$('npl').textContent='Now playing';$('nps').textContent=s.title||'그날의 곡';$('npa').textContent=s.artist||'';tapeLabel(cur&&cur.src==='pl'?code(cur.i):'★',s);markOn()};
 const loadYT=()=>new Promise(res=>{if(window.YT&&YT.Player){res();return}if(ytFail){res();return}const prev=window.onYouTubeIframeAPIReady;window.onYouTubeIframeAPIReady=()=>{prev&&prev();res()};const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=()=>{ytFail=true;res()};document.head.appendChild(s);setTimeout(()=>{if(!(window.YT&&YT.Player)){ytFail=true;res()}},8000)});
 const makePlayer=id=>new Promise(res=>{if(yt||ytFail||!(window.YT&&YT.Player)){res();return}
  yt=new YT.Player('ytp',{host:'https://www.youtube-nocookie.com',videoId:id,playerVars:{playsinline:1,rel:0},events:{onReady:()=>{ytReady=true;curId=id;res()},onStateChange:e=>{if(e.data===1){on=true;say('');$('poster').hidden=true}else if(e.data===2||e.data===0){on=false}setIcon();if(e.data===0&&cur&&cur.src==='pl')next()},onError:()=>{say('이 곡은 사이트 안에서 재생할 수 없어요. 유튜브에서 직접 들어주세요.')}}});
@@ -1796,7 +1891,7 @@ const prev=()=>{const P=D.playlist||[];if(!P.length)return;if(ytReady&&yt&&yt.ge
 $('npb').addEventListener('click',toggle);
 $('kplay').addEventListener('click',()=>{if(!on)toggle()});$('kpause').addEventListener('click',()=>{if(cur)toggle()});$('knext').addEventListener('click',next);$('kprev').addEventListener('click',prev);
 const mmss=t=>{t=Math.max(0,t|0);return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
-setInterval(()=>{if(!ytReady||!yt||!yt.getDuration)return;const d=yt.getDuration()||0,c=yt.getCurrentTime()||0;$('tcur').textContent=mmss(c);$('tdur').textContent=mmss(d)},500);
+setInterval(()=>{if(!ytReady||!yt||!yt.getDuration)return;const d=yt.getDuration()||0,c=yt.getCurrentTime()||0;$('tcur').textContent=mmss(c);$('tdur').textContent=mmss(d);if(cdpOn)$('cdptm').textContent=d?mmss(c)+' / '+mmss(d):''},500);
 $('npn').addEventListener('click',next);
 $('aq').addEventListener('input',e=>{achQ=e.target.value;achSearch()});
 $('aq').addEventListener('keydown',e=>{if(e.key==='Escape'&&achQ){e.preventDefault();e.stopPropagation();achQ='';$('aq').value='';achSearch()}});
@@ -1958,7 +2053,7 @@ const applyRoom=r=>{
 const goRoom=(r,after,instant)=>{
  if(r===room){after&&after();return}
  if(!room)homeY=scrollY;
- if(room==='bgm'&&on&&ytReady&&yt)yt.pauseVideo();
+ if(room==='bgm'&&!cdpOn&&on&&ytReady&&yt)yt.pauseVideo();
  room=r;document.body.dataset.room=r;onRoom();
  const swap=()=>{applyRoom(r);after&&after()};
  if(instant)swap();else if(r)dungeon(ROOMS[r][1],ROOMS[r][0],swap);else dungeon('','',swap,true);
@@ -1981,10 +2076,59 @@ document.querySelectorAll('.rcur').forEach(x=>x.innerHTML=pxc(x.classList.contai
 document.querySelectorAll('.aico').forEach(x=>x.innerHTML=pxc(PX.racket,'',''));{const B=$('cwnv').querySelectorAll('button');B[0].innerHTML=CHL;B[1].innerHTML=CHR}$('rta1').innerHTML=pxc(PX.P1,'','');$('asi').innerHTML=pxc(['.kkkk...','k....k..','k....k..','k....k..','k....k..','.kkkk...','.....kk.','......kk'].map(r=>r.replace(/k/g,'w')),'','');$('rta2').innerHTML=pxc(PX.P2,'','');
 TWIDE.addEventListener('change',()=>{tpage=0;ipage=0;renderTennis();renderItems();badges()});
 document.querySelectorAll('.rcur2').forEach(x=>x.innerHTML=pxc(CUR,'',''));
-/* music plays in the BGM room only: leaving the room pauses it, so the YouTube player is never hidden while playing */
+/* music plays in the BGM room, or anywhere once the CDP is equipped (the player then floats in its mini window); it is never hidden while playing */
 document.addEventListener('click',e=>{
  const cn=e.target.closest('[data-cwn]');if(cn){const u=document.querySelector('#onair .cw');if(u)u.scrollBy({left:+cn.dataset.cwn*u.clientWidth*.8,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});return}
- const oa=e.target.closest('[data-oaplay]');if(oa){const i=+oa.dataset.oaplay;enterRoom('bgm',()=>playSong(D.playlist[i],{src:'pl',i}));return}});
+ const oa=e.target.closest('[data-oaplay]');if(oa){const i=+oa.dataset.oaplay;
+  if(cdpOn&&oa.id!=='oaplay'){if(cdpMin)cdpExpand(true);playSong(D.playlist[i],{src:'pl',i});return}
+  if(cdpOn){cdpSet(false);enterRoom('bgm',()=>{if(!on)toggle()});return}
+  enterRoom('bgm',()=>playSong(D.playlist[i],{src:'pl',i}));return}});
+
+/* CDP (portable mode) */
+function cdRows(){return cdRows.c||(cdRows.c=(()=>{const R=[];for(let y=0;y<16;y++){let r='';for(let x=0;x<16;x++){const dx=x-7.5,dy=y-7.5,d=Math.hypot(dx,dy),a=Math.atan2(dy,dx);
+ r+=d>7.9?'.':d>7?'o':d<1.3?'.':d<2.4?'o':d<3.3?'w':(a>-2.7&&a<-1.9&&d>4)?'v':(a>-1.9&&a<-1.1&&d>4)?'y':(a>.5&&a<1.3&&d>4.6)?'w':'l'}R.push(r)}return R})())}
+function cdpRows(open){const R=[];for(let y=0;y<24;y++){let r='';for(let x=0;x<24;x++){const ex=Math.min(x,23-x),ey=Math.min(y,23-y);
+ if(ex<3&&ey<3){const dd=Math.hypot(2.5-ex,2.5-ey);if(dd>3){r+='.';continue}if(dd>2.1){r+='k';continue}}
+ if(ex===0||ey===0){r+='k';continue}
+ const d=Math.hypot(x-11.5,y-10.5);
+ if(d<9.3){if(d>8.4){r+='k';continue}r+=open?(d<1.2?'w':d<2.3?'o':'k'):(d<1.4?'y':d<2.4?'k':(x<11&&y<9&&d>5.2&&d<6.6)?'w':'o');continue}
+ if(y>=19&&y<=21&&x>=2&&x<=8){r+=(y===20&&x>=3&&x<=7)?'y':'k';continue}
+ if(y===20&&(x===16||x===18||x===20)){r+='b';continue}
+ r+='l'}R.push(r)}return R}
+const PHONES=['....kkkkkkkk....','..kkyyyyyyyykk..','.ky..........yk.','.ky..........yk.','ky............yk','kk............kk','kyk..........kyk','kyk..........kyk','kyk..........kyk','kkk..........kkk','................','................','................','................','................','................'];
+function cdpGoBtn(){const eq=document.body.classList.contains('cdpon');return '<button class="lgbtn" type="button" data-cdpgo><span class="lgi">'+pxc(cdRows(),'','')+'</span><span class="lgl"><small>'+(eq?'Equipped':'Portable')+'</small><b>'+(eq?'CDP 해제하기':'CDP 장착하고 둘러보기')+'</b></span><span class="lgn">'+(eq?'On':'Equip')+'</span>'+CHR+'</button>'}
+function cdpNow(s){$('cdpcode').textContent=cur&&cur.src==='pl'?code(cur.i):'★';$('cdpt').textContent=s.title||'그날의 곡';$('cdpar').textContent=s.artist||'';$('cdptm').textContent=''}
+const cdpLabels=()=>{const eq=cdpOn;$('cdpb').innerHTML='<span class="cdpbi">'+pxc(cdRows(),'','')+'</span><span class="cdpbl"><b>'+(eq?'CDP 해제하기':'CDP 장착하고 둘러보기')+'</b><small>'+(eq?'붐박스로 돌아와서 들어요':'음악을 들으면서 다른 방도 구경해요')+'</small></span>'+CHR;
+ const g=document.querySelector('#cwf [data-cdpgo]');if(g)g.outerHTML=cdpGoBtn()};
+const cdpSet=v=>{cdpOn=v;cdpMin=false;const B=document.body;B.classList.toggle('cdpon',v);B.classList.remove('cdpmin');$('cdp').hidden=!v;$('cdpill').hidden=true;cdpLabels();setIcon()};
+const cdpExpand=keep=>{cdpMin=false;document.body.classList.remove('cdpmin');$('cdp').hidden=false;$('cdpill').hidden=true;if(!keep&&!on)toggle()};
+const cdpFold=()=>{if(on&&ytReady&&yt)yt.pauseVideo();cdpMin=true;document.body.classList.add('cdpmin');$('cdp').hidden=true;$('cdpill').hidden=false};
+const cdpEject=()=>{if(on&&ytReady&&yt)yt.pauseVideo();cdpSet(false);toast('CDP를 해제했어요')};
+let cdpEnd=null;
+const cdpAnim=()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches){toast('KUMKOON은(는) CDP를 장착했다!');return}
+ const A=$('cdpa'),T=$('cdpat'),msg='KUMKOON은(는) CDP를 장착했다!',tm=[];let k=0,ti=0;
+ A.className='cdpa';A.hidden=false;T.textContent='';
+ const at=(ms,f)=>tm.push(setTimeout(f,ms));
+ cdpEnd=()=>{tm.forEach(clearTimeout);clearInterval(ti);A.hidden=true;A.className='cdpa';cdpEnd=null};
+ at(40,()=>A.classList.add('s1'));at(650,()=>A.classList.add('s2'));at(900,()=>A.classList.add('s3'));
+ at(1300,()=>{A.classList.add('s4');ti=setInterval(()=>{T.textContent=msg.slice(0,++k);if(k>=msg.length){clearInterval(ti);A.classList.add('s5')}},45)});
+ at(3300,()=>cdpEnd&&cdpEnd())};
+const cdpGo=()=>{const P=D.playlist||[];if(!P.length){toast('곧 좋아하는 곡들로 채울게요');return}
+ const first=!cdpOn;if(first)cdpSet(true);else if(cdpMin)cdpExpand(true);
+ if(!on){if(cur)toggle();else playSong(P[0],{src:'pl',i:0})}
+ if(first)cdpAnim()};
+$('cdpao').innerHTML=pxc(cdpRows(true),'','');$('cdpacl').innerHTML=pxc(cdpRows(false),'','');$('cdpad').innerHTML=pxc(cdRows(),'','');
+$('cdpav').innerHTML=pxc(PX.P1,'','');$('cdpah').innerHTML=pxc(PHONES,'','');
+$('cdpd').innerHTML=pxc(cdRows(),'','');$('cdpilld').innerHTML=pxc(cdRows(),'','');$('cdpphi').innerHTML=pxc(cdpRows(false),'','');
+cdpLabels();
+$('cdpa').addEventListener('click',()=>cdpEnd&&cdpEnd());
+addEventListener('keydown',e=>{if(e.key==='Escape'&&cdpEnd){e.preventDefault();cdpEnd()}});
+$('cdpfold').addEventListener('click',cdpFold);$('cdpej').addEventListener('click',cdpEject);$('cdpill').addEventListener('click',()=>cdpExpand());
+$('cdpp').addEventListener('click',toggle);$('cdpprev').addEventListener('click',prev);$('cdpnext').addEventListener('click',next);
+document.addEventListener('kk-play',()=>{$('cdp').classList.toggle('on',on);$('cdppi').setAttribute('d',on?PAUSE:PLAY);$('cdpp').setAttribute('aria-label',on?'일시정지':'재생');if(on&&cdpMin)cdpExpand(true)});
+document.addEventListener('click',e=>{
+ if(e.target.closest('[data-cdpgo]')){if(!cdpOn)cdpGo();else if(room==='bgm')cdpSet(false);else cdpEject();return}
+ if(e.target.closest('[data-cdpback]')){cdpSet(false);return}});
 
 /* Players and comments: a Google Sheet ledger behind an Apps Script web app (address set in About) */
 const LG=()=>String((D.about||{}).ledger||'').trim();
