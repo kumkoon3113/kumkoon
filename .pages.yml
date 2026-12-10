@@ -181,14 +181,13 @@ content:
       - name: kind
         label: 종류
         type: select
-        default: consumable
+        default: tool
         options:
           values:
-            - { value: weapon, label: 무기 (테니스·운동 장비) }
-            - { value: armor, label: 장비 (옷·신발·가방) }
-            - { value: tool, label: 도구 (전자기기·오디오·생활도구) }
-            - { value: consumable, label: 소모품 (음식·음료·생활용품) }
-            - { value: record, label: 기록물 (게임·영화·책) }
+            - { value: tool, label: 도구 }
+            - { value: weapon, label: 무기 }
+            - { value: armor, label: 장비 }
+            - { value: record, label: 기록물 }
       - name: rating
         label: 만족도
         description: 별 개수가 아이템 등급이 돼요. 1 Common, 2 Uncommon, 3 Rare, 4 Epic, 5 Legendary

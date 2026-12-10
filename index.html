@@ -1546,7 +1546,7 @@ const DEMO={
   {id:'demo-i1',title:'새 테니스 라켓',kind:'weapon',rating:5,summary:'스윙이 가벼워져서 백핸드가 덜 늦는다. 진작 바꿀걸.',date:'2026-12-07',photos:[],status:'none',with_enee:false,body:''},
   {id:'demo-i2',title:'클레이 코트화',kind:'armor',rating:4,summary:'미끄러져도 버텨준다. 디자인은 좀 아쉬움.',date:'2026-11-30',photos:[],status:'none',with_enee:false,body:''},
   {id:'demo-i3',title:'엘든 링',kind:'record',rating:3,summary:'퇴근 후 30분씩, 아직 첫 보스에서 막힘',date:'2026-11-20',photos:[],status:'playing',with_enee:false,body:''},
-  {id:'demo-i4',title:'편의점 신상 커피',kind:'consumable',rating:1,summary:'다시는 안 산다.',date:'2026-12-03',photos:[],status:'none',with_enee:true,body:''},
+  {id:'demo-i4',title:'편의점 신상 커피',kind:'tool',rating:1,summary:'다시는 안 산다.',date:'2026-12-03',photos:[],status:'none',with_enee:true,body:''},
   {id:'demo-i5',title:'노이즈캔슬링 이어폰',kind:'tool',rating:4,summary:'M6724 출근길이 조용해졌다.',date:'2026-12-08',photos:[],status:'none',with_enee:false,body:''}
  ],
  tennis:[
@@ -1890,7 +1890,7 @@ let hofHook=()=>{};
 /* ITEM: rarity from satisfaction, RPG kinds, an inventory grid with pages, and an item window */
 const RAR=[null,['Common','#8f8d87'],['Uncommon','#6f9a3a'],['Rare','#3f7fd0'],['Epic','#8a5ad0'],['Legendary','#d89a1c']];
 const rarOf=it=>RAR[Math.max(1,Math.min(5,+it.rating||3))];
-const ITK={weapon:['무기','racket'],armor:['장비','shirt'],tool:['도구','phones'],consumable:['소모품','cup'],record:['기록물','book']},itk=k=>ITK[k]||ITK.consumable;
+const ITK={tool:['도구','phones'],weapon:['무기','racket'],armor:['장비','shirt'],record:['기록물','book']},itk=k=>ITK[k]||ITK.tool;
 const istat=it=>it.kind==='record'&&STAT[it.status]?'<span class="st '+esc(it.status)+'">'+STAT[it.status]+'</span>':'';
 const istars=n=>{n=Math.max(1,Math.min(5,+n||3));return '<span class="istars" role="img" aria-label="만족도 별 '+n+'개">'+[1,2,3,4,5].map(i=>i<=n?pxc(PX.star,'',''):pxc(PX.star.map(r=>r.replace(/y/g,'g')),'','')).join('')+'</span>'};
 let ifilter='all',ipage=0;
@@ -1898,9 +1898,9 @@ const iper=()=>TWIDE.matches?12:6;
 const icard=it=>{const r=rarOf(it),n=Math.max(1,Math.min(5,+it.rating||3)),ph=(it.photos||[]).filter(Boolean),K=itk(it.kind);
  return '<li><a class="ic r'+n+'" href="#item-'+esc(it.id)+'" style="--rc:'+r[1]+'"><div class="iph">'+(ph[0]?'<img src="'+esc(ph[0])+'" alt="" loading="lazy" decoding="async">':pxc(PX[K[1]],'',''))+'</div><span class="irr">'+r[0]+'</span><b>'+qH('item',it.title)+'</b><small><span>'+esc(K[0])+'</span>'+(it.date?'<span>'+esc(fmt(it.date).slice(5))+'</span>':'')+istat(it)+(it.with_enee?'<span class="p2b" style="padding:1px 6px 1px 1px"><span class="av" style="width:18px;height:18px">'+px('P2','')+'</span>P2</span>':'')+'<span class="cb" data-cid="'+pid('quest',it.id)+'"></span></small></a></li>'};
 const renderItems=()=>{const I=[...(D.items||[])].sort((a,b)=>d10(b.date).localeCompare(d10(a.date)));
- const kinds=[...new Set(I.map(i=>ITK[i.kind]?i.kind:'consumable'))];if(ifilter!=='all'&&!kinds.includes(ifilter))ifilter='all';
+ const kinds=[...new Set(I.map(i=>ITK[i.kind]?i.kind:'tool'))];if(ifilter!=='all'&&!kinds.includes(ifilter))ifilter='all';
  $('ifil').hidden=kinds.length<2;$('ifil').innerHTML=['all',...Object.keys(ITK).filter(k=>kinds.includes(k))].map(k=>'<button type="button" data-if="'+k+'" aria-pressed="'+(ifilter===k)+'">'+(k==='all'?'전체':ITK[k][0])+'</button>').join('');
- const L=I.filter(i=>(ifilter==='all'||(ITK[i.kind]?i.kind:'consumable')===ifilter)&&qOk(qT('item'),[i.title,i.summary,i.body,itk(i.kind)[0]],i.date)),per=iper(),pages=Math.max(1,Math.ceil(L.length/per));ipage=Math.max(0,Math.min(ipage,pages-1));
+ const L=I.filter(i=>(ifilter==='all'||(ITK[i.kind]?i.kind:'tool')===ifilter)&&qOk(qT('item'),[i.title,i.summary,i.body,itk(i.kind)[0]],i.date)),per=iper(),pages=Math.max(1,Math.ceil(L.length/per));ipage=Math.max(0,Math.min(ipage,pages-1));
  $('inv').innerHTML=L.slice(ipage*per,ipage*per+per).map(icard).join('');$('inv').hidden=!L.length;$('iempty').hidden=!!L.length||!!RQ.item.trim();qNote('item',L.length,'아이템이');
  $('icnt').textContent=I.length?'Items '+sno(I.length):'';
  $('ipg').hidden=pages<2;$('ipg').innerHTML=pages<2?'':'<button type="button" data-ip="-1"'+(ipage?'':' disabled')+'>'+CHL+'이전</button><span>Page '+(ipage+1)+' / '+pages+'</span><button type="button" data-ip="1"'+(ipage<pages-1?'':' disabled')+'>다음'+CHR+'</button>';
