@@ -1990,8 +1990,8 @@ $('lav').innerHTML=px('P1','');$('pdisc').innerHTML=px('disc','');
 /* Map: OpenStreetMap tiles drawn by Leaflet, SD party sprites that warp between places */
 const HEXC={u:'#2f3b55',k:'#26272b',y:'#dde86b',b:'#a8533c',r:'#e5484d',g:'#62615c',s:'#f1c9a5',h:'#2b2320',m:'#c0605a',w:'#f4f3f0',o:'#6b6a65',e:'#26272b',q:'#f2a0a0',n:'#5a3a2e',v:'#ec7c96',l:'#cfdbe6'};
 const pxc=(p,cc,cls)=>'<svg'+(cls?' class="'+cls+'"':'')+' viewBox="0 0 '+p[0].length+' '+p.length+'" shape-rendering="crispEdges" aria-hidden="true">'+p.map((r,y)=>[...r].map((ch,x)=>{const f=ch==='c'?cc:HEXC[ch];return f?'<rect x="'+x+'" y="'+y+'" width="1" height="1" fill="'+f+'"/>':''}).join('')).join('')+'</svg>';
-const SPR={K:['....hhhh....','..yyyyyyyy..','.yhhhhhhhhy.','.yhsssssshy.','eyeeeeeeeeye','eyewueewueye','eyeeesseeeye','..sssmmsss..','...ssssss...','..bbbbbbbb..','.bbbbkkbbbb.','.sbbbkkbbbs.','..bbbbbbbb..','..kkk..kkk..','..kkk..kkk..','..hhh..hhh..'],
- E:['.......v.v..','...nnnnvrv..','..nnnnnnnn..','.nnnnnnnnnn.','.nnssssssnn.','.nssessessn.','.nqssssssqn.','.nsssmmsssn.','.nnssssssnn.','nn.yyyyyy.nn','n.syyyyyys.n','..yyyyyyyy..','.yyyyyyyyyy.','...ss..ss...','...ss..ss...','..vvv..vvv..']};
+const SPR={K:['....hhhh....','..yyyyyyyy..','.yhhhhhhhhy.','.yhsssssshy.','eyeeeeeeeeye','eyewueewueye','eyeeesseeeye','..ssssmsss..','...ssssss...','..oooooooo..','.oooooooooo.','.soooooooos.','..gggggggg..','..kkk..kkk..','..kkk..kkk..','..hhh..hhh..'],
+ E:['.......v.v..','...nnnnvrv..','..nnnnnnnn..','.nnnnnnnnnn.','.nnnsnnsnnn.','.nssessessn.','.nqssssssqn.','.nsssmmsssn.','.nnssssssnn.','nn.vvvvvv.nn','n.svvvvvvs.n','..vvvvvvvv..','.vvvvvvvvvv.','...ss..ss...','...ss..ss...','..hhh..hhh..']};
 const PIN=['..kkkkkk..','.kcccccck.','kccwwwwcck','kcwwwwwwck','kcwwwwwwck','kccwwwwcck','.kcccccck.','..kcccck..','...kcck...','....kk....'];
 const CUR=['w....','ww...','www..','wwww.','www..','ww...','w....'],CURK=CUR.map(r=>r.replace(/w/g,'k'));
 const PKE={food:'Food',cafe:'Cafe',tennis:'Tennis court',trip:'Trip',etc:'Place'};
@@ -2329,8 +2329,8 @@ const weather=(t,ox)=>{const M=SEA;
  else fx.forEach(f=>{const y=(f.y+t*(10+f.v*8))%H,x=((f.x+t*(8+f.c*6)+Math.sin(t*1.2+f.a)*5-ox)%(W+4)+W+4)%(W+4)-2,k=(t*4+f.a|0)%3;g.fillStyle=LEAF[(f.c*4)|0];g.fillRect(x|0,y|0,k===0?2:1,k===1?2:1)});
 };
 const SPRITE={K:SPR.K,E:SPR.E},legs=(p,r)=>p.slice(0,13).concat(r);
-const KT=legs(SPR.K,['..ooo..ooo..','..ooo..ooo..','..hhh..hhh..']),KW=[KT,legs(SPR.K,['..ooo..ooo..','..hhh..ooo..','.......hhh..']),KT,legs(SPR.K,['..ooo..ooo..','..ooo..hhh..','..hhh.......'])];
-const EW=[SPR.E,legs(SPR.E,['...ss..ss...','..vvv..ss...','.......vvv..']),SPR.E,legs(SPR.E,['...ss..ss...','...ss..vvv..','..vvv.......'])];
+const KT=legs(SPR.K,['..kkk..kkk..','..kkk..kkk..','..hhh..hhh..']),KW=[KT,legs(SPR.K,['..kkk..kkk..','..hhh..kkk..','.......hhh..']),KT,legs(SPR.K,['..kkk..kkk..','..kkk..hhh..','..hhh.......'])];
+const EW=[SPR.E,legs(SPR.E,['...ss..ss...','..hhh..ss...','.......hhh..']),SPR.E,legs(SPR.E,['...ss..ss...','...ss..hhh..','..hhh.......'])];
 const wrap=(x,o,P,x0)=>((x-x0-o)%P+P)%P+x0;
 const spr=(p,x,y)=>{p.forEach((r,j)=>{for(let i=0;i<r.length;i++){const c=HEXC[r[i]];if(c){g.fillStyle=c;g.fillRect(x+i,y+j,1,1)}}})};
 const draw=t=>{
