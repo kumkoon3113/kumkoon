@@ -516,6 +516,32 @@ a.slb:hover .slcur,a.slb:focus-visible .slcur{opacity:1}
 body.inroom #bgm.room.on{visibility:visible;position:static;height:auto;overflow:visible;pointer-events:auto;min-height:calc(100svh - var(--hud) - var(--npb))}
 @media(max-width:440px){.qr{grid-template-columns:56px minmax(0,1fr);gap:12px;padding:12px}.qi b{font-size:16px}}
 /* world entrances */
+.mgb{background:light-dark(var(--ball),#33341f);color:light-dark(#26272b,#f2f1ee)}
+.mgb .sub{color:light-dark(#4a4b38,#d3d1bd)}
+.mgw{display:flex;flex-direction:column}
+.mgs{display:contents}
+.mgs .hhead{order:1}.mgtv{order:2}.mgbtn{order:3}
+.mgtv{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);height:clamp(240px,62vw,300px);border-radius:8px;background:#0c0c0e;box-shadow:inset 0 0 0 3px #0c0c0e,inset 0 0 0 5px #26272b,0 10px 24px rgba(38,39,43,.22);overflow:hidden;text-decoration:none;color:#f2f1ee;-webkit-tap-highlight-color:transparent}
+.mgtv canvas{height:100%;width:auto;aspect-ratio:120/168;display:block;image-rendering:pixelated}
+.mgsd{display:flex;flex-direction:column;justify-content:space-between;padding:18px 12px;font:400 10px/1.2 var(--pix);color:#a9a7a1;letter-spacing:.04em;min-width:0;overflow-wrap:anywhere}
+.mgsd.l{align-items:flex-end;text-align:right}
+.mgsd.r{align-items:flex-start}
+.mgp,.mghi{display:flex;flex-direction:column;gap:6px}
+.mgsd.l .mgp{margin-top:auto}
+.mgp i{font-style:normal;color:var(--ball);font-size:13px}
+.mghi small{font:inherit;text-transform:uppercase}
+.mghi b{font:400 22px/1 var(--pix);color:#f2f1ee}
+.mghi[hidden]{display:none}
+.mgps{position:absolute;left:50%;top:62%;transform:translateX(-50%);padding:6px 10px;border-radius:3px;background:rgba(12,12,14,.85);color:var(--ball);font:400 12px/1 var(--pix);white-space:nowrap;letter-spacing:.06em;text-transform:uppercase;animation:blink 1s steps(1) infinite}
+.mgbtn,.mgbtn:hover{text-decoration:none}
+.mgtv:hover .mgps{animation:none}
+.mgbtn .lgi svg{width:30px;height:30px}
+@media(prefers-reduced-motion:reduce){.mgps{animation:none}}
+@media(min-width:820px){
+ .mgw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,480px);gap:28px 48px;align-items:center}
+ .mgs{display:block}
+ .mgtv{height:360px}
+}
 .wld{background:var(--deep);color:#f2f1ee}
 .wld .sub{color:#c4c2bc}
 .wtiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
@@ -636,6 +662,15 @@ button.tcell:hover{background:#2e2f33}
     </div>
     <div id="onair"></div>
     <p class="empty" id="wallempty" hidden>곧 좋아하는 곡들로 채울게요.</p>
+  </div>
+</section>
+<section class="band hsec mgb homeonly" id="mini">
+  <div class="wrap mgw">
+    <div class="mgs">
+      <div class="hhead"><h2>Mini Game</h2><p class="sub">아레나 코트에서 바로 즐기는 테니스 랠리.<br>KUMKOON이 되어 ENEE와 공을 주고받아 보세요!</p></div>
+      <a class="lgbtn mgbtn" href="#rally"><span class="lgi" id="mgic"></span><span class="lgl"><small>Tennis rally</small><b>테니스 게임 플레이하기</b></span><span class="lgn">Play</span><span id="mgchr"></span></a>
+    </div>
+    <a class="mgtv" href="#rally" tabindex="-1" aria-hidden="true"><span class="mgsd l"><span class="mghi" id="mghi" hidden><small>Hi-score</small><b id="mghn"></b></span><span class="mgp"><i>1P</i>KUMKOON</span></span><canvas id="mgcv" width="120" height="168"></canvas><span class="mgsd r"><span class="mgp"><i>2P</i>ENEE</span></span><span class="mgps">Press start</span></a>
   </div>
 </section>
 <section class="band hsec wld homeonly" id="world">
@@ -2578,7 +2613,7 @@ const upd=dt=>{G.t+=dt;
  if(b.to==='R'){if(P.s>=.95&&!b.sw){b.sw=1;G.p2.sw=.16}if(P.s>=1)eneeHit(P)}
  else if(G.mode==='attract'){if(P.s>=.95&&!b.sw){b.sw=1;G.p1.sw=.16}if(P.s>=1)shot('R',P.x,P.y,rand(TOP,BOT),1.3,.72,14)}
  else if(G.mode==='play'&&P.s>1.16)miss()};
-const draw=()=>{
+const paint=(g,G)=>{
  g.drawImage(bg,0,0);
  const a=Math.round(sx(G.p1.y)),ay=Math.round(sy(X1)),c=Math.round(sx(G.p2.y)),cy=Math.round(sy(X2));
  g.fillStyle='rgba(38,39,43,.25)';g.fillRect(a-16,ay+4,14,2);g.fillRect(c+3,cy+5,12,2);
@@ -2587,6 +2622,7 @@ const draw=()=>{
  g.drawImage(S.p1,a-17,ay-12);
  if(G.p1.sw>0)g.drawImage(S.r1s,a-2,ay-8);else g.drawImage(S.r1,a,ay-8);
  const b=G.b;if(b){const P=pos(b),X=Math.round(sx(P.y)),Y=Math.round(sy(P.x));if(Y>-8&&Y<VH+8){g.fillStyle='rgba(38,39,43,.4)';g.fillRect(X-2,Y,4,2);g.drawImage(S.ball,X-2,Math.round(Y-P.z)-3)}}};
+const draw=()=>paint(g,G);
 
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 let raf=0,last=0,vis=false;
@@ -2655,6 +2691,19 @@ $('rent').addEventListener('keydown',e=>{const k=e.key;
  e.preventDefault();e.stopPropagation()});
 
 $('reok').addEventListener('click',entSubmit);$('resk').addEventListener('click',entSkip);
+/* home teaser: the same court on the main page, rallying by itself until a visitor comes to play */
+{const hc=$('mgcv');if(hc){const hg=hc.getContext('2d'),T={b:null,p1:{y:C,ty:C,sw:0,cd:0},p2:{y:C,ty:C,sw:0,cd:0}};
+ $('mgic').innerHTML=pxc(PX.ball,'','');$('mgchr').outerHTML=CHR;
+ const ts=(to,x0,y0)=>{const y1=rand(TOP,BOT);T.b={to,x0,y0,x1:to==='R'?X2:X1,y1,dur:1.2,bb:.72,hh:14,e:0,sw:0};(to==='R'?T.p2:T.p1).ty=y1;(to==='R'?T.p1:T.p2).ty=C+rand(-8,8)};
+ const tu=dt=>{[T.p1,T.p2].forEach(p=>{const d=p.ty-p.y,m=150*dt;p.y+=Math.abs(d)<m?d:Math.sign(d)*m;p.sw=Math.max(0,p.sw-dt)});
+  const b=T.b;if(!b){ts('L',X2,T.p2.y);return}b.e+=dt;const P=pos(b),rc=b.to==='R'?T.p2:T.p1;if(P.s>=.95&&!b.sw){b.sw=1;rc.sw=.16}if(P.s>=1)ts(b.to==='R'?'L':'R',P.x,P.y)};
+ let hn=-1;const hi=()=>{const n=Math.max(G.best||0,(HOF.list[0]||{}).s||0);if(n===hn)return;hn=n;$('mghi').hidden=!n;$('mghn').textContent=pad(n)};
+ let tr=0,tl=0,tv=false,fc=0;
+ const tf=t=>{tr=0;const dt=tl?Math.min(.05,(t-tl)/1000):0;tl=t;tu(dt);paint(hg,T);if(!(fc++%30))hi();if(tv&&!room&&!reduce.matches)tr=requestAnimationFrame(tf);else tl=0};
+ const tk=()=>{if(!tr){tl=0;tr=requestAnimationFrame(tf)}};
+ const still=()=>{if(!T.b)tu(0);T.b.e=T.b.dur*.45;T.p1.y=T.p1.ty;T.p2.y=T.p2.ty;paint(hg,T);hi()};
+ if('IntersectionObserver'in window)new IntersectionObserver(es=>{tv=es[0].isIntersecting;if(tv){try{loadHof()}catch(e){}if(reduce.matches)still();else tk()}}).observe(hc);else{tv=true;tk()}
+ still()}}
 /* KUMKOON OPEN title screen: a night stadium over a clay court, camera flashes in the crowd */
 {const tc=$('rtc'),box=$('rts'),tb=document.createElement('canvas'),TH=112;let TW=0,tvis=false,tint=0;
  const hx=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),mix=(a,b,t)=>'rgb('+a.map((v,i)=>Math.round(v+(b[i]-v)*t)).join(',')+')';
