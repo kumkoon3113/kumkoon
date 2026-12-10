@@ -252,6 +252,8 @@ button.lgbtn,a.lgbtn{display:flex;width:100%;font:inherit;cursor:pointer;align-i
 .sts dt{font:400 11px/1 var(--pix);color:#a9a7a1}
 .sts dd{margin:0;font:800 24px/1 var(--disp);font-stretch:80%;color:#f2f1ee}
 .sts dd small{font-size:.6em;color:#a9a7a1;margin-left:2px}
+.sts dt{white-space:nowrap}
+.sts dd{text-align:right}.sts dd small.std{display:block;margin:6px 0 0;font:400 10px/1 var(--pix);color:var(--ball)}
 /* ITEM: an inventory where satisfaction is the item's rarity */
 .itm{background:var(--field)}
 .ibar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;margin-bottom:18px}.ibar .tfil{margin:0}
@@ -1726,7 +1728,7 @@ const renderSave=()=>{const S=saveItems();
  wireStrips()};
 const latestAch=()=>[...(D.achievements||[])].map((a,i)=>({...a,i})).sort((p,q)=>d10(q.date).localeCompare(d10(p.date))||q.i-p.i)[0];
 const renderStatus=()=>{const S=saveItems(),IT=D.items||[],A=D.achievements||[],a=latestAch();
- const st=[['Saves',S.length],['Items',IT.length||'-'],['Achievements',A.length],['Visitors',ST.total?num(ST.total,4):'-']];
+ const st=[['Saves',S.length],['Items',IT.length||'-'],['Achievements',A.length],['Visitors',ST.ok?num(ST.total,4)+'<small class="std">Today '+(ST.today||0)+'</small>':'-']];
  const it=String((D.about||{}).intro||'').trim();
  $('stw').innerHTML=(it?'<div class="sti"><span class="stl">About</span><p>'+esc(it)+'</p><a class="stgo" href="#party">캐릭터 정보'+CHR+'</a></div>':'')+'<div class="stp"><h3>Party</h3><div class="pm"><span class="pp">'+px('P1','')+'</span><span><b>KUMKOON</b><small>Lv.313, ISTP</small></span></div><div class="pm"><span class="pp p2">'+px('P2','')+'</span><span><b>ENEE</b><small>Lv.??, ESFJ</small></span></div></div>'
   +'<dl class="sts">'+st.map(s=>'<div><dt>'+s[0]+'</dt><dd>'+s[1]+'</dd></div>').join('')+'</dl>'
@@ -2214,12 +2216,12 @@ const num=(n,w)=>String(Math.max(0,n|0)).padStart(w,'0');
 const AVC=['#a8533c','#ec7c96','#c9b23a','#5a3a2e','#6b6a65','#2e2f33','#7a8a5a','#b0764a'];
 const avatar=s=>{const h=parseInt(hid(s),36),c=AVC[h%AVC.length];let r='';for(let y=0;y<5;y++)for(let x=0;x<3;x++)if((h>>>(y*3+x))&1){r+='<rect x="'+x+'" y="'+y+'" width="1" height="1"/>';if(x<2)r+='<rect x="'+(4-x)+'" y="'+y+'" width="1" height="1"/>'}return '<svg viewBox="-1 -1 7 7" shape-rendering="crispEdges" aria-hidden="true" fill="'+c+'">'+r+'</svg>'};
 const toast=t=>{const e=document.createElement('div');e.className='toast';e.setAttribute('role','status');e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.classList.add('bye'),2800);setTimeout(()=>e.remove(),3400)};
-const renderCounter=()=>{if($('stw'))renderStatus();const c=$('ctr');if(!c)return;if(!ledgerOK()||!ST.total){c.hidden=true;return}c.hidden=false;c.innerHTML='<span>Visitors <b>'+num(ST.total,6)+'</b></span><span>Today <b>'+num(ST.today,3)+'</b></span>'+(me.p?'<span>You <b>'+pn(me.p)+'</b></span>':'')};
+const renderCounter=()=>{if($('stw'))renderStatus();const c=$('ctr');if(!c)return;if(!ledgerOK()||!ST.ok){c.hidden=true;return}c.hidden=false;c.innerHTML='<span>Visitors <b>'+num(ST.total,6)+'</b></span><span>Today <b>'+num(ST.today,3)+'</b></span>'+(me.p?'<span>You <b>'+pn(me.p)+'</b></span>':'')};
 const badges=()=>{const RC=ST.rc||{};document.querySelectorAll('[data-cid]').forEach(e=>{const n=ST.cc[e.dataset.cid]||0,h=RC[e.dataset.cid]||0;e.innerHTML=(h?'<i>'+px('star','')+h+'</i>':'')+(n?'<i>'+pxc(['.kkkkk.','kwwwwwk','kwwwwwk','kwwwwwk','.kkkkk.','.kk....','k......'],'')+n+'</i>':'');e.title=[h?'EXP '+h:'',n?'한마디 '+n+'개':''].filter(Boolean).join(', ')})};
 const boot=()=>{if(booted||!ledgerOK())return;booted=true;
  const hello=ls('kk-hello')!==kst(),first=!me.p;
  api({a:'boot',hello:hello?1:0,first:hello&&first?1:0}).then(r=>{if(!r||!r.ok)return;
-  ST={total:r.total||0,today:r.today||0,cc:r.cc||{},plays:r.plays||{},rc:r.rc||{}};
+  ST={ok:true,total:r.total||0,today:r.today||0,cc:r.cc||{},plays:r.plays||{},rc:r.rc||{}};
   if(r.pnum){me.p=r.pnum;ls('kk-pnum',String(r.pnum))}
   if(hello){ls('kk-hello',kst());toast(r.pnum?'Visitor No.'+r.pnum.toLocaleString()+' arrived!':'Welcome back, Visitor No.'+me.p)}
   renderCounter();badges()}).catch(()=>{booted=false})};
