@@ -304,6 +304,11 @@ button.lgbtn,a.lgbtn{display:flex;width:100%;font:inherit;cursor:pointer;align-i
 .jrf{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--mut)}
 .jrf .istars svg{width:12px;height:12px}.jrf .istars{gap:2px}
 .jrl mark{background:var(--ball);color:#26272b;border-radius:2px;padding:0 1px}
+@media(max-width:600px){
+ #jfil{flex:1 1 0;min-width:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-right:26px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent)}
+ #jfil::-webkit-scrollbar{display:none}
+ #jfil button{flex:none;padding:0 13px}
+}
 .jth{--rc:#3f7fd0}
 .jrd{margin:-6px 0 10px;color:var(--mut);font-size:14px}
 .dl .iquote{margin:0;padding:2px 0 2px 14px;border-left:3px solid var(--rc);font-size:17px;line-height:1.6;border-radius:0}
@@ -1590,6 +1595,7 @@ const DEMO={
  journal:[
   {id:'demo-j1',title:'엘든 링',type:'game',creator:'프롬 소프트웨어',rating:5,status:'doing',summary:'퇴근 후 30분씩, 아직 첫 보스.',date:'2026-12-02',photos:[],with_enee:false,body:'<p>도트 화면만 보다가 오랜만에 큰 화면.</p>'},
   {id:'demo-j2',title:'퍼펙트 데이즈',type:'movie',creator:'빔 벤더스',rating:4,status:'done',summary:'평범한 하루를 매일 세이브하는 영화.',date:'2026-11-23',photos:[],with_enee:true,body:''},
+  {id:'demo-j4',title:'호주오픈 결승',type:'sports',creator:'멜버른 파크',rating:5,status:'done',summary:'새벽 알람 맞춰두고 본 5세트.',date:'2026-01-31',photos:[],with_enee:true,body:''},
   {id:'demo-j3',title:'테니스 이너 게임',type:'book',creator:'티머시 골웨이',rating:4,status:'doing',summary:'공보다 마음을 먼저 치는 법.',date:'2026-11-12',photos:[],with_enee:false,body:''}
  ],
  tennis:[
@@ -1956,9 +1962,9 @@ const openItem=id=>{const it=(D.items||[]).find(x=>String(x.id)===id);if(!it)ret
  social(pid('quest',it.id));
  showDlg('item')};
 /* JOURNAL: games, films, series, books, shows: what was experienced, with a cover, a score and how far it got */
-const JTY={game:['게임','Game','pad'],movie:['영화','Movie','film'],series:['드라마·시리즈','Series','tv'],book:['책','Book','book'],show:['공연·전시','Show','cam'],etc:['기타','Etc','pen']},jty=k=>JTY[k]||JTY.etc;
-const JST={doing:{game:'플레이 중',book:'읽는 중',movie:'보는 중',series:'보는 중',_:'진행 중'},done:{game:'클리어',book:'완독',movie:'관람',series:'정주행',show:'관람',_:'완료'},drop:{game:'봉인',_:'중단'}};
-const jst=j=>{const S=JST[j.status];return S?(S[j.type]||S._):''};
+const JTY={game:['게임','Game','pad'],movie:['영화/드라마','Movie','film'],book:['책','Book','book'],sports:['스포츠','Sports','ball'],show:['공연·전시','Show','cam'],etc:['기타','Etc','pen']},jk=t=>t==='series'?'movie':JTY[t]?t:'etc',jty=k=>JTY[jk(k)];
+const JST={doing:{game:'플레이 중',book:'읽는 중',movie:'보는 중',sports:'시즌 중',_:'진행 중'},done:{game:'클리어',book:'완독',movie:'시청 완료',sports:'관람',show:'관람',_:'완료'},drop:{game:'봉인',_:'중단'}};
+const jst=j=>{const S=JST[j.status];return S?(S[jk(j.type)]||S._):''};
 const jstars=n=>{n=Math.max(1,Math.min(5,+n||3));return '<span class="istars" role="img" aria-label="평점 별 '+n+'개">'+[1,2,3,4,5].map(i=>i<=n?pxc(PX.star,'',''):pxc(PX.star.map(r=>r.replace(/y/g,'g')),'','')).join('')+'</span>'};
 let jfilter='all',jpage=0;
 const jper=()=>TWIDE.matches?10:6;
@@ -1966,9 +1972,9 @@ const jcard=j=>{const T=jty(j.type),ph=(j.photos||[]).filter(Boolean),st=jst(j);
  return '<li><a class="jrc" href="#journal-'+esc(j.id)+'"><div class="jrv'+(ph[0]?'':' none')+'">'+(ph[0]?'<img src="'+esc(ph[0])+'" alt="" loading="lazy" decoding="async">':'<span class="jri">'+pxc(PX[T[2]],'','')+'</span><span class="jrx">'+esc(j.title)+'</span>')+'<span class="jrt">'+T[1]+'</span>'+(st?'<span class="jrs '+esc(j.status)+'">'+st+'</span>':'')+'</div>'
   +'<b>'+qH('journal',j.title)+'</b>'+(j.creator?'<span class="jrm">'+qH('journal',j.creator)+'</span>':'')+'<span class="jrf">'+jstars(j.rating)+(j.date?'<span>'+esc(fmt(j.date).slice(5))+'</span>':'')+(j.with_enee?'<span class="p2b" style="padding:1px 6px 1px 1px"><span class="av" style="width:18px;height:18px">'+px('P2','')+'</span>P2</span>':'')+'<span class="cb" data-cid="'+pid('quest','j-'+j.id)+'"></span></span></a></li>'};
 const renderJournal=()=>{const J=[...(D.journal||[])].sort((a,b)=>d10(b.date).localeCompare(d10(a.date)));
- const kinds=[...new Set(J.map(j=>JTY[j.type]?j.type:'etc'))];if(jfilter!=='all'&&!kinds.includes(jfilter))jfilter='all';
+ const kinds=[...new Set(J.map(j=>jk(j.type)))];if(jfilter!=='all'&&!kinds.includes(jfilter))jfilter='all';
  $('jfil').hidden=kinds.length<2;$('jfil').innerHTML=['all',...Object.keys(JTY).filter(k=>kinds.includes(k))].map(k=>'<button type="button" data-jf="'+k+'" aria-pressed="'+(jfilter===k)+'">'+(k==='all'?'전체':JTY[k][0])+'</button>').join('');
- const L=J.filter(j=>(jfilter==='all'||(JTY[j.type]?j.type:'etc')===jfilter)&&qOk(qT('journal'),[j.title,j.creator,j.summary,j.body,jty(j.type)[0],jst(j)],j.date)),per=jper(),pages=Math.max(1,Math.ceil(L.length/per));jpage=Math.max(0,Math.min(jpage,pages-1));
+ const L=J.filter(j=>(jfilter==='all'||jk(j.type)===jfilter)&&qOk(qT('journal'),[j.title,j.creator,j.summary,j.body,jty(j.type)[0],jst(j)],j.date)),per=jper(),pages=Math.max(1,Math.ceil(L.length/per));jpage=Math.max(0,Math.min(jpage,pages-1));
  $('jnl').innerHTML=L.slice(jpage*per,jpage*per+per).map(jcard).join('');$('jnl').hidden=!L.length;$('jempty').hidden=!!L.length||!!RQ.journal.trim();qNote('journal',L.length,'기록이');
  $('jcnt').textContent=J.length?'Logs '+sno(J.length):'';
  $('jpg').hidden=pages<2;$('jpg').innerHTML=pages<2?'':'<button type="button" data-jp="-1"'+(jpage?'':' disabled')+'>'+CHL+'이전</button><span>Page '+(jpage+1)+' / '+pages+'</span><button type="button" data-jp="1"'+(jpage<pages-1?'':' disabled')+'>다음'+CHR+'</button>'};

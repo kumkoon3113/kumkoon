@@ -249,9 +249,9 @@ content:
         options:
           values:
             - { value: game, label: 게임 }
-            - { value: movie, label: 영화 }
-            - { value: series, label: 드라마·시리즈 }
+            - { value: movie, label: 영화/드라마 }
             - { value: book, label: 책 }
+            - { value: sports, label: 스포츠 }
             - { value: show, label: 공연·전시 }
             - { value: etc, label: 기타 }
       - name: creator
@@ -271,7 +271,7 @@ content:
             - { value: "5", label: ★★★★★ }
       - name: status
         label: 상태
-        description: 게임은 플레이 중·클리어, 책은 읽는 중·완독처럼 종류에 맞춰 표시돼요.
+        description: 게임은 플레이 중·클리어, 책은 읽는 중·완독, 스포츠는 시즌 중·관람처럼 종류에 맞춰 표시돼요.
         type: select
         default: none
         options:
