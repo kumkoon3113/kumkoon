@@ -687,7 +687,7 @@ button.tcell:hover{background:#2e2f33}
   <div class="wrap">
     <div class="shead">
       <h2>Save Point</h2>
-      <p class="sub">슬롯을 누르면 그날의 세이브를 불러와요.</p>
+      <p class="sub">플레이 중 세이브는 자주 하는 게 좋아!</p>
     </div>
     <div class="qbar" id="qsaves"><div class="asb"><span class="asi qi" aria-hidden="true"></span><input type="search" enterkeyhint="search" autocomplete="off" placeholder="세이브 검색: 가게 이름, 음식, 동네, 날짜 (예: 피자, 성수, 12월)" aria-label="세이브 검색"><button class="aqx" type="button" hidden>지우기</button></div><p class="asn" aria-live="polite" hidden></p></div>
     <div class="rw slw">
@@ -701,7 +701,7 @@ button.tcell:hover{background:#2e2f33}
   <div class="wrap">
     <div class="shead">
       <h2>Item</h2>
-      <p class="sub">살면서 손에 넣은 아이템들. 만족도가 곧 아이템 등급이에요.</p>
+      <p class="sub">모험 중 획득한 장비와 아이템을 확인할 수 있습니다.</p>
     </div>
     <div class="qbar" id="qitem"><div class="asb"><span class="asi qi" aria-hidden="true"></span><input type="search" enterkeyhint="search" autocomplete="off" placeholder="아이템 검색: 이름, 한줄평, 종류 (예: 라켓, 이어폰)" aria-label="아이템 검색"><button class="aqx" type="button" hidden>지우기</button></div><p class="asn" aria-live="polite" hidden></p></div>
     <div class="ibar"><div class="tfil" id="ifil" role="group" aria-label="아이템 종류" hidden></div><span class="icnt" id="icnt"></span></div>
@@ -715,7 +715,7 @@ button.tcell:hover{background:#2e2f33}
   <div class="wrap">
     <div class="shead">
       <h2>Map</h2>
-      <p class="sub">다녀온 맛집, 카페, 테니스장, 여행지. 장소를 고르면 KUMKOON이 그곳으로 워프해요. 도착해서 보기를 누르면 기록이 열려요.</p>
+      <p class="sub">발견한 장소들을 지도에 기록합니다. 새로운 장소를 발견할 때마다 업데이트됩니다.</p>
     </div>
     <div class="mg">
       <div class="rwin"><h3>Places</h3><div class="qbar" id="qmap"><div class="asb"><span class="asi qi" aria-hidden="true"></span><input type="search" enterkeyhint="search" autocomplete="off" placeholder="장소 검색: 가게 이름, 동네, 종류 (예: 피자, 성수)" aria-label="장소 검색"><button class="aqx" type="button" hidden>지우기</button></div><p class="asn" aria-live="polite" hidden></p></div><ul class="plist" id="plist"></ul><p class="empty" id="pempty" hidden style="color:#a9a7a1;padding:8px 10px">첫 장소를 찾아 떠날 준비 중이에요.</p></div>
@@ -904,7 +904,7 @@ button.tcell:hover{background:#2e2f33}
   <div class="wrap">
     <div class="shead">
       <h2>BGM</h2>
-      <p class="sub">요즘 꽂힌 곡들이에요. 곡을 누르면 붐박스에서 재생되고, 아래 아이콘을 누르면 내가 쓰는 앱에서 들을 수 있어요.</p>
+      <p class="sub">KUMKOON의 모험 OST.<br>원하는 트랙을 선택하거나 CDP를 장착하세요.</p>
     </div>
     <div class="plw" id="plw">
     <div class="jcard snd">
@@ -1115,7 +1115,7 @@ button.tcell:hover{background:#2e2f33}
   <div class="wrap">
     <div class="shead">
       <h2><span class="aico" aria-hidden="true"></span>Arena</h2>
-      <p class="sub">테니스 코트. 기억에 남는 날의 일지를 남기고, ENEE와 랠리 한 판도 할 수 있어요.</p>
+      <p class="sub">스킬 훈련 및 전투 기록을 확인할 수 있습니다.</p>
     </div>
     <div class="arena">
       <div class="amain" id="tennis">
@@ -1215,7 +1215,7 @@ body.inroom .fexit{display:flex}
   <div class="wrap">
     <div class="shead">
       <h2>Party</h2>
-      <p class="sub">KUMKOON의 파티를 소개합니다. Player 2 ENEE는 고정 멤버라 교체할 수 없습니다.</p>
+      <p class="sub">캐릭터 정보 및 업적을 확인하세요.</p>
     </div>
     <div class="pt" id="pt"></div>
     <div class="blk" id="wins">
@@ -1777,11 +1777,11 @@ const renderOnair=()=>{const A=wallList(),box=$('onair');if(!box)return;
  fillArt(box)};
 const renderWorld=()=>{const IL=[...(D.items||[])].sort((a,b)=>d10(b.date).localeCompare(d10(a.date)));let best=0;try{best=+localStorage.getItem('kk-rally-best')||0}catch(e){}
  const T=D.tennis||[],MP=MPall().sort((a,b)=>(b.d||'').localeCompare(a.d||'')),A=D.achievements||[];
- const W=[['item','box','Item','인벤토리: 산 것, 즐긴 것','아이템 '+(D.items||[]).length+'개'+(IL[0]?', 최근 '+IL[0].title:'')+'.'],
-  ['bgm','disc','BGM','사운드 룸의 붐박스','트랙 '+(D.playlist||[]).length+'곡'+(wallList()[0]?', 최근 '+wallList()[0].s.title:'')+'.'],
-  ['map','pin','Map','다녀온 맛집과 장소들','장소 '+MP.length+'곳'+(MP[0]?', 최근 '+MP[0].title:'')+'.'],
-  ['arena','racket','Arena','테니스 일지와 ENEE와의 랠리','일지 '+T.length+'개'+(T[0]?', 최근 '+T[0].title:'')+'. Rally 최고 '+sno(best)+'.'],
-  ['party','P1','Party','주인공과 파티원, 업적 진열장','주인공 소개, 파티원 2명, 업적 '+A.length+'개.']];
+ const W=[['item','box','Item','모험 중 획득한 장비와 아이템을 확인할 수 있습니다.','아이템 '+(D.items||[]).length+'개'+(IL[0]?', 최근 '+IL[0].title:'')+'.'],
+  ['bgm','disc','BGM','KUMKOON의 모험 OST. 원하는 트랙을 선택하거나 CDP를 장착하세요.','트랙 '+(D.playlist||[]).length+'곡'+(wallList()[0]?', 최근 '+wallList()[0].s.title:'')+'.'],
+  ['map','pin','Map','발견한 장소들을 지도에 기록합니다. 새로운 장소를 발견할 때마다 업데이트됩니다.','장소 '+MP.length+'곳'+(MP[0]?', 최근 '+MP[0].title:'')+'.'],
+  ['arena','racket','Arena','스킬 훈련 및 전투 기록을 확인할 수 있습니다.','일지 '+T.length+'개'+(T[0]?', 최근 '+T[0].title:'')+'. Rally 최고 '+sno(best)+'.'],
+  ['party','P1','Party','캐릭터 정보 및 업적을 확인하세요.','주인공 소개, 파티원 2명, 업적 '+A.length+'개.']];
  $('wtiles').innerHTML=W.map(w=>'<a class="wt" href="#'+w[0]+'" data-room="'+w[0]+'"><span class="wti">'+pxc(PX[w[1]],'','')+'</span><span class="wtk">'+w[2]+'</span><b>'+w[3]+'</b><small>'+esc(w[4])+'</small><span class="wgo">'+pxc(CUR,'','')+'입장</span></a>').join('')};
 const tcard=t=>{const d=new Date(String(t.date).slice(0,10)+'T00:00:00'),ok=!isNaN(d),k=t.kind||'match',tx=textOf(t.body),ph=(t.photos||[]).filter(Boolean),we=ok&&(d.getDay()===0||d.getDay()===6);
  return '<li><a class="tcard" href="#tennis-'+esc(t.id)+'"><div class="tdate">'+(ok?'<b>'+String(d.getDate()).padStart(2,'0')+'</b><span'+(we?' class="we"':'')+'>'+DOW[d.getDay()]+'</span>':'')+'</div><div class="tbody"><div class="tmeta">'+tmetaH(t)+(t.place?'<span>'+esc(t.place)+'</span>':'')+(t.with_enee?p2b:'')+'<span class="cb" data-cid="'+pid('log','tennis-'+t.id)+'"></span></div><h3>'+qH('arena',t.title)+'</h3>'+(isMatch(t)?scoreboard(t):'')+(tx?'<p class="tx">'+esc(tx)+'</p>':'')+tnotes(t)+(ph.length?'<div class="thumbs">'+ph.slice(0,4).map(s=>'<img src="'+esc(s)+'" alt="" loading="lazy" decoding="async">').join('')+'</div>':'')+'<span class="tgo">일지 읽기'+CHR+'</span></div></a></li>'};
