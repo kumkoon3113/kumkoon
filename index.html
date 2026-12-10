@@ -2331,7 +2331,7 @@ const api=q=>fetch(LG()+'?'+new URLSearchParams(q)).then(r=>r.json());
 const apiPost=d=>fetch(LG(),{method:'POST',body:JSON.stringify(d)}).then(r=>r.json());
 const hid=s=>{let h=5381;for(const c of String(s))h=((h<<5)+h+c.charCodeAt(0))>>>0;return h.toString(36)};
 const pid=(t,id)=>t+':'+(t==='box'?hid(id):String(id).replace(/[^\w.-]/g,'-'));
-const pn=n=>'No.'+n;
+const pn=n=>'Player '+n;
 const num=(n,w)=>String(Math.max(0,n|0)).padStart(w,'0');
 const AVC=['#a8533c','#ec7c96','#c9b23a','#5a3a2e','#6b6a65','#2e2f33','#7a8a5a','#b0764a'];
 const avatar=s=>{const h=parseInt(hid(s),36),c=AVC[h%AVC.length];let r='';for(let y=0;y<5;y++)for(let x=0;x<3;x++)if((h>>>(y*3+x))&1){r+='<rect x="'+x+'" y="'+y+'" width="1" height="1"/>';if(x<2)r+='<rect x="'+(4-x)+'" y="'+y+'" width="1" height="1"/>'}return '<svg viewBox="-1 -1 7 7" shape-rendering="crispEdges" aria-hidden="true" fill="'+c+'">'+r+'</svg>'};
@@ -2343,7 +2343,7 @@ const boot=()=>{if(booted||!ledgerOK())return;booted=true;
  api({a:'boot',hello:hello?1:0,first:hello&&first?1:0}).then(r=>{if(!r||!r.ok)return;
   ST={ok:true,total:r.total||0,today:r.today||0,cc:r.cc||{},plays:r.plays||{},rc:r.rc||{}};
   if(r.pnum){me.p=r.pnum;ls('kk-pnum',String(r.pnum))}
-  if(hello){ls('kk-hello',kst());toast(r.pnum?'Visitor No.'+r.pnum.toLocaleString()+' arrived!':'Welcome back, Visitor No.'+me.p)}
+  if(hello){ls('kk-hello',kst());toast(r.pnum?'Player '+r.pnum.toLocaleString()+' arrived!':'Welcome back, Player '+me.p)}
   renderCounter();badges()}).catch(()=>{booted=false})};
 const cItem=c=>'<li><span class="cav">'+avatar(c.n+c.p)+'</span><div><span class="cwho"><b>'+esc(c.n)+'</b><span class="cp">'+pn(c.p)+'</span><time>'+esc(fmt(c.t).slice(2))+'</time></span><p>'+esc(c.m)+'</p>'+(c.r?'<div class="crep"><span class="cav p1">'+px('P1','')+'</span><div><span class="cwho"><b>KUMKOON</b><span class="cp me">P1</span></span><p>'+esc(c.r)+'</p></div></div>':'')+'</div></li>';
 const cList=(L)=>{const l=$('clist');if(!l)return;l.innerHTML=L.length?L.map(cItem).join(''):'<li class="cnone">아직 한마디가 없어요. +1 EXP만 눌러도 좋아요.</li>';const n=$('ccount');if(n)n.textContent=L.length?String(L.length).padStart(2,'0'):''};
