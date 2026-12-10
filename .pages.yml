@@ -381,7 +381,8 @@ content:
         type: string
         required: true
       - name: note
-        label: 한 줄 코멘트
+        label: 선곡 이유 (한 줄 코멘트)
+        description: 이 곡이 재생될 때 붐박스 아래와 CDP 미니 플레이어에 KUMKOON의 말로 보여요.
         type: string
       - name: added
         label: 꽂은 날짜

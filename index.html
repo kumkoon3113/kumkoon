@@ -872,6 +872,12 @@ button.tcell:hover{background:#2e2f33}
 @media(prefers-reduced-motion:reduce){.stage.on::before,.stage.on::after,.stage.on .eqw i,.stage.on .onair,.plw.on .js.on .jeq i{animation:none}}
 .plw{display:grid;gap:18px;margin-top:24px}
 .bbx{position:relative;width:100%;max-width:1120px;margin:0 auto}
+.bgmc{position:relative;max-width:1120px;margin:22px auto 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start;padding:14px 16px 16px;border-radius:6px;background:rgba(9,12,30,.9);box-shadow:inset 0 0 0 2px #0b0f22,inset 0 0 0 4px #d2d0ca;color:#f2f1ee}
+.bgmc[hidden]{display:none}
+.bgmf{width:46px;height:46px;border-radius:4px;background:#c9c7c2;display:grid;place-items:center}.bgmf svg{width:36px;height:36px;display:block}
+.bgmc p{margin:0;min-width:0}
+.bgmc b{display:block;margin:3px 0 8px;font:400 11px/1 var(--pix);letter-spacing:.06em;color:var(--ball)}
+.bgmc p span{font-size:15px;line-height:1.55;word-break:keep-all}
 .bbx::before{content:"";position:absolute;left:50%;top:-34px;width:44%;height:46px;transform:translateX(-50%);border:11px solid #3a3b40;border-bottom:0;border-radius:22px 22px 0 0;box-shadow:inset 0 2px 0 rgba(255,255,255,.08)}
 .bb{position:relative;background:linear-gradient(#e6e4df,#c2c0ba);border-radius:20px;padding:14px clamp(14px,2vw,22px) clamp(16px,2vw,22px);box-shadow:inset 0 2px 0 rgba(255,255,255,.7),inset 0 -4px 0 rgba(0,0,0,.12),0 14px 30px rgba(20,20,22,.18);color:#26272b}
 .brow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
@@ -922,14 +928,14 @@ button.tcell:hover{background:#2e2f33}
 .jtape .tape{width:100%;max-width:280px}
 /* the deck keys sit right under the tape, above the tracklist */
 .jkeys{display:grid;justify-items:center;gap:10px;padding:14px clamp(16px,2.4vw,24px) 18px;background:var(--card)}
-.jkeys .deck{width:100%;max-width:280px}
-.deck{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;padding:7px 7px 13px;border-radius:7px;background:linear-gradient(#3a3b40,#232327);box-shadow:inset 0 2px 5px rgba(0,0,0,.6),0 1px 0 rgba(255,255,255,.7)}
+.jkeys .deck{width:100%;max-width:320px}
+.deck{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;padding:7px 7px 13px;border-radius:7px;background:linear-gradient(#3a3b40,#232327);box-shadow:inset 0 2px 5px rgba(0,0,0,.6),0 1px 0 rgba(255,255,255,.7)}
 .dk{display:grid;justify-items:center;align-content:center;gap:6px;height:56px;padding:0;border:0;border-radius:2px 2px 4px 4px;background:linear-gradient(#f6f5f2,#dddbd6 55%,#c6c4be);color:#2b2c30;box-shadow:inset 0 1px 0 #fff,inset 0 -2px 0 rgba(0,0,0,.08),0 6px 0 #8f8d87,0 7px 0 #141416;transition:transform .07s,box-shadow .07s,background .07s;cursor:pointer}
 .dk svg{width:15px;height:15px}
 .dk span{font:400 9px/1 var(--pix);letter-spacing:.04em;color:#55565b}
 .dk:active,.dk[aria-pressed=true]{transform:translateY(5px);background:linear-gradient(#e4e3de,#cbc9c3);box-shadow:inset 0 2px 4px rgba(0,0,0,.22),0 1px 0 #8f8d87,0 2px 0 #141416}
-.dkp[aria-pressed=true]{background:linear-gradient(#f2f6b4,#d6de58);color:#26272b}
-.dkp[aria-pressed=true] span{color:#26272b}
+.dkp[aria-pressed=true],.dks[aria-pressed=true]{background:linear-gradient(#f2f6b4,#d6de58);color:#26272b}
+.dkp[aria-pressed=true] span,.dks[aria-pressed=true] span{color:#26272b}
 .dk:focus-visible{outline:2px solid var(--ball);outline-offset:2px}
 @media(prefers-reduced-motion:reduce){.dk{transition:none}}
 .jkeys .bbm{width:100%;max-width:280px}
@@ -997,6 +1003,7 @@ button.tcell:hover{background:#2e2f33}
           <button class="dk dkp" id="kplay" type="button" aria-label="재생" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5v14l12-7z" fill="currentColor"/></svg><span>PLAY</span></button>
           <button class="dk" id="kpause" type="button" aria-label="일시정지" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z" fill="currentColor"/></svg><span>PAUSE</span></button>
           <button class="dk" id="knext" type="button" aria-label="다음 곡"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 6v12l8-6zM4 6v12l8-6z" fill="currentColor"/></svg><span>FF</span></button>
+          <button class="dk dks" id="kshuf" type="button" aria-label="셔플 재생" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.59 9.17L5.41 4 4 5.41l5.17 5.17 1.42-1.41zM14.5 4l2.04 2.04L4 18.59 5.41 20 17.96 7.46 20 9.5V4h-5.5zm.33 9.41l-1.41 1.41 3.13 3.13L14.5 20H20v-5.5l-2.04 2.04-3.13-3.13z" fill="currentColor"/></svg><span>SHUF</span></button>
         </div>
         <p class="bbm" id="npm" hidden></p>
       </div>
@@ -1021,13 +1028,14 @@ button.tcell:hover{background:#2e2f33}
             <div class="lcd">
               <div class="lrow"><span class="lcode" id="lcode">A1</span><span class="ltxt"><b id="ltitle">곧 좋아하는 곡들로 채울게요</b><span id="lartist"></span></span><span class="ltime"><span id="tcur">0:00</span> / <span id="tdur">0:00</span></span></div>
             </div>
-            <div class="tv"><div class="pbox"><div id="ytp"></div><div class="poster" id="poster"><div><span id="pdisc"></span>카세트의 PLAY 키를 누르면 A1부터 재생돼요</div></div></div><div class="cdpph" id="cdpph"><span class="cdpphi" id="cdpphi"></span><b>CDP로 듣는 중</b><small>화면 구석의 미니 플레이어에서 재생되고 있어요.</small><button type="button" data-cdpback>붐박스로 돌리기</button></div></div>
+            <div class="tv"><div class="pbox"><div id="ytp"></div><div class="poster" id="poster"><div><span id="pdisc"></span>카세트의 PLAY 키를 누르면 재생돼요</div></div></div><div class="cdpph" id="cdpph"><span class="cdpphi" id="cdpphi"></span><b>CDP로 듣는 중</b><small>화면 구석의 미니 플레이어에서 재생되고 있어요.</small><button type="button" data-cdpback>붐박스로 돌리기</button></div></div>
             <div class="listen" id="listen"><span class="lt">Listen on</span><div class="lapps" id="lapps"></div></div>
           </div>
           <div class="spk" aria-hidden="true"></div>
         </div>
       </div>
     </div>
+    <div class="bgmc" id="bgmc" aria-live="polite" hidden><span class="bgmf" id="bgmf" aria-hidden="true"></span><p><b>KUMKOON</b><span id="bgmct"></span></p></div>
     </div>
     <section class="cdq" id="cdq" aria-label="CDP 장착"></section>
     </div>
@@ -1468,10 +1476,11 @@ dialog::backdrop{background:rgba(20,20,22,.7)}
 .cdpc{pointer-events:auto;display:flex;align-items:center;gap:7px;padding:0 10px;background:var(--ball);border-radius:0 0 12px 12px;box-shadow:inset 0 -3px 0 rgba(0,0,0,.12)}
 .cdpd{width:34px;height:34px;flex:none}.cdpd svg{width:100%;height:100%;display:block}
 .cdp.on .cdpd svg{animation:spin 1.6s linear infinite}
-.cdpt{flex:1;display:grid;gap:3px;min-width:0;line-height:1.2}
+.cdpt{flex:1;display:grid;gap:2px;min-width:0;line-height:1.2}
 .cdpt b{font-size:14px;color:#26272b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cdpt small{display:flex;gap:8px;font-size:12px;color:#5d6328;white-space:nowrap;overflow:hidden}
-.cdpt small span{overflow:hidden;text-overflow:ellipsis}.cdpt i{font:400 10px/1.4 var(--pix);font-style:normal;color:#26272b}
+.cdpt small span{overflow:hidden;text-overflow:ellipsis}
+.cdpn{font-style:normal;font-size:11.5px;line-height:1.2;color:#45491d;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cdpn[hidden]{display:none}.cdpn::before{content:'“'}.cdpn::after{content:'”'}.cdpt i{font:400 10px/1.4 var(--pix);font-style:normal;color:#26272b}
 .cdpk{width:36px;height:36px;flex:none;border:0;border-radius:50%;background:rgba(38,39,43,.14);color:#26272b;display:grid;place-items:center;cursor:pointer}
 .cdpk svg{width:16px;height:16px}.cdpk:hover{background:rgba(38,39,43,.26)}
 .cdpkp{width:40px;height:40px;background:#26272b;color:var(--ball)}.cdpkp:hover{background:#3a3b40}
@@ -1561,7 +1570,7 @@ body.cdpon .cdpph{display:grid}
     <button class="cdpx" id="cdpfold" type="button" aria-label="접기 (음악이 멈춰요)" title="접기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16h14v3H5z" fill="currentColor"/></svg></button>
     <button class="cdpx" id="cdpej" type="button" aria-label="CDP 해제" title="해제"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5l7 8H5zM5 16h14v3H5z" fill="currentColor"/></svg></button></div>
   <div class="cdpv"></div>
-  <div class="cdpc"><span class="cdpd" id="cdpd" aria-hidden="true"></span><span class="cdpt"><b id="cdpt">재생 대기 중</b><small><span id="cdpar"></span></small></span>
+  <div class="cdpc"><span class="cdpd" id="cdpd" aria-hidden="true"></span><span class="cdpt"><b id="cdpt">재생 대기 중</b><small><span id="cdpar"></span></small><em class="cdpn" id="cdpn" hidden></em></span>
     <button class="cdpk" id="cdpprev" type="button" aria-label="이전 곡"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 6v12l-8-6zM20 6v12l-8-6z" fill="currentColor"/></svg></button>
     <button class="cdpk cdpkp" id="cdpp" type="button" aria-label="재생"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="cdppi" d="M8 5v14l11-7z" fill="currentColor"/></svg></button>
     <button class="cdpk" id="cdpnext" type="button" aria-label="다음 곡"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 6v12l8-6zM4 6v12l8-6z" fill="currentColor"/></svg></button></div>
@@ -2046,8 +2055,17 @@ const setIcon=()=>{$('npi').setAttribute('d',on?PAUSE:PLAY);$('npb').setAttribut
 let lsong=null;
 const FAV={spotify:'open.spotify.com',apple:'music.apple.com',ytm:'music.youtube.com',melon:'www.melon.com',tidal:'tidal.com'},ABBR={spotify:'S',apple:'A',ytm:'YT',melon:'멜',tidal:'T'};
 const listenBar=s=>{lsong=s;const box=$('listen');if(!s||!s.title){box.hidden=true;return}box.hidden=false;const q=[s.title,s.artist].filter(Boolean).join(' ');$('lapps').innerHTML=APPS.map(a=>'<a class="lic'+(a[0]===myApp?' mine':'')+'" href="'+esc(a[2](q))+'" target="_blank" rel="noopener" data-app="'+a[0]+'" title="'+esc(a[1])+'에서 듣기" aria-label="'+esc(a[1])+'에서 듣기"><img src="https://www.google.com/s2/favicons?domain='+FAV[a[0]]+'&amp;sz=64" alt="" width="22" height="22" loading="lazy" onerror="this.remove()"><span aria-hidden="true">'+ABBR[a[0]]+'</span></a>').join('')};
-const tapeLabel=(c,s)=>{$('lcode').textContent=c;$('ltitle').textContent=s.title||'그날의 곡';$('lartist').textContent=s.artist||'';$('tside').textContent=c;$('ttitle').textContent=s.title||'그날의 곡';$('tart').textContent=s.artist||'';listenBar(s.link!==undefined||s.artist!==undefined?s:null)};
-function cue(){const P=D.playlist||[];if(P.length)tapeLabel('A1',P[0]);else{tapeLabel('A1',{title:'곧 좋아하는 곡들로 채울게요'});listenBar(null)}}
+let twT=0;const pickNote=s=>{const t=String(s&&s.note||'').trim(),B=$('bgmc'),N=$('cdpn');N.textContent=t;N.hidden=!t;if(!B)return;if(!t){B.hidden=true;B.dataset.t='';return}if(!B.hidden&&B.dataset.t===t)return;B.hidden=false;B.dataset.t=t;const el=$('bgmct');clearInterval(twT);if(RM()){el.textContent=t;return}let k=0;el.textContent='';twT=setInterval(()=>{el.textContent=t.slice(0,++k);if(k>=t.length)clearInterval(twT)},38)};
+const tapeLabel=(c,s)=>{pickNote(s);$('lcode').textContent=c;$('ltitle').textContent=s.title||'그날의 곡';$('lartist').textContent=s.artist||'';$('tside').textContent=c;$('ttitle').textContent=s.title||'그날의 곡';$('tart').textContent=s.artist||'';listenBar(s.link!==undefined||s.artist!==undefined?s:null)};
+/* SHUFFLE (on by default): one shuffled pass through the playlist, then a fresh shuffle that never repeats the last song first */
+let shufOn=(()=>{try{return localStorage.getItem('kk-shuf')!=='off'}catch(e){return true}})(),ORD=[];
+const mkOrd=n=>{const a=[...Array(n).keys()];if(shufOn)for(let i=n-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const order=()=>{const n=(D.playlist||[]).length;if(ORD.length!==n)ORD=mkOrd(n);return ORD};
+const step=d=>{const P=D.playlist||[];if(!P.length)return;const O=order();const p=cur&&cur.src==='pl'?O.indexOf(cur.i):-1;let q=p<0?(d>0?0:O.length-1):p+d;
+ if(q>=O.length){const last=O[O.length-1];ORD=mkOrd(O.length);if(shufOn&&ORD.length>1&&ORD[0]===last)[ORD[0],ORD[1]]=[ORD[1],ORD[0]];q=0}else if(q<0)q=O.length-1;
+ const i=ORD[q];playSong(P[i],{src:'pl',i})};
+const playFirst=()=>{const P=D.playlist||[];if(!P.length)return false;const i=order()[0];playSong(P[i],{src:'pl',i});return true};
+function cue(){const P=D.playlist||[];if(P.length){const i=order()[0];tapeLabel(code(i),P[i])}else{tapeLabel('A1',{title:'곧 좋아하는 곡들로 채울게요'});listenBar(null)}}
 const say=m=>{$('npm').textContent=m||'';$('npm').hidden=!m;if(m&&cdpOn&&room!=='bgm')toast(m)};
 const blocked='이 화면에서는 유튜브 재생이 막혀 있어요. kumkoon.com에서는 재생돼요.';
 function markOn(){if(cur&&cur.src==='pl'&&!RQ.bgm.trim()&&Math.floor(cur.i/SPER)!==spage){spage=Math.floor(cur.i/SPER);renderSongs();return}document.querySelectorAll('.js').forEach(li=>li.classList.toggle('on',!!cur&&cur.src==='pl'&&+li.dataset.i===cur.i));renderOnair()}
@@ -2063,13 +2081,17 @@ const playSong=(s,src)=>{
  if(!ytReady){say('플레이어를 불러오는 중이에요.');loadYT().then(()=>makePlayer(id)).then(()=>{if(ytReady){if(curId!==id){curId=id}yt.loadVideoById(id)}else if(ytFail)say(blocked)});return}
  if(curId===id){yt.playVideo()}else{curId=id;yt.loadVideoById(id)}
 };
-const next=()=>{const P=D.playlist||[];if(!P.length)return;const i=cur&&cur.src==='pl'?(cur.i+1)%P.length:0;playSong(P[i],{src:'pl',i})};
+const next=()=>step(1);
 const toggle=()=>{const P=D.playlist||[];
- if(!cur){if(P.length)playSong(P[0],{src:'pl',i:0});else enterRoom('bgm');return}
+ if(!cur){if(!playFirst())enterRoom('bgm');return}
  if(ytReady&&yt){on?yt.pauseVideo():yt.playVideo()}else playSong(cur.src==='pl'?P[cur.i]:cur.song,cur)};
-const prev=()=>{const P=D.playlist||[];if(!P.length)return;if(ytReady&&yt&&yt.getCurrentTime&&yt.getCurrentTime()>4){yt.seekTo(0,true);return}const i=cur&&cur.src==='pl'?(cur.i-1+P.length)%P.length:0;playSong(P[i],{src:'pl',i})};
+const prev=()=>{const P=D.playlist||[];if(!P.length)return;if(ytReady&&yt&&yt.getCurrentTime&&yt.getCurrentTime()>4){yt.seekTo(0,true);return}step(-1)};
 $('npb').addEventListener('click',toggle);
 $('kplay').addEventListener('click',()=>{if(!on)toggle()});$('kpause').addEventListener('click',()=>{if(cur)toggle()});$('knext').addEventListener('click',next);$('kprev').addEventListener('click',prev);
+const shufUI=()=>{$('kshuf').setAttribute('aria-pressed',shufOn)};shufUI();$('bgmf').innerHTML=px('P1','');
+$('kshuf').addEventListener('click',()=>{shufOn=!shufOn;try{localStorage.setItem('kk-shuf',shufOn?'on':'off')}catch(e){}shufUI();
+ ORD=mkOrd((D.playlist||[]).length);if(cur&&cur.src==='pl'&&ORD.includes(cur.i)){if(shufOn){ORD.splice(ORD.indexOf(cur.i),1);ORD.unshift(cur.i)}}else if(!cur)cue();
+ toast(shufOn?'셔플 재생: 랜덤 순서로 들어요':'순서대로 재생: A1부터 차례로 들어요')});
 const mmss=t=>{t=Math.max(0,t|0);return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
 setInterval(()=>{if(!ytReady||!yt||!yt.getDuration)return;const d=yt.getDuration()||0,c=yt.getCurrentTime()||0;$('tcur').textContent=mmss(c);$('tdur').textContent=mmss(d);if(cdpOn)$('cdptm').textContent=d?mmss(c)+' / '+mmss(d):''},500);
 $('npn').addEventListener('click',next);
@@ -2304,7 +2326,7 @@ const cdpAnim=()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches){to
  at(3300,()=>cdpEnd&&cdpEnd())};
 const cdpGo=()=>{const P=D.playlist||[];if(!P.length){toast('곧 좋아하는 곡들로 채울게요');return}
  const first=!cdpOn;if(first)cdpSet(true);else if(cdpMin)cdpExpand(true);
- if(!on){if(cur)toggle();else playSong(P[0],{src:'pl',i:0})}
+ if(!on){if(cur)toggle();else playFirst()}
  if(first)cdpAnim()};
 $('cdpao').innerHTML=pxc(cdpRows(true),'','');$('cdpacl').innerHTML=pxc(cdpRows(false),'','');$('cdpad').innerHTML=pxc(cdRows(),'','');
 $('cdpah').innerHTML=pxc(HEADPH,'','');
@@ -2758,7 +2780,7 @@ renderAll();
 fetch('/data.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(String(r.status));return r.json()}).then(j=>{
  D={logs:Array.isArray(j.logs)?j.logs:[],tennis:Array.isArray(j.tennis)?j.tennis:[],places:Array.isArray(j.places)?j.places:[],items:Array.isArray(j.items)?j.items:[],playlist:Array.isArray(j.playlist)?j.playlist:[],achievements:Array.isArray(j.achievements)?j.achievements:[],about:j.about||{}};
  renderAll();boot();window.kkSetPrologue&&window.kkSetPrologue(D.about.prologue);
- if(D.playlist.length){const id=ytId(D.playlist[0].link);if(id)loadYT().then(()=>makePlayer(id))}
+ if(D.playlist.length){const id=ytId(D.playlist[order()[0]].link);if(id)loadYT().then(()=>makePlayer(id))}
 }).catch(()=>{if(!live){D=DEMO;$('demo').hidden=false;renderAll()}});
 }
 </script>
