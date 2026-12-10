@@ -75,20 +75,21 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
  .links .hc{left:5px;width:6px;height:9px;margin-top:-4.5px}
  .mbar .wrap{position:relative}
  .lmore{position:absolute;right:0;top:50%;width:28px;height:40px;margin-top:-20px;border:0;padding:0;background:linear-gradient(90deg,rgba(12,12,14,0),#0c0c0e 40%);display:grid;place-items:center end;cursor:pointer}
- .lmore[hidden]{display:none}
- .lmore svg{width:7px;height:11px;display:block;animation:blink 1s steps(1) infinite}
+ .lless{position:absolute;left:0;top:50%;width:28px;height:40px;margin-top:-20px;border:0;padding:0;background:linear-gradient(270deg,rgba(12,12,14,0),#0c0c0e 40%);display:grid;place-items:center start;cursor:pointer;z-index:1}
+ .lmore[hidden],.lless[hidden]{display:none}
+ .lmore svg,.lless svg{width:7px;height:11px;display:block;animation:blink 1s steps(1) infinite}
 }
-@media(prefers-reduced-motion:reduce){.lmore svg{animation:none}}
+@media(prefers-reduced-motion:reduce){.lmore svg,.lless svg{animation:none}}
 @media(max-width:480px){
- .links a{font-size:11px;padding:0 3px 0 9px}
- .links .hc{left:2px;width:5px;height:8px;margin-top:-4px}
+ .links a{font-size:11px;padding:0 8px 0 14px}
+ .links .hc{left:4px;width:5px;height:8px;margin-top:-4px}
 }
 @media(max-width:400px){
  .mbar .wrap{gap:10px}
  .mbar .logo{width:28px}
  #lav svg{width:26px;height:26px}
- .links a{padding:0 2px 0 8px}
- .links .hc{left:1px}
+ .links a{padding:0 7px 0 13px}
+ .links .hc{left:4px}
 }
 .hero.ttl{position:relative;min-height:max(440px,calc(100svh - var(--hud) - var(--npb) - 64px));background:#0c0c0e;color:#f2f1ee;padding-top:8px;overflow:hidden;display:flex;flex-direction:column}
 #tsc{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;image-rendering:pixelated;opacity:.7;transition:opacity 1.8s}
@@ -150,6 +151,7 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
   <div class="wrap">
     <a class="logo" href="#top" aria-label="KUMKOON 홈" title="홈"><span id="lav" aria-hidden="true"></span><span class="lgt">KUMKOON</span></a>
     <div class="links" id="links"><a href="#saves" data-room="saves">Saves</a><a href="#item" data-room="item">Item</a><a href="#bgm" data-room="bgm">BGM</a><a href="#map" data-room="map">Map</a><a href="#arena" data-room="arena">Arena</a><a href="#journal" data-room="journal">Journal</a><a href="#party" data-room="party">Party</a></div>
+    <button class="lless" id="lless" type="button" aria-label="앞쪽 메뉴 보기" hidden></button>
     <button class="lmore" id="lmore" type="button" aria-label="메뉴 더 보기" hidden></button>
   </div>
 </nav>
@@ -2527,8 +2529,8 @@ menu.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)re
 const hud=$('mbar'),lk=$('links'),A=[...lk.querySelectorAll('a')],RMh=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const cur=pxc(CUR.map(r=>r.replace(/w/g,'c')),'currentColor','');
 A.forEach(a=>a.insertAdjacentHTML('afterbegin','<span class="hc" aria-hidden="true">'+cur+'</span>'));
-const fades=()=>{const m=lk.scrollWidth-lk.clientWidth;lk.classList.toggle('fl',lk.scrollLeft>2);lk.classList.toggle('fr',m>2&&lk.scrollLeft<m-2);$('lmore').hidden=!(m>2&&lk.scrollLeft<m-2)};
-$('lmore').innerHTML=pxc(CUR.map(r=>r.replace(/w/g,'y')),'','');$('lmore').addEventListener('click',()=>lk.scrollBy({left:lk.clientWidth*.6,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));
+const fades=()=>{const m=lk.scrollWidth-lk.clientWidth;lk.classList.toggle('fl',lk.scrollLeft>2);lk.classList.toggle('fr',m>2&&lk.scrollLeft<m-2);$('lmore').hidden=!(m>2&&lk.scrollLeft<m-2);const ll=$('lless');ll.hidden=!(lk.scrollLeft>2);if(!ll.hidden)ll.style.left=lk.offsetLeft+'px'};
+$('lmore').innerHTML=pxc(CUR.map(r=>r.replace(/w/g,'y')),'','');$('lless').innerHTML=pxc(CUR.map(r=>[...r].reverse().join('').replace(/w/g,'y')),'','');$('lless').addEventListener('click',()=>lk.scrollBy({left:-lk.clientWidth*.6,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));$('lmore').addEventListener('click',()=>lk.scrollBy({left:lk.clientWidth*.6,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));
 lk.addEventListener('scroll',fades,{passive:true});addEventListener('resize',fades);fades();
 let hold=0;
 const mark=id=>{A.forEach(a=>{const on=a.getAttribute('href')==='#'+id;if(on)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
