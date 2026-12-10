@@ -1129,7 +1129,7 @@ button.tcell:hover{background:#2e2f33}
 .rplay{display:grid;grid-template-columns:minmax(0,400px) minmax(280px,420px);justify-content:center;gap:28px;align-items:start;margin:20px 8px 4px}
 @media(max-width:1000px){.rplay{grid-template-columns:minmax(0,1fr)}.rgw{width:100%;max-width:420px;justify-self:center}}
 /* the whole game box (score bar included) takes the tap */
-.rgw{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+.rgw,.rts{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
 .rgw .rent{cursor:auto;-webkit-user-select:auto;user-select:auto}
 .rgw{position:relative;min-width:0}
 /* hall of fame: arcade high score table */
@@ -2640,14 +2640,16 @@ const frame=ts=>{raf=0;const dt=last?Math.min(.05,(ts-last)/1000):0;last=ts;upd(
 function kick(){if(!raf){last=0;raf=requestAnimationFrame(frame)}}
 if('IntersectionObserver'in window)new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis)kick()}).observe(el);else{vis=true;kick()}
 
-const zone=el.closest('.rgw')||el,inEntry=e=>e.target.closest&&e.target.closest('#rent');
-zone.addEventListener('pointerdown',e=>{if(inEntry(e)||(e.pointerType==='mouse'&&e.button!==0))return;unlock();if(G.mode==='play')act()});
-zone.addEventListener('click',e=>{if(inEntry(e))return;if(G.mode!=='play'||e.detail===0)act()});
+/* the court box (with its HUD) and the scoreboard above it both swing the racket */
+const inEntry=e=>e.target.closest&&e.target.closest('#rent');
+[el.closest('.rgw')||el,$('rts')].forEach(zone=>{if(!zone)return;
+ zone.addEventListener('pointerdown',e=>{if(inEntry(e)||(e.pointerType==='mouse'&&e.button!==0))return;unlock();if(G.mode==='play')act()});
+ zone.addEventListener('click',e=>{if(inEntry(e))return;if(G.mode!=='play'||e.detail===0)act()})});
 el.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();if(!e.repeat)act()}});
 const sb=$('sfx'),sfxUI=()=>{sb.textContent='효과음 '+(sfx?'켜짐':'꺼짐')};
 sb.addEventListener('click',()=>{sfx=!sfx;sfxUI();try{localStorage.setItem('kk-sfx',sfx?'on':'off')}catch(e){}if(sfx){unlock();tone(784,.08);tone(1175,.12,'square',0,.09)}});
 el.addEventListener('pointerdown',unlock);el.addEventListener('keydown',unlock);
-$('tips').innerHTML=[['racket','아래쪽이 KUMKOON. 공이 내 앞으로 오면 게임 화면 아무 데나 탭하거나 스페이스바!'],['ball','일찍 치면 크로스, 늦게 치면 다운더라인으로 가요.'],['star','타이밍이 딱 맞으면 Nice! 공이 더 빠르게 날아가요.'],['heart','랠리가 길어질수록 공이 빨라져요.']].map(t=>'<li>'+px(t[0],'')+'<span>'+t[1]+'</span></li>').join('');
+$('tips').innerHTML=[['racket','아래쪽이 KUMKOON. 공이 내 앞으로 오면 코트나 스코어보드 아무 데나 탭하거나 스페이스바!'],['ball','일찍 치면 크로스, 늦게 치면 다운더라인으로 가요.'],['star','타이밍이 딱 맞으면 Nice! 공이 더 빠르게 날아가요.'],['heart','랠리가 길어질수록 공이 빨라져요.']].map(t=>'<li>'+px(t[0],'')+'<span>'+t[1]+'</span></li>').join('');
 sfxUI();hud();draw();
 /* Hall of fame: arcade high scores, shared through the ledger once it knows 'scores', otherwise kept on this device */
 const HOF={list:[],shared:false,at:0,src:null,mine:null};
