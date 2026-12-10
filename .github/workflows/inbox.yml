@@ -1,0 +1,38 @@
+# Fills the Pages CMS inbox (_inbox/inbox.md) with new comments, EXP, visitors and rally records.
+# Runs every 30 minutes, and from the "지금 새로고침" button in Pages CMS.
+name: 알림함 새로고침
+
+on:
+  schedule:
+    - cron: '7,37 * * * *'
+  workflow_dispatch:
+    inputs:
+      payload:
+        description: Pages CMS가 보내는 값 (직접 실행할 때는 아무 글자나 넣어도 돼요)
+        type: string
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: inbox
+  cancel-in-progress: false
+
+jobs:
+  inbox:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the inbox
+        run: python3 _tools/inbox.py
+      - name: Save it
+        run: |
+          git add _inbox
+          if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "알림함 업데이트"
+          git pull --rebase --quiet origin main
+          git push origin HEAD:main

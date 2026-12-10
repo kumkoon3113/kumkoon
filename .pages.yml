@@ -6,6 +6,23 @@ media:
   rename: random
 
 content:
+  - name: inbox
+    label: 알림함
+    type: file
+    path: _inbox/inbox.md
+    operations: false
+    fields:
+      - name: updated
+        label: 마지막 새 소식
+        type: string
+      - name: body
+        label: 새 댓글 · EXP · 방문자
+        type: rich-text
+    actions:
+      - name: inbox-refresh
+        label: 지금 새로고침
+        workflow: inbox.yml
+        confirm: false
   - name: logs
     label: 일상 기록
     type: collection
