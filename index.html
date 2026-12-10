@@ -1991,7 +1991,7 @@ $('lav').innerHTML=px('P1','');$('pdisc').innerHTML=px('disc','');
 const HEXC={u:'#2f3b55',k:'#26272b',y:'#dde86b',b:'#a8533c',r:'#e5484d',g:'#62615c',s:'#f1c9a5',h:'#2b2320',m:'#c0605a',w:'#f4f3f0',o:'#6b6a65',e:'#26272b',q:'#f2a0a0',n:'#5a3a2e',v:'#ec7c96',l:'#cfdbe6'};
 const pxc=(p,cc,cls)=>'<svg'+(cls?' class="'+cls+'"':'')+' viewBox="0 0 '+p[0].length+' '+p.length+'" shape-rendering="crispEdges" aria-hidden="true">'+p.map((r,y)=>[...r].map((ch,x)=>{const f=ch==='c'?cc:HEXC[ch];return f?'<rect x="'+x+'" y="'+y+'" width="1" height="1" fill="'+f+'"/>':''}).join('')).join('')+'</svg>';
 const SPR={K:['....hhhh....','..yyyyyyyy..','.yhhhhhhhhy.','.yhsssssshy.','eyeeeeeeeeye','eyewueewueye','eyeeesseeeye','..ssssmsss..','...ssssss...','..oooooooo..','.oooooooooo.','.soooooooos.','..gggggggg..','..kkk..kkk..','..kkk..kkk..','..hhh..hhh..'],
- E:['.......v.v..','...nnnnvrv..','..nnnnnnnn..','.nnnnnnnnnn.','.nnnsnnsnnn.','.nssessessn.','.nqssssssqn.','.nsssmmsssn.','.nnssssssnn.','nn.vvvvvv.nn','n.svvvvvvs.n','..vvvvvvvv..','.vvvvvvvvvv.','...ss..ss...','...ss..ss...','..hhh..hhh..']};
+ E:['.......vv.vv','...nnnnvvrvv','..nnnnnnnn..','.nnnnnnnnnn.','nnnssnnssnnn','nnssessessnn','nnqssssssqnn','nnsssmmsssnn','nn.ssssss.nn','nnvvvvvvvvnn','nsvvvvvvvvsn','..vvvvvvvv..','.vvvvvvvvvv.','...ss..ss...','...ss..ss...','..hhh..hhh..']};
 const PIN=['..kkkkkk..','.kcccccck.','kccwwwwcck','kcwwwwwwck','kcwwwwwwck','kccwwwwcck','.kcccccck.','..kcccck..','...kcck...','....kk....'];
 const CUR=['w....','ww...','www..','wwww.','www..','ww...','w....'],CURK=CUR.map(r=>r.replace(/w/g,'k'));
 const PKE={food:'Food',cafe:'Cafe',tennis:'Tennis court',trip:'Trip',etc:'Place'};
