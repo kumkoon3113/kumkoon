@@ -1,0 +1,47 @@
+# Photos uploaded through Pages CMS arrive at full camera size (24 MP, 3-7 MB).
+# This shrinks them to 1920 px, turns them upright and removes their GPS data,
+# then asks GitHub Pages to rebuild so the site serves the small version.
+name: 사진 크기 줄이기
+
+on:
+  push:
+    branches: [main]
+    paths: ['images/**']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: shrink-images
+  cancel-in-progress: false
+
+jobs:
+  shrink:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Shrink photos
+        run: |
+          pip install --quiet pillow
+          python3 _tools/shrink_images.py
+      - name: Commit smaller photos
+        id: commit
+        run: |
+          if git diff --quiet -- images; then echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add images
+          git commit -m "사진 크기 자동 축소 (1920px, 위치정보 제거)"
+          git pull --rebase --quiet origin main
+          git push origin HEAD:main
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+      - name: Rebuild the site
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" || true
