@@ -732,8 +732,10 @@ button.tcell:hover{background:#2e2f33}
 #lmap.far .ptip{display:none}
 .mempty{position:absolute;left:16px;right:16px;bottom:16px;z-index:500;margin:0;background:var(--deep);color:#f2f1ee;border-radius:4px;padding:10px 14px;font-size:14px}
 .dun{position:fixed;inset:0;z-index:2000;display:grid;grid-template-columns:repeat(12,1fr);grid-template-rows:repeat(8,1fr);pointer-events:none}
-.dun i{background:#111112;opacity:0;transition:opacity .08s steps(1)}
-.dun.on i{opacity:1}
+.dun i{background:#111112;opacity:0;animation:dunin 1ms steps(1) var(--i) both}
+.dun.out i{animation:dunout 1ms steps(1) var(--o) both}
+@keyframes dunin{from{opacity:0}to{opacity:1}}
+@keyframes dunout{from{opacity:1}to{opacity:0}}
 .dun p{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;margin:0;text-align:center;color:#f2f1ee;opacity:0;transition:opacity .2s}
 .dun p span{display:block;font:400 13px/1 var(--pix);color:var(--ball);margin-bottom:12px}
 .dun p b{font:800 clamp(28px,5vw,48px)/1.1 var(--disp);font-stretch:75%}
@@ -2186,15 +2188,12 @@ function warpTo(id){
 }
 const dungeon=(title,sub,done,fast)=>{
  if(RM()){done();return}
+ const st=fast?3:4,T=fast?330:1300,at=[];[...Array(96).keys()].sort(()=>Math.random()-.5).forEach((ix,n)=>at[ix]=n);
  const d=document.createElement('div');d.className='dun';d.setAttribute('aria-hidden','true');
- const cells=[];for(let i=0;i<96;i++){const c=document.createElement('i');d.appendChild(c);cells.push(c)}
- if(!fast){const p=document.createElement('p');p.innerHTML='<span>'+esc(sub)+'</span><b>'+esc(title)+'</b>';d.appendChild(p)}
+ d.innerHTML=at.map(n=>'<i style="--i:'+n*st+'ms;--o:'+n*3+'ms"></i>').join('')+(fast?'':'<p><span>'+esc(sub)+'</span><b>'+esc(title)+'</b></p>');
  document.body.appendChild(d);
- const ord=cells.map((c,i)=>i).sort(()=>Math.random()-.5),st=fast?3:4,T=fast?330:1300;
- ord.forEach((ix,n)=>setTimeout(()=>{cells[ix].style.opacity=1},n*st));
  if(!fast)setTimeout(()=>d.classList.add('title'),420);
- setTimeout(()=>{d.classList.remove('title');done();ord.forEach((ix,n)=>setTimeout(()=>{cells[ix].style.opacity=0},n*3))},T);
- setTimeout(()=>d.remove(),T+96*3+200);
+ setTimeout(()=>{d.classList.remove('title');done();requestAnimationFrame(()=>{d.classList.add('out');setTimeout(()=>d.remove(),96*3+120)})},T);
 };
 const mapGo=(P,warpId)=>{const ll=P.ll,g=safe(P.gmap)!=='#'?P.gmap:(ll?'https://www.google.com/maps/search/?api=1&query='+ll[0]+','+ll[1]:'');
  return '<div class="mapgo">'+(warpId?'<button class="w" type="button" data-goplace="'+esc(warpId)+'">'+pxc(PIN,'#dde86b','')+'지도에서 보기</button>':'')+(g?'<a class="g" href="'+esc(g)+'" target="_blank" rel="noopener">구글맵</a>':'')+(ll?'<a href="https://map.kakao.com/link/map/'+encodeURIComponent(P.title)+','+ll[0]+','+ll[1]+'" target="_blank" rel="noopener">카카오맵</a>':'')+'<a href="https://map.naver.com/p/search/'+encodeURIComponent(P.title)+'" target="_blank" rel="noopener">네이버 지도</a></div>'};
@@ -2469,7 +2468,7 @@ const loop=ts=>{raf=0;if(ts-lastDraw>32){draw((ts-t0)/1000);lastDraw=ts}if(vis&&
 const kick=()=>{if(!raf)raf=requestAnimationFrame(loop)};
 build();draw(0);wxLoad();
 /* rebuild whenever the title box changes size, not only on window resize: web fonts and the prologue text arriving can make it taller, and the scene would otherwise stay cropped (the party sitting too low) until the next resize */
-{let rq=0;const fit=()=>{rq=0;const r=hero.getBoundingClientRect(),w=Math.max(80,Math.min(520,Math.round(H*r.width/Math.max(1,r.height))));if(w===W&&cv.width===W)return;build();draw((performance.now()-t0)/1000)};
+{let rq=0;const fit=()=>{rq=0;const r=hero.getBoundingClientRect();if(!r.width||!r.height)return;const w=Math.max(80,Math.min(520,Math.round(H*r.width/Math.max(1,r.height))));if(w===W&&cv.width===W)return;build();draw((performance.now()-t0)/1000)};
  const ask=()=>{if(!rq)rq=requestAnimationFrame(fit)};
  if('ResizeObserver'in window)new ResizeObserver(ask).observe(hero);addEventListener('resize',ask);
  document.fonts&&document.fonts.ready.then(ask)}
