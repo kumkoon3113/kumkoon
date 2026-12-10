@@ -9,6 +9,8 @@ collections:
     output: false
   items:
     output: false
+  journal:
+    output: false
   places:
     output: false
 

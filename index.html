@@ -72,11 +72,16 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
  .lmore svg{width:7px;height:11px;display:block;animation:blink 1s steps(1) infinite}
 }
 @media(prefers-reduced-motion:reduce){.lmore svg{animation:none}}
+@media(max-width:480px){
+ .links a{font-size:11px;padding:0 3px 0 9px}
+ .links .hc{left:2px;width:5px;height:8px;margin-top:-4px}
+}
 @media(max-width:400px){
- .mbar .wrap{gap:4px}
- .mbar .logo{width:36px}
- .links a{font-size:11px;padding:0 4px 0 10px}
- .links .hc{left:3px;width:5px;height:8px;margin-top:-4px}
+ .mbar .wrap{gap:2px}
+ .mbar .logo{width:27px}
+ #lav svg{width:26px;height:26px}
+ .links a{padding:0 2px 0 8px}
+ .links .hc{left:1px}
 }
 .hero.ttl{position:relative;min-height:max(440px,calc(100svh - var(--hud) - var(--npb) - 64px));background:#0c0c0e;color:#f2f1ee;padding-top:8px;overflow:hidden;display:flex;flex-direction:column}
 #tsc{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;image-rendering:pixelated;opacity:.7;transition:opacity 1.8s}
@@ -137,7 +142,7 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
 <nav class="mbar" id="mbar" aria-label="주요 메뉴">
   <div class="wrap">
     <a class="logo" href="#top" aria-label="KUMKOON 홈" title="홈"><span id="lav" aria-hidden="true"></span><span class="lgt">KUMKOON</span></a>
-    <div class="links" id="links"><a href="#saves" data-room="saves">Saves</a><a href="#item" data-room="item">Item</a><a href="#bgm" data-room="bgm">BGM</a><a href="#map" data-room="map">Map</a><a href="#arena" data-room="arena">Arena</a><a href="#party" data-room="party">Party</a></div>
+    <div class="links" id="links"><a href="#saves" data-room="saves">Saves</a><a href="#item" data-room="item">Item</a><a href="#bgm" data-room="bgm">BGM</a><a href="#map" data-room="map">Map</a><a href="#arena" data-room="arena">Arena</a><a href="#journal" data-room="journal">Journal</a><a href="#party" data-room="party">Party</a></div>
     <button class="lmore" id="lmore" type="button" aria-label="메뉴 더 보기" hidden></button>
   </div>
 </nav>
@@ -280,6 +285,27 @@ button.lgbtn,a.lgbtn{display:flex;width:100%;font:inherit;cursor:pointer;align-i
 .ith{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:10px 12px;border-radius:6px;background:color-mix(in srgb,var(--rc) 14%,var(--card));box-shadow:inset 0 0 0 2px var(--rc);font-size:13px;color:var(--mut)}
 .ith .irr{font-size:12px;padding:0}
 .istars{display:flex;gap:3px}.istars svg{width:20px;height:20px}
+.jrl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px}
+@media(min-width:640px){.jrl{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:820px){.jrl{grid-template-columns:repeat(5,minmax(0,1fr));gap:26px 18px}}
+.jrc{display:grid;align-content:start;gap:6px;color:inherit;text-decoration:none}
+.jrv{position:relative;aspect-ratio:2/3;border-radius:4px 8px 8px 4px;overflow:hidden;background:#26272b;box-shadow:inset 5px 0 0 rgba(0,0,0,.28),0 10px 20px rgba(0,0,0,.18);transition:transform .15s}
+.jrc:hover .jrv,.jrc:focus-visible .jrv{transform:translateY(-4px)}
+.jrv img{width:100%;height:100%;object-fit:cover;display:block}
+.jrv.none{display:grid;place-items:center;align-content:center;gap:14px;padding:30px 14px 34px 18px;background:linear-gradient(165deg,#3a3b40,#1d1d20)}
+.jri svg{width:44px;height:44px;display:block}
+.jrx{font:700 13px/1.4 'IBM Plex Sans KR',sans-serif;color:#f2f1ee;text-align:center;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.jrt{position:absolute;left:9px;top:8px;padding:4px 6px;border-radius:3px;background:rgba(17,17,18,.85);color:var(--ball);font:400 10px/1 var(--pix)}
+.jrs{display:inline-block;padding:3px 8px;border-radius:999px;font:700 11px/1.2 'IBM Plex Sans KR',sans-serif;background:#f2f1ee;color:#26272b}
+.jrv .jrs{position:absolute;left:9px;bottom:8px}
+.jrs.done{background:var(--ball);color:#26272b}.jrs.doing{background:#3f7fd0;color:#fff}.jrs.drop{background:#62615c;color:#f2f1ee}
+.jrc b{font-size:15px;line-height:1.3;margin-top:4px}
+.jrm{font-size:12.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.jrf{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--mut)}
+.jrf .istars svg{width:12px;height:12px}.jrf .istars{gap:2px}
+.jrl mark{background:var(--ball);color:#26272b;border-radius:2px;padding:0 1px}
+.jth{--rc:#3f7fd0}
+.jrd{margin:-6px 0 10px;color:var(--mut);font-size:14px}
 .dl .iquote{margin:0;padding:2px 0 2px 14px;border-left:3px solid var(--rc);font-size:17px;line-height:1.6;border-radius:0}
 /* status intro: who is playing, one line, with a way into the Party room */
 .sti{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding:6px 10px 20px;border-bottom:1px dashed #3a3b40}
@@ -518,7 +544,7 @@ body.inroom #bgm.room.on{visibility:visible;position:static;height:auto;overflow
 /* the same search box in every room */
 .qbar{display:grid;gap:8px;margin:0 0 16px}
 .qbar .asn{margin:0 4px}
-#qsaves>.asn,#qitem>.asn,#qarena>.asn{color:var(--mut)}#qsaves>.asn b,#qitem>.asn b,#qarena>.asn b{color:var(--ink)}
+#qsaves>.asn,#qitem>.asn,#qarena>.asn,#qjournal>.asn{color:var(--mut)}#qsaves>.asn b,#qitem>.asn b,#qarena>.asn b,#qjournal>.asn b{color:var(--ink)}
 #qmap>.asn,#qbgm>.asn{color:#a9a7a1}#qmap>.asn b,#qbgm>.asn b{color:var(--ball)}
 .rwin .qbar{margin:4px 0 12px}
 .slots mark,.inv mark,.songs mark,.plist mark,#tlist mark{background:var(--ball);color:#26272b;border-radius:2px;padding:0 1px}
@@ -1115,7 +1141,7 @@ button.tcell:hover{background:#2e2f33}
   <div class="wrap">
     <div class="shead">
       <h2><span class="aico" aria-hidden="true"></span>Arena</h2>
-      <p class="sub">스킬 훈련 및 전투 기록을 확인할 수 있습니다.</p>
+      <p class="sub">테니스 스킬 훈련 및 전투 기록을 확인할 수 있습니다.</p>
     </div>
     <div class="arena">
       <div class="amain" id="tennis">
@@ -1211,6 +1237,19 @@ body.inroom .fexit{display:flex}
 .fexit:hover,.fexit:focus-visible{color:var(--ball)}
 .fexit:hover .rcur,.fexit:focus-visible .rcur{animation:blink 1s steps(1) infinite}
 </style>
+<section class="band jnb room" id="journal" data-room="journal">
+  <div class="wrap">
+    <div class="shead">
+      <h2>Journal</h2>
+      <p class="sub">경험한 이야기를 기록하고 열람하는 공간.</p>
+    </div>
+    <div class="qbar" id="qjournal"><div class="asb"><span class="asi qi" aria-hidden="true"></span><input type="search" enterkeyhint="search" autocomplete="off" placeholder="저널 검색: 제목, 만든 사람, 감상 (예: 게임, 12월)" aria-label="저널 검색"><button class="aqx" type="button" hidden>지우기</button></div><p class="asn" aria-live="polite" hidden></p></div>
+    <div class="ibar"><div class="tfil" id="jfil" role="group" aria-label="저널 종류" hidden></div><span class="icnt" id="jcnt"></span></div>
+    <ul class="jrl" id="jnl"></ul>
+    <p class="empty" id="jempty" hidden>첫 기록을 기다리는 중이에요.</p>
+    <nav class="tpg" id="jpg" aria-label="저널 페이지" hidden></nav>
+  </div>
+</section>
 <section class="band about room" id="party" data-room="party">
   <div class="wrap">
     <div class="shead">
@@ -1545,9 +1584,13 @@ const DEMO={
  items:[
   {id:'demo-i1',title:'새 테니스 라켓',kind:'weapon',rating:5,summary:'스윙이 가벼워져서 백핸드가 덜 늦는다. 진작 바꿀걸.',date:'2026-12-07',photos:[],status:'none',with_enee:false,body:''},
   {id:'demo-i2',title:'클레이 코트화',kind:'armor',rating:4,summary:'미끄러져도 버텨준다. 디자인은 좀 아쉬움.',date:'2026-11-30',photos:[],status:'none',with_enee:false,body:''},
-  {id:'demo-i3',title:'엘든 링',kind:'record',rating:3,summary:'퇴근 후 30분씩, 아직 첫 보스에서 막힘',date:'2026-11-20',photos:[],status:'playing',with_enee:false,body:''},
   {id:'demo-i4',title:'편의점 신상 커피',kind:'tool',rating:1,summary:'다시는 안 산다.',date:'2026-12-03',photos:[],status:'none',with_enee:true,body:''},
   {id:'demo-i5',title:'노이즈캔슬링 이어폰',kind:'tool',rating:4,summary:'M6724 출근길이 조용해졌다.',date:'2026-12-08',photos:[],status:'none',with_enee:false,body:''}
+ ],
+ journal:[
+  {id:'demo-j1',title:'엘든 링',type:'game',creator:'프롬 소프트웨어',rating:5,status:'doing',summary:'퇴근 후 30분씩, 아직 첫 보스.',date:'2026-12-02',photos:[],with_enee:false,body:'<p>도트 화면만 보다가 오랜만에 큰 화면.</p>'},
+  {id:'demo-j2',title:'퍼펙트 데이즈',type:'movie',creator:'빔 벤더스',rating:4,status:'done',summary:'평범한 하루를 매일 세이브하는 영화.',date:'2026-11-23',photos:[],with_enee:true,body:''},
+  {id:'demo-j3',title:'테니스 이너 게임',type:'book',creator:'티머시 골웨이',rating:4,status:'doing',summary:'공보다 마음을 먼저 치는 법.',date:'2026-11-12',photos:[],with_enee:false,body:''}
  ],
  tennis:[
   {id:'demo-t3',title:'일요일 아침 복식, 3세트 접전',date:'2026-12-06',kind:'match',result:'win',score:'6-4 3-6 10-8',partner:'ENEE',opponent:'클럽 형님 팀',place:'송도 코트',with_enee:true,hp:'4',good:'백핸드 다운더라인 두 번 성공',fix:'세컨드 서브 더블폴트',photos:[],video:'',body:'<p>2세트에서 서브가 무너졌는데 ENEE가 네트에서 다 막아줬다. 매치 타이브레이크 8-8에서 리턴이 라인에 꽂혔을 때 둘이 소리 질렀다.</p>'},
@@ -1564,7 +1607,7 @@ const DEMO={
  about:{headline:'매일 조금씩 레벨업하는 일상 RPG',intro:'테니스 치고 힙합 듣는 40대 플레이어, 그리고 Player 2 ENEE의 일상 기록.',body:'KUMKOON은 제 닉네임이에요.\n성수로 출근하는 40대 마케터가 사소한 하루를 남기는 곳이에요.',instagram:''}
 };
 
-let D={logs:[],tennis:[],places:[],items:[],playlist:[],achievements:[],about:{}};
+let D={logs:[],tennis:[],places:[],items:[],journal:[],playlist:[],achievements:[],about:{}};
 
 const renderHero=()=>{$('tsub').textContent=(D.about||{}).headline||''};
 const hearts=n=>{n=Math.max(0,Math.min(5,+n||0));return n?'<span class="hts" role="img" aria-label="컨디션 '+n+'/5">'+[1,2,3,4,5].map(i=>px(i<=n?'heart':'heartg','')).join('')+'</span>':''};
@@ -1775,12 +1818,13 @@ const renderOnair=()=>{const A=wallList(),box=$('onair');if(!box)return;
  $('cwf').innerHTML='<button class="lgbtn" id="oaplay" type="button" data-oaplay="'+A[0].i+'"><span class="lgc">'+pxc(CUR,'','')+'</span><span class="lgl"><small>Sound room</small><b>붐박스에서 듣기</b></span><span class="lgn">'+sno(A.length)+' tracks</span>'+CHR+'</button>'+cdpGoBtn();
  cwNav();
  fillArt(box)};
-const renderWorld=()=>{const IL=[...(D.items||[])].sort((a,b)=>d10(b.date).localeCompare(d10(a.date)));let best=0;try{best=+localStorage.getItem('kk-rally-best')||0}catch(e){}
+const renderWorld=()=>{const IL=[...(D.items||[])].sort((a,b)=>d10(b.date).localeCompare(d10(a.date))),JN=[...(D.journal||[])].sort((a,b)=>d10(b.date).localeCompare(d10(a.date)));let best=0;try{best=+localStorage.getItem('kk-rally-best')||0}catch(e){}
  const T=D.tennis||[],MP=MPall().sort((a,b)=>(b.d||'').localeCompare(a.d||'')),A=D.achievements||[];
  const W=[['item','box','Item','모험 중 획득한 장비와 아이템을 확인할 수 있습니다.','아이템 '+(D.items||[]).length+'개'+(IL[0]?', 최근 '+IL[0].title:'')+'.'],
   ['bgm','disc','BGM','KUMKOON의 모험 OST. 원하는 트랙을 선택하거나 CDP를 장착하세요.','트랙 '+(D.playlist||[]).length+'곡'+(wallList()[0]?', 최근 '+wallList()[0].s.title:'')+'.'],
   ['map','pin','Map','발견한 장소들을 지도에 기록합니다. 새로운 장소를 발견할 때마다 업데이트됩니다.','장소 '+MP.length+'곳'+(MP[0]?', 최근 '+MP[0].title:'')+'.'],
-  ['arena','racket','Arena','스킬 훈련 및 전투 기록을 확인할 수 있습니다.','일지 '+T.length+'개'+(T[0]?', 최근 '+T[0].title:'')+'. Rally 최고 '+sno(best)+'.'],
+  ['arena','racket','Arena','테니스 스킬 훈련 및 전투 기록을 확인할 수 있습니다.','일지 '+T.length+'개'+(T[0]?', 최근 '+T[0].title:'')+'. Rally 최고 '+sno(best)+'.'],
+  ['journal','book','Journal','경험한 이야기를 기록하고 열람하는 공간.','기록 '+JN.length+'개'+(JN[0]?', 최근 '+JN[0].title:'')+'.'],
   ['party','P1','Party','캐릭터 정보 및 업적을 확인하세요.','주인공 소개, 파티원 2명, 업적 '+A.length+'개.']];
  $('wtiles').innerHTML=W.map(w=>'<a class="wt" href="#'+w[0]+'" data-room="'+w[0]+'"><span class="wti">'+pxc(PX[w[1]],'','')+'</span><span class="wtk">'+w[2]+'</span><b>'+w[3]+'</b><small>'+esc(w[4])+'</small><span class="wgo">'+pxc(CUR,'','')+'입장</span></a>').join('')};
 const tcard=t=>{const d=new Date(String(t.date).slice(0,10)+'T00:00:00'),ok=!isNaN(d),k=t.kind||'match',tx=textOf(t.body),ph=(t.photos||[]).filter(Boolean),we=ok&&(d.getDay()===0||d.getDay()===6);
@@ -1846,7 +1890,7 @@ const achMatch=(a,T)=>{if(!T.length)return true;const h=achHay(a),hs=h.replace(/
 const hl=(txt,T)=>{txt=String(txt||'');const W=T.filter(t=>!/^\d{1,2}월$/.test(t)&&!/^\d{4}([.\-/]\d{1,2})*$/.test(t));if(!W.length)return esc(txt);
  const re=new RegExp('('+W.map(t=>t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')','gi');return txt.split(re).map((p,i)=>i%2?'<mark>'+esc(p)+'</mark>':esc(p)).join('')};
 /* search in every room, the way achievements work: every word must match the title, the text, the place or the date */
-const RQ={saves:'',item:'',bgm:'',map:'',arena:''};
+const RQ={saves:'',item:'',bgm:'',map:'',arena:'',journal:''};
 const qTxt=v=>String(v||'').replace(/<[^>]+>/g,' ').replace(/&(nbsp|amp|lt|gt|quot|#\d+);/g,' ');
 const dHay=v=>{const d=d10(v);if(!d)return '';const [y,m,dd]=d.split('-'),M=+m,DD=+dd;return [d,d.replace(/-/g,'.'),y+'년 '+M+'월 '+DD+'일',y+'.'+M+'.'+DD,M+'월 '+DD+'일',M+'/'+DD,y+'.'+m,y+'년 '+M+'월'].join(' ')};
 const qOk=(T,parts,date)=>{if(!T.length)return true;const h=(parts.map(qTxt).join(' ')+' '+dHay(date)).toLowerCase(),hs=h.replace(/\s+/g,'');
@@ -1885,12 +1929,12 @@ const openLog=id=>{
 const showDlg=k=>{dlg.dataset.kind=k;if(!dlg.open){try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}}wireStrips()};
 let igReq=false;
 const igProcess=()=>{if(window.instgrm&&instgrm.Embeds)instgrm.Embeds.process();else if(!igReq){igReq=true;const sc=document.createElement('script');sc.async=true;sc.src='https://www.instagram.com/embed.js';sc.onload=()=>{window.instgrm&&instgrm.Embeds.process()};document.body.appendChild(sc)}};
-const openFromHash=()=>{const h=decodeURIComponent(location.hash||'');if(h.startsWith('#log-'))openLog(h.slice(5));else if(h.startsWith('#item-'))openItem(h.slice(6));else if(h.startsWith('#place-'))openPlace(h.slice(7));else if(h.startsWith('#tennis-'))openTennis(h.slice(8));else if(dlg.open&&dlg.dataset.kind!=='box')dlg.close()};
+const openFromHash=()=>{const h=decodeURIComponent(location.hash||'');if(h.startsWith('#log-'))openLog(h.slice(5));else if(h.startsWith('#item-'))openItem(h.slice(6));else if(h.startsWith('#place-'))openPlace(h.slice(7));else if(h.startsWith('#tennis-'))openTennis(h.slice(8));else if(h.startsWith('#journal-'))openJournal(h.slice(9));else if(dlg.open&&dlg.dataset.kind!=='box')dlg.close()};
 let hofHook=()=>{};
 /* ITEM: rarity from satisfaction, RPG kinds, an inventory grid with pages, and an item window */
 const RAR=[null,['Common','#8f8d87'],['Uncommon','#6f9a3a'],['Rare','#3f7fd0'],['Epic','#8a5ad0'],['Legendary','#d89a1c']];
 const rarOf=it=>RAR[Math.max(1,Math.min(5,+it.rating||3))];
-const ITK={tool:['도구','phones'],weapon:['무기','racket'],armor:['장비','shirt'],record:['기록물','book']},itk=k=>ITK[k]||ITK.tool;
+const ITK={tool:['도구','phones'],weapon:['무기','racket'],armor:['장비','shirt']},itk=k=>ITK[k]||ITK.tool;
 const istat=it=>it.kind==='record'&&STAT[it.status]?'<span class="st '+esc(it.status)+'">'+STAT[it.status]+'</span>':'';
 const istars=n=>{n=Math.max(1,Math.min(5,+n||3));return '<span class="istars" role="img" aria-label="만족도 별 '+n+'개">'+[1,2,3,4,5].map(i=>i<=n?pxc(PX.star,'',''):pxc(PX.star.map(r=>r.replace(/y/g,'g')),'','')).join('')+'</span>'};
 let ifilter='all',ipage=0;
@@ -1911,7 +1955,30 @@ const openItem=id=>{const it=(D.items||[]).find(x=>String(x.id)===id);if(!it)ret
   +(it.summary?'<p class="iquote" style="--rc:'+r[1]+'">'+esc(it.summary)+'</p>':'')+dgal(ph)+'<div class="body">'+clean(it.body)+'</div>';
  social(pid('quest',it.id));
  showDlg('item')};
-const renderAll=()=>{hofHook();renderHero();renderStatus();renderSave();renderItems();renderOnair();renderWorld();renderTennis();renderPlaces();renderSongs();renderParty();renderWins();renderAbout();badges();renderCounter();route();if(room&&pendSub&&$(pendSub))$(pendSub).scrollIntoView({block:'start'})};
+/* JOURNAL: games, films, series, books, shows: what was experienced, with a cover, a score and how far it got */
+const JTY={game:['게임','Game','pad'],movie:['영화','Movie','film'],series:['드라마·시리즈','Series','tv'],book:['책','Book','book'],show:['공연·전시','Show','cam'],etc:['기타','Etc','pen']},jty=k=>JTY[k]||JTY.etc;
+const JST={doing:{game:'플레이 중',book:'읽는 중',movie:'보는 중',series:'보는 중',_:'진행 중'},done:{game:'클리어',book:'완독',movie:'관람',series:'정주행',show:'관람',_:'완료'},drop:{game:'봉인',_:'중단'}};
+const jst=j=>{const S=JST[j.status];return S?(S[j.type]||S._):''};
+const jstars=n=>{n=Math.max(1,Math.min(5,+n||3));return '<span class="istars" role="img" aria-label="평점 별 '+n+'개">'+[1,2,3,4,5].map(i=>i<=n?pxc(PX.star,'',''):pxc(PX.star.map(r=>r.replace(/y/g,'g')),'','')).join('')+'</span>'};
+let jfilter='all',jpage=0;
+const jper=()=>TWIDE.matches?10:6;
+const jcard=j=>{const T=jty(j.type),ph=(j.photos||[]).filter(Boolean),st=jst(j);
+ return '<li><a class="jrc" href="#journal-'+esc(j.id)+'"><div class="jrv'+(ph[0]?'':' none')+'">'+(ph[0]?'<img src="'+esc(ph[0])+'" alt="" loading="lazy" decoding="async">':'<span class="jri">'+pxc(PX[T[2]],'','')+'</span><span class="jrx">'+esc(j.title)+'</span>')+'<span class="jrt">'+T[1]+'</span>'+(st?'<span class="jrs '+esc(j.status)+'">'+st+'</span>':'')+'</div>'
+  +'<b>'+qH('journal',j.title)+'</b>'+(j.creator?'<span class="jrm">'+qH('journal',j.creator)+'</span>':'')+'<span class="jrf">'+jstars(j.rating)+(j.date?'<span>'+esc(fmt(j.date).slice(5))+'</span>':'')+(j.with_enee?'<span class="p2b" style="padding:1px 6px 1px 1px"><span class="av" style="width:18px;height:18px">'+px('P2','')+'</span>P2</span>':'')+'<span class="cb" data-cid="'+pid('quest','j-'+j.id)+'"></span></span></a></li>'};
+const renderJournal=()=>{const J=[...(D.journal||[])].sort((a,b)=>d10(b.date).localeCompare(d10(a.date)));
+ const kinds=[...new Set(J.map(j=>JTY[j.type]?j.type:'etc'))];if(jfilter!=='all'&&!kinds.includes(jfilter))jfilter='all';
+ $('jfil').hidden=kinds.length<2;$('jfil').innerHTML=['all',...Object.keys(JTY).filter(k=>kinds.includes(k))].map(k=>'<button type="button" data-jf="'+k+'" aria-pressed="'+(jfilter===k)+'">'+(k==='all'?'전체':JTY[k][0])+'</button>').join('');
+ const L=J.filter(j=>(jfilter==='all'||(JTY[j.type]?j.type:'etc')===jfilter)&&qOk(qT('journal'),[j.title,j.creator,j.summary,j.body,jty(j.type)[0],jst(j)],j.date)),per=jper(),pages=Math.max(1,Math.ceil(L.length/per));jpage=Math.max(0,Math.min(jpage,pages-1));
+ $('jnl').innerHTML=L.slice(jpage*per,jpage*per+per).map(jcard).join('');$('jnl').hidden=!L.length;$('jempty').hidden=!!L.length||!!RQ.journal.trim();qNote('journal',L.length,'기록이');
+ $('jcnt').textContent=J.length?'Logs '+sno(J.length):'';
+ $('jpg').hidden=pages<2;$('jpg').innerHTML=pages<2?'':'<button type="button" data-jp="-1"'+(jpage?'':' disabled')+'>'+CHL+'이전</button><span>Page '+(jpage+1)+' / '+pages+'</span><button type="button" data-jp="1"'+(jpage<pages-1?'':' disabled')+'>다음'+CHR+'</button>'};
+const openJournal=id=>{const j=(D.journal||[]).find(x=>String(x.id)===id);if(!j)return;const T=jty(j.type),ph=(j.photos||[]).filter(Boolean),st=jst(j);
+ $('dbody').innerHTML='<div class="ith jth"><span class="irr">'+T[1]+'</span><span>'+esc(T[0])+'</span>'+(j.date?'<span>'+esc(fmt(j.date))+'</span>':'')+(st?'<span class="jrs '+esc(j.status)+'">'+st+'</span>':'')+(j.with_enee?p2b:'')+'</div>'
+  +'<h2 id="dtitle">'+esc(j.title)+'</h2>'+(j.creator?'<p class="jrd">'+esc(j.creator)+'</p>':'')+jstars(j.rating)
+  +(j.summary?'<p class="iquote" style="--rc:#3f7fd0">'+esc(j.summary)+'</p>':'')+dgal(ph)+'<div class="body">'+clean(j.body)+'</div>';
+ social(pid('quest','j-'+j.id));
+ showDlg('journal')};
+const renderAll=()=>{hofHook();renderHero();renderStatus();renderSave();renderItems();renderJournal();renderOnair();renderWorld();renderTennis();renderPlaces();renderSongs();renderParty();renderWins();renderAbout();badges();renderCounter();route();if(room&&pendSub&&$(pendSub))$(pendSub).scrollIntoView({block:'start'})};
 $('dclose').addEventListener('click',()=>dlg.close());
 dlg.addEventListener('close',()=>{$('dbody').innerHTML='';dlg.dataset.kind='';if(DLGH.test(location.hash))history.replaceState(room?{room}:null,'',room?'#'+room:location.pathname+location.search)});
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
@@ -1957,7 +2024,7 @@ const qWire=(k,go)=>{const B=$('q'+k);if(!B)return;const I=B.querySelector('inpu
  I.addEventListener('input',run);
  I.addEventListener('keydown',e=>{if(e.key==='Escape'&&I.value){e.preventDefault();e.stopPropagation();I.value='';run()}});
  X.addEventListener('click',()=>{I.value='';run();I.focus()})};
-qWire('saves',()=>{slpage=0;renderSlots()});qWire('item',()=>{ipage=0;renderItems()});qWire('bgm',()=>{spage=0;renderSongs()});qWire('map',()=>renderPlaces());qWire('arena',()=>{tpage=0;renderTennis()});
+qWire('saves',()=>{slpage=0;renderSlots()});qWire('item',()=>{ipage=0;renderItems()});qWire('bgm',()=>{spage=0;renderSongs()});qWire('map',()=>renderPlaces());qWire('arena',()=>{tpage=0;renderTennis()});qWire('journal',()=>{jpage=0;renderJournal()});
 $('amo').addEventListener('click',e=>{const b=e.target.closest('[data-amo]');if(!b)return;achQ=achQ.trim()===b.dataset.amo?'':b.dataset.amo;$('aq').value=achQ;achSearch()});
 $('alog').addEventListener('click',e=>{const b=e.target.closest('[data-ach]');if(!b)return;achSel=+b.dataset.ach;const keep=achQ;renderWins();achQ=keep;achSearch();const sp=document.querySelector('.spot');sp&&sp.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})});
 $('winlist').addEventListener('click',e=>{const b=e.target.closest('[data-ach]');if(!b)return;achSel=+b.dataset.ach;renderWins();const sp=document.querySelector('.spot');if(sp&&sp.getBoundingClientRect().top<70)sp.scrollIntoView({behavior:'smooth',block:'start'});const f=document.querySelector('[data-ach="'+achSel+'"]');f&&f.focus({preventScroll:true})});
@@ -1973,6 +2040,8 @@ document.addEventListener('click',e=>{
  const ab=e.target.closest('.appb');if(ab){const box=$(ab.getAttribute('aria-controls')),open=ab.getAttribute('aria-expanded')!=='true';if(open){const li=ab.closest('.js');box.innerHTML=appLinks(D.playlist[+li.dataset.i]||{})}ab.setAttribute('aria-expanded',open);box.hidden=!open;return}
  const ap=e.target.closest('.apps a,.lapps a');if(ap){myApp=ap.dataset.app;try{localStorage.setItem('kk-app',myApp)}catch(err){}setTimeout(()=>listenBar(lsong),0);return}
  const spb=e.target.closest('[data-sp]');if(spb){if(spb.disabled)return;spage+=+spb.dataset.sp;renderSongs();return}
+ const jff=e.target.closest('[data-jf]');if(jff){jfilter=jff.dataset.jf;jpage=0;renderJournal();badges();return}
+ const jpb=e.target.closest('[data-jp]');if(jpb){if(jpb.disabled)return;jpage+=+jpb.dataset.jp;renderJournal();badges();$('journal').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});return}
  const iff=e.target.closest('[data-if]');if(iff){ifilter=iff.dataset.if;ipage=0;renderItems();badges();return}
  const ipb=e.target.closest('[data-ip]');if(ipb){if(ipb.disabled)return;ipage+=+ipb.dataset.ip;renderItems();badges();$('item').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});return}
  const tf=e.target.closest('[data-tf]');if(tf){tfilter=tf.dataset.tf;tpage=0;renderTennis();badges();return}
@@ -2099,8 +2168,8 @@ const openPlace=id=>{
 if('IntersectionObserver'in window)new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();initMap()}},{rootMargin:'400px'}).observe($('map'));else initMap();
 
 /* Rooms: Save Point (all saves), Map, Rally and Party open as their own screens behind the dungeon transition. The home is the title, the log feed and the BGM deck. */
-const ROOMS={saves:['Load game','Save Point'],arena:['Tennis court','Arena'],map:['World map','Map'],item:['Inventory','Item'],bgm:['Sound room','BGM'],party:['Status','Party']},RA={about:'party',wins:'party',rally:'arena',tennis:'arena',playlist:'bgm'};
-const DLGH=/^#(log|item|place|tennis)-/;
+const ROOMS={saves:['Load game','Save Point'],arena:['Tennis court','Arena'],map:['World map','Map'],item:['Inventory','Item'],journal:['Adventure log','Journal'],bgm:['Sound room','BGM'],party:['Status','Party']},RA={about:'party',wins:'party',rally:'arena',tennis:'arena',playlist:'bgm'};
+const DLGH=/^#(log|item|place|tennis|journal)-/;
 const roomOf=h=>{h=String(h||'').replace(/^#/,'');return ROOMS[h]?h:RA[h]||''};
 let room='',homeY=0,routed=false,pendSub='',onRoom=()=>{};
 const applyRoom=r=>{
@@ -2163,7 +2232,7 @@ const cdpLabels=()=>{const eq=cdpOn,sl=(sp,n)=>'<span class="cdqsl'+(eq?' eq':''
  $('cdq').innerHTML='<div class="cdqs">'+sl(cdpRows(false),'Hand')+sl(HEADPH,'Head')+'</div>'
   +'<div class="cdqt"><span class="cdqk">'+(eq?'Equipped':'Portable mode')+'</span><h3>'+(eq?'장착 완료! 어디로 떠날까요?':'BGM 챙겨서 모험 떠나기')+'</h3>'
   +'<p>'+(eq?'화면 구석의 미니 플레이어로 듣고 있어요. 어느 방에 가도 음악은 계속돼요.':'CD 플레이어와 헤드폰을 장착하면 Saves, Arena, Map 어디를 돌아다녀도 음악이 따라와요.')+'</p>'
-  +(eq?'<nav class="cdqgo" aria-label="다음 목적지">'+[['saves','Saves'],['item','Item'],['map','Map'],['arena','Arena'],['party','Party']].map(r=>'<a href="#'+r[0]+'" data-room="'+r[0]+'">'+r[1]+'</a>').join('')+'</nav>':'')+'</div>'
+  +(eq?'<nav class="cdqgo" aria-label="다음 목적지">'+[['saves','Saves'],['item','Item'],['map','Map'],['arena','Arena'],['journal','Journal'],['party','Party']].map(r=>'<a href="#'+r[0]+'" data-room="'+r[0]+'">'+r[1]+'</a>').join('')+'</nav>':'')+'</div>'
   +'<button class="cdqb'+(eq?' off':'')+'" type="button" data-cdpgo>'+(eq?'해제하고 붐박스로 듣기':'<span class="cdqc">'+pxc(CUR.map(r=>r.replace(/w/g,'k')),'','')+'</span>장착하고 떠나기')+'</button>';
  const g=document.querySelector('#cwf [data-cdpgo]');if(g)g.outerHTML=cdpGoBtn()};
 const cdpSet=v=>{cdpOn=v;cdpMin=false;const B=document.body;B.classList.toggle('cdpon',v);B.classList.remove('cdpmin');$('cdp').hidden=!v;$('cdpill').hidden=true;cdpLabels();setIcon()};

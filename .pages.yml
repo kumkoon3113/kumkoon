@@ -187,7 +187,6 @@ content:
             - { value: tool, label: 도구 }
             - { value: weapon, label: 무기 }
             - { value: armor, label: 장비 }
-            - { value: record, label: 기록물 }
       - name: rating
         label: 만족도
         description: 별 개수가 아이템 등급이 돼요. 1 Common, 2 Uncommon, 3 Rare, 4 Epic, 5 Legendary
@@ -216,16 +215,6 @@ content:
         type: image
         options:
           multiple: { max: 6 }
-      - name: status
-        label: 진행 상태 (기록물만)
-        description: 게임·영화·책일 때만 골라주세요.
-        type: select
-        default: none
-        options:
-          values:
-            - { value: none, label: 표시 안 함 }
-            - { value: playing, label: 진행 중 }
-            - { value: clear, label: 클리어 }
       - name: with_enee
         label: ENEE와 함께
         description: 같이 쓰거나 같이 즐겼으면 체크하세요.
@@ -236,6 +225,85 @@ content:
         description: 길게 쓰고 싶은 날만 써요.
         type: rich-text
 
+  - name: journal
+    label: JOURNAL
+    type: collection
+    path: _journal
+    filename: '{year}-{month}-{day}-{hour}{minute}{second}.md'
+    view:
+      fields: [title, type, rating]
+      primary: title
+      sort: [date, title]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: 제목
+        type: string
+        required: true
+      - name: type
+        label: 종류
+        type: select
+        default: game
+        options:
+          values:
+            - { value: game, label: 게임 }
+            - { value: movie, label: 영화 }
+            - { value: series, label: 드라마·시리즈 }
+            - { value: book, label: 책 }
+            - { value: show, label: 공연·전시 }
+            - { value: etc, label: 기타 }
+      - name: creator
+        label: 만든 사람
+        description: 감독, 작가, 제작사 등. 비워도 돼요.
+        type: string
+      - name: rating
+        label: 평점
+        type: select
+        default: "3"
+        options:
+          values:
+            - { value: "1", label: ★ }
+            - { value: "2", label: ★★ }
+            - { value: "3", label: ★★★ }
+            - { value: "4", label: ★★★★ }
+            - { value: "5", label: ★★★★★ }
+      - name: status
+        label: 상태
+        description: 게임은 플레이 중·클리어, 책은 읽는 중·완독처럼 종류에 맞춰 표시돼요.
+        type: select
+        default: none
+        options:
+          values:
+            - { value: none, label: 표시 안 함 }
+            - { value: doing, label: 진행 중 }
+            - { value: done, label: 완료 }
+            - { value: drop, label: 중단 }
+      - name: summary
+        label: 한 줄 감상
+        description: 카드와 팝업에 보여요.
+        type: string
+      - name: date
+        label: 감상일
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+      - name: photos
+        label: 표지·사진
+        description: 첫 장이 카드 표지가 돼요(세로 사진 추천). 최대 6장. 아이폰 사진은 JPG로 올려주세요. 비워두면 도트 표지가 들어가요.
+        type: image
+        options:
+          multiple: { max: 6 }
+      - name: with_enee
+        label: ENEE와 함께
+        type: boolean
+        default: false
+      - name: body
+        label: 자세한 감상 (선택)
+        description: 길게 쓰고 싶은 날만 써요.
+        type: rich-text
   - name: places
     label: Map
     type: collection
