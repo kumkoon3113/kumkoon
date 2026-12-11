@@ -13,7 +13,7 @@ content:
     operations: false
     fields:
       - name: updated
-        label: 마지막 새 소식
+        label: 마지막 확인
         type: string
       - name: body
         label: 새 댓글 · EXP · 방문자

@@ -143,7 +143,8 @@ def main():
     new_x = sum(e.get('n', 0) for e in recent if e['k'] == 'x')
 
     icon = {'c': '💬', 'x': '❤️', 'h': '🏆', 'i': '📮'}
-    lines = ['### 지난 24시간', '',
+    lines = ['**마지막 확인 ' + NOW.strftime('%m.%d %H:%M') + '** · 마지막 새 소식 ' + when(log[-1]['t'] if log else stamp)[1], '',
+             '### 지난 24시간', '',
              '- 새 댓글 **' + str(new_c) + '**개 · 새 EXP **' + str(new_x) + '**개',
              '- 방문자: 오늘 **' + str(boot.get('today', 0)) + '**명 · 누적 ' + str(boot.get('total', 0)) + '명', '',
              '### 새 소식', '']
@@ -159,11 +160,10 @@ def main():
     if hof:
         lines += ['', '### 랠리 명예의 전당', '']
         lines += [str(i + 1) + '. **' + esc(h.get('n')) + '** ' + str(h.get('s')) + '랠리 · ' + when(h.get('t'))[1] for i, h in enumerate(hof[:5])]
-    lines += ['', '30분마다 자동으로 새로 채워져요. 이 페이지는 고쳐도 다음 확인 때 다시 덮어써요.']
+    lines += ['', '자동 확인은 GitHub 사정에 따라 30분~2시간 간격이에요. 바로 보고 싶으면 위의 \'지금 새로고침\' 버튼을 누르고 1분 뒤 다시 열어보세요. 이 페이지는 고쳐도 다음 확인 때 다시 덮어써요.']
     body = '\n'.join(lines) + '\n'
 
-    last = log[-1]['t'] if log else stamp
-    md = '---\nupdated: "' + when(last)[1] + '"\n---\n' + body
+    md = '---\nupdated: "' + NOW.strftime('%m.%d %H:%M') + '"\n---\n' + body
 
     os.makedirs(INBOX, exist_ok=True)
     old = open(OUT, encoding='utf-8').read() if os.path.exists(OUT) else ''
