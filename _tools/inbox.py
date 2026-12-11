@@ -126,14 +126,14 @@ def main():
     for key, v in rc.items():
         before = int(st['rc'].get(key, 0))
         if not first and int(v) > before:
-            log.append({'t': stamp, 'k': 'x', 'n': int(v) - before, 'x': label(key) + ' 좋아요 +' + str(int(v) - before) + ' (총 ' + str(v) + ')'})
+            log.append({'t': stamp, 'k': 'x', 'n': int(v) - before, 'x': label(key) + ' EXP +' + str(int(v) - before) + ' (총 ' + str(v) + ')'})
     # new hall of fame entries
     hk = [str(h.get('n')) + '|' + str(h.get('s')) + '|' + str(h.get('t')) for h in hof]
     for i, h in enumerate(hof):
         if not first and hk[i] not in st['hof']:
             log.append({'t': stamp, 'k': 'h', 'x': '랠리 명예의 전당 ' + str(i + 1) + '위 진입: **' + esc(h.get('n')) + '** ' + str(h.get('s')) + '랠리'})
     if first:
-        log.append({'t': stamp, 'k': 'i', 'x': '알림함을 열었어요. 지금부터 새 댓글과 좋아요를 모아 보여줄게요.'})
+        log.append({'t': stamp, 'k': 'i', 'x': '알림함을 열었어요. 지금부터 새 댓글과 EXP를 모아 보여줄게요.'})
 
     log.sort(key=lambda e: e['t'])
     log = log[-80:]
@@ -144,7 +144,7 @@ def main():
 
     icon = {'c': '💬', 'x': '❤️', 'h': '🏆', 'i': '📮'}
     lines = ['### 지난 24시간', '',
-             '- 새 댓글 **' + str(new_c) + '**개 · 새 좋아요 **' + str(new_x) + '**개',
+             '- 새 댓글 **' + str(new_c) + '**개 · 새 EXP **' + str(new_x) + '**개',
              '- 방문자: 오늘 **' + str(boot.get('today', 0)) + '**명 · 누적 ' + str(boot.get('total', 0)) + '명', '',
              '### 새 소식', '']
     shown = list(reversed(log))[:30]
@@ -153,9 +153,9 @@ def main():
     lines += ['- ' + when(c.get('t'))[1] + ' · ' + label(c['post']) + ' — **' + esc(c.get('n')) + '**: ' + esc(c.get('m'))
               + (' ✅ 답글 달림' if str(c.get('r', '')).strip() else ' ✏️ 답글 아직') for c in comments[:12]] or ['- 아직 댓글이 없어요.']
     lines += ['', '답글은 구글 시트 comments 탭의 reply 칸에 적으면 사이트에 KUMKOON 답글로 보여요.', '',
-              '### 글별 좋아요', '']
+              '### 글별 EXP', '']
     ranked = sorted(rc, key=lambda k: (-int(rc[k]), k))
-    lines += ['- ' + label(k) + ' · 좋아요 ' + str(rc[k]) + ' · 댓글 ' + str(cc.get(k, 0)) + ' · 조회 ' + str(plays.get(k, 0)) for k in ranked[:30]] or ['- 아직 좋아요가 없어요.']
+    lines += ['- ' + label(k) + ' · EXP ' + str(rc[k]) + ' · 댓글 ' + str(cc.get(k, 0)) + ' · 조회 ' + str(plays.get(k, 0)) for k in ranked[:30]] or ['- 아직 EXP가 없어요.']
     if hof:
         lines += ['', '### 랠리 명예의 전당', '']
         lines += [str(i + 1) + '. **' + esc(h.get('n')) + '** ' + str(h.get('s')) + '랠리 · ' + when(h.get('t'))[1] for i, h in enumerate(hof[:5])]
