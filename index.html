@@ -2288,7 +2288,7 @@ document.addEventListener('click',e=>{
  const oa=e.target.closest('[data-oaplay]');if(oa){const i=+oa.dataset.oaplay;
   if(cdpOn&&oa.id!=='oaplay'){if(cdpMin)cdpExpand(true);playSong(D.playlist[i],{src:'pl',i});return}
   if(cdpOn){enterRoom('bgm',()=>{if(!on)toggle()});cdpSet(false);return}
-  enterRoom('bgm',()=>playSong(D.playlist[i],{src:'pl',i}));return}});
+  enterRoom('bgm',()=>{if(oa.id==='oaplay'){if(!on){if(cur)step(1);else playFirst()}}else playSong(D.playlist[i],{src:'pl',i})});return}});
 
 /* CDP (portable mode) */
 function cdRows(){return cdRows.c||(cdRows.c=(()=>{const R=[];for(let y=0;y<16;y++){let r='';for(let x=0;x<16;x++){const dx=x-7.5,dy=y-7.5,d=Math.hypot(dx,dy),a=Math.atan2(dy,dx);
@@ -2326,7 +2326,8 @@ const cdpAnim=()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches){to
  at(3300,()=>cdpEnd&&cdpEnd())};
 const cdpGo=()=>{const P=D.playlist||[];if(!P.length){toast('곧 좋아하는 곡들로 채울게요');return}
  const first=!cdpOn;if(first)cdpSet(true);else if(cdpMin)cdpExpand(true);
- if(!on){if(cur)toggle();else playFirst()}
+ /* a fresh equip starts a new song (the next one in the shuffle); unfolding a folded player just resumes */
+ if(!on){if(!cur)playFirst();else if(first)step(1);else toggle()}
  if(first)cdpAnim()};
 $('cdpao').innerHTML=pxc(cdpRows(true),'','');$('cdpacl').innerHTML=pxc(cdpRows(false),'','');$('cdpad').innerHTML=pxc(cdRows(),'','');
 $('cdpah').innerHTML=pxc(HEADPH,'','');
