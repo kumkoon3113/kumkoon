@@ -1,0 +1,38 @@
+# '닉네임 뽑기' button in Pages CMS: adds one party member with a random nickname to _crew/.
+# Real names never go into this public repo; the owner keeps who-is-who in a private Google Sheet.
+name: 파티원 닉네임 뽑기
+
+on:
+  workflow_dispatch:
+    inputs:
+      payload:
+        description: Pages CMS가 보내는 값 (직접 실행할 때는 {} 를 넣어요)
+        type: string
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: crew
+  cancel-in-progress: false
+
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Draw a nickname
+        env:
+          PAYLOAD: ${{ inputs.payload }}
+        run: python3 _tools/crew_new.py
+      - name: Save it
+        run: |
+          git add _crew
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "파티원 명부: 새 닉네임"
+          git pull --rebase --quiet origin main
+          git push origin HEAD:main

@@ -1117,7 +1117,7 @@ button.tcell:hover{background:#2e2f33}
 .sbraw{font:600 15px/1.4 'IBM Plex Sans KR',sans-serif}
 .dl .sb{margin-top:2px}
 .gms{list-style:none;margin:0;padding:0;display:grid;background:#1d1d20;color:#f2f1ee;border-radius:6px;overflow:hidden;max-width:520px}
-.gms li{display:grid;grid-template-columns:32px 78px 24px minmax(0,1fr);align-items:center;column-gap:12px;min-height:40px;padding:6px 12px;border-bottom:1px solid #2e2f33}
+.gms li{display:grid;grid-template-columns:32px 78px 24px minmax(0,1fr);align-items:center;column-gap:12px;row-gap:4px;min-height:40px;padding:7px 12px;border-bottom:1px solid #2e2f33}
 @supports (grid-template-columns:subgrid){.gms{grid-template-columns:auto auto auto minmax(0,1fr)}.gms li{grid-column:1/-1;grid-template-columns:subgrid}}
 .gms li:last-child{border-bottom:0}
 .gms .gn{font:400 10px/1 var(--pix);color:#a9a7a1;white-space:nowrap}
@@ -1125,7 +1125,8 @@ button.tcell:hover{background:#2e2f33}
 .gms .gtb{margin-left:5px;font:700 12px/1 var(--disp);font-stretch:85%;color:#a9a7a1;vertical-align:2px}.gms .gtb::before{content:'TB ';font:400 9px/1 var(--pix);letter-spacing:.04em}.gms .gtb.lbl{font:500 11px/1 'IBM Plex Sans KR',sans-serif}.gms .gtb.lbl::before{content:none}
 .gms li.r-win .gsc{color:var(--ball)}
 .gms .tres{justify-self:start}
-.gms .gpl{font-size:13px;line-height:1.35;color:#d3d1cb;word-break:keep-all;overflow-wrap:anywhere}
+.gms .gpl{grid-column:2/-1;margin:-2px 0 2px;font-size:12.5px;line-height:1.45;color:#b9b7b1}.gms .gpl:empty{display:none}
+.gms .nk{font-weight:500;color:#e2e0da;white-space:nowrap}
 .gms .gpl i{font-style:normal;font:400 10px/1 var(--pix);color:#8f8d87;margin:0 5px}
 .dl .tnotes{font-size:15px}
 </style>
@@ -1720,7 +1721,8 @@ const isMatch=t=>(t.kind||'match')==='match'||t.kind==='tourney';
 const sets=sc=>{const r=[];String(sc||'').replace(/(\d{1,2})\s*[-:]\s*(\d{1,2})(?:\s*\((\d{1,2})\))?/g,(m,a,b,t)=>{r.push([+a,+b,t||''])});return r};
 /* a day of play holds several games: each game has its own score, result and players */
 const GR={win:'승',loss:'패',draw:'무'};
-const games=t=>(Array.isArray(t.games)?t.games:[]).filter(g=>g&&(g.score||g.team||g.vs||(g.result&&g.result!=='auto')));
+const nms=v=>Array.isArray(v)?v.map(x=>String(x||'').trim()).filter(Boolean).join(', '):String(v||'').trim(); /* players: one name or a list of roster nicknames */
+const games=t=>(Array.isArray(t.games)?t.games:[]).filter(g=>g&&(g.score||nms(g.team)||nms(g.vs)||(g.result&&g.result!=='auto')));
 /* the main score decides the game; a tiebreak in brackets ('6-5 (7-5)', '7-6(5)') is shown small beside it */
 const gsplit=sc=>{const m=String(sc||'').match(/^\s*(.*?\d)\s*\(\s*([^()]+?)\s*\)\s*$/);return m?[m[1],/^[\d\s:-]+$/.test(m[2])?m[2].replace(/\s+/g,''):m[2]]:[String(sc||'').trim(),'']};
 const gscH=sc=>{const [a,t]=gsplit(sc);return a?esc(a)+(t?'<small class="gtb'+(/^[\d:-]+$/.test(t)?'':' lbl')+'">'+esc(t)+'</small>':''):'-'};
@@ -1728,7 +1730,7 @@ const gres=g=>{if(TR[g.result])return g.result;const S=sets(gsplit(g.score)[0]);
 const tally=t=>{const c={win:0,loss:0,draw:0};games(t).forEach(g=>{const r=gres(g);if(r)c[r]++});return c};
 const tallyH=t=>{const c=tally(t);return ['win','loss','draw'].filter(k=>c[k]).map(k=>'<span class="tres r-'+k+'">'+c[k]+TR[k]+'</span>').join('')};
 const gtable=(t,full)=>{const G=games(t);if(!G.length)return '';
- return '<ol class="gms" aria-label="경기 기록 '+G.length+'경기">'+G.map((g,i)=>{const r=gres(g),us=full?['KUMKOON',g.team].filter(Boolean).join('·'):g.team||'',pl=g.team||g.vs?(us?esc(us):'')+'<i>vs</i>'+esc(g.vs||'상대'):'';
+ return '<ol class="gms" aria-label="경기 기록 '+G.length+'경기">'+G.map((g,i)=>{const r=gres(g),L=v=>(Array.isArray(v)?v:String(v||'').split(/\s*,\s*/)).map(x=>String(x||'').trim()).filter(Boolean),nk=a=>a.map(x=>'<b class="nk">'+esc(x)+'</b>').join(', '),tm=L(g.team),op=L(g.vs),us=full?['KUMKOON',...tm]:tm,pl=tm.length||op.length?(us.length?nk(us):'')+'<i>vs</i>'+(op.length?nk(op):'상대'):'';
   return '<li'+(r?' class="r-'+r+'"':'')+'><span class="gn">'+(i+1)+'경기</span><span class="gsc">'+gscH(g.score)+'</span>'+(r?'<span class="tres r-'+r+'">'+GR[r]+'</span>':'<span></span>')+'<span class="gpl">'+pl+'</span></li>'}).join('')+'</ol>'};
 const board=(t,full)=>games(t).length?gtable(t,full):isMatch(t)?scoreboard(t):'';
 const scoreboard=T=>{const S=sets(T.score);if(!S.length)return T.score?'<p class="sbraw">'+esc(T.score)+'</p>':'';
@@ -1933,7 +1935,7 @@ const renderTennis=()=>{
  const kinds=[...new Set(T.map(t=>t.kind||'match'))];
  $('tfil').hidden=kinds.length<2;
  $('tfil').innerHTML=['all',...Object.keys(TK).filter(k=>kinds.includes(k))].map(k=>'<button type="button" data-tf="'+k+'" aria-pressed="'+(tfilter===k)+'">'+(k==='all'?'전체':tkd(k)[1])+'</button>').join('');
- const L=T.filter(t=>(tfilter==='all'||(t.kind||'match')===tfilter)&&qOk(qT('arena'),[t.title,tkd(t.kind)[1],t.partner,t.opponent,t.place,t.score,t.good,t.fix,t.body,{win:'승리',loss:'패배',draw:'무승부'}[t.result]||'',...games(t).map(g=>[g.score,g.team,g.vs,{win:'승리',loss:'패배',draw:'무승부'}[gres(g)]||''].join(' '))],t.date));qNote('arena',L.length,'일지가');
+ const L=T.filter(t=>(tfilter==='all'||(t.kind||'match')===tfilter)&&qOk(qT('arena'),[t.title,tkd(t.kind)[1],t.partner,t.opponent,t.place,t.score,t.good,t.fix,t.body,{win:'승리',loss:'패배',draw:'무승부'}[t.result]||'',...games(t).map(g=>[g.score,nms(g.team),nms(g.vs),{win:'승리',loss:'패배',draw:'무승부'}[gres(g)]||''].join(' '))],t.date));qNote('arena',L.length,'일지가');
  const per=tper(),pages=Math.max(1,Math.ceil(L.length/per));tpage=Math.max(0,Math.min(tpage,pages-1));
  const mo=t=>String(t.date||'').slice(0,7).replace('-','.')||'-',MN={};L.forEach(t=>{MN[mo(t)]=(MN[mo(t)]||0)+1});
  const G=[];L.slice(tpage*per,tpage*per+per).forEach(t=>{const m=mo(t),g=G[G.length-1];if(g&&g.m===m)g.t.push(t);else G.push({m,t:[t]})});

@@ -139,12 +139,24 @@ content:
                 - { value: draw, label: 무승부 }
           - name: team
             label: 우리 편 (선택)
-            description: 비워도 돼요. ENEE와 같은 편이면 ENEE라고 적어요.
-            type: string
+            description: 파티원 명부의 닉네임에서 골라요. 명부에 없는 사람은 명부에서 '닉네임 뽑기'로 먼저 추가해요.
+            type: reference
+            options:
+              collection: crew
+              value: '{fields.nick}'
+              label: '{fields.nick} · {fields.club}'
+              search: nick,club
+              multiple: true
           - name: vs
             label: 상대 (선택)
-            description: 비워도 돼요. 이름이 사이트에 공개되니 적을 땐 이니셜이나 별명으로.
-            type: string
+            description: 파티원 명부의 닉네임에서 골라요.
+            type: reference
+            options:
+              collection: crew
+              value: '{fields.nick}'
+              label: '{fields.nick} · {fields.club}'
+              search: nick,club
+              multiple: true
       - name: partner
         label: 함께한 사람 · 코치
         description: 레슨 코치나 같이 연습한 사람. 경기 상대와 파트너는 위의 경기 기록에 적어요.
@@ -189,6 +201,48 @@ content:
         description: 유튜브나 인스타그램 공유 링크를 붙여주세요.
         type: string
 
+  - name: crew
+    label: 파티원 명부
+    type: collection
+    path: _crew
+    filename: '{year}-{month}-{day}-{hour}{minute}{second}.md'
+    view:
+      fields: [nick, club]
+      primary: nick
+      sort: [nick, club]
+      default:
+        sort: nick
+        order: asc
+    fields:
+      - name: nick
+        label: 닉네임
+        description: 사이트에는 이 닉네임만 보여요. 실명은 여기 적지 말고, 누가 누구인지는 구글 시트 '명부' 탭에 적어두세요.
+        type: string
+        required: true
+      - name: club
+        label: 소속
+        description: 예) 용마루, LTTC. 테니스 일지에서 고를 때 닉네임 옆에 같이 보여요.
+        type: string
+      - name: note
+        label: 메모 (선택)
+        description: 이 칸도 공개돼요. 실명이나 연락처는 적지 마세요.
+        type: string
+    actions:
+      - name: crew-new
+        label: 닉네임 뽑기
+        workflow: crew-new.yml
+        scope: collection
+        confirm: false
+        fields:
+          - name: club
+            label: 소속
+            type: select
+            required: true
+            default: 용마루
+            options:
+              - { label: 용마루, value: 용마루 }
+              - { label: LTTC, value: LTTC }
+              - { label: 기타, value: 기타 }
   - name: items
     label: ITEM
     type: collection
