@@ -163,6 +163,7 @@ content:
         type: string
       - name: place
         label: 코트
+        description: 동네나 종류 정도만 적어요. 예) 송도 테니스장, 대회 코트. 클럽 이름은 Y 길드, L 길드처럼 길드 이름으로.
         type: string
       - name: with_enee
         label: ENEE와 함께
@@ -221,7 +222,7 @@ content:
         required: true
       - name: club
         label: 소속
-        description: 예) 용마루, LTTC. 테니스 일지에서 고를 때 닉네임 옆에 같이 보여요.
+        description: 길드 이름으로 적어요. 예) Y 길드, L 길드. 테니스 일지에서 고를 때 닉네임 옆에 같이 보여요.
         type: string
       - name: sex
         label: 성별
@@ -248,10 +249,10 @@ content:
             label: 소속
             type: select
             required: true
-            default: 용마루
+            default: Y 길드
             options:
-              - { label: 용마루, value: 용마루 }
-              - { label: LTTC, value: LTTC }
+              - { label: Y 길드, value: Y 길드 }
+              - { label: L 길드, value: L 길드 }
               - { label: 기타, value: 기타 }
           - name: sex
             label: 성별
