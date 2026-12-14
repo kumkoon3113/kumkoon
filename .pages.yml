@@ -163,7 +163,7 @@ content:
         type: string
       - name: place
         label: 코트
-        description: 동네나 종류 정도만 적어요. 예) 송도 테니스장, 대회 코트. 클럽 이름은 Y 길드, L 길드처럼 길드 이름으로.
+        description: 코트 이름은 적어도 돼요. 대신 몇 시에 치는지는 일지 어디에도 적지 않아요. 클럽 이름은 Y 길드, L 길드처럼 길드 이름으로.
         type: string
       - name: with_enee
         label: ENEE와 함께
