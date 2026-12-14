@@ -372,6 +372,24 @@ a.stach::after{content:"";position:absolute;inset:0;background:linear-gradient(1
 .smeta time{font:400 11px/1 var(--pix)}
 @media(max-width:560px){.fb{padding:10px 14px 0}.cart{padding:0 14px;scroll-padding:0 14px}.cph,.car.two .cph{flex-basis:84%}.car.one .cph{aspect-ratio:4/5}.cnt{right:22px}}
 /* save cards: category tabs, photos scroll on the card, 8-bit covers when there are no photos */
+/* Play Log: one window, newest records from every room, one row each */
+.pgw{padding:14px clamp(8px,1.6vw,14px) 8px}
+.pgl{list-style:none;margin:0;padding:0}
+.pgl li+li{border-top:1px solid #26272b}
+.pgr{display:grid;grid-template-columns:40px auto auto auto minmax(0,1fr);grid-template-areas:"i d t n ." "i h h h h" "i s s s s";align-items:center;column-gap:10px;padding:9px 8px;border-radius:4px;color:#f2f1ee;text-decoration:none}
+.pgr:hover,.pgr:focus-visible{background:#1c1d21}
+.pgc{grid-area:c;display:none}.pgc svg{width:7px;height:11px;display:block}
+.pgr:hover .pgc,.pgr:focus-visible .pgc{visibility:visible}.pgr:hover .pgc svg,.pgr:focus-visible .pgc svg{animation:blink 1s steps(1) infinite}
+.pgi{grid-area:i;width:40px;height:40px;border-radius:5px;background:#e9e8e4;display:grid;place-items:center}.pgi svg{width:24px;height:24px;display:block}
+.pgr time{grid-area:d;font:400 11px/1 var(--pix);color:#a9a7a1;letter-spacing:.04em}
+.pgt{grid-area:t;justify-self:start;padding:3px 5px 2px;border-radius:2px;background:#24252a;font:400 10px/1 var(--pix);letter-spacing:.06em;text-transform:uppercase;color:var(--ball)}
+.pgr.t-map .pgt{color:#ec9f86}.pgr.t-arena .pgt{color:#9fd88f}.pgr.t-journal .pgt{color:#93bdf0}.pgr.t-item .pgt{color:#d4b2f2}.pgr.t-bgm .pgt{color:#f2a2bb}
+.pgn{grid-area:n;justify-self:start;padding:3px 5px 2px;border-radius:2px;background:var(--ball);color:#26272b;font:400 10px/1 var(--pix);letter-spacing:.06em;text-transform:uppercase}
+.pgr b{grid-area:h;margin-top:5px;font-size:15px;font-weight:700;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pgr small{grid-area:s;margin-top:2px;font-size:12.5px;color:#a9a7a1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(min-width:760px){.pgc{display:block;visibility:hidden}.pgr{grid-template-columns:12px 32px 50px 76px minmax(0,1fr) fit-content(36%) 44px;grid-template-areas:"c i d t h s n";padding:8px 10px 8px 6px}
+ .pgi{width:32px;height:32px}.pgi svg{width:20px;height:20px}.pgr b,.pgr small{margin:0}.pgr small{font-size:13px;text-align:right}.pgn{justify-self:end}}
+@media(prefers-reduced-motion:reduce){.pgr .pgc svg{animation:none!important}}
 .svgrid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;grid-auto-flow:dense}
 .svc{display:flex;flex-direction:column;background:var(--card);border-radius:10px;overflow:hidden;outline:1px solid var(--line);outline-offset:-1px}
 .svc.first{grid-column:span 2;grid-row:span 2}
@@ -658,6 +676,12 @@ button.tcell:hover{background:#2e2f33}
   <div class="wrap">
     <p class="demo" id="demo" hidden>미리보기라 예시 내용이 들어 있어요. kumkoon.com에는 직접 올린 내용만 보여요.</p>
     <div class="rw stw" id="stw"></div>
+  </div>
+</section>
+<section class="band hsec homeonly" id="plog" hidden>
+  <div class="wrap">
+    <div class="hhead"><h2>Play Log</h2><p class="sub">새로운 모험 기록은 여기에 가장 먼저 남아!</p></div>
+    <div class="rw pgw"><div class="slhd"><b>Recent play</b><span id="pgcount"></span></div><ol class="pgl" id="pgl"></ol></div>
   </div>
 </section>
 <section class="band hsec homeonly" id="save">
@@ -1884,6 +1908,25 @@ const svCard=(x,first)=>{const o=x.o,href=sHref(x),tx=x.t==='place'?(o.summary||
   +(first&&isT?tnotes(o):'')
   +(first?'<div class="svf">'+(mp?'<button class="load ghost" type="button" data-goplace="'+esc(mp)+'">'+pxc(PIN,'#a8533c','')+'지도에서 보기</button>':'')+'<a class="load" href="'+href+'">'+pxc(CUR,'','')+'불러오기</a></div>':'')
   +'</div></li>'};
+/* Play Log: the newest records from every room in one list (achievements keep their own corner).
+   Rows newer than the newest date this browser saw last time get a NEW chip. */
+const PGN=5,PGT={save:'Save',map:'Map',arena:'Arena',journal:'Journal',item:'Item',bgm:'BGM'};
+let SEEN0='';try{SEEN0=localStorage.getItem('kk-seen')||''}catch(e){}
+const playLog=()=>{const L=[],put=(d,tag,icon,href,title,sub,key)=>{d=d10(d);if(d&&title)L.push({d,tag,icon,href,title,sub,key:String(key||'')})},
+  SV=new Set(saveItems().filter(x=>x.t==='place').map(x=>x.o.id));
+ (D.logs||[]).forEach(o=>put(o.date,'save','pen','#log-'+o.id,o.title,[tl(o.topic),o.area].filter(Boolean).join(', '),o.id));
+ (D.places||[]).forEach(o=>put(o.date||o.id,SV.has(o.id)?'save':'map','pin','#place-'+o.id,o.title,[pkd(o.kind)[0],o.area].filter(Boolean).join(', '),o.id));
+ (D.tennis||[]).forEach(t=>{const c=tally(t);put(t.date,'arena','racket','#tennis-'+t.id,t.title,[tkd(t.kind||'match')[1],['win','loss','draw'].filter(k=>c[k]).map(k=>c[k]+TR[k]).join(' ')].filter(Boolean).join(' · '),t.id)});
+ (D.journal||[]).forEach(o=>{const j=jty(o.type);put(o.date,'journal',j[2],'#journal-'+o.id,o.title,j[0],o.id)});
+ (D.items||[]).forEach(o=>{const k=itk(o.kind);put(o.date,'item',k[1],'#item-'+o.id,o.title,k[0],o.id)});
+ (D.playlist||[]).forEach(x=>put(x.added,'bgm','disc','#playlist',x.title,x.artist,x.added));
+ return L.sort((a,b)=>b.d.localeCompare(a.d)||b.key.localeCompare(a.key))};
+const renderPlog=()=>{const L=playLog().slice(0,PGN);$('plog').hidden=!L.length;if(!L.length)return;
+ const yr=String(new Date().getFullYear()),nw=x=>!!SEEN0&&x.d>SEEN0,dd=d=>d.slice(0,4)===yr?d.slice(5).replace('-','.'):d.replace(/-/g,'.');
+ $('pgl').innerHTML=L.map(x=>'<li><a class="pgr t-'+x.tag+'" href="'+esc(x.href)+'"><span class="pgc" aria-hidden="true">'+pxc(CUR,'','')+'</span><span class="pgi">'+pxc(PX[x.icon]||PX.pen,'','')+'</span>'
+  +'<time datetime="'+x.d+'">'+dd(x.d)+'</time><span class="pgt">'+PGT[x.tag]+'</span>'+(nw(x)?'<span class="pgn">New</span>':'')+'<b>'+esc(x.title)+'</b>'+(x.sub?'<small>'+esc(x.sub)+'</small>':'')+'</a></li>').join('');
+ const n=L.filter(nw).length;$('pgcount').textContent=n?n+' new':'';
+ if(D!==DEMO&&L[0].d>SEEN0)try{localStorage.setItem('kk-seen',L[0].d)}catch(e){}};
 const renderSave=()=>{const S=saveItems();
  $('svcount').textContent=S.length?sno(S.length)+' saves':'';
  $('svgrid').innerHTML=S.slice(0,SVHOME).map((x,i)=>svCard(x,i===0)).join('');
@@ -2102,7 +2145,7 @@ const openJournal=id=>{const j=(D.journal||[]).find(x=>String(x.id)===id);if(!j)
   +(j.summary?'<p class="iquote" style="--rc:#3f7fd0">'+esc(j.summary)+'</p>':'')+dgal(ph)+'<div class="body">'+clean(j.body)+'</div>';
  social(pid('quest','j-'+j.id));
  showDlg('journal')};
-const renderAll=()=>{hofHook();renderHero();renderStatus();renderSave();renderItems();renderJournal();renderOnair();renderWorld();renderTennis();renderPlaces();renderSongs();renderParty();renderWins();renderAbout();badges();renderCounter();route();if(room&&pendSub&&$(pendSub))$(pendSub).scrollIntoView({block:'start'})};
+const renderAll=()=>{hofHook();renderHero();renderStatus();renderPlog();renderSave();renderItems();renderJournal();renderOnair();renderWorld();renderTennis();renderPlaces();renderSongs();renderParty();renderWins();renderAbout();badges();renderCounter();route();if(room&&pendSub&&$(pendSub))$(pendSub).scrollIntoView({block:'start'})};
 $('dclose').addEventListener('click',()=>dlg.close());
 dlg.addEventListener('close',()=>{$('dbody').innerHTML='';dlg.dataset.kind='';if(DLGH.test(location.hash))history.replaceState(room?{room}:null,'',room?'#'+room:location.pathname+location.search)});
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
