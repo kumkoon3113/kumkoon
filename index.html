@@ -1117,10 +1117,12 @@ button.tcell:hover{background:#2e2f33}
 .sbraw{font:600 15px/1.4 'IBM Plex Sans KR',sans-serif}
 .dl .sb{margin-top:2px}
 .gms{list-style:none;margin:0;padding:0;display:grid;background:#1d1d20;color:#f2f1ee;border-radius:6px;overflow:hidden;max-width:520px}
-.gms li{display:grid;grid-template-columns:32px 58px 24px minmax(0,1fr);align-items:center;gap:10px;min-height:38px;padding:6px 12px;border-bottom:1px solid #2e2f33}
+.gms li{display:grid;grid-template-columns:32px 78px 24px minmax(0,1fr);align-items:center;column-gap:12px;min-height:40px;padding:6px 12px;border-bottom:1px solid #2e2f33}
+@supports (grid-template-columns:subgrid){.gms{grid-template-columns:auto auto auto minmax(0,1fr)}.gms li{grid-column:1/-1;grid-template-columns:subgrid}}
 .gms li:last-child{border-bottom:0}
 .gms .gn{font:400 10px/1 var(--pix);color:#a9a7a1;white-space:nowrap}
 .gms .gsc{font:800 18px/1 var(--disp);font-stretch:80%;letter-spacing:.02em;white-space:nowrap}.gms .gsc sup{font-size:10px;margin-left:1px}
+.gms .gtb{margin-left:5px;font:700 12px/1 var(--disp);font-stretch:85%;color:#a9a7a1;vertical-align:2px}.gms .gtb::before{content:'TB ';font:400 9px/1 var(--pix);letter-spacing:.04em}
 .gms li.r-win .gsc{color:var(--ball)}
 .gms .tres{justify-self:start}
 .gms .gpl{font-size:13px;line-height:1.35;color:#d3d1cb;word-break:keep-all;overflow-wrap:anywhere}
@@ -1675,7 +1677,7 @@ const DEMO={
   {id:'demo-j3',title:'테니스 이너 게임',type:'book',creator:'티머시 골웨이',rating:4,status:'doing',summary:'공보다 마음을 먼저 치는 법.',date:'2026-11-12',photos:[],with_enee:false,body:''}
  ],
  tennis:[
-  {id:'demo-t3',title:'일요일 아침 클럽 복식 3경기',date:'2026-12-06',kind:'match',games:[{score:'6-4',result:'auto',team:'ENEE',vs:'클럽 형님, 박코치'},{score:'4-6',result:'auto',team:'ENEE',vs:'민수, 준호'},{score:'7-6(5)',result:'auto',team:'민수',vs:'ENEE, 준호'}],place:'송도 코트',with_enee:true,hp:'4',good:'백핸드 다운더라인 두 번 성공',fix:'세컨드 서브 더블폴트',photos:[],video:'',body:'<p>2세트에서 서브가 무너졌는데 ENEE가 네트에서 다 막아줬다. 매치 타이브레이크 8-8에서 리턴이 라인에 꽂혔을 때 둘이 소리 질렀다.</p>'},
+  {id:'demo-t3',title:'일요일 아침 클럽 복식 3경기',date:'2026-12-06',kind:'match',games:[{score:'6-4',result:'auto',team:'ENEE',vs:'클럽 형님, 박코치'},{score:'4-6',result:'auto',team:'ENEE',vs:'민수, 준호'},{score:'7-6(5)',result:'auto',team:'민수',vs:'ENEE, 준호'},{score:'6-5 (7-5)',result:'auto',team:'학범',vs:'성수 성민'}],place:'송도 코트',with_enee:true,hp:'4',good:'백핸드 다운더라인 두 번 성공',fix:'세컨드 서브 더블폴트',photos:[],video:'',body:'<p>2세트에서 서브가 무너졌는데 ENEE가 네트에서 다 막아줬다. 매치 타이브레이크 8-8에서 리턴이 라인에 꽂혔을 때 둘이 소리 질렀다.</p>'},
   {id:'demo-t2',title:'포핸드 레슨 12회차',date:'2026-12-03',kind:'lesson',result:'none',score:'',partner:'김 코치님',opponent:'',place:'성수 실내 코트',with_enee:false,hp:'3',good:'임팩트 후 팔로스루가 길어졌다',fix:'준비 자세에서 라켓이 늦게 뒤로 감',photos:[],video:'',body:'<p>오늘은 오픈 스탠스만 40분. 코치님 말로는 하체가 먼저 돌고 팔이 따라와야 한다고.</p>'},
   {id:'demo-t1',title:'퇴근 후 벽치기 30분',date:'2026-11-28',kind:'practice',result:'none',score:'',partner:'',opponent:'',place:'',with_enee:false,hp:'2',good:'',fix:'백핸드 슬라이스 높이',photos:[],video:'',body:'<p>추워서 손이 안 풀렸다. 그래도 슬라이스 감은 조금 잡힘.</p>'},
   {id:'demo-t0',title:'클럽 월례 대회 1회전',date:'2026-11-16',kind:'tourney',result:'loss',score:'4-6 6-7(5)',partner:'ENEE',opponent:'B조 1번 시드',place:'송도 코트',with_enee:true,hp:'3',good:'',fix:'',photos:[],video:'',body:'<p>타이브레이크까지 갔다. 졌지만 제일 재밌었던 경기.</p>'}
@@ -1719,12 +1721,15 @@ const sets=sc=>{const r=[];String(sc||'').replace(/(\d{1,2})\s*[-:]\s*(\d{1,2})(
 /* a day of play holds several games: each game has its own score, result and players */
 const GR={win:'승',loss:'패',draw:'무'};
 const games=t=>(Array.isArray(t.games)?t.games:[]).filter(g=>g&&(g.score||g.team||g.vs||(g.result&&g.result!=='auto')));
-const gres=g=>{if(TR[g.result])return g.result;const S=sets(g.score);let a=0,b=0;S.forEach(x=>{if(x[0]>x[1])a++;else if(x[1]>x[0])b++});return S.length?(a>b?'win':b>a?'loss':'draw'):''};
+/* the main score decides the game; a tiebreak in brackets ('6-5 (7-5)', '7-6(5)') is shown small beside it */
+const gsplit=sc=>{const m=String(sc||'').match(/^\s*(.*?\d)\s*\(\s*([\d\s:-]+?)\s*\)\s*$/);return m?[m[1],m[2].replace(/\s+/g,'')]:[String(sc||'').trim(),'']};
+const gscH=sc=>{const [a,t]=gsplit(sc);return a?esc(a)+(t?'<small class="gtb">'+esc(t)+'</small>':''):'-'};
+const gres=g=>{if(TR[g.result])return g.result;const S=sets(gsplit(g.score)[0]);let a=0,b=0;S.forEach(x=>{if(x[0]>x[1])a++;else if(x[1]>x[0])b++});return S.length?(a>b?'win':b>a?'loss':'draw'):''};
 const tally=t=>{const c={win:0,loss:0,draw:0};games(t).forEach(g=>{const r=gres(g);if(r)c[r]++});return c};
 const tallyH=t=>{const c=tally(t);return ['win','loss','draw'].filter(k=>c[k]).map(k=>'<span class="tres r-'+k+'">'+c[k]+TR[k]+'</span>').join('')};
 const gtable=(t,full)=>{const G=games(t);if(!G.length)return '';
  return '<ol class="gms" aria-label="경기 기록 '+G.length+'경기">'+G.map((g,i)=>{const r=gres(g),us=full?['KUMKOON',g.team].filter(Boolean).join('·'):g.team||'',pl=g.team||g.vs?(us?esc(us):'')+'<i>vs</i>'+esc(g.vs||'상대'):'';
-  return '<li'+(r?' class="r-'+r+'"':'')+'><span class="gn">'+(i+1)+'경기</span><span class="gsc">'+esc(g.score||'-').replace(/\((\d{1,2})\)/g,'<sup>$1</sup>')+'</span>'+(r?'<span class="tres r-'+r+'">'+GR[r]+'</span>':'<span></span>')+'<span class="gpl">'+pl+'</span></li>'}).join('')+'</ol>'};
+  return '<li'+(r?' class="r-'+r+'"':'')+'><span class="gn">'+(i+1)+'경기</span><span class="gsc">'+gscH(g.score)+'</span>'+(r?'<span class="tres r-'+r+'">'+GR[r]+'</span>':'<span></span>')+'<span class="gpl">'+pl+'</span></li>'}).join('')+'</ol>'};
 const board=(t,full)=>games(t).length?gtable(t,full):isMatch(t)?scoreboard(t):'';
 const scoreboard=T=>{const S=sets(T.score);if(!S.length)return T.score?'<p class="sbraw">'+esc(T.score)+'</p>':'';
  const us=['KUMKOON',T.partner].filter(Boolean).join(' / '),them=T.opponent||'상대';

@@ -125,7 +125,7 @@ content:
         fields:
           - name: score
             label: 스코어
-            description: 우리 점수를 앞에. 예) 6-4, 타이브레이크는 7-6(5)
+            description: 우리 점수를 앞에. 예) 6-4, 타이브레이크는 뒤에 괄호로 6-5 (7-5)
             type: string
           - name: result
             label: 결과
