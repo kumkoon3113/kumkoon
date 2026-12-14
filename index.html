@@ -228,7 +228,7 @@ button.lgbtn,a.lgbtn{display:flex;width:100%;font:inherit;cursor:pointer;align-i
 .lgbtn .lgl{display:grid;gap:5px;text-align:left}
 .lgbtn small{font:400 10px/1 var(--pix);color:var(--ball)}
 .lgbtn b{font-size:17px;line-height:1.2}
-.lgbtn .lgn{font:400 11px/1 var(--pix);background:var(--ball);color:#26272b;padding:5px 8px;border-radius:3px}
+.lgbtn .lgn{font:400 11px/1 var(--pix);background:var(--ball);color:#26272b;padding:5px 8px;border-radius:3px;white-space:nowrap;flex:none}
 .lgbtn>svg{width:22px;height:22px;color:var(--ball)}
 .lgbtn:hover{background:#26272b}
 .lgbtn:active{transform:translateY(2px)}
@@ -741,6 +741,7 @@ button.tcell:hover{background:#2e2f33}
 .mapw.act{box-shadow:0 0 0 3px var(--ink)}
 .mall{display:block;min-height:34px;padding:0 10px;border:2px solid rgba(0,0,0,.2);border-radius:4px;background:#fff;color:#26272b;font:600 13px/1 'IBM Plex Sans KR',sans-serif;cursor:pointer;background-clip:padding-box}
 .mall:hover{background:#f4f3f0}
+@media(max-width:600px){#lmap .leaflet-top.leaflet-left{transition:opacity .15s}#lmap.popon .leaflet-top.leaflet-left{opacity:0;visibility:hidden;pointer-events:none}}
 .leaflet-tooltip.ptip{background:var(--deep);color:#f2f1ee;border:0;border-radius:4px;box-shadow:0 2px 0 rgba(0,0,0,.25);font:600 12px/1.2 'IBM Plex Sans KR',sans-serif;padding:5px 8px}
 .leaflet-tooltip-bottom.ptip::before{border-bottom-color:var(--deep)}
 #lmap.far .ptip{display:none}
@@ -1798,7 +1799,7 @@ const slot=x=>{const o=x.o,ph=sPhotos(x)[0];
 const slList=()=>{const T=qT('saves'),S=saveItems();return T.length?S.filter(x=>{const o=x.o;return qOk(T,x.t==='place'?[o.title,pkd(o.kind)[0],o.area,o.summary,o.body]:[o.title,tl(tof(o)),o.area,o.body],x.d)}):S};
 const renderSlots=keep=>{const S=slList(),first=slpage*(slper||1);slper=slotPer();if(keep)slpage=Math.floor(first/slper);
  const pages=Math.max(1,Math.ceil(S.length/slper));slpage=Math.min(Math.max(0,slpage),pages-1);const P=S.slice(slpage*slper,slpage*slper+slper);
- $('slots').innerHTML=P.map(slot).join('')+Array(slper-P.length).fill('<li class="slot nodata" aria-hidden="true"><span class="slb">No data</span></li>').join('');
+ $('slots').innerHTML=P.map(slot).join('')+Array(qT('saves').length?(P.length?0:1):slper-P.length).fill('<li class="slot nodata" aria-hidden="true"><span class="slb">No data</span></li>').join('');
  const a=slpage*slper+1,z=Math.min(S.length,a+slper-1);
  $('slcount').textContent=S.length?(pages>1?a+'-'+z+' / ':'')+S.length+' saves':'';$('slpn').textContent='Page '+(slpage+1)+' / '+pages;$('slpg').hidden=pages<2;$('slprev').disabled=!slpage;$('slnext').disabled=slpage>=pages-1;
  qNote('saves',S.length,'세이브가');
@@ -2046,7 +2047,10 @@ const openLog=id=>{
  social(pid('log',L.id));
  showDlg('log');
 };
-const showDlg=k=>{dlg.dataset.kind=k;if(!dlg.open){try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}}wireStrips()};
+const showDlg=k=>{dlg.dataset.kind=k;const t=$('dtitle'),key=k+'|'+(t?t.textContent:''),was=dlg.open;if(!dlg.open){try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}}
+ /* each record opens at its own top; only a re-render of the same record keeps the reading position */
+ if(!was||dlg._k!==key)dlg.scrollTop=0;dlg._k=key;wireStrips();try{setTitle()}catch(e){}};
+dlg.addEventListener('close',()=>{try{setTitle()}catch(e){}});
 let igReq=false;
 const igProcess=()=>{if(window.instgrm&&instgrm.Embeds)instgrm.Embeds.process();else if(!igReq){igReq=true;const sc=document.createElement('script');sc.async=true;sc.src='https://www.instagram.com/embed.js';sc.onload=()=>{window.instgrm&&instgrm.Embeds.process()};document.body.appendChild(sc)}};
 const openFromHash=()=>{const h=decodeURIComponent(location.hash||'');if(h.startsWith('#log-'))openLog(h.slice(5));else if(h.startsWith('#item-'))openItem(h.slice(6));else if(h.startsWith('#place-'))openPlace(h.slice(7));else if(h.startsWith('#tennis-'))openTennis(h.slice(8));else if(h.startsWith('#journal-'))openJournal(h.slice(9));else if(dlg.open&&dlg.dataset.kind!=='box')dlg.close()};
@@ -2231,6 +2235,8 @@ const initMap=()=>{if(LMreq)return;LMreq=true;
   box.addEventListener('wheel',()=>{if(act)return;hint.classList.add('on');clearTimeout(ht);ht=setTimeout(()=>hint.classList.remove('on'),1800)},{passive:true});
   const All=L.Control.extend({options:{position:'topleft'},onAdd(){const b=L.DomUtil.create('button','mall');b.type='button';b.textContent='전체 보기';b.title='모든 장소 한눈에 보기';L.DomEvent.disableClickPropagation(b);L.DomEvent.on(b,'click',()=>fitAll());return b}});
   new All().addTo(LM);
+  /* on narrow maps the open place card needs the whole width: tuck the corner controls away until it closes */
+  LM.on('popupopen',()=>box.classList.add('popon'));LM.on('popupclose',()=>box.classList.remove('popon'));
   const far=()=>box.classList.toggle('far',LM.getZoom()<13);LM.on('zoomend',far);far();
   LMready=true;drawMarkers(true);
   if(pend){const id=pend;pend='';warpTo(id)}
@@ -2298,6 +2304,10 @@ const openPlace=id=>{
 if('IntersectionObserver'in window)new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();initMap()}},{rootMargin:'400px'}).observe($('map'));else initMap();
 
 /* Rooms: Save Point (all saves), Map, Rally and Party open as their own screens behind the dungeon transition. The home is the title, the log feed and the BGM deck. */
+let prepYT=()=>{};
+/* the browser tab says where you are: the room, or the record that is open */
+const HOME_T=document.title;
+const setTitle=()=>{const t=dlg.open&&$('dtitle');document.title=t&&t.textContent.trim()?t.textContent.trim()+' · KUMKOON':room&&ROOMS[room]?'KUMKOON · '+ROOMS[room][1]:HOME_T};
 const ROOMS={saves:['Load game','Save Point'],arena:['Tennis court','Arena'],map:['World map','Map'],item:['Inventory','Item'],journal:['Adventure log','Journal'],bgm:['Sound room','BGM'],party:['Status','Party']},RA={about:'party',wins:'party',rally:'arena',tennis:'arena',playlist:'bgm'};
 const DLGH=/^#(log|item|place|tennis|journal)-/;
 const roomOf=h=>{h=String(h||'').replace(/^#/,'');return ROOMS[h]?h:RA[h]||''};
@@ -2306,7 +2316,7 @@ const applyRoom=r=>{
  document.body.classList.toggle('inroom',!!r);
  document.querySelectorAll('.room').forEach(x=>x.classList.toggle('on',x.dataset.room===r));
  document.querySelectorAll('.car[data-n]').forEach(c=>c._upd&&c._upd());
- if(r){scrollTo(0,0);if(r==='saves')renderSlots(true);if(r==='map'){initMap();if(LM)LM.invalidateSize()}const h=document.querySelector('#'+r+' h2');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}
+ if(r){scrollTo(0,0);if(r==='bgm')prepYT();if(r==='saves')renderSlots(true);if(r==='map'){initMap();if(LM)LM.invalidateSize()}const h=document.querySelector('#'+r+' h2');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}
   const sub=location.hash.slice(1);pendSub=sub&&sub!==r&&RA[sub]===r&&$(sub)?sub:'';if(pendSub)$(pendSub).scrollIntoView({block:'start'})}
  else{pendSub='';renderWorld();badges();scrollTo(0,homeY)}
 };
@@ -2314,7 +2324,7 @@ const goRoom=(r,after,instant)=>{
  if(r===room){after&&after();return}
  if(!room)homeY=scrollY;
  if(room==='bgm'&&!cdpOn&&on&&ytReady&&yt){yt.pauseVideo();leftBgm=Date.now()}
- room=r;document.body.dataset.room=r;onRoom();
+ room=r;document.body.dataset.room=r;onRoom();setTitle();
  const swap=()=>{applyRoom(r);after&&after()};
  if(instant)swap();else if(r)dungeon(ROOMS[r][1],ROOMS[r][0],swap);else dungeon('','',swap,true);
 };
@@ -2382,7 +2392,11 @@ const cdpGo=()=>{const P=D.playlist||[];if(!P.length){toast('곧 좋아하는 �
  const first=!cdpOn;if(first)cdpSet(true);else if(cdpMin)cdpExpand(true);
  /* a fresh equip starts a new song (the next one in the shuffle); unfolding a folded player just resumes */
  if(!on){if(!cur)playFirst();else if(first)step(1);else toggle()}
- if(first)cdpAnim()};
+ if(first){cdpAnim();requestAnimationFrame(()=>requestAnimationFrame(cdpClear))}};
+/* the freshly docked player must not sit on top of the button that undocks it: nudge the page up if it does */
+const cdpClear=()=>{const c=$('cdp');if(!c||c.hidden)return;const b=c.getBoundingClientRect();let d=0;
+ document.querySelectorAll('[data-cdpgo]').forEach(q=>{if(!q.offsetParent)return;const a=q.getBoundingClientRect();if(a.bottom>0&&a.top<innerHeight&&a.right>b.left&&a.left<b.right&&a.bottom>b.top&&a.top<b.bottom)d=Math.max(d,a.bottom-b.top+16)});
+ if(d)window.scrollBy({top:d,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
 $('cdpao').innerHTML=pxc(cdpRows(true),'','');$('cdpacl').innerHTML=pxc(cdpRows(false),'','');$('cdpad').innerHTML=pxc(cdRows(),'','');
 $('cdpah').innerHTML=pxc(HEADPH,'','');
 $('cdpd').innerHTML=pxc(cdRows(),'','');$('cdpilld').innerHTML=pxc(cdRows(),'','');$('cdpphi').innerHTML=pxc(cdpRows(false),'','');
@@ -2836,7 +2850,12 @@ renderAll();
 fetch('/data.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(String(r.status));return r.json()}).then(j=>{
  D={logs:Array.isArray(j.logs)?j.logs:[],tennis:Array.isArray(j.tennis)?j.tennis:[],places:Array.isArray(j.places)?j.places:[],items:Array.isArray(j.items)?j.items:[],journal:Array.isArray(j.journal)?j.journal:[],crew:Array.isArray(j.crew)?j.crew:[],playlist:Array.isArray(j.playlist)?j.playlist:[],achievements:Array.isArray(j.achievements)?j.achievements:[],about:j.about||{}};
  renderAll();boot();window.kkSetPrologue&&window.kkSetPrologue(D.about.prologue);
- if(D.playlist.length){const id=ytId(D.playlist[order()[0]].link);if(id)loadYT().then(()=>makePlayer(id))}
+ if(D.playlist.length){const id=ytId(D.playlist[order()[0]].link);if(id){
+  /* the YouTube player (~600KB) waits for the first sign of a person (tap, key, scroll) or the BGM room,
+     which is still well before anyone can reach a PLAY key, so the first play on a phone stays instant */
+  const ev=['pointerdown','touchstart','keydown','scroll','wheel'];let go=false;
+  const prep=()=>{if(go)return;go=true;ev.forEach(e=>removeEventListener(e,prep,true));loadYT().then(()=>makePlayer(id))};
+  ev.forEach(e=>addEventListener(e,prep,{capture:true,passive:true}));prepYT=prep;if(room==='bgm'||cdpOn)prep()}}
 }).catch(()=>{if(!live){D=DEMO;$('demo').hidden=false;renderAll()}});
 }
 </script>
