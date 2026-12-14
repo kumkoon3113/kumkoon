@@ -2577,7 +2577,7 @@ function makeTavern(cv) {
   const g = cv.getContext('2d'), H = 64;
   const PAL = Object.assign({}, HEXC, {
     i: '#a9b1ba', j: '#6f7782', p: '#6b4fa0', P: '#4b3577', f: '#e0b64a', B: '#c0703a', D: '#8a4a26',
-    c: '#6f9a5e', C: '#47663c', x: '#e8e6e0', a: '#8a5a3c', d: '#4a2f26', t: '#a0522d', z: '#3a3b40'
+    c: '#6f9a5e', C: '#47663c', x: '#e8e6e0', U: '#4a6fa5', a: '#8a5a3c', d: '#4a2f26', t: '#a0522d', z: '#3a3b40'
   });
   const spr = (rows, x, y, upto) => { const n = upto == null ? rows.length : Math.min(rows.length, upto);
     for (let j = 0; j < n; j++) { const r = rows[j]; for (let i = 0; i < r.length; i++) { const c = PAL[r[i]]; if (c) { g.fillStyle = c; g.fillRect(x + i, y + j, 1, 1) } } } };
@@ -2591,9 +2591,16 @@ function makeTavern(cv) {
     cleric: ['....wwww....', '...wwwwww...', '..wwllllww..', '..wlsssslw..', '..wsessesw..', '..wssssssw..', '...wssmsw...', '..wwwwwwww..', '.wwwwffwwww.', 'wwwwffffwwww', 'wwwwwffwwwww', 'swwwwwwwwwws'],
     rogue: ['....CCCC....', '...CccccC...', '..CccccccC..', '..CcsssscC..', '..CsessesC..', '..CssssssC..', '...CssmsC...', '..CCccccCC..', '.CccccccccC.', 'CccczzzzcccC', 'Cccczzzzccc.', 'scccccccccs.']
   };
+  const STAND = {
+    bard: ['.......f....', '......ff....', '..rrrrrrr...', '.rrrrrrrrrr.', '...ssssss...', '...sessess..', '...ssssss...', '....ssmss...', '..cccccccDD.', '.caaacccD...', 'saaaaaccc...', '.aaaaaacs...', '..aaaccccc..', '..zzz..zzz..', '..zzz..zzz..', '..hhh..hhh..'],
+    elf: ['....cccc....', '...cccccf...', '..ffffffff..', 'sffsssssffs.', '.fsessessf..', '..ssssssss..', '...ssmss....', '....ssss....', '..CCCCCCCC..', '.CCccccccCC.', 'aCCccccccCCs', 'a.CCfCCfCC..', 'a.CCCCCCCC..', '..CCC..CCC..', '..nnn..nnn..', '..hhh..hhh..'],
+  };
+  const MAID = ['...BBBBBB...', '..BBBBBBBB..', '.BBssssssBB.', '.BsessssesB.', '.BssssssssB.', 'BB.ssmsss.BB', 'B..ssssss..B', '..UUwwwwUU..', '.UUwwwwwwUU.', 'sUUwwwwwwUUs', '.UUwwwwwwUU.', '.UUUUUUUUUU.', 'UUUUUUUUUUUU'];
+  const MLEG = [['...ss..ss...', '...ss..ss...', '..hhh..hhh..'], ['...ss..ss...', '..hhh..ss...', '.......hhh..'], ['...ss..ss...', '...ss..ss...', '..hhh..hhh..'], ['...ss..ss...', '...ss..hhh..', '..hhh.......']];
+  const flip = rows => rows.map(r => r.split('').reverse().join(''));
   const BARTENDER = ['............', '...ssssss...', '..ssssssss..', '..sesssess..', '..ssssssss..', '..shhhhhhs..', '...ssmmss...', '....ssss....', '..wwwwwwww..', '.wnnwwwwnnw.', 'snnnwwwwnnns', 'snnnwwwwnnns'];
   const KT = SPR.K, ET = SPR.E;
-  let W = 160, winX = -99, boardX = -99, btx = 10, seed = 11, tables = [], lamps = [], bottles = [], hasFire = true, hasWin = true, hasBoard = true, bx2 = 50, party = 0;
+  let W = 160, winX = -99, boardX = -99, btx = 10, standers = [], walkA = 40, walkB = 80, seed = 11, tables = [], lamps = [], bottles = [], hasFire = true, hasWin = true, hasBoard = true, bx2 = 50, party = 0;
   const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
   const build = w => {
     W = w; cv.width = W; cv.height = H; seed = 11;
@@ -2609,6 +2616,10 @@ function makeTavern(cv) {
     winX = hasWin ? gaps[Math.max(0, Math.min(1, gaps.length - 2))] : -99; boardX = hasBoard ? gaps[gaps.length - 1] : -99;
     if (winX === boardX) winX = -99;
     party = Math.max(14, bx2 - 26); btx = Math.round(bx2 * .55) - 6;
+    /* a bard and an elf archer stand in the front row, in the clearest gap to the right of the party */
+    const fl = party + 30, fr = W - 5; standers = [];
+    if (fr - fl >= 26) { let x = Math.round(fr - 26); if (tables.length > 1) { const gp = gaps.slice(1).filter(v => v - 13 >= fl && v + 13 <= fr); if (gp.length) x = gp[0] - 13 } standers = [{ k: 'bard', x }, { k: 'elf', x: x + 14 }] }
+    walkA = bx2 + 4; walkB = W - 16;
   };
   const glow = (x, y, r, a) => { const gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, 'rgba(255,196,110,' + a.toFixed(3) + ')'); gr.addColorStop(1, 'rgba(255,196,110,0)'); g.fillStyle = gr; g.fillRect(x - r, y - r, r * 2, r * 2) };
   const mug = (x, y, up) => { R('#f4f3f0', x, y - up, 3, 1); R('#e2b04a', x, y + 1 - up, 3, 3); R('#c98f2e', x, y + 3 - up, 3, 1); R('#d9d7d2', x + 3, y + 1 - up, 1, 2) };
@@ -2657,6 +2668,12 @@ function makeTavern(cv) {
       mug(tb.x + 1, 42 - (cheer ? 3 : 0), 0); mug(tb.x + 19, 42, 0);
       R('#e8e6e0', tb.x + 7, 45, 9, 1); R('#a0522d', tb.x + 8, 42, 5, 3); R('#8a4a26', tb.x + 8, 44, 5, 1); R('#f4f3f0', tb.x + 13, 43, 2, 1); R('#f4f3f0', tb.x + 15, 42, 1, 1);
       const st = (t * 3 + k) % 3; R('rgba(244,243,240,.35)', tb.x + 10 + (st > 1.5 ? 1 : 0), 39 - (st | 0), 1, 1) });
+    /* the server walks the floor with a tray of mugs, resting a moment at each end */
+    { const span = walkB - walkA, per = span / 9 + 3, ph = t % (per * 2), go = ph < per, u = go ? ph : ph - per, mv = Math.min(1, Math.max(0, (u - 1.5) / (per - 1.5))), x = Math.round(go ? walkA + span * mv : walkB - span * mv), moving = mv > 0 && mv < 1, f = moving ? (Math.floor(t * 6) % 4) : 0;
+      const body = MAID.concat(MLEG[f]), rows = go ? body : flip(body); spr(rows, x, 44 + (moving && f % 2 ? 0 : 0)); const tx = go ? x + 10 : x - 4; R('#8a5a3c', tx, 52, 6, 1); mug(tx, 48, 0); }
+    /* front row */
+    standers.forEach((p, i) => { const b = Math.sin(t * 3 + i * 2) > 0 ? 0 : 1; spr(STAND[p.k], p.x, 46 + (p.k === 'bard' ? b : 0));
+      if (p.k === 'bard') { const n = (t * 1.6) % 3; for (let k = 0; k < 2; k++) { const q = (n + k * 1.5) % 3, y = Math.round(42 - q * 5), x2 = p.x + 9 + Math.round(Math.sin(q * 2 + k) * 2); g.fillStyle = 'rgba(244,224,140,' + (1 - q / 3).toFixed(2) + ')'; g.fillRect(x2, y, 1, 3); g.fillRect(x2 + 1, y, 1, 1); g.fillRect(x2 - 1, y + 2, 1, 1) } } });
     /* the party, just arrived */
     const bob = Math.sin(t * 4) > 0 ? 0 : 1; spr(KT, party, 46 + bob); spr(ET, party + 13, 46 + (1 - bob));
     /* warm haze */
@@ -2667,7 +2684,6 @@ function makeTavern(cv) {
   const barkeep = () => ({ x: btx + 6, y: 24 });
   return { build, draw, heads, barkeep, H, get W() { return W } };
 }
-
 /* Tavern room + home teaser. The guest book is one more post in the comment ledger (box:tavern), so nicknames,
    Player numbers, the spam guards, the sheet's hidden column and replies all work as for comments.
    It loads when the teaser comes near the screen or the room is entered. */
