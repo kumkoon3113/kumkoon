@@ -1389,10 +1389,6 @@ body.inroom .fexit{display:flex}
         <p class="wempty" id="wempty" hidden>첫 업적을 기다리는 중이에요. 업적을 올리면 잠긴 칸이 하나씩 열려요.</p>
       </div>
     </div>
-    <div class="blk ab">
-      <h3 class="h3">About</h3>
-      <div><h3 id="ahead"></h3><p id="abody"></p></div>
-    </div>
   </div>
 </section>
 <footer class="foot band">
@@ -2076,7 +2072,6 @@ const achSearch=()=>{const T=achToks(achQ),on=!!T.length,W=achSorted();
 const renderAbout=()=>{
  const a=D.about||{},clean_=v=>String(v||'').replace(/^@/,'').trim();
  const ig=clean_(a.instagram),tn=a.tennis!==undefined?clean_(a.tennis):'life.in.the.court';
- $('ahead').textContent=a.headline||'';$('abody').textContent=a.body||'';
  const L=[ig&&['Instagram',ig,'cam'],tn&&['Tennis',tn,'ball']].filter(Boolean);
  const h=L.map(x=>'<a class="snsl" href="https://www.instagram.com/'+encodeURIComponent(x[1])+'/" target="_blank" rel="noopener"><span class="sic">'+px(x[2],'')+'</span><span><small>'+x[0]+'</small><b>@'+esc(x[1])+'</b></span></a>').join('');
  $('fig').innerHTML=h;

@@ -553,10 +553,6 @@ content:
         label: 상태창 소개
         description: 첫 화면 상태창 맨 위에 'About'으로 보여요. 누구의 사이트인지 한 줄로 적어주세요. 비워두면 숨겨요.
         type: string
-      - name: body
-        label: 소개글
-        description: 줄을 바꾸면 화면에서도 줄이 바뀌어요.
-        type: text
       - name: instagram
         label: 인스타그램 아이디
         description: '@ 없이 아이디만 적어주세요. 비워두면 표시하지 않아요.'
