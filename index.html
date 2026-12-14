@@ -571,6 +571,18 @@ body.inroom #bgm.room.on{visibility:visible;position:static;height:auto;overflow
 .wt small{font-size:13px;color:#a9a7a1;line-height:1.5}
 .wgo{display:inline-flex;align-items:center;gap:8px;margin-top:6px;font:400 11px/1 var(--pix);color:#f2f1ee}
 .wgo svg{width:6px;height:9px}
+/* Tavern: the guest book board at the end of home */
+.tvw{padding:18px clamp(14px,2.4vw,24px) 14px;border-radius:8px;background:var(--card);box-shadow:inset 0 0 0 3px var(--card),inset 0 0 0 5px var(--ink)}
+.tvh{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:16px}
+.tvi{width:44px;height:44px;border-radius:6px;background:#f4f3f0;box-shadow:0 0 0 2px var(--ink);display:grid;place-items:center;flex:none}.tvi svg{width:28px;height:28px}
+.tvt{flex:1 1 auto;display:grid;gap:5px}.tvt b{font:400 13px/1 var(--pix);letter-spacing:.06em;text-transform:uppercase}.tvt small{font:400 11px/1 var(--pix);color:var(--mut)}
+.tvf{margin-bottom:16px}
+.tvhint{display:block;margin-top:6px;font-size:12.5px;color:var(--mut)}
+.tvl{margin-bottom:6px}
+.tvl>li+li{padding-top:14px;border-top:1px dashed var(--line)}
+.tvmore{display:block;width:100%;min-height:44px;margin-top:8px;border:1px dashed var(--line);border-radius:6px;background:none;color:var(--ink);font:600 14px/1 'IBM Plex Sans KR',system-ui,sans-serif;cursor:pointer}
+@media(min-width:900px){.tvl{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px}.tvl>li:nth-child(2){padding-top:0;border-top:0}.tvl>li.cnone{grid-column:1/-1}}
+.tvmore:hover{background:var(--bg)}
 @media(max-width:1100px){.wtiles{grid-template-columns:repeat(6,minmax(0,1fr))}.wtiles>.wt{grid-column:span 2}.wtiles>.wt:nth-child(n+4){grid-column:span 3}}
 @media(max-width:600px){.wtiles{grid-template-columns:minmax(0,1fr)}.wtiles>.wt,.wtiles>.wt:nth-child(n+4){grid-column:auto}}
 /* party room trophy shelf */
@@ -694,6 +706,22 @@ button.tcell:hover{background:#2e2f33}
   <div class="wrap">
     <div class="hhead"><h2>World</h2><p class="sub">정해진 공략은 없다. 마음껏 돌아다녀 보자!</p></div>
     <div class="wtiles" id="wtiles"></div>
+  </div>
+</section>
+<section class="band hsec homeonly tvb" id="tavern" hidden>
+  <div class="wrap">
+    <div class="hhead"><h2>Tavern</h2><p class="sub">지나가던 모험가들이 한마디 남기고 가는 곳.<span class="tip"><b>TIP</b><span>술집에서는 언제나 새로운 소문을 들을 수 있어!</span></span></p></div>
+    <div class="tvw">
+      <div class="tvh"><span class="tvi" id="tvi"></span><span class="tvt"><b>Guest book</b><small id="tvcount"></small></span><button class="copen" id="tvopen" type="button" aria-expanded="false" aria-controls="tvform"><span id="tvpen"></span>한마디 남기기</button></div>
+      <form class="cform tvf" id="tvform" novalidate hidden>
+        <p class="cme" id="tvme" hidden></p>
+        <div class="crow" id="tvrow"><label><span>모험가 이름</span><input name="nick" maxlength="16" autocomplete="nickname" placeholder="별명으로 적어 주세요"></label><small class="tvhint">누구나 볼 수 있는 곳이라 실명 대신 별명을 추천해요.</small></div>
+        <label><span class="sr">한마디</span><textarea name="msg" maxlength="300" rows="2" placeholder="다녀간 흔적을 남겨 주세요"></textarea></label><input class="hp" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="cfa"><small>로그인 없이 남아요</small><span class="cbt"><button type="button" class="ccl" id="tvcl">취소</button><button type="submit">남기기</button></span></div><p class="cerr" id="tverr" role="alert"></p>
+      </form>
+      <ol class="clist tvl" id="tvlist"><li class="cnone">불러오는 중이에요.</li></ol>
+      <button class="tvmore" id="tvmore" type="button" hidden></button>
+    </div>
   </div>
 </section>
 
@@ -2117,7 +2145,7 @@ const openJournal=id=>{const j=(D.journal||[]).find(x=>String(x.id)===id);if(!j)
   +(j.summary?'<p class="iquote" style="--rc:#3f7fd0">'+esc(j.summary)+'</p>':'')+dgal(ph)+'<div class="body">'+clean(j.body)+'</div>';
  social(pid('quest','j-'+j.id));
  showDlg('journal')};
-const renderAll=()=>{hofHook();renderHero();renderStatus();renderSave();renderItems();renderJournal();renderOnair();renderWorld();renderTennis();renderPlaces();renderSongs();renderParty();renderWins();renderAbout();badges();renderCounter();route();if(room&&pendSub&&$(pendSub))$(pendSub).scrollIntoView({block:'start'})};
+const renderAll=()=>{hofHook();renderHero();renderStatus();renderSave();tvInit();renderItems();renderJournal();renderOnair();renderWorld();renderTennis();renderPlaces();renderSongs();renderParty();renderWins();renderAbout();badges();renderCounter();route();if(room&&pendSub&&$(pendSub))$(pendSub).scrollIntoView({block:'start'})};
 $('dclose').addEventListener('click',()=>dlg.close());
 dlg.addEventListener('close',()=>{$('dbody').innerHTML='';dlg.dataset.kind='';if(DLGH.test(location.hash))history.replaceState(room?{room}:null,'',room?'#'+room:location.pathname+location.search)});
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
@@ -2507,6 +2535,43 @@ document.addEventListener('submit',e=>{const f=e.target.closest('#cform');if(!f)
   if(r.pnum){me.p=r.pnum;ls('kk-pnum',String(r.pnum))}
   me.name=name;ls('kk-name',name);f.msg.value='';cMe();cFold(true);
   cList(r.list||[]);ST.cc[f.dataset.post]=(r.list||[]).length;badges();renderCounter();
+ }).catch(()=>{err.textContent='지금은 남길 수 없어요. 잠시 후 다시 시도해 주세요.'}).finally(()=>{btn.disabled=false;btn.textContent='남기기'})});
+
+/* Tavern: the guest book at the bottom of home. It is one more post in the same ledger (box:tavern), so
+   nicknames, Player numbers, the spam guards, the sheet's hidden column and replies all work as for comments.
+   The list loads only when the board comes near the screen. */
+const TVID='box:tavern',TVN=6;let tvAll=[],tvMoreOn=false,tvAsk=false;
+const tvRender=()=>{const l=$('tvlist');if(!l)return;const S=tvMoreOn?tvAll:tvAll.slice(0,TVN);
+ l.innerHTML=tvAll.length?S.map(cItem).join(''):'<li class="cnone">아직 아무도 다녀가지 않았어요. 첫 손님이 되어 주세요!</li>';
+ $('tvcount').textContent=tvAll.length?String(tvAll.length).padStart(2,'0')+' guests':'';
+ const m=$('tvmore');m.hidden=tvAll.length<=TVN;m.textContent=tvMoreOn?'접기':'지난 방명록 '+(tvAll.length-TVN)+'개 더 보기'};
+const tvLoad=()=>{if(tvAsk)return;tvAsk=true;
+ api({a:'comments',id:TVID}).then(r=>{if(r&&r.ok){tvAll=(r.list||[]).slice().reverse();tvRender()}else throw 0})
+  .catch(()=>{tvAsk=false;const l=$('tvlist');if(l)l.innerHTML='<li class="cnone">방명록을 불러오지 못했어요.</li>'})};
+const tvMe=()=>{const c=$('tvme'),r=$('tvrow');if(!c)return;c.hidden=!me.name;r.hidden=!!me.name;
+ if(me.name)c.innerHTML='<span class="cav">'+avatar(me.name+me.p)+'</span><span><b>'+esc(me.name)+'</b>(으)로 남겨요</span><button type="button" class="cchg" id="tvchg">이름 바꾸기</button>'};
+const tvFold=fold=>{const f=$('tvform'),o=$('tvopen');f.hidden=fold;o.hidden=!fold;o.setAttribute('aria-expanded',String(!fold));
+ if(!fold){tvMe();const t=me.name?f.msg:f.nick;t.focus()}else{$('tverr').textContent='';o.focus({preventScroll:true})}};
+let tvIO=null;
+const tvInit=()=>{const sec=$('tavern');if(!sec)return;sec.hidden=!ledgerOK();if(sec.hidden)return;
+ if(!$('tvi').firstChild){$('tvi').innerHTML=px('cup','');$('tvpen').innerHTML=pxc(PEN,'currentColor','')}
+ if(tvIO||tvAsk)return;
+ if('IntersectionObserver' in window){tvIO=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){tvIO.disconnect();tvLoad()}},{rootMargin:'600px 0px'});tvIO.observe(sec)}else tvLoad()};
+document.addEventListener('click',e=>{
+ if(e.target.closest('#tvopen')){tvFold(false);return}
+ if(e.target.closest('#tvcl')){tvFold(true);return}
+ if(e.target.closest('#tvchg')){$('tvme').hidden=true;$('tvrow').hidden=false;const n=$('tvform').nick;n.value=me.name||'';n.focus();n.select();return}
+ if(e.target.closest('#tvmore')){tvMoreOn=!tvMoreOn;tvRender();if(!tvMoreOn)$('tavern').scrollIntoView({block:'start'});return}
+});
+document.addEventListener('submit',e=>{const f=e.target.closest('#tvform');if(!f)return;e.preventDefault();
+ const named=!$('tvrow').hidden,name=(named?f.nick.value:me.name||'').trim(),msg=f.msg.value.trim(),err=$('tverr'),btn=f.querySelector('button[type=submit]');
+ if(!name||!msg){err.textContent=!name?'모험가 이름을 적어 주세요.':'한마디를 적어 주세요.';(!name?f.nick:f.msg).focus();return}
+ err.textContent='';btn.disabled=true;btn.textContent='남기는 중';
+ apiPost({a:'comment',id:TVID,name,msg,p:me.p,hp:f.web.value}).then(r=>{
+  if(!r||!r.ok){err.textContent=CERR[r&&r.err]||'지금은 남길 수 없어요. 잠시 후 다시 시도해 주세요.';return}
+  if(r.pnum){me.p=r.pnum;ls('kk-pnum',String(r.pnum))}
+  me.name=name;ls('kk-name',name);f.msg.value='';tvFold(true);
+  tvAll=(r.list||[]).slice().reverse();tvRender();toast('방명록에 이름을 남겼어요!');renderCounter();
  }).catch(()=>{err.textContent='지금은 남길 수 없어요. 잠시 후 다시 시도해 주세요.'}).finally(()=>{btn.disabled=false;btn.textContent='남기기'})});
 
 /* Title screen: a prologue crawl, then a night skyline with the party on a rooftop, then Press start.

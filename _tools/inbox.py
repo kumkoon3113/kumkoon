@@ -54,7 +54,7 @@ def safe(s):  # same as the site's pid(): anything but letters, digits, _ . - be
 
 def titles():
     """post key -> (room, title)"""
-    out = {}
+    out = {'box:tavern': ('Tavern', '방명록')}
     try:
         d = get_json(SITE + '/data.json')
     except Exception as e:  # the inbox still works, just with raw ids
