@@ -378,26 +378,6 @@ a.stach::after{content:"";position:absolute;inset:0;background:linear-gradient(1
 .smeta time{font:400 11px/1 var(--pix)}
 @media(max-width:560px){.fb{padding:10px 14px 0}.cart{padding:0 14px;scroll-padding:0 14px}.cph,.car.two .cph{flex-basis:84%}.car.one .cph{aspect-ratio:4/5}.cnt{right:22px}}
 /* save cards: category tabs, photos scroll on the card, 8-bit covers when there are no photos */
-/* Play Log: one window, newest records from every room, one row each */
-.strp{grid-column:1/-1;padding-top:14px;border-top:1px dashed #3a3b40}
-.strp h3{margin:0 10px 6px}
-@media(max-width:600px){.strp .pgl li:nth-child(n+4){display:none}.strp{padding-top:12px}}
-.pgl{list-style:none;margin:0;padding:0}
-.pgl li+li{border-top:1px solid #26272b}
-.pgr{display:grid;grid-template-columns:40px auto auto auto minmax(0,1fr);grid-template-areas:"i d t n ." "i h h h h" "i s s s s";align-items:center;column-gap:10px;padding:9px 8px;border-radius:4px;color:#f2f1ee;text-decoration:none}
-.pgr:hover,.pgr:focus-visible{background:#1c1d21}
-.pgc{grid-area:c;display:none}.pgc svg{width:7px;height:11px;display:block}
-.pgr:hover .pgc,.pgr:focus-visible .pgc{visibility:visible}.pgr:hover .pgc svg,.pgr:focus-visible .pgc svg{animation:blink 1s steps(1) infinite}
-.pgi{grid-area:i;width:40px;height:40px;border-radius:5px;background:#e9e8e4;display:grid;place-items:center}.pgi svg{width:24px;height:24px;display:block}
-.pgr time{grid-area:d;font:400 11px/1 var(--pix);color:#a9a7a1;letter-spacing:.04em}
-.pgt{grid-area:t;justify-self:start;padding:3px 5px 2px;border-radius:2px;background:#24252a;font:400 10px/1 var(--pix);letter-spacing:.06em;text-transform:uppercase;color:var(--ball)}
-.pgr.t-map .pgt{color:#ec9f86}.pgr.t-arena .pgt{color:#9fd88f}.pgr.t-journal .pgt{color:#93bdf0}.pgr.t-item .pgt{color:#d4b2f2}.pgr.t-bgm .pgt{color:#f2a2bb}
-.pgn{grid-area:n;justify-self:start;padding:3px 5px 2px;border-radius:2px;background:var(--ball);color:#26272b;font:400 10px/1 var(--pix);letter-spacing:.06em;text-transform:uppercase}
-.pgr b{grid-area:h;margin-top:5px;font-size:15px;font-weight:700;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pgr small{grid-area:s;margin-top:2px;font-size:12.5px;color:#a9a7a1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-@media(min-width:760px){.pgc{display:block;visibility:hidden}.pgr{grid-template-columns:12px 32px 50px 76px minmax(0,1fr) fit-content(36%) 44px;grid-template-areas:"c i d t h s n";padding:8px 10px 8px 6px}
- .pgi{width:32px;height:32px}.pgi svg{width:20px;height:20px}.pgr b,.pgr small{margin:0}.pgr small{font-size:13px;text-align:right}.pgn{justify-self:end}}
-@media(prefers-reduced-motion:reduce){.pgr .pgc svg{animation:none!important}}
 .svgrid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;grid-auto-flow:dense}
 .svc{display:flex;flex-direction:column;background:var(--card);border-radius:10px;overflow:hidden;outline:1px solid var(--line);outline-offset:-1px}
 .svc.first{grid-column:span 2;grid-row:span 2}
@@ -585,7 +565,7 @@ body.inroom #bgm.room.on{visibility:visible;position:static;height:auto;overflow
 .wld{background:var(--deep);color:#f2f1ee}
 .wld .sub{color:#c4c2bc}
 .wtiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
-.wt{display:grid;grid-template-columns:52px minmax(0,1fr);gap:6px 16px;align-content:start;padding:20px 18px;border-radius:6px;background:#111112;box-shadow:inset 0 0 0 3px #111112,inset 0 0 0 5px #d2d0ca;color:#f2f1ee;text-decoration:none}
+.wt{position:relative;display:grid;grid-template-columns:52px minmax(0,1fr);gap:6px 16px;align-content:start;padding:20px 18px;border-radius:6px;background:#111112;box-shadow:inset 0 0 0 3px #111112,inset 0 0 0 5px #d2d0ca;color:#f2f1ee;text-decoration:none}
 .wt:hover,.wt:focus-visible{box-shadow:inset 0 0 0 3px #111112,inset 0 0 0 5px var(--ball);outline:none}
 .wti{grid-row:1/5;width:52px;height:52px;border-radius:6px;background:#f4f3f0;display:grid;place-items:center}
 .wti svg{width:32px;height:32px}
@@ -1910,24 +1890,14 @@ const svCard=(x,first)=>{const o=x.o,href=sHref(x),tx=x.t==='place'?(o.summary||
   +(first&&isT?tnotes(o):'')
   +(first?'<div class="svf">'+(mp?'<button class="load ghost" type="button" data-goplace="'+esc(mp)+'">'+pxc(PIN,'#a8533c','')+'지도에서 보기</button>':'')+'<a class="load" href="'+href+'">'+pxc(CUR,'','')+'불러오기</a></div>':'')
   +'</div></li>'};
-/* Play Log: the newest records from every room in one list (achievements keep their own corner).
-   Rows newer than the newest date this browser saw last time get a NEW chip. */
-const PGN=5,PGT={save:'Save',map:'Map',arena:'Arena',journal:'Journal',item:'Item',bgm:'BGM'};
+/* What's new since this browser's last visit: each World room gets a NEW chip when its newest record
+   is newer than the newest date seen last time (first visits show none) */
 let SEEN0='';try{SEEN0=localStorage.getItem('kk-seen')||''}catch(e){}
-const playLog=()=>{const L=[],put=(d,tag,icon,href,title,sub,key)=>{d=d10(d);if(d&&title)L.push({d,tag,icon,href,title,sub,key:String(key||'')})},
-  SV=new Set(saveItems().filter(x=>x.t==='place').map(x=>x.o.id));
- (D.logs||[]).forEach(o=>put(o.date,'save','pen','#log-'+o.id,o.title,[tl(o.topic),o.area].filter(Boolean).join(', '),o.id));
- (D.places||[]).forEach(o=>put(o.date||o.id,SV.has(o.id)?'save':'map','pin','#place-'+o.id,o.title,[pkd(o.kind)[0],o.area].filter(Boolean).join(', '),o.id));
- (D.tennis||[]).forEach(t=>{const c=tally(t);put(t.date,'arena','racket','#tennis-'+t.id,t.title,[tkd(t.kind||'match')[1],['win','loss','draw'].filter(k=>c[k]).map(k=>c[k]+TR[k]).join(' ')].filter(Boolean).join(' · '),t.id)});
- (D.journal||[]).forEach(o=>{const j=jty(o.type);put(o.date,'journal',j[2],'#journal-'+o.id,o.title,j[0],o.id)});
- (D.items||[]).forEach(o=>{const k=itk(o.kind);put(o.date,'item',k[1],'#item-'+o.id,o.title,k[0],o.id)});
- (D.playlist||[]).forEach(x=>put(x.added,'bgm','disc','#playlist',x.title,x.artist,x.added));
- return L.sort((a,b)=>b.d.localeCompare(a.d)||b.key.localeCompare(a.key))};
-const renderPlog=()=>{const box=$('strp');if(!box)return;const L=playLog().slice(0,PGN);box.hidden=!L.length;if(!L.length)return;
- const yr=String(new Date().getFullYear()),nw=x=>!!SEEN0&&x.d>SEEN0,dd=d=>d.slice(0,4)===yr?d.slice(5).replace('-','.'):d.replace(/-/g,'.');
- box.innerHTML='<h3>Recent play</h3><ol class="pgl">'+L.map(x=>'<li><a class="pgr t-'+x.tag+'" href="'+esc(x.href)+'"><span class="pgc" aria-hidden="true">'+pxc(CUR,'','')+'</span><span class="pgi">'+pxc(PX[x.icon]||PX.pen,'','')+'</span>'
-  +'<time datetime="'+x.d+'">'+dd(x.d)+'</time><span class="pgt">'+PGT[x.tag]+'</span>'+(nw(x)?'<span class="pgn">New</span>':'')+'<b>'+esc(x.title)+'</b>'+(x.sub?'<small>'+esc(x.sub)+'</small>':'')+'</a></li>').join('')+'</ol>';
- if(D!==DEMO&&L[0].d>SEEN0)try{localStorage.setItem('kk-seen',L[0].d)}catch(e){}};
+const roomNew=()=>{const top=(A,f)=>A.reduce((m,o)=>{const d=d10(f(o));return d>m?d:m},''),
+  R={item:top(D.items||[],o=>o.date),bgm:top(D.playlist||[],o=>o.added),map:top(D.places||[],o=>o.date||o.id),arena:top(D.tennis||[],o=>o.date),journal:top(D.journal||[],o=>o.date)},
+  all=Object.values(R).concat(top(D.logs||[],o=>o.date)).reduce((m,d)=>d>m?d:m,'');
+ if(D!==DEMO&&all>SEEN0)try{localStorage.setItem('kk-seen',all)}catch(e){}
+ const N={};Object.keys(R).forEach(k=>{N[k]=!!SEEN0&&R[k]>SEEN0});return N};
 const renderSave=()=>{const S=saveItems();
  $('svcount').textContent=S.length?sno(S.length)+' saves':'';
  $('svgrid').innerHTML=S.slice(0,SVHOME).map((x,i)=>svCard(x,i===0)).join('');
@@ -1943,9 +1913,7 @@ const renderStatus=()=>{const S=saveItems(),IT=D.items||[],A=D.achievements||[],
   +'<p class="stlk"><span class="plk">'+pxc(LOCKPX,'','')+'</span><span>ENEE는 고정 멤버입니다. 파티에서 뺄 수 없습니다.</span></p></div>'
   +'<dl class="sts">'+st.map(s=>'<div><dt>'+s[0]+'</dt><dd>'+s[1]+'</dd></div>').join('')+'</dl>'
   +(a?'<a class="stach" href="#wins"><span class="wb">'+px(PX[a.icon]?a.icon:'trophy','')+'</span><span class="wu">Achievement unlocked'+(a.date?' '+esc(fmt(a.date)):'')+'</span><b>'+esc(a.title)+'</b><small><span class="stk">칭호 '+rankOf(A.length).name+'</span><span class="stg">업적 '+A.length+'개 모두 보기'+CHR+'</span></small>'+(achNew(a)?'<span class="nt">New</span>':'')+'</a>'
-     :'<div class="stach none"><span class="wb">'+px('trophy','')+'</span><span class="wu">Achievement</span><b>첫 업적을 기다리는 중이에요</b></div>')
-  +'<div class="strp" id="strp" hidden></div>';
- renderPlog()};
+     :'<div class="stach none"><span class="wb">'+px('trophy','')+'</span><span class="wu">Achievement</span><b>첫 업적을 기다리는 중이에요</b></div>');};
 const LOCKPX=['..llll..','.l....l.','.l....l.','yyyyyyyy','yyykkyyy','yyykkyyy','yyyyyyyy'];
 const pmem=(c,sp,pl,name,sub)=>'<a class="pm" href="#party"><span class="pp'+c+'">'+px(sp,'')+'</span><span><i>'+pl+'</i><b>'+name+'</b><small>'+sub+'</small></span></a>';
 const ytThumb=link=>{const id=ytId(link);return id?'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg':''};
@@ -1996,7 +1964,8 @@ const renderWorld=()=>{const IL=[...(D.items||[])].sort((a,b)=>d10(b.date).local
   ['map','pin','Map','발견한 지역과 월드맵','장소 '+MP.length+'곳'+(MP[0]?', 최근 '+MP[0].title:'')+'.'],
   ['arena','racket','Arena','테니스 스킬 훈련 및 일지','일지 '+T.length+'개'+(T[0]?', 최근 '+T[0].title:'')+'. Rally 최고 '+sno(best)+'.'],
   ['journal','book','Journal','수집한 이야기와 기록 열람','기록 '+JN.length+'개'+(JN[0]?', 최근 '+JN[0].title:'')+'.']];
- $('wtiles').innerHTML=W.map(w=>'<a class="wt" href="#'+w[0]+'" data-room="'+w[0]+'"><span class="wti">'+pxc(PX[w[1]],'','')+'</span><span class="wtk">'+w[2]+'</span><b>'+w[3]+'</b><small>'+esc(w[4])+'</small><span class="wgo">'+pxc(CUR,'','')+'입장</span></a>').join('')};
+ const NW=roomNew();
+ $('wtiles').innerHTML=W.map(w=>'<a class="wt" href="#'+w[0]+'" data-room="'+w[0]+'">'+(NW[w[0]]?'<span class="nt">New</span>':'')+'<span class="wti">'+pxc(PX[w[1]],'','')+'</span><span class="wtk">'+w[2]+'</span><b>'+w[3]+'</b><small>'+esc(w[4])+'</small><span class="wgo">'+pxc(CUR,'','')+'입장</span></a>').join('')};
 const tcard=t=>{const d=new Date(String(t.date).slice(0,10)+'T00:00:00'),ok=!isNaN(d),k=t.kind||'match',tx=textOf(t.body),ph=(t.photos||[]).filter(Boolean),we=ok&&(d.getDay()===0||d.getDay()===6);
  return '<li><a class="tcard" href="#tennis-'+esc(t.id)+'"><div class="tdate">'+(ok?'<b>'+String(d.getDate()).padStart(2,'0')+'</b><span'+(we?' class="we"':'')+'>'+DOW[d.getDay()]+'</span>':'')+'</div><div class="tbody"><div class="tmeta">'+tmetaH(t)+(t.place?'<span>'+esc(t.place)+'</span>':'')+(t.with_enee?p2b:'')+'<span class="cb" data-cid="'+pid('log','tennis-'+t.id)+'"></span></div><h3>'+qH('arena',t.title)+'</h3>'+board(t)+(tx?'<p class="tx">'+esc(tx)+'</p>':'')+tnotes(t)+(ph.length?'<div class="thumbs">'+ph.slice(0,4).map(s=>'<img src="'+esc(s)+'" alt="" loading="lazy" decoding="async">').join('')+'</div>':'')+'<span class="tgo">일지 읽기'+CHR+'</span></div></a></li>'};
 let tfilter='all',tpage=0;
