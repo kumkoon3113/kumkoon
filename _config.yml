@@ -13,6 +13,8 @@ collections:
     output: false
   places:
     output: false
+  playlist:
+    output: false
 
 exclude:
   - README.md

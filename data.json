@@ -97,7 +97,18 @@ permalink: /data.json
     }{% unless forloop.last %},{% endunless %}
   {%- endfor %}
   ],
-  "playlist": {{ site.data.playlist | jsonify }},
+  "playlist": [
+  {%- assign songs = site.playlist | sort: "path" -%}
+  {%- for p in songs %}
+    {
+      "title": {{ p.title | jsonify }},
+      "artist": {{ p.artist | jsonify }},
+      "link": {{ p.link | jsonify }},
+      "note": {{ p.note | jsonify }},
+      "added": {% if p.added %}{{ p.added | date: "%Y-%m-%d" | jsonify }}{% else %}""{% endif %}
+    }{% unless forloop.last %},{% endunless %}
+  {%- endfor %}
+  ],
   "achievements": {{ site.data.achievements | jsonify }},
   "about": {{ site.data.about | jsonify }}
 }

@@ -392,9 +392,16 @@ content:
 
   - name: playlist
     label: 플레이리스트
-    type: file
-    path: _data/playlist.yml
-    list: true
+    type: collection
+    path: _playlist
+    filename: '{year}-{month}-{day}-{hour}{minute}{second}.md'
+    view:
+      fields: [title, artist, added]
+      primary: title
+      sort: [added, title, artist]
+      default:
+        sort: added
+        order: desc
     fields:
       - name: title
         label: 곡 제목
