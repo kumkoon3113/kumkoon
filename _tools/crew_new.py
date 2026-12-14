@@ -40,7 +40,7 @@ def pick(taken):
     return random.choice(fresh or half or pool)
 
 
-def add(club='', note=''):
+def add(club='', note='', sex='none'):
     os.makedirs(CREW, exist_ok=True)
     nick = pick(used())
     now = datetime.now(timezone(timedelta(hours=9)))
@@ -50,7 +50,7 @@ def add(club='', note=''):
     while os.path.exists(path):
         i += 1
         path = os.path.join(CREW, name + '-' + str(i) + '.md')
-    lines = ['---', 'nick: ' + json.dumps(nick, ensure_ascii=False), 'club: ' + json.dumps(club, ensure_ascii=False)]
+    lines = ['---', 'nick: ' + json.dumps(nick, ensure_ascii=False), 'club: ' + json.dumps(club, ensure_ascii=False), 'sex: ' + json.dumps(sex if sex in ('m', 'f') else 'none')]
     if note:
         lines.append('note: ' + json.dumps(note, ensure_ascii=False))
     lines += ['---', '']
@@ -61,10 +61,11 @@ def add(club='', note=''):
 
 
 if __name__ == '__main__':
-    club = ''
-    try:  # Pages CMS sends a JSON payload; its inputs hold the club chosen in the dialog
-        club = str(json.loads(os.environ.get('PAYLOAD') or '{}').get('inputs', {}).get('club') or '')
+    club, sex = '', 'none'
+    try:  # Pages CMS sends a JSON payload; its inputs hold the club and sex chosen in the dialog
+        inp = json.loads(os.environ.get('PAYLOAD') or '{}').get('inputs', {})
+        club, sex = str(inp.get('club') or ''), str(inp.get('sex') or 'none')
     except Exception:
         pass
     club = re.sub(r'[^\w가-힣 ·-]', '', club)[:20]
-    add(club)
+    add(club, sex=sex)

@@ -207,7 +207,7 @@ content:
     path: _crew
     filename: '{year}-{month}-{day}-{hour}{minute}{second}.md'
     view:
-      fields: [nick, club]
+      fields: [nick, club, sex]
       primary: nick
       sort: [nick, club]
       default:
@@ -223,6 +223,16 @@ content:
         label: 소속
         description: 예) 용마루, LTTC. 테니스 일지에서 고를 때 닉네임 옆에 같이 보여요.
         type: string
+      - name: sex
+        label: 성별
+        description: 경기 기록에서 남자는 파란 사람, 여자는 분홍 사람 아이콘으로 보여요.
+        type: select
+        default: none
+        options:
+          values:
+            - { value: m, label: 남 }
+            - { value: f, label: 여 }
+            - { value: none, label: 모름 }
       - name: note
         label: 메모 (선택)
         description: 이 칸도 공개돼요. 실명이나 연락처는 적지 마세요.
@@ -243,6 +253,14 @@ content:
               - { label: 용마루, value: 용마루 }
               - { label: LTTC, value: LTTC }
               - { label: 기타, value: 기타 }
+          - name: sex
+            label: 성별
+            type: select
+            required: true
+            default: m
+            options:
+              - { label: 남, value: m }
+              - { label: 여, value: f }
   - name: items
     label: ITEM
     type: collection

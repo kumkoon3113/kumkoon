@@ -80,6 +80,11 @@ permalink: /data.json
     }{% unless forloop.last %},{% endunless %}
   {%- endfor %}
   ],
+  "crew": [
+  {%- for p in site.crew %}
+    { "nick": {{ p.nick | jsonify }}, "sex": {{ p.sex | default: "" | jsonify }} }{% unless forloop.last %},{% endunless %}
+  {%- endfor %}
+  ],
   "places": [
   {%- for p in places %}
     {
