@@ -225,7 +225,7 @@ content:
         type: string
       - name: sex
         label: 성별
-        description: 경기 기록에서 남자는 파란 사람, 여자는 분홍 사람 아이콘으로 보여요.
+        description: 경기 기록에서 남자는 파란 옷, 여자는 초록 원피스 파티원으로 보여요. 분홍은 ENEE 전용이에요.
         type: select
         default: none
         options:
