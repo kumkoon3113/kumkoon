@@ -1122,7 +1122,7 @@ button.tcell:hover{background:#2e2f33}
 .gms li:last-child{border-bottom:0}
 .gms .gn{font:400 10px/1 var(--pix);color:#a9a7a1;white-space:nowrap}
 .gms .gsc{font:800 18px/1 var(--disp);font-stretch:80%;letter-spacing:.02em;white-space:nowrap}.gms .gsc sup{font-size:10px;margin-left:1px}
-.gms .gtb{margin-left:5px;font:700 12px/1 var(--disp);font-stretch:85%;color:#a9a7a1;vertical-align:2px}.gms .gtb::before{content:'TB ';font:400 9px/1 var(--pix);letter-spacing:.04em}
+.gms .gtb{margin-left:5px;font:700 12px/1 var(--disp);font-stretch:85%;color:#a9a7a1;vertical-align:2px}.gms .gtb::before{content:'TB ';font:400 9px/1 var(--pix);letter-spacing:.04em}.gms .gtb.lbl{font:500 11px/1 'IBM Plex Sans KR',sans-serif}.gms .gtb.lbl::before{content:none}
 .gms li.r-win .gsc{color:var(--ball)}
 .gms .tres{justify-self:start}
 .gms .gpl{font-size:13px;line-height:1.35;color:#d3d1cb;word-break:keep-all;overflow-wrap:anywhere}
@@ -1722,8 +1722,8 @@ const sets=sc=>{const r=[];String(sc||'').replace(/(\d{1,2})\s*[-:]\s*(\d{1,2})(
 const GR={win:'승',loss:'패',draw:'무'};
 const games=t=>(Array.isArray(t.games)?t.games:[]).filter(g=>g&&(g.score||g.team||g.vs||(g.result&&g.result!=='auto')));
 /* the main score decides the game; a tiebreak in brackets ('6-5 (7-5)', '7-6(5)') is shown small beside it */
-const gsplit=sc=>{const m=String(sc||'').match(/^\s*(.*?\d)\s*\(\s*([\d\s:-]+?)\s*\)\s*$/);return m?[m[1],m[2].replace(/\s+/g,'')]:[String(sc||'').trim(),'']};
-const gscH=sc=>{const [a,t]=gsplit(sc);return a?esc(a)+(t?'<small class="gtb">'+esc(t)+'</small>':''):'-'};
+const gsplit=sc=>{const m=String(sc||'').match(/^\s*(.*?\d)\s*\(\s*([^()]+?)\s*\)\s*$/);return m?[m[1],/^[\d\s:-]+$/.test(m[2])?m[2].replace(/\s+/g,''):m[2]]:[String(sc||'').trim(),'']};
+const gscH=sc=>{const [a,t]=gsplit(sc);return a?esc(a)+(t?'<small class="gtb'+(/^[\d:-]+$/.test(t)?'':' lbl')+'">'+esc(t)+'</small>':''):'-'};
 const gres=g=>{if(TR[g.result])return g.result;const S=sets(gsplit(g.score)[0]);let a=0,b=0;S.forEach(x=>{if(x[0]>x[1])a++;else if(x[1]>x[0])b++});return S.length?(a>b?'win':b>a?'loss':'draw'):''};
 const tally=t=>{const c={win:0,loss:0,draw:0};games(t).forEach(g=>{const r=gres(g);if(r)c[r]++});return c};
 const tallyH=t=>{const c=tally(t);return ['win','loss','draw'].filter(k=>c[k]).map(k=>'<span class="tres r-'+k+'">'+c[k]+TR[k]+'</span>').join('')};

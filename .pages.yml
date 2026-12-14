@@ -138,12 +138,12 @@ content:
                 - { value: loss, label: 패 }
                 - { value: draw, label: 무승부 }
           - name: team
-            label: 우리 편
-            description: 나와 같은 편. 예) 민수
+            label: 우리 편 (선택)
+            description: 비워도 돼요. ENEE와 같은 편이면 ENEE라고 적어요.
             type: string
           - name: vs
-            label: 상대
-            description: 예) 철수, 영희
+            label: 상대 (선택)
+            description: 비워도 돼요. 이름이 사이트에 공개되니 적을 땐 이니셜이나 별명으로.
             type: string
       - name: partner
         label: 함께한 사람 · 코치
