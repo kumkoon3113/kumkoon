@@ -33,6 +33,7 @@ permalink: /data.json
       "kind": {{ p.kind | default: "match" | jsonify }},
       "result": {{ p.result | default: "none" | jsonify }},
       "score": {{ p.score | jsonify }},
+      "games": {{ p.games | jsonify }},
       "partner": {{ p.partner | jsonify }},
       "opponent": {{ p.opponent | jsonify }},
       "place": {{ p.place | jsonify }},

@@ -1116,6 +1116,15 @@ button.tcell:hover{background:#2e2f33}
 .sbr .st2 sup{font-size:10px;margin-left:1px}
 .sbraw{font:600 15px/1.4 'IBM Plex Sans KR',sans-serif}
 .dl .sb{margin-top:2px}
+.gms{list-style:none;margin:0;padding:0;display:grid;background:#1d1d20;color:#f2f1ee;border-radius:6px;overflow:hidden;max-width:520px}
+.gms li{display:grid;grid-template-columns:32px 58px 24px minmax(0,1fr);align-items:center;gap:10px;min-height:38px;padding:6px 12px;border-bottom:1px solid #2e2f33}
+.gms li:last-child{border-bottom:0}
+.gms .gn{font:400 10px/1 var(--pix);color:#a9a7a1;white-space:nowrap}
+.gms .gsc{font:800 18px/1 var(--disp);font-stretch:80%;letter-spacing:.02em;white-space:nowrap}.gms .gsc sup{font-size:10px;margin-left:1px}
+.gms li.r-win .gsc{color:var(--ball)}
+.gms .tres{justify-self:start}
+.gms .gpl{font-size:13px;line-height:1.35;color:#d3d1cb;word-break:keep-all;overflow-wrap:anywhere}
+.gms .gpl i{font-style:normal;font:400 10px/1 var(--pix);color:#8f8d87;margin:0 5px}
 .dl .tnotes{font-size:15px}
 </style>
 
@@ -1666,7 +1675,7 @@ const DEMO={
   {id:'demo-j3',title:'테니스 이너 게임',type:'book',creator:'티머시 골웨이',rating:4,status:'doing',summary:'공보다 마음을 먼저 치는 법.',date:'2026-11-12',photos:[],with_enee:false,body:''}
  ],
  tennis:[
-  {id:'demo-t3',title:'일요일 아침 복식, 3세트 접전',date:'2026-12-06',kind:'match',result:'win',score:'6-4 3-6 10-8',partner:'ENEE',opponent:'클럽 형님 팀',place:'송도 코트',with_enee:true,hp:'4',good:'백핸드 다운더라인 두 번 성공',fix:'세컨드 서브 더블폴트',photos:[],video:'',body:'<p>2세트에서 서브가 무너졌는데 ENEE가 네트에서 다 막아줬다. 매치 타이브레이크 8-8에서 리턴이 라인에 꽂혔을 때 둘이 소리 질렀다.</p>'},
+  {id:'demo-t3',title:'일요일 아침 클럽 복식 3경기',date:'2026-12-06',kind:'match',games:[{score:'6-4',result:'auto',team:'ENEE',vs:'클럽 형님, 박코치'},{score:'4-6',result:'auto',team:'ENEE',vs:'민수, 준호'},{score:'7-6(5)',result:'auto',team:'민수',vs:'ENEE, 준호'}],place:'송도 코트',with_enee:true,hp:'4',good:'백핸드 다운더라인 두 번 성공',fix:'세컨드 서브 더블폴트',photos:[],video:'',body:'<p>2세트에서 서브가 무너졌는데 ENEE가 네트에서 다 막아줬다. 매치 타이브레이크 8-8에서 리턴이 라인에 꽂혔을 때 둘이 소리 질렀다.</p>'},
   {id:'demo-t2',title:'포핸드 레슨 12회차',date:'2026-12-03',kind:'lesson',result:'none',score:'',partner:'김 코치님',opponent:'',place:'성수 실내 코트',with_enee:false,hp:'3',good:'임팩트 후 팔로스루가 길어졌다',fix:'준비 자세에서 라켓이 늦게 뒤로 감',photos:[],video:'',body:'<p>오늘은 오픈 스탠스만 40분. 코치님 말로는 하체가 먼저 돌고 팔이 따라와야 한다고.</p>'},
   {id:'demo-t1',title:'퇴근 후 벽치기 30분',date:'2026-11-28',kind:'practice',result:'none',score:'',partner:'',opponent:'',place:'',with_enee:false,hp:'2',good:'',fix:'백핸드 슬라이스 높이',photos:[],video:'',body:'<p>추워서 손이 안 풀렸다. 그래도 슬라이스 감은 조금 잡힘.</p>'},
   {id:'demo-t0',title:'클럽 월례 대회 1회전',date:'2026-11-16',kind:'tourney',result:'loss',score:'4-6 6-7(5)',partner:'ENEE',opponent:'B조 1번 시드',place:'송도 코트',with_enee:true,hp:'3',good:'',fix:'',photos:[],video:'',body:'<p>타이브레이크까지 갔다. 졌지만 제일 재밌었던 경기.</p>'}
@@ -1707,18 +1716,28 @@ const TK={match:['Match','경기'],lesson:['Lesson','레슨'],practice:['Practic
 const TR={win:'W',loss:'L',draw:'D'},DOW=['SUN','MON','TUE','WED','THU','FRI','SAT'];
 const isMatch=t=>(t.kind||'match')==='match'||t.kind==='tourney';
 const sets=sc=>{const r=[];String(sc||'').replace(/(\d{1,2})\s*[-:]\s*(\d{1,2})(?:\s*\((\d{1,2})\))?/g,(m,a,b,t)=>{r.push([+a,+b,t||''])});return r};
+/* a day of play holds several games: each game has its own score, result and players */
+const GR={win:'승',loss:'패',draw:'무'};
+const games=t=>(Array.isArray(t.games)?t.games:[]).filter(g=>g&&(g.score||g.team||g.vs||(g.result&&g.result!=='auto')));
+const gres=g=>{if(TR[g.result])return g.result;const S=sets(g.score);let a=0,b=0;S.forEach(x=>{if(x[0]>x[1])a++;else if(x[1]>x[0])b++});return S.length?(a>b?'win':b>a?'loss':'draw'):''};
+const tally=t=>{const c={win:0,loss:0,draw:0};games(t).forEach(g=>{const r=gres(g);if(r)c[r]++});return c};
+const tallyH=t=>{const c=tally(t);return ['win','loss','draw'].filter(k=>c[k]).map(k=>'<span class="tres r-'+k+'">'+c[k]+TR[k]+'</span>').join('')};
+const gtable=(t,full)=>{const G=games(t);if(!G.length)return '';
+ return '<ol class="gms" aria-label="경기 기록 '+G.length+'경기">'+G.map((g,i)=>{const r=gres(g),us=full?['KUMKOON',g.team].filter(Boolean).join('·'):g.team||'',pl=g.team||g.vs?(us?esc(us):'')+'<i>vs</i>'+esc(g.vs||'상대'):'';
+  return '<li'+(r?' class="r-'+r+'"':'')+'><span class="gn">'+(i+1)+'경기</span><span class="gsc">'+esc(g.score||'-').replace(/\((\d{1,2})\)/g,'<sup>$1</sup>')+'</span>'+(r?'<span class="tres r-'+r+'">'+GR[r]+'</span>':'<span></span>')+'<span class="gpl">'+pl+'</span></li>'}).join('')+'</ol>'};
+const board=(t,full)=>games(t).length?gtable(t,full):isMatch(t)?scoreboard(t):'';
 const scoreboard=T=>{const S=sets(T.score);if(!S.length)return T.score?'<p class="sbraw">'+esc(T.score)+'</p>':'';
  const us=['KUMKOON',T.partner].filter(Boolean).join(' / '),them=T.opponent||'상대';
  const row=(nm,me,w)=>'<div class="sbr"><span class="sw" aria-hidden="true">'+(w?'▶':'')+'</span><span class="nm">'+esc(nm)+'</span>'+S.map(s=>{const a=me?s[0]:s[1],b=me?s[1]:s[0];return '<span class="st2'+(a>b?' w':'')+'">'+a+(s[2]&&a<b?'<sup>'+esc(s[2])+'</sup>':'')+'</span>'}).join('')+'</div>';
  return '<div class="sb" style="--n:'+S.length+'" role="img" aria-label="'+esc(us+' 대 '+them+', '+T.score)+'">'+row(us,1,T.result==='win')+row(them,0,T.result==='loss')+'</div>'};
 const hpbar=n=>'<span class="hpg '+(n>=4?'hi':n===3?'mid':'lo')+'" role="img" aria-label="컨디션 '+n+'/5">'+[1,2,3,4,5].map(i=>'<b'+(i<=n?' class="f"':'')+'></b>').join('')+'</span>';
-const tnotes=t=>{const k=t.kind||'match',R=[],nm=isMatch(t)&&sets(t.score).length,n=Math.max(0,Math.min(5,+t.hp||0));
+const tnotes=t=>{const k=t.kind||'match',R=[],nm=games(t).length||(isMatch(t)&&sets(t.score).length),n=Math.max(0,Math.min(5,+t.hp||0));
  if(t.partner&&!nm)R.push(['ti',k==='lesson'?'Coach':k==='practice'?'With':'Partner',esc(t.partner)]);
  if(t.opponent&&!nm)R.push(['ti','Vs',esc(t.opponent)]);
  if(n)R.push(['ti','My HP','<span class="hpv" title="그날 내 컨디션 '+n+'/5">'+hpbar(n)+'<i>'+n+'/5</i></span>']);
  if(t.good)R.push(['','▲ Skill Up',esc(t.good)]);if(t.fix)R.push(['tw','▼ Weak Point',esc(t.fix)]);
  return R.length?'<div class="tnotes">'+R.map(r=>'<b'+(r[0]?' class="'+r[0]+'"':'')+'>'+r[1]+'</b><span>'+r[2]+'</span>').join('')+'</div>':''};
-const tmetaH=t=>{const k=t.kind||'match';return '<span class="tk2 '+k+'">'+tkd(k)[0]+'</span>'+(TR[t.result]?'<span class="tres r-'+t.result+'">'+TR[t.result]+'</span>':'')};
+const tmetaH=t=>{const k=t.kind||'match';return '<span class="tk2 '+k+'">'+tkd(k)[0]+'</span>'+(games(t).length?tallyH(t):TR[t.result]?'<span class="tres r-'+t.result+'">'+TR[t.result]+'</span>':'')};
 /* Home: status window, save point, world entrances */
 const d10=v=>{const m=String(v||'').match(/\d{4}-\d{2}-\d{2}/);return m?m[0]:''};
 const sno=n=>String(n).padStart(2,'0');
@@ -1826,7 +1845,8 @@ const scene=(cat,id)=>{const key=cat+'|'+id;if(SCN[key])return SCN[key];
 const scat=x=>x.t==='tennis'?'tennis':x.t==='place'?({food:'food',cafe:'food',tennis:'tennis',trip:'trip'}[x.o.kind]||'daily'):tof(x.o);
 const svCover=x=>{const o=x.o,href=sHref(x),ph=sPhotos(x),isT=x.t==='tennis';
  const badge='<span class="svno">SAVE '+sno(x.n)+'</span>';
- const sc=isT&&isMatch(o)&&(o.score||TR[o.result])?'<span class="svsc">'+(TR[o.result]?'<b class="r-'+o.result+'">'+TR[o.result]+'</b>':'')+esc(o.score||'')+'</span>':'';
+ const tc=isT?tally(o):null,gn=isT?games(o).length:0;
+ const sc=gn?'<span class="svsc">'+['win','loss','draw'].filter(k=>tc[k]).map(k=>'<b class="r-'+k+'">'+tc[k]+TR[k]+'</b>').join('')+gn+'경기</span>':isT&&isMatch(o)&&(o.score||TR[o.result])?'<span class="svsc">'+(TR[o.result]?'<b class="r-'+o.result+'">'+TR[o.result]+'</b>':'')+esc(o.score||'')+'</span>':'';
  return '<div class="svcov">'+(ph.length?strip(ph,href,o.title):'<a class="svpx" href="'+href+'" tabindex="-1" aria-hidden="true">'+scene(scat(x),o.id)+'</a>')+badge+sc+'</div>'};
 const svCard=(x,first)=>{const o=x.o,href=sHref(x),tx=x.t==='place'?(o.summary||textOf(o.body)):textOf(o.body),isT=x.t==='tennis',mp=sMap(x);
  return '<li class="svc'+(first?' first':'')+'">'+svCover(x)+'<div class="svt">'
@@ -1901,7 +1921,7 @@ const renderWorld=()=>{const IL=[...(D.items||[])].sort((a,b)=>d10(b.date).local
   ['party','P1','Party','캐릭터 정보 및 업적을 확인하세요.','주인공 소개, 파티원 2명, 업적 '+A.length+'개.']];
  $('wtiles').innerHTML=W.map(w=>'<a class="wt" href="#'+w[0]+'" data-room="'+w[0]+'"><span class="wti">'+pxc(PX[w[1]],'','')+'</span><span class="wtk">'+w[2]+'</span><b>'+w[3]+'</b><small>'+esc(w[4])+'</small><span class="wgo">'+pxc(CUR,'','')+'입장</span></a>').join('')};
 const tcard=t=>{const d=new Date(String(t.date).slice(0,10)+'T00:00:00'),ok=!isNaN(d),k=t.kind||'match',tx=textOf(t.body),ph=(t.photos||[]).filter(Boolean),we=ok&&(d.getDay()===0||d.getDay()===6);
- return '<li><a class="tcard" href="#tennis-'+esc(t.id)+'"><div class="tdate">'+(ok?'<b>'+String(d.getDate()).padStart(2,'0')+'</b><span'+(we?' class="we"':'')+'>'+DOW[d.getDay()]+'</span>':'')+'</div><div class="tbody"><div class="tmeta">'+tmetaH(t)+(t.place?'<span>'+esc(t.place)+'</span>':'')+(t.with_enee?p2b:'')+'<span class="cb" data-cid="'+pid('log','tennis-'+t.id)+'"></span></div><h3>'+qH('arena',t.title)+'</h3>'+(isMatch(t)?scoreboard(t):'')+(tx?'<p class="tx">'+esc(tx)+'</p>':'')+tnotes(t)+(ph.length?'<div class="thumbs">'+ph.slice(0,4).map(s=>'<img src="'+esc(s)+'" alt="" loading="lazy" decoding="async">').join('')+'</div>':'')+'<span class="tgo">일지 읽기'+CHR+'</span></div></a></li>'};
+ return '<li><a class="tcard" href="#tennis-'+esc(t.id)+'"><div class="tdate">'+(ok?'<b>'+String(d.getDate()).padStart(2,'0')+'</b><span'+(we?' class="we"':'')+'>'+DOW[d.getDay()]+'</span>':'')+'</div><div class="tbody"><div class="tmeta">'+tmetaH(t)+(t.place?'<span>'+esc(t.place)+'</span>':'')+(t.with_enee?p2b:'')+'<span class="cb" data-cid="'+pid('log','tennis-'+t.id)+'"></span></div><h3>'+qH('arena',t.title)+'</h3>'+board(t)+(tx?'<p class="tx">'+esc(tx)+'</p>':'')+tnotes(t)+(ph.length?'<div class="thumbs">'+ph.slice(0,4).map(s=>'<img src="'+esc(s)+'" alt="" loading="lazy" decoding="async">').join('')+'</div>':'')+'<span class="tgo">일지 읽기'+CHR+'</span></div></a></li>'};
 let tfilter='all',tpage=0;
 const TWIDE=matchMedia('(min-width:820px)'),tper=()=>TWIDE.matches?6:3;
 const renderTennis=()=>{
@@ -1909,7 +1929,7 @@ const renderTennis=()=>{
  const kinds=[...new Set(T.map(t=>t.kind||'match'))];
  $('tfil').hidden=kinds.length<2;
  $('tfil').innerHTML=['all',...Object.keys(TK).filter(k=>kinds.includes(k))].map(k=>'<button type="button" data-tf="'+k+'" aria-pressed="'+(tfilter===k)+'">'+(k==='all'?'전체':tkd(k)[1])+'</button>').join('');
- const L=T.filter(t=>(tfilter==='all'||(t.kind||'match')===tfilter)&&qOk(qT('arena'),[t.title,tkd(t.kind)[1],t.partner,t.opponent,t.place,t.score,t.good,t.fix,t.body,{win:'승리',loss:'패배',draw:'무승부'}[t.result]||''],t.date));qNote('arena',L.length,'일지가');
+ const L=T.filter(t=>(tfilter==='all'||(t.kind||'match')===tfilter)&&qOk(qT('arena'),[t.title,tkd(t.kind)[1],t.partner,t.opponent,t.place,t.score,t.good,t.fix,t.body,{win:'승리',loss:'패배',draw:'무승부'}[t.result]||'',...games(t).map(g=>[g.score,g.team,g.vs,{win:'승리',loss:'패배',draw:'무승부'}[gres(g)]||''].join(' '))],t.date));qNote('arena',L.length,'일지가');
  const per=tper(),pages=Math.max(1,Math.ceil(L.length/per));tpage=Math.max(0,Math.min(tpage,pages-1));
  const mo=t=>String(t.date||'').slice(0,7).replace('-','.')||'-',MN={};L.forEach(t=>{MN[mo(t)]=(MN[mo(t)]||0)+1});
  const G=[];L.slice(tpage*per,tpage*per+per).forEach(t=>{const m=mo(t),g=G[G.length-1];if(g&&g.m===m)g.t.push(t);else G.push({m,t:[t]})});
@@ -1925,7 +1945,7 @@ const openTennis=id=>{
  if(P&&P.k==='yt'&&P.id)emb='<div class="emb'+(P.tall?' tall':'')+'"><iframe src="https://www.youtube-nocookie.com/embed/'+esc(P.id)+'?rel=0&playsinline=1" title="'+esc(t.title)+' 영상" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>';
  else if(P&&P.k==='ig'&&P.perm)emb='<div class="igw"><blockquote class="instagram-media" data-instgrm-permalink="'+esc(P.perm)+'" data-instgrm-version="14"><a href="'+esc(P.perm)+'" target="_blank" rel="noopener">Instagram에서 보기</a></blockquote></div>';
  else if(t.video&&safe(t.video)!=='#')emb='<div><a class="btn" href="'+esc(t.video)+'" target="_blank" rel="noopener"><span class="pi">+</span><span><b>영상 보기</b></span></a></div>';
- $('dbody').innerHTML='<div class="meta">'+tmetaH(t)+'<span>'+esc(fmt(t.date))+'</span>'+(t.place?'<span>'+esc(t.place)+'</span>':'')+(t.with_enee?p2b:'')+'</div><h2 id="dtitle">'+esc(t.title)+'</h2>'+(isMatch(t)?scoreboard(t):'')+tnotes(t)+'<div class="body">'+clean(t.body)+'</div>'+dgal(ph)+emb;
+ $('dbody').innerHTML='<div class="meta">'+tmetaH(t)+'<span>'+esc(fmt(t.date))+'</span>'+(t.place?'<span>'+esc(t.place)+'</span>':'')+(t.with_enee?p2b:'')+'</div><h2 id="dtitle">'+esc(t.title)+'</h2>'+board(t,1)+tnotes(t)+'<div class="body">'+clean(t.body)+'</div>'+dgal(ph)+emb;
  if(emb&&on&&yt&&ytReady)yt.pauseVideo();
  social(pid('log','tennis-'+t.id));
  showDlg('tennis');

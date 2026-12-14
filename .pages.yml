@@ -117,26 +117,37 @@ content:
             - { value: lesson, label: 레슨 }
             - { value: practice, label: 연습 }
             - { value: tourney, label: 대회 }
-      - name: result
-        label: 결과
-        type: select
-        default: none
-        options:
-          values:
-            - { value: none, label: 기록 안 함 }
-            - { value: win, label: 승 }
-            - { value: loss, label: 패 }
-            - { value: draw, label: 무승부 }
-      - name: score
-        label: 스코어
-        description: 우리 점수를 앞에 써주세요. 예) 6-4 3-6 10-8, 타이브레이크는 7-6(5)
-        type: string
+      - name: games
+        label: 경기 기록
+        description: 경기나 대회 날은 게임마다 하나씩 추가하세요. 스코어만 적으면 승패는 자동으로 정해져요.
+        type: object
+        list: true
+        fields:
+          - name: score
+            label: 스코어
+            description: 우리 점수를 앞에. 예) 6-4, 타이브레이크는 7-6(5)
+            type: string
+          - name: result
+            label: 결과
+            type: select
+            default: auto
+            options:
+              values:
+                - { value: auto, label: 스코어로 자동 }
+                - { value: win, label: 승 }
+                - { value: loss, label: 패 }
+                - { value: draw, label: 무승부 }
+          - name: team
+            label: 우리 편
+            description: 나와 같은 편. 예) 민수
+            type: string
+          - name: vs
+            label: 상대
+            description: 예) 철수, 영희
+            type: string
       - name: partner
-        label: 함께한 사람
-        description: 복식 파트너나 코치 이름. 여러 명이면 쉼표로 구분해요.
-        type: string
-      - name: opponent
-        label: 상대
+        label: 함께한 사람 · 코치
+        description: 레슨 코치나 같이 연습한 사람. 경기 상대와 파트너는 위의 경기 기록에 적어요.
         type: string
       - name: place
         label: 코트
@@ -153,11 +164,11 @@ content:
         options:
           values:
             - { value: "0", label: 기록 안 함 }
-            - { value: "1", label: 하트 1개 }
-            - { value: "2", label: 하트 2개 }
-            - { value: "3", label: 하트 3개 }
-            - { value: "4", label: 하트 4개 }
-            - { value: "5", label: 하트 5개 }
+            - { value: "1", label: 1/5 지침 }
+            - { value: "2", label: 2/5 }
+            - { value: "3", label: 3/5 보통 }
+            - { value: "4", label: 4/5 }
+            - { value: "5", label: 5/5 최상 }
       - name: good
         label: 잘된 것
         type: string
