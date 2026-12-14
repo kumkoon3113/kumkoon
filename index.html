@@ -1126,15 +1126,15 @@ button.tcell:hover{background:#2e2f33}
 .gr{display:flex;align-items:center;gap:10px;min-height:28px}
 .gr.th{border-top:1px solid #2c2d31}
 .gps{flex:1;min-width:0;display:flex;flex-wrap:wrap;gap:2px 12px;padding:3px 0}
-.pch{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;font-size:13.5px;line-height:1.3}
-.pch svg{width:8px;height:9px;flex:none;fill:currentColor;shape-rendering:crispEdges;opacity:.9}
+.pch{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;font-size:13.5px;line-height:1.3}
+.pch svg{width:26px;height:24px;flex:none;shape-rendering:crispEdges;margin:-4px 0 -3px}
 .pch b{font-weight:400;color:#d6d4ce}
 .pch.me b{font-weight:700;color:#fff}
-.pch.m,.pch.me{color:#7f9cc7}.pch.f{color:#d98ca5}.pch.u{color:#5f5d58}
+
 .gs{flex:none;min-width:22px;text-align:right;font:800 18px/1 var(--disp);font-stretch:80%;color:#6e6c67}
 .gs+.gs{min-width:18px}
 .gs.w{color:#f2f1ee}
-@media(max-width:600px){.gm{padding:7px 10px 5px}.gps{gap:2px 9px}.pch{font-size:12.5px;gap:4px}}
+@media(max-width:600px){.gm{padding:7px 10px 5px}.gps{gap:2px 8px}.pch{font-size:12.5px;gap:3px}.pch svg{width:22px;height:20px}}
 .dl .tnotes{font-size:15px}
 </style>
 
@@ -1738,9 +1738,10 @@ const tally=t=>{const c={win:0,loss:0,draw:0};games(t).forEach(g=>{const r=gres(
 const tallyH=t=>{const c=tally(t);return ['win','loss','draw'].filter(k=>c[k]).map(k=>'<span class="tres r-'+k+'">'+c[k]+TR[k]+'</span>').join('')};
 /* each game reads like a doubles scoreboard: our pair on top, theirs below, a small figure marks men (blue), women (pink) and KUMKOON (yellow) */
 const CREWS=()=>{const m={};(D.crew||[]).forEach(c=>{if(c&&c.nick)m[String(c.nick).trim()]=c.sex||''});if(!m.ENEE)m.ENEE='f';return m};
-const FIG={m:['..xxx..','..xxx..','...x...','.xxxxx.','x.xxx.x','..xxx..','..x.x..','..x.x..'],f:['..xxx..','.xxxxx.','.xxxxx.','.xxxxx.','x.xxx.x','.xxxxx.','xxxxxxx','..x.x..']};
-const figSvg=k=>'<svg viewBox="0 0 7 8" aria-hidden="true">'+FIG[k].map((r,y)=>[...r].map((c,x)=>c==='x'?'<rect x="'+x+'" y="'+y+'" width="1" height="1"/>':'').join('')).join('')+'</svg>';
-const pchip=(n,S)=>{const k=n==='KUMKOON'?'me':S[n]==='f'?'f':S[n]==='m'?'m':'u';return '<span class="pch '+k+'">'+figSvg(k==='f'?'f':'m')+'<b>'+esc(n)+'</b></span>'};
+/* tiny party sprites with a racket: KUMKOON (headphones, shades), ENEE (bow), men in blue, women in pink, unknown in grey */
+const MINIC={"h": "#6b4a36", "n": "#8a5a3c", "s": "#f1c9a5", "e": "#26272b", "b": "#5b86c5", "v": "#e27f9b", "o": "#8f8d87", "y": "#dde86b", "u": "#2f3b55", "p": "#3b4a6b", "g": "#5f5d58", "f": "#e8e6e0", "r": "#d6d4ce", "k": "#a8533c", "q": "#f2a0a0", "w": "#9a9893", "x": "#6e6c67", "z": "#4d4b47"},MINI={"m": ["...hhhh......", "..hhhhhh..rr.", "..hssssh.r..r", "..sesses.r..r", "..ssssss..rr.", "...ssss...k..", "..bbbbbbsk...", ".sbbbbbb.....", "..bbbbbb.....", "...pp.pp.....", "...pp.pp.....", "..ff..ff....."], "f": ["...nnnn......", "..nnnnnn..rr.", ".nnssssnnr..r", ".nsessesnr..r", ".nssssssn.rr.", ".n.ssss.n.k..", "..vvvvvvsk...", ".svvvvvv.....", ".vvvvvvvv....", "...ss.ss.....", "...ss.ss.....", "..ff..ff....."], "me": ["...hhhh......", "..yyyyyy..rr.", ".yhsssshyr..r", ".yuuuuuuyr..r", "..ssssss..rr.", "...ssss...k..", "..oooooosk...", ".soooooo.....", "..oooooo.....", "...gg.gg.....", "...gg.gg.....", "..ff..ff....."], "enee": ["...nnnnvv....", "..nnnnnnvvrr.", ".nnssssnnr..r", ".nsessesnr..r", ".nqssssqn.rr.", ".n.ssss.n.k..", "..vvvvvvsk...", ".svvvvvv.....", ".vvvvvvvv....", "...ss.ss.....", "...ss.ss.....", "..ff..ff....."], "u": ["...xxxx......", "..xxxxxx..rr.", "..xwwwwx.r..r", "..wzwwzw.r..r", "..wwwwww..rr.", "...wwww...k..", "..xxxxxxwk...", ".wxxxxxx.....", "..xxxxxx.....", "...zz.zz.....", "...zz.zz.....", "..zz..zz....."]};
+const miniSvg=k=>{const R=MINI[k]||MINI.u;let o='';R.forEach((r,y)=>{for(let x=0;x<r.length;x++){const c=MINIC[r[x]];if(c)o+='<rect x="'+x+'" y="'+y+'" width="1" height="1" fill="'+c+'"/>'}});return '<svg viewBox="0 0 13 12" aria-hidden="true">'+o+'</svg>'};
+const pchip=(n,S)=>{const k=n==='KUMKOON'?'me':n==='ENEE'?'enee':S[n]==='f'?'f':S[n]==='m'?'m':'u';return '<span class="pch '+(k==='enee'?'f':k)+'">'+miniSvg(k)+'<b>'+esc(n)+'</b></span>'};
 const gtable=(t,full)=>{const G=games(t);if(!G.length)return '';const S=CREWS();
  const L=v=>(Array.isArray(v)?v:String(v||'').split(/\s*,\s*/)).map(x=>String(x||'').trim()).filter(Boolean);
  return '<ol class="gms" aria-label="경기 기록 '+G.length+'경기">'+G.map((g,i)=>{const r=gres(g),[main,tb]=gsplit(g.score),st=sets(main),us=['KUMKOON',...L(g.team).filter(n=>n!=='KUMKOON')],op=L(g.vs);
