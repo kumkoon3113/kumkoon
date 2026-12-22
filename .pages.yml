@@ -208,11 +208,12 @@ content:
     path: _crew
     filename: '{year}-{month}-{day}-{hour}{minute}{second}.md'
     view:
-      fields: [nick, club, sex]
+      fields: [club, nick, sex]
       primary: nick
-      sort: [nick, club]
+      sort: [club, nick]
+      search: [nick, club, note]
       default:
-        sort: nick
+        sort: club
         order: asc
     fields:
       - name: nick
