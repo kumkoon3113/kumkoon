@@ -308,17 +308,18 @@ a.pm:hover{background:#1c1d21}a.pm:focus-visible{outline:3px solid var(--ball);o
 /* item window */
 .ith{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:10px 12px;border-radius:6px;background:color-mix(in srgb,var(--rc) 14%,var(--card));box-shadow:inset 0 0 0 2px var(--rc);font-size:13px;color:var(--mut)}
 .ith .irr{font-size:12px;padding:0}
+.irr.rbg{justify-self:start;display:inline-block;padding:4px 7px 3px;border-radius:3px;background:var(--rc);color:var(--rt,#fff);font-size:10px}
+.ith .irr.rbg{font-size:11px;padding:5px 8px 4px}
 .istars{display:flex;gap:3px}.istars svg{width:20px;height:20px}
 .irow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}.irow>span{font-size:14px;font-weight:600;color:var(--rc)}
 /* grade guide under the search bar */
 .rguide{list-style:none;margin:0 0 18px;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
-.rguide li{display:grid;align-content:start;gap:6px;padding:10px 12px 11px;border-radius:6px;background:var(--card);box-shadow:inset 4px 0 0 var(--rc)}
+.rguide li{display:grid;align-content:start;gap:7px;padding:12px 13px 13px;border-radius:8px;background:color-mix(in srgb,var(--rc) 13%,var(--card));box-shadow:inset 0 0 0 3px var(--rc),0 3px 0 color-mix(in srgb,var(--rc) 50%,transparent)}
 .rguide .istars{gap:2px}.rguide .istars svg{width:12px;height:12px}
 /* on light plates the empty stars go pale so the filled count reads first */
 :is(.rguide,.irow) rect[fill="#62615c"]{fill:#d2d0ca}:is(.rguide,.irow) rect[fill="#dde86b"]{fill:#e0ad1f}
-.rguide b{font:400 11px/1 var(--pix);color:var(--rc);letter-spacing:.04em}
-.rguide span{font-size:13px;line-height:1.45;color:var(--ink)}
-@media(max-width:820px){.rguide{grid-template-columns:minmax(0,1fr);gap:4px}.rguide li{grid-template-columns:62px 92px minmax(0,1fr);align-items:center;gap:10px;padding:8px 12px}.rguide span{font-size:12.5px}}
+.rguide .rgd{font-size:13px;line-height:1.45;color:var(--ink)}
+@media(max-width:820px){.rguide{grid-template-columns:minmax(0,1fr);gap:7px}.rguide li{grid-template-columns:62px 96px minmax(0,1fr);align-items:center;gap:10px;padding:10px 12px}.rguide .rgd{font-size:12.5px}}
 .jrl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px}
 @media(min-width:640px){.jrl{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(min-width:820px){.jrl{grid-template-columns:repeat(5,minmax(0,1fr));gap:26px 18px}}
@@ -2145,7 +2146,8 @@ const igProcess=()=>{if(window.instgrm&&instgrm.Embeds)instgrm.Embeds.process();
 const openFromHash=()=>{const h=decodeURIComponent(location.hash||'');if(h.startsWith('#log-'))openLog(h.slice(5));else if(h.startsWith('#item-'))openItem(h.slice(6));else if(h.startsWith('#place-'))openPlace(h.slice(7));else if(h.startsWith('#tennis-'))openTennis(h.slice(8));else if(h.startsWith('#journal-'))openJournal(h.slice(9));else if(dlg.open&&dlg.dataset.kind!=='box')dlg.close()};
 let hofHook=()=>{};
 /* ITEM: rarity from satisfaction, RPG kinds, an inventory grid with pages, and an item window */
-const RAR=[null,['Common','#8f8d87','흔한 템. 쓰긴 쓰지만 다시 사진 않을 듯.'],['Uncommon','#6f9a3a','쓸 만한 템. 딱 값만큼은 해.'],['Rare','#3f7fd0','잘 샀다 싶은 템. 손이 자주 가.'],['Epic','#8a5ad0','남한테도 권하고 싶은 템. 만족도 높음.'],['Legendary','#d89a1c','인생템. 이제 없으면 못 살아.']];
+const RAR=[null,['Common','#8f8d87','흔한 템. 쓰긴 쓰지만 다시 사진 않을 듯.','#1d1d20'],['Uncommon','#6f9a3a','쓸 만한 템. 딱 값만큼은 해.','#1d1d20'],['Rare','#3f7fd0','잘 샀다 싶은 템. 손이 자주 가.','#fff'],['Epic','#8a5ad0','남한테도 권하고 싶은 템. 만족도 높음.','#fff'],['Legendary','#d89a1c','인생템. 이제 없으면 못 살아.','#1d1d20']];
+const rcs=r=>'--rc:'+r[1]+';--rt:'+r[3];
 const rarOf=it=>RAR[Math.max(1,Math.min(5,+it.rating||3))];
 const ITK={tool:['도구','phones'],weapon:['무기','racket'],armor:['장비','shirt']},itk=k=>ITK[k]||ITK.tool;
 const istat=it=>it.kind==='record'&&STAT[it.status]?'<span class="st '+esc(it.status)+'">'+STAT[it.status]+'</span>':'';
@@ -2153,7 +2155,7 @@ const istars=n=>{n=Math.max(1,Math.min(5,+n||3));return '<span class="istars" ro
 let ifilter='all',ipage=0;
 const iper=()=>TWIDE.matches?12:6;
 const icard=it=>{const r=rarOf(it),n=Math.max(1,Math.min(5,+it.rating||3)),ph=(it.photos||[]).filter(Boolean),K=itk(it.kind);
- return '<li><a class="ic r'+n+'" href="#item-'+esc(it.id)+'" style="--rc:'+r[1]+'"><div class="iph">'+(ph[0]?'<img src="'+esc(ph[0])+'" alt="" loading="lazy" decoding="async">':pxc(PX[K[1]],'',''))+'<span class="ist">'+istars(n)+'</span></div><span class="irr">'+r[0]+'</span><b>'+qH('item',it.title)+'</b><small><span>'+esc(K[0])+'</span>'+(it.date?'<span>'+esc(fmt(it.date).slice(5))+'</span>':'')+istat(it)+(it.with_enee?'<span class="p2b" style="padding:1px 6px 1px 1px"><span class="av" style="width:18px;height:18px">'+px('P2','')+'</span>P2</span>':'')+'<span class="cb" data-cid="'+pid('quest',it.id)+'"></span></small></a></li>'};
+ return '<li><a class="ic r'+n+'" href="#item-'+esc(it.id)+'" style="'+rcs(r)+'"><div class="iph">'+(ph[0]?'<img src="'+esc(ph[0])+'" alt="" loading="lazy" decoding="async">':pxc(PX[K[1]],'',''))+'<span class="ist">'+istars(n)+'</span></div><span class="irr rbg">'+r[0]+'</span><b>'+qH('item',it.title)+'</b><small><span>'+esc(K[0])+'</span>'+(it.date?'<span>'+esc(fmt(it.date).slice(5))+'</span>':'')+istat(it)+(it.with_enee?'<span class="p2b" style="padding:1px 6px 1px 1px"><span class="av" style="width:18px;height:18px">'+px('P2','')+'</span>P2</span>':'')+'<span class="cb" data-cid="'+pid('quest',it.id)+'"></span></small></a></li>'};
 const renderItems=()=>{const I=[...(D.items||[])].sort((a,b)=>d10(b.date).localeCompare(d10(a.date)));
  const kinds=[...new Set(I.map(i=>ITK[i.kind]?i.kind:'tool'))];if(ifilter!=='all'&&!kinds.includes(ifilter))ifilter='all';
  $('ifil').hidden=kinds.length<2;$('ifil').innerHTML=['all',...Object.keys(ITK).filter(k=>kinds.includes(k))].map(k=>'<button type="button" data-if="'+k+'" aria-pressed="'+(ifilter===k)+'">'+(k==='all'?'전체':ITK[k][0])+'</button>').join('');
@@ -2161,9 +2163,9 @@ const renderItems=()=>{const I=[...(D.items||[])].sort((a,b)=>d10(b.date).locale
  $('inv').innerHTML=L.slice(ipage*per,ipage*per+per).map(icard).join('');$('inv').hidden=!L.length;$('iempty').hidden=!!L.length||!!RQ.item.trim();qNote('item',L.length,'아이템이');
  $('icnt').textContent=I.length?'Items '+sno(I.length):'';
  $('ipg').hidden=pages<2;$('ipg').innerHTML=pages<2?'':'<button type="button" data-ip="-1"'+(ipage?'':' disabled')+'>'+CHL+'이전</button><span>Page '+(ipage+1)+' / '+pages+'</span><button type="button" data-ip="1"'+(ipage<pages-1?'':' disabled')+'>다음'+CHR+'</button>';
- $('rguide').innerHTML=RAR.slice(1).map((r,i)=>'<li style="--rc:'+r[1]+'">'+istars(i+1)+'<b>'+r[0]+'</b><span>'+r[2]+'</span></li>').join('')};
+ $('rguide').innerHTML=RAR.slice(1).map((r,i)=>'<li style="'+rcs(r)+'">'+istars(i+1)+'<b class="irr rbg">'+r[0]+'</b><span class="rgd">'+r[2]+'</span></li>').join('')};
 const openItem=id=>{const it=(D.items||[]).find(x=>String(x.id)===id);if(!it)return;const r=rarOf(it),K=itk(it.kind),ph=(it.photos||[]).filter(Boolean);
- $('dbody').innerHTML='<div class="ith" style="--rc:'+r[1]+'"><span class="irr">'+r[0]+'</span><span>'+esc(K[0])+'</span>'+(it.date?'<span>'+esc(fmt(it.date))+' 획득</span>':'')+istat(it)+(it.with_enee?p2b:'')+'</div>'
+ $('dbody').innerHTML='<div class="ith" style="'+rcs(r)+'"><span class="irr rbg">'+r[0]+'</span><span>'+esc(K[0])+'</span>'+(it.date?'<span>'+esc(fmt(it.date))+' 획득</span>':'')+istat(it)+(it.with_enee?p2b:'')+'</div>'
   +'<h2 id="dtitle">'+esc(it.title)+'</h2><div class="irow">'+istars(it.rating)+'<span style="--rc:'+r[1]+'">'+esc(r[2])+'</span></div>'
   +(it.summary?'<p class="iquote" style="--rc:'+r[1]+'">'+esc(it.summary)+'</p>':'')+dgal(ph)+'<div class="body">'+clean(it.body)+'</div>';
  social(pid('quest',it.id));
