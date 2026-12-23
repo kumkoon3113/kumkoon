@@ -287,12 +287,15 @@ a.pm:hover{background:#1c1d21}a.pm:focus-visible{outline:3px solid var(--ball);o
 .ibar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;margin-bottom:18px}.ibar .tfil{margin:0}
 .icnt{font:400 11px/1 var(--pix);color:var(--mut)}
 .inv{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
-.ic{position:relative;display:grid;gap:6px;height:100%;padding:8px 8px 12px;border-radius:8px;background:var(--card);color:inherit;text-decoration:none;box-shadow:inset 0 0 0 2px var(--rc),0 3px 0 color-mix(in srgb,var(--rc) 45%,transparent);overflow:hidden}
-.ic:hover{box-shadow:inset 0 0 0 3px var(--rc),0 3px 0 color-mix(in srgb,var(--rc) 45%,transparent)}
+.ic{position:relative;display:grid;gap:6px;height:100%;padding:10px 10px 12px;border-radius:10px;background:var(--card);color:inherit;text-decoration:none;box-shadow:inset 0 0 0 4px var(--rc),0 4px 0 color-mix(in srgb,var(--rc) 50%,transparent);overflow:hidden}
+.ic:hover{box-shadow:inset 0 0 0 5px var(--rc),0 4px 0 color-mix(in srgb,var(--rc) 50%,transparent)}
 .ic:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .iph{position:relative;aspect-ratio:1;border-radius:5px;overflow:hidden;background:color-mix(in srgb,var(--rc) 16%,var(--field));display:grid;place-items:center;container-type:inline-size}
 .iph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.iph svg{width:40cqw;height:40cqw}
+.iph>svg{width:40cqw;height:40cqw}
+/* stars on the thumbnail: satisfaction at a glance */
+.ist{position:absolute;left:6px;bottom:6px;display:flex;padding:4px 5px;border-radius:4px;background:rgba(17,17,18,.74)}
+.ist .istars{gap:2px}.ist .istars svg{width:12px;height:12px}
 .irr{font:400 10px/1 var(--pix);color:var(--rc);letter-spacing:.04em;padding:0 2px}
 .ic b{font-size:15px;line-height:1.35;padding:0 2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .ic small{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;padding:0 2px;font-size:12px;color:var(--mut)}
@@ -301,13 +304,21 @@ a.pm:hover{background:#1c1d21}a.pm:focus-visible{outline:3px solid var(--ball);o
 .ic.r5::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.35) 50%,transparent 60%);transform:translateX(-110%);animation:lgshine 4.5s ease-in-out 1s infinite;pointer-events:none}
 @keyframes lgshine{0%,70%{transform:translateX(-110%)}100%{transform:translateX(110%)}}
 @media(prefers-reduced-motion:reduce){.ic.r5::after{animation:none;display:none}}
-.rlg{display:flex;flex-wrap:wrap;gap:6px 14px;margin:20px 0 0;font:400 10px/1 var(--pix);color:var(--mut)}
-.rlg span{display:inline-flex;align-items:center;gap:6px}.rlg i{width:10px;height:10px;border-radius:2px;background:var(--rc)}
 @media(max-width:600px){.inv{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.ic b{font-size:14px}}
 /* item window */
 .ith{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:10px 12px;border-radius:6px;background:color-mix(in srgb,var(--rc) 14%,var(--card));box-shadow:inset 0 0 0 2px var(--rc);font-size:13px;color:var(--mut)}
 .ith .irr{font-size:12px;padding:0}
 .istars{display:flex;gap:3px}.istars svg{width:20px;height:20px}
+.irow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}.irow>span{font-size:14px;font-weight:600;color:var(--rc)}
+/* grade guide under the search bar */
+.rguide{list-style:none;margin:0 0 18px;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.rguide li{display:grid;align-content:start;gap:6px;padding:10px 12px 11px;border-radius:6px;background:var(--card);box-shadow:inset 4px 0 0 var(--rc)}
+.rguide .istars{gap:2px}.rguide .istars svg{width:12px;height:12px}
+/* on light plates the empty stars go pale so the filled count reads first */
+:is(.rguide,.irow) rect[fill="#62615c"]{fill:#d2d0ca}:is(.rguide,.irow) rect[fill="#dde86b"]{fill:#e0ad1f}
+.rguide b{font:400 11px/1 var(--pix);color:var(--rc);letter-spacing:.04em}
+.rguide span{font-size:13px;line-height:1.45;color:var(--ink)}
+@media(max-width:820px){.rguide{grid-template-columns:minmax(0,1fr);gap:4px}.rguide li{grid-template-columns:62px 92px minmax(0,1fr);align-items:center;gap:10px;padding:8px 12px}.rguide span{font-size:12.5px}}
 .jrl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px}
 @media(min-width:640px){.jrl{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(min-width:820px){.jrl{grid-template-columns:repeat(5,minmax(0,1fr));gap:26px 18px}}
@@ -838,11 +849,11 @@ button.tcell:hover{background:#2e2f33}
       <p class="sub">획득한 장비와 아이템. 골드는 부족하지만 갖고 싶은 아이템은 많다.<span class="tip"><b>TIP</b><span>쓸모 없는 템도 일단 챙겨두는 게 좋아!</span></span></p>
     </div>
     <div class="qbar" id="qitem"><div class="asb"><span class="asi qi" aria-hidden="true"></span><input type="search" enterkeyhint="search" autocomplete="off" placeholder="아이템 검색: 이름, 한줄평, 종류 (예: 라켓, 이어폰)" aria-label="아이템 검색"><button class="aqx" type="button" hidden>지우기</button></div><p class="asn" aria-live="polite" hidden></p></div>
+    <ul class="rguide" id="rguide" aria-label="아이템 등급 안내: 만족도 별 1개부터 5개까지"></ul>
     <div class="ibar"><div class="tfil" id="ifil" role="group" aria-label="아이템 종류" hidden></div><span class="icnt" id="icnt"></span></div>
     <ul class="inv" id="inv"></ul>
     <p class="empty" id="iempty" hidden>첫 아이템을 기다리는 중이에요.</p>
     <nav class="tpg" id="ipg" aria-label="아이템 페이지" hidden></nav>
-    <p class="rlg" id="rlg"></p>
   </div>
 </section>
 <section class="band mapb room" id="map" data-room="map">
@@ -2134,7 +2145,7 @@ const igProcess=()=>{if(window.instgrm&&instgrm.Embeds)instgrm.Embeds.process();
 const openFromHash=()=>{const h=decodeURIComponent(location.hash||'');if(h.startsWith('#log-'))openLog(h.slice(5));else if(h.startsWith('#item-'))openItem(h.slice(6));else if(h.startsWith('#place-'))openPlace(h.slice(7));else if(h.startsWith('#tennis-'))openTennis(h.slice(8));else if(h.startsWith('#journal-'))openJournal(h.slice(9));else if(dlg.open&&dlg.dataset.kind!=='box')dlg.close()};
 let hofHook=()=>{};
 /* ITEM: rarity from satisfaction, RPG kinds, an inventory grid with pages, and an item window */
-const RAR=[null,['Common','#8f8d87'],['Uncommon','#6f9a3a'],['Rare','#3f7fd0'],['Epic','#8a5ad0'],['Legendary','#d89a1c']];
+const RAR=[null,['Common','#8f8d87','흔한 템. 쓰긴 쓰지만 다시 사진 않을 듯.'],['Uncommon','#6f9a3a','쓸 만한 템. 딱 값만큼은 해.'],['Rare','#3f7fd0','잘 샀다 싶은 템. 손이 자주 가.'],['Epic','#8a5ad0','남한테도 권하고 싶은 템. 만족도 높음.'],['Legendary','#d89a1c','인생템. 이제 없으면 못 살아.']];
 const rarOf=it=>RAR[Math.max(1,Math.min(5,+it.rating||3))];
 const ITK={tool:['도구','phones'],weapon:['무기','racket'],armor:['장비','shirt']},itk=k=>ITK[k]||ITK.tool;
 const istat=it=>it.kind==='record'&&STAT[it.status]?'<span class="st '+esc(it.status)+'">'+STAT[it.status]+'</span>':'';
@@ -2142,7 +2153,7 @@ const istars=n=>{n=Math.max(1,Math.min(5,+n||3));return '<span class="istars" ro
 let ifilter='all',ipage=0;
 const iper=()=>TWIDE.matches?12:6;
 const icard=it=>{const r=rarOf(it),n=Math.max(1,Math.min(5,+it.rating||3)),ph=(it.photos||[]).filter(Boolean),K=itk(it.kind);
- return '<li><a class="ic r'+n+'" href="#item-'+esc(it.id)+'" style="--rc:'+r[1]+'"><div class="iph">'+(ph[0]?'<img src="'+esc(ph[0])+'" alt="" loading="lazy" decoding="async">':pxc(PX[K[1]],'',''))+'</div><span class="irr">'+r[0]+'</span><b>'+qH('item',it.title)+'</b><small><span>'+esc(K[0])+'</span>'+(it.date?'<span>'+esc(fmt(it.date).slice(5))+'</span>':'')+istat(it)+(it.with_enee?'<span class="p2b" style="padding:1px 6px 1px 1px"><span class="av" style="width:18px;height:18px">'+px('P2','')+'</span>P2</span>':'')+'<span class="cb" data-cid="'+pid('quest',it.id)+'"></span></small></a></li>'};
+ return '<li><a class="ic r'+n+'" href="#item-'+esc(it.id)+'" style="--rc:'+r[1]+'"><div class="iph">'+(ph[0]?'<img src="'+esc(ph[0])+'" alt="" loading="lazy" decoding="async">':pxc(PX[K[1]],'',''))+'<span class="ist">'+istars(n)+'</span></div><span class="irr">'+r[0]+'</span><b>'+qH('item',it.title)+'</b><small><span>'+esc(K[0])+'</span>'+(it.date?'<span>'+esc(fmt(it.date).slice(5))+'</span>':'')+istat(it)+(it.with_enee?'<span class="p2b" style="padding:1px 6px 1px 1px"><span class="av" style="width:18px;height:18px">'+px('P2','')+'</span>P2</span>':'')+'<span class="cb" data-cid="'+pid('quest',it.id)+'"></span></small></a></li>'};
 const renderItems=()=>{const I=[...(D.items||[])].sort((a,b)=>d10(b.date).localeCompare(d10(a.date)));
  const kinds=[...new Set(I.map(i=>ITK[i.kind]?i.kind:'tool'))];if(ifilter!=='all'&&!kinds.includes(ifilter))ifilter='all';
  $('ifil').hidden=kinds.length<2;$('ifil').innerHTML=['all',...Object.keys(ITK).filter(k=>kinds.includes(k))].map(k=>'<button type="button" data-if="'+k+'" aria-pressed="'+(ifilter===k)+'">'+(k==='all'?'전체':ITK[k][0])+'</button>').join('');
@@ -2150,10 +2161,10 @@ const renderItems=()=>{const I=[...(D.items||[])].sort((a,b)=>d10(b.date).locale
  $('inv').innerHTML=L.slice(ipage*per,ipage*per+per).map(icard).join('');$('inv').hidden=!L.length;$('iempty').hidden=!!L.length||!!RQ.item.trim();qNote('item',L.length,'아이템이');
  $('icnt').textContent=I.length?'Items '+sno(I.length):'';
  $('ipg').hidden=pages<2;$('ipg').innerHTML=pages<2?'':'<button type="button" data-ip="-1"'+(ipage?'':' disabled')+'>'+CHL+'이전</button><span>Page '+(ipage+1)+' / '+pages+'</span><button type="button" data-ip="1"'+(ipage<pages-1?'':' disabled')+'>다음'+CHR+'</button>';
- $('rlg').innerHTML=I.length?RAR.slice(1).map((r,i)=>'<span style="--rc:'+r[1]+'"><i></i>'+(i+1)+' '+r[0]+'</span>').join(''):''};
+ $('rguide').innerHTML=RAR.slice(1).map((r,i)=>'<li style="--rc:'+r[1]+'">'+istars(i+1)+'<b>'+r[0]+'</b><span>'+r[2]+'</span></li>').join('')};
 const openItem=id=>{const it=(D.items||[]).find(x=>String(x.id)===id);if(!it)return;const r=rarOf(it),K=itk(it.kind),ph=(it.photos||[]).filter(Boolean);
  $('dbody').innerHTML='<div class="ith" style="--rc:'+r[1]+'"><span class="irr">'+r[0]+'</span><span>'+esc(K[0])+'</span>'+(it.date?'<span>'+esc(fmt(it.date))+' 획득</span>':'')+istat(it)+(it.with_enee?p2b:'')+'</div>'
-  +'<h2 id="dtitle">'+esc(it.title)+'</h2>'+istars(it.rating)
+  +'<h2 id="dtitle">'+esc(it.title)+'</h2><div class="irow">'+istars(it.rating)+'<span style="--rc:'+r[1]+'">'+esc(r[2])+'</span></div>'
   +(it.summary?'<p class="iquote" style="--rc:'+r[1]+'">'+esc(it.summary)+'</p>':'')+dgal(ph)+'<div class="body">'+clean(it.body)+'</div>';
  social(pid('quest',it.id));
  showDlg('item')};
