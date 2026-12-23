@@ -317,9 +317,23 @@ a.pm:hover{background:#1c1d21}a.pm:focus-visible{outline:3px solid var(--ball);o
 .rguide li{display:grid;align-content:start;gap:7px;padding:12px 13px 13px;border-radius:8px;background:color-mix(in srgb,var(--rc) 13%,var(--card));box-shadow:inset 0 0 0 3px var(--rc),0 3px 0 color-mix(in srgb,var(--rc) 50%,transparent)}
 .rguide .istars{gap:2px}.rguide .istars svg{width:12px;height:12px}
 /* on light plates the empty stars go pale so the filled count reads first */
-:is(.rguide,.irow) rect[fill="#62615c"]{fill:#d2d0ca}:is(.rguide,.irow) rect[fill="#dde86b"]{fill:#e0ad1f}
+.irow rect[fill="#62615c"]{fill:#d2d0ca}.irow rect[fill="#dde86b"]{fill:#e0ad1f}
 .rguide .rgd{font-size:13px;line-height:1.45;color:var(--ink)}
 @media(max-width:820px){.rguide{grid-template-columns:minmax(0,1fr);gap:7px}.rguide li{grid-template-columns:62px 96px minmax(0,1fr);align-items:center;gap:10px;padding:10px 12px}.rguide .rgd{font-size:12.5px}}
+/* grade table: its own dark RPG window, set apart from the inventory below */
+.rtab{margin:4px 0 34px;padding:16px 16px 14px}
+.rtabh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:2px 4px 14px}
+.rtab .rtabh h3{margin:0;font:700 16px/1.2 'IBM Plex Sans KR',system-ui,sans-serif;color:var(--ball)}
+.rtabh p{margin:0;font-size:13px;color:#a9a7a1}
+.rtab .rguide{margin:0;gap:0}
+.rtab .rguide li{background:none;box-shadow:none;border-radius:0;padding:4px 14px 6px;border-left:1px solid #34353a}
+.rtab .rguide li:first-child{border-left:0;padding-left:4px}
+.rtab .rguide .rgd{color:#e7e5e0}
+@media(max-width:820px){.rtab .rguide li{grid-template-columns:96px minmax(0,1fr);grid-template-areas:'s d' 'b d';gap:5px 12px;border-left:0;border-top:1px solid #34353a;padding:10px 4px}.rtab .rguide li:first-child{border-top:0;padding-top:4px}.rtab .rguide .istars{grid-area:s}.rtab .rguide .irr{grid-area:b}.rtab .rguide .rgd{grid-area:d;align-self:center}}
+/* inventory heading above the item grid */
+.ihd{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 14px;padding-bottom:10px;border-bottom:2px solid var(--ink)}
+.ihd h3{margin:0;font:800 24px/1 var(--disp);font-stretch:80%}
+.ibar:has(>.tfil[hidden]:only-child){display:none}
 .jrl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px}
 @media(min-width:640px){.jrl{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(min-width:820px){.jrl{grid-template-columns:repeat(5,minmax(0,1fr));gap:26px 18px}}
@@ -850,8 +864,12 @@ button.tcell:hover{background:#2e2f33}
       <p class="sub">획득한 장비와 아이템. 골드는 부족하지만 갖고 싶은 아이템은 많다.<span class="tip"><b>TIP</b><span>쓸모 없는 템도 일단 챙겨두는 게 좋아!</span></span></p>
     </div>
     <div class="qbar" id="qitem"><div class="asb"><span class="asi qi" aria-hidden="true"></span><input type="search" enterkeyhint="search" autocomplete="off" placeholder="아이템 검색: 이름, 한줄평, 종류 (예: 라켓, 이어폰)" aria-label="아이템 검색"><button class="aqx" type="button" hidden>지우기</button></div><p class="asn" aria-live="polite" hidden></p></div>
-    <ul class="rguide" id="rguide" aria-label="아이템 등급 안내: 만족도 별 1개부터 5개까지"></ul>
-    <div class="ibar"><div class="tfil" id="ifil" role="group" aria-label="아이템 종류" hidden></div><span class="icnt" id="icnt"></span></div>
+    <section class="rw rtab" aria-labelledby="rtabh">
+      <div class="rtabh"><h3 id="rtabh">등급표</h3><p>만족도 별 개수가 곧 아이템 등급이에요.</p></div>
+      <ul class="rguide" id="rguide" aria-label="아이템 등급: 만족도 별 1개부터 5개까지"></ul>
+    </section>
+    <div class="ihd"><h3>인벤토리</h3><span class="icnt" id="icnt"></span></div>
+    <div class="ibar"><div class="tfil" id="ifil" role="group" aria-label="아이템 종류" hidden></div></div>
     <ul class="inv" id="inv"></ul>
     <p class="empty" id="iempty" hidden>첫 아이템을 기다리는 중이에요.</p>
     <nav class="tpg" id="ipg" aria-label="아이템 페이지" hidden></nav>
